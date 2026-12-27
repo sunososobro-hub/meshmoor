@@ -603,6 +603,10 @@
 		"arm_bandage": {"zh": "手臂包紮帶", "group": "武器與手持", "sub": "穿戴與隨身物"}
 	},
 	"sounds": {
+		"car_start": {"file": "base/sfx/engine/car_start.wav", "zh": "小車・發動", "group": "音效", "sub": "開車"},
+		"car_idle_loop": {"file": "base/sfx/engine/car_idle_loop.wav", "zh": "小車・怠速", "group": "音效", "sub": "開車"},
+		"car_drive_loop": {"file": "base/sfx/engine/car_drive_loop.wav", "zh": "小車・高轉", "group": "音效", "sub": "開車"},
+		"car_stop": {"file": "base/sfx/engine/car_stop.wav", "zh": "小車・熄火", "group": "音效", "sub": "開車"},
 		"truck_start": {"file": "base/sfx/vehicle/truck_start.wav", "zh": "貨卡・發動", "group": "音效", "sub": "開車"},
 		"truck_idle_loop": {"file": "base/sfx/vehicle/truck_idle_loop.wav", "zh": "貨卡・怠速", "group": "音效", "sub": "開車"},
 		"truck_rev": {"file": "base/sfx/vehicle/truck_rev.wav", "zh": "貨卡・催油", "group": "音效", "sub": "開車"},
