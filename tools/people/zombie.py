@@ -63,7 +63,7 @@ def paint(path):
         if name == 'hand':
             c = lay(c, blood(21), .95 * wet(.9, .05, 22))
         if name == 'arm':
-            c = lay(c, blood(23), .92 * wet(-.1, .09, 24))
+            c = lay(c, blood(23), .92 * wet(-.45, .09, 24))
         if name == 'eye':
             for e in eyes:
                 d = np.linalg.norm((P - e)[:, :2], axis=1)
