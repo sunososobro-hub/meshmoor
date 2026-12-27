@@ -11,6 +11,11 @@ if 'info' in cfg:
         if not all(v.get(f) for f in ('zh','group','sub')): bad.append(f'{k} needs zh, group and sub')
         elif v['group'] not in cfg['groups']: bad.append(f'{k} group {v["group"]} is not in "groups"')
     bad+=[f'{k} sound file is missing' for k,v in cfg.get('sounds',{}).items() if not os.path.isfile(v.get('file',''))]
+# textures, pictures and fonts (tiecuo #467): "at" says the file is not in this library (art bucket, game site, web)
+for k,v in cfg.get('assets',{}).items():
+    if not all(v.get(f) for f in ('file','zh','group','sub')): bad.append(f'{k} needs file, zh, group and sub')
+    elif v['group'] not in cfg['groups']: bad.append(f'{k} group {v["group"]} is not in "groups"')
+    elif 'at' not in v and not os.path.isfile(v['file']): bad.append(f'{k} file is missing')
 for key,path in cfg['models'].items():
     if not path.endswith('.glb') or not os.path.exists(path): continue
     d=open(path,'rb').read(20)
