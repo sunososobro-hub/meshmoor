@@ -492,6 +492,8 @@
 		"fight_rifle": {"file": "base/sfx/fight/fight_rifle.wav", "zh": "步槍", "group": "音效", "sub": "槍"},
 		"fight_load": {"file": "base/sfx/fight/fight_load.wav", "zh": "裝彈", "group": "音效", "sub": "槍"},
 		"fight_empty": {"file": "base/sfx/fight/fight_empty.wav", "zh": "空槍", "group": "音效", "sub": "槍"},
+		"shutter_roll": {"file": "base/sfx/doors/shutter_roll.wav", "zh": "鐵捲門升降", "group": "音效", "sub": "門"},
+		"shutter_rattle": {"file": "base/sfx/doors/shutter_rattle.wav", "zh": "鐵捲門上鎖晃動", "group": "音效", "sub": "門"},
 		"wind_loop": {"file": "base/sfx/ambience/wind_loop.wav", "zh": "風（循環）", "group": "音效", "sub": "環境"},
 		"air_loop": {"file": "base/sfx/ambience/air_loop.wav", "zh": "環境底噪（循環）", "group": "音效", "sub": "環境"},
 		"wind_gust": {"file": "base/sfx/ambience/wind_gust.wav", "zh": "陣風", "group": "音效", "sub": "環境"}
