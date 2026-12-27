@@ -2,6 +2,7 @@
 	"credit": {"name": "@alonsohsu", "url": "https://www.threads.com/@alonsohsu"},
 	"ground": {},
 	"models": {
+		"cockpitCar": "styles/modern/realistic/vehicles/offroad_cockpit.glb",
 		"adColumn": "styles/taiwan/lowpoly/street/ad_pillar.glb",
 		"transmissionTower": "styles/taiwan/lowpoly/street/transmission_tower.glb",
 		"utilityPole": "styles/taiwan/lowpoly/street/utility_pole.glb",
@@ -349,6 +350,7 @@
 	},
 	"groups": ["人物", "武器與手持", "建物", "街道與車輛", "自然", "家具", "貼圖", "介面與字型", "音效"],
 	"info": {
+		"cockpitCar": {"zh": "汽車駕駛座內裝", "group": "街道與車輛", "sub": "交通工具"},
 		"adColumn": {"zh": "廣告柱", "group": "街道與車輛", "sub": "路邊設施"},
 		"transmissionTower": {"zh": "電塔", "group": "街道與車輛", "sub": "路邊設施"},
 		"utilityPole": {"zh": "電線杆", "group": "街道與車輛", "sub": "路邊設施"},
