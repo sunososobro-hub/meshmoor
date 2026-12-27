@@ -120,7 +120,7 @@ save(d, S + 'asphalt_road_diffuse')
 cr = tone(src('surface/concrete_c'), (144,) * 3, 0, .35)
 for n in ('concrete_unmarked_road', 'concrete_intersection'): save(cr, S + n + '_diffuse')
 d = cr.copy(); d[:, 254:258] = 215; d[0:3] = 100; save(d, S + 'concrete_road_diffuse')
-save(tone(src('paving/brick_pavers_1024_c'), (128, 126, 124), .2, .7), S + 'pavement_diffuse')
+# pavement (sidewalk tiles) is drawn by sidewalk_tiles.py, not here
 save(tone(src('paving/brick_pavers_1024_c'), (84, 59, 54), .2, .4), S + 'cycleway_diffuse')
 save(tone(src('paving/dark_tiles_1024_c'), (82, 80, 77), .5), S + 'cobblestone_diffuse'); save(src('paving/dark_tiles_1024_n'), S + 'cobblestone_normal')
 material('surface/wood_planks', S + 'wood_road', (145, 132, 108), .7) if src('surface/wood_planks_n') is not None else (
