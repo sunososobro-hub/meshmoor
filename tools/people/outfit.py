@@ -1,4 +1,4 @@
-"""Outfit worn over any body with the 15 bones: long raincoat, rain boots, old open-face helmet, black pleated mask (tiecuo #429).
+"""Outfit worn over any body with the 15 bones: long raincoat, rain boots, old open-face helmet, black pleated mask (tiecuo #429), work gloves and a thick scarf (tiecuo #498).
   MH_DATA=<makehuman/data> python3 outfit.py <out folder>
 Colours are vertex colours; the pictures are flat. The game moves every point with the bones of whoever wears it."""
 import sys, os, numpy as np, body as b, cloth as c, wardrobe as w, person as P
@@ -37,10 +37,10 @@ for lv, levels in ((2, (0,)), (1, (1,)), (0, (2,))):
     Nn = c.normals(V, p['F'][-1])[:n] if lv == 2 else c.normals(Vl, F); Vl = Vl + Nn * .002
     m = Vl[T].mean(1); up = m[:, 1] > chest
     for col, q in ((YELLOW, up), (NAVY, ~up)): put(Vl, T[q], col, Wc[:n], 0, levels)
-Nf = c.normals(V, p['F'][-1])
+Nf = c.normals(V, p['F'][-1]); V_coat = V
 def front(y, x=0.):
     """the coat's front at this height"""
-    q = (np.abs(V[:, 1] - y) < .03) & (np.abs(V[:, 0] - x) < .04) & (Wc[:, 6:9].sum(1) + Wc[:, 12:15].sum(1) < .3); i = np.where(q)[0]; return (i[np.argmax(V[i, 2])] if len(i) else None)
+    V = V_coat; q = (np.abs(V[:, 1] - y) < .03) & (np.abs(V[:, 0] - x) < .04) & (Wc[:, 6:9].sum(1) + Wc[:, 12:15].sum(1) < .3); i = np.where(q)[0]; return (i[np.argmax(V[i, 2])] if len(i) else None)
 # the yellow strip down the front, with its snaps
 rows, W_ = [], []
 for y in np.linspace(bone('Neck' if 'Neck' in b.BI else 'Head')[1] - .03, V[:, 1].min() + .012, 30):
@@ -106,6 +106,33 @@ for sx, col in ((-1, 0), (1, 16)):
     ear = np.array([sx * (rx - .045), eye + .002, cz - .015])
     for j in (0, 12):
         t = np.linspace(0, 1, 8)[:, None]; L = rows[j, col] * (1 - t) + ear * t + [sx * .008, 0, 0] * np.sin(np.pi * t); grid(np.stack([L - [0, .0016, 0], L + [0, .0016, 0]]), BLACK, H, 3, False, out=np.tile([0, eye, cz], (16, 1)))
+
+# ---- work gloves (tiecuo #498): the hands of the body puffed out, red rubber on the palms and finger tips, a ribbed cuff over the sleeve's end
+COTTON, RUBBER, RIBS = '#cdc7b8', '#963426', '#bcb6a8'
+skin = b.quads('body')[0]; weight = b.weights(); Nx = c.normals(X, skin)
+for k in 'LR':
+    T = P.TRI(skin[(weight[:, b.BI['Grip.' + k]][skin] > .35).all(1)]); side = np.sign(bone('Grip.' + k)[0]); tip = X[np.unique(T), 1].min() + .032
+    palm = (Nx[T].mean(1)[:, 0] * side < -.3) | (X[T].mean(1)[:, 1] < tip); V = X + Nx * .0045
+    for col, q in ((COTTON, ~palm), (RUBBER, palm)): put(V, T[q], col, one('Grip.' + k), 3)
+    e, h = bone('Forearm.' + k), bone('Grip.' + k); d = (h - e) / np.linalg.norm(h - e); u = np.cross(d, [0, 0, 1.]); u /= np.linalg.norm(u); v = np.cross(d, u); a = np.linspace(0, 2 * np.pi, 32, endpoint=False); R = np.cos(a)[:, None] * u + np.sin(a)[:, None] * v; rib = 1 + .06 * np.cos(a * 16)[:, None]; L = np.linalg.norm(h - e)
+    grid(np.stack([e + d * L * t + R * r * rib for t, r in ((.84, .033), (.87, .037), (.93, .036), (.99, .034))]), RIBS, one('Forearm.' + k), 3)
+# ---- a thick scarf wound three times, up to the chin, its end tucked into the coat: no loose tail
+SCARF, SCARF_DARK = '#6b6a4a', '#54533a'
+def wrap(y, rx, rz, thick, dip, col, phase, W):
+    """one turn: a soft tube round the neck, lower at the front, never quite even"""
+    a = np.linspace(0, 2 * np.pi, 40, endpoint=False); ctr = np.stack([rx * np.sin(a), y - dip * np.clip(np.cos(a), 0, 1) ** 2 + .004 * np.sin(2 * a + phase), hz - .008 + rz * np.cos(a)], 1)
+    out = np.stack([np.sin(a), 0 * a, np.cos(a)], 1); t = np.linspace(0, 2 * np.pi, 12, endpoint=False); fat = thick * (1 + .12 * np.sin(5 * a + phase))[:, None, None]
+    rows = ctr[:, None] + fat * (np.cos(t)[None, :, None] * out[:, None] * .8 + np.sin(t)[None, :, None] * np.array([0, 1.15, 0]))
+    rows = np.concatenate([rows, rows[:1]]); grid(rows, col, W, 3, out=np.repeat(np.concatenate([ctr, ctr[:1]]), 12, 0))
+low_W, mid_W = chestW * .75 + one('Head') * .25, chestW * .5 + one('Head') * .5
+wrap(hy - .068, .095, .110, .028, .012, SCARF, 0., low_W)
+wrap(hy - .038, .082, .090, .025, .012, SCARF_DARK, 2., mid_W)
+wrap(hy - .006, .073, .084, .022, .006, SCARF, 4., one('Head') * .7 + chestW * .3)
+rows = []
+for y in np.linspace(hy - .075, hy - .175, 8):
+    i = front(y); z = (V_coat[i, 2] if i is not None else hz + .09); t = (hy - .075 - y) / .100
+    rows.append([[x, y, z + .040 * (1 - t) ** 2 - .004 * t + (.002 if j % 2 else 0)] for j, x in enumerate(np.linspace(-.042, .028, 6) * (1 - .55 * t))])
+rows = np.array(rows); grid(rows, SCARF_DARK, chestW, 3, False, out=rows.reshape(-1, 3) - [0, 0, 1])
 
 def join(l):
     out = {k: [] for k in 'VNAWCT'}; o = 0

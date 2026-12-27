@@ -274,19 +274,20 @@ def hypermarket():
         x = s * 15.0; m.rod((x, -1, 6.6), (x, 6.0, 6.6), .09, FRAME, .06, 8); m.beam((x, 6.0, 6.6), (x - s * .9, 6.1, 6.6), .09, FRAME); m.box(x - s * .9 - .3, 5.95, 6.42, x - s * .9 + .3, 6.12, 6.78, '#fff6d8')
     return m
 
-OCHRE, ORED, NAVY = '#e0a826', '#cf5530', '#3c4a57'
+# our own colours (tin-apocalypse #578): brown, sand and charcoal, a petrol pump as the mark. No red with blue, no flame or drop
+OCHRE, BROWN, SAND, COAL = '#c79a35', '#7a5640', '#d3c3a0', '#45433f'
 
 def pump(m, x, z):
-    """dispenser seen from the street: orange head, cream body with blue-grey face, hoses at both sides"""
+    """dispenser seen from the street: brown head, cream body with a charcoal face, hoses at both sides"""
     m.box(x - .46, .2, z - .32, x + .46, .42, z + .32, DARK)
     m.box(x - .4, .42, z - .27, x + .4, 1.95, z + .27, '#dad6c9')
-    for u in (-.45, .34): m.box(x + u, .42, z - .3, x + u + .11, 2.2, z + .3, NAVY)
-    m.box(x - .46, 1.95, z - .33, x + .46, 2.3, z + .33, ORED); m.box(x - .47, 2.3, z - .34, x + .47, 2.38, z + .34, PAPER)
+    for u in (-.45, .34): m.box(x + u, .42, z - .3, x + u + .11, 2.2, z + .3, COAL)
+    m.box(x - .46, 1.95, z - .33, x + .46, 2.3, z + .33, BROWN); m.box(x - .47, 2.3, z - .34, x + .47, 2.38, z + .34, PAPER)
     for s in (-1, 1):
         def slab(a, b, c, d, col, deep): za, zb = sorted((z + s * .27, z + s * (.27 + deep))); m.box(x + a, b, za, x + c, d, zb, col)
         slab(-.28, 1.45, .28, 1.86, DARK, .02); slab(-.2, 1.62, .2, 1.78, '#9fd0c0', .03)
-        slab(-.3, .55, .3, 1.3, NAVY, .02); slab(-.22, 1.0, .22, 1.2, ORED, .05)
-        for k, c in enumerate((OCHRE, '#40645a', '#b23a2c')): slab(-.24 + k * .18, .66, -.12 + k * .18, .9, c, .07)
+        slab(-.3, .55, .3, 1.3, COAL, .02); slab(-.22, 1.0, .22, 1.2, BROWN, .05)
+        for k, c in enumerate((OCHRE, SAND, '#a9654a')): slab(-.24 + k * .18, .66, -.12 + k * .18, .9, c, .07)
     for s in (-1, 1):
         P = [(x + s * .46, 1.75, z), (x + s * .66, 1.45, z), (x + s * .7, .75, z), (x + s * .6, .45, z), (x + s * .54, .85, z + .12), (x + s * .48, 1.15, z + .22)]
         for a, b in zip(P, P[1:]): m.rod(a, b, .028, BLACK, k=5, caps=False)
@@ -306,12 +307,12 @@ def gas_station():
     m.box(-4.9, .022, 5.4, 2.7, .026, 5.5, OCHRE)
     for x, z in ((-7.0, 3.2), (-1.1, 5.9), (3.6, 1.2), (7.2, -.5), (-7.4, 5.8)):
         m.rod((x, .02, z), (x, .035, z), .36, GREY2, k=12); m.rod((x, .035, z), (x, .04, z), .24, DARK, k=12)
-    # canopy: grey soffit, deep orange-red fascia between two cream lips
+    # canopy: grey soffit, brown fascia between a charcoal and a sand lip
     x0, x1, z0, z1, y = -6.6, 4.4, -2.4, 4.8, 5.0
     m.box(x0 + .1, y, z0 + .1, x1 - .1, y + .14, z1 - .1, GREY)
-    m.box(x0 - .02, y + .14, z0 - .02, x1 + .02, y + .34, z1 + .02, NAVY); m.box(x0 + .03, y + .34, z0 + .03, x1 - .03, y + .95, z1 - .03, ORED); m.box(x0, y + .95, z0, x1, y + 1.1, z1, PAPER)
+    m.box(x0 - .02, y + .14, z0 - .02, x1 + .02, y + .34, z1 + .02, COAL); m.box(x0 + .03, y + .34, z0 + .03, x1 - .03, y + .95, z1 - .03, BROWN); m.box(x0, y + .95, z0, x1, y + 1.1, z1, SAND)
     m.box(x0 + .25, y + 1.1, z0 + .25, x1 - .25, y + 1.12, z1 - .25, ROOF)
-    for k in range(1, 8): x = x0 + k * (x1 - x0) / 8; m.box(x - .012, y + .3, z1 - .03, x + .012, y + .95, z1 - .018, '#a9401f')
+    for k in range(1, 8): x = x0 + k * (x1 - x0) / 8; m.box(x - .012, y + .3, z1 - .03, x + .012, y + .95, z1 - .018, '#604230')
     for x in (-4.6, -1.1, 2.4):
         for zz in (-.4, 2.8):
             m.box(x - .45, y - .06, zz - .25, x + .45, y, zz + .25, GREY2); m.box(x - .38, y - .075, zz - .18, x + .38, y - .06, zz + .18, '#fff6d8')
@@ -319,8 +320,8 @@ def gas_station():
     for x in (-3.6, 1.4):
         m.box(x - .8, -1, -1.3, x + .8, .2, 3.9, STONE); m.box(x - .82, .14, -1.32, x + .82, .2, 3.92, OCHRE)
         for zz in (.4, 2.0):
-            m.rod((x, .2, zz), (x, y, zz), .19, COL, k=10); m.box(x - .24, .2, zz - .24, x + .24, .7, zz + .24, NAVY)
-        m.box(x - .35, 2.55, 2.19, x + .35, 3.05, 2.27, ORED)
+            m.rod((x, .2, zz), (x, y, zz), .19, COL, k=10); m.box(x - .24, .2, zz - .24, x + .24, .7, zz + .24, COAL)
+        m.box(x - .35, 2.55, 2.19, x + .35, 3.05, 2.27, BROWN)
         pump(m, x, -.45); pump(m, x, 3.0)
         for zz in (-1.6, 4.25):
             for dx in (-.55, .55): m.rod((x + dx, .02, zz), (x + dx, .95, zz), .07, OCHRE, k=8)
@@ -331,28 +332,26 @@ def gas_station():
     m.box(ax, -1, bz, bx, 3.0, fz, '#cdc3ac'); m.box(ax - .03, -1, bz - .03, bx + .03, .5, fz + .03, STONE)
     m.box(ax - .1, 3.0, bz - .1, bx + .1, 3.3, fz + .1, GREY); m.box(ax + .15, 3.3, bz + .15, bx - .15, 3.32, fz - .15, ROOF)
     for a, b, lo in ((-7.8, -6.0, 1.0), (-5.5, -4.3, .1), (-3.9, -2.1, 1.0), (-1.7, -.9, .1)):
-        m.box(a, lo, fz, b, 2.3, fz + .04, GLASS if lo > .5 or a < -4 else GREY2); glazing(m, a, b, lo, 2.3, fz + .08, .6 if a < -2 else .8, NAVY, .08)
-    m.box(ax + .2, 2.45, fz, bx - .2, 2.6, fz + .55, ORED)
-    m.box(ax - .14, 2.75, bz - .14, bx + .14, 3.12, fz + .14, ORED)
+        m.box(a, lo, fz, b, 2.3, fz + .04, GLASS if lo > .5 or a < -4 else GREY2); glazing(m, a, b, lo, 2.3, fz + .08, .6 if a < -2 else .8, COAL, .08)
+    m.box(ax + .2, 2.45, fz, bx - .2, 2.6, fz + .55, BROWN)
+    m.box(ax - .14, 2.75, bz - .14, bx + .14, 3.12, fz + .14, BROWN)
     for zz in (-6.0, -4.7): m.box(ax - .05, 1.0, zz, ax, 2.2, zz + .9, GLASS); m.box(ax - .09, .94, zz - .06, ax, 1.0, zz + .96, GREY)
     ac(m, -6.6, 3.32, -5.2, 1.3, .8, .65); ac(m, -4.7, 3.32, -5.6, 1.0, .7, .55); ac(m, -2.0, 3.32, -4.8)
     for zz in (-6.2, -6.0): m.rod((-7.8, 3.45, zz), (-1.0, 3.45, zz), .04, GREY2, k=5)
     # air stand and bins beside the office
-    for x, c in ((.3, NAVY), (1.1, GREY2)): m.box(x - .28, .02, -4.2, x + .28, 1.05, -3.65, c); m.box(x - .3, 1.05, -4.22, x + .3, 1.15, -3.63, DARK)
+    for x, c in ((.3, COAL), (1.1, GREY2)): m.box(x - .28, .02, -4.2, x + .28, 1.05, -3.65, c); m.box(x - .3, 1.05, -4.22, x + .3, 1.15, -3.63, DARK)
     m.box(-7.3, .02, -.6, -6.8, 1.1, -.1, GREY); m.rod((-7.05, 1.1, -.35), (-7.05, 1.45, -.35), .2, GREY2, k=8)
-    # tall price sign by the road: two dark posts, drop mark on a cream head, coloured rows, no lettering
+    # tall price sign by the road: two dark posts, a petrol pump on a sand head, coloured rows, no lettering
     m.box(5.5, -1, 4.2, 8.1, .35, 5.4, STONE)
-    for x in (5.9, 7.7): m.box(x - .15, .35, 4.6, x + .15, 8.3, 5.0, NAVY)
-    m.box(5.8, 1.5, 4.55, 7.8, 6.1, 5.05, NAVY); m.box(5.7, 6.2, 4.5, 7.9, 8.4, 5.1, ORED); m.box(5.75, 8.4, 4.52, 7.85, 8.52, 5.08, PAPER)
+    for x in (5.9, 7.7): m.box(x - .15, .35, 4.6, x + .15, 8.3, 5.0, COAL)
+    m.box(5.8, 1.5, 4.55, 7.8, 6.1, 5.05, COAL); m.box(5.7, 6.2, 4.5, 7.9, 8.4, 5.1, BROWN); m.box(5.75, 8.4, 4.52, 7.85, 8.52, 5.08, SAND)
     for zz, back in ((5.11, False), (4.49, True)):
         def q(a, b, c, d, col, lift=0.): l = -lift if back else lift; facade(m, [(a, b, zz + l), (c, b, zz + l), (c, d, zz + l), (a, d, zz + l)], col, back)
-        q(5.85, 6.35, 7.75, 8.25, PAPER, .002)
-        def ring(r, cy, top, col, lift):
-            l = -lift if back else lift
-            facade(m, [(6.8 + r * math.cos(t), cy + r * math.sin(t), zz + l) for t in (math.radians(a) for a in range(150, 391, 24))] + [(6.8, top, zz + l)], col, back)
-        ring(.55, 7.05, 8.1, ORED, .008); ring(.28, 6.98, 7.6, PAPER, .012); ring(.15, 6.95, 7.3, ORED, .016)
+        q(5.85, 6.35, 7.75, 8.25, SAND, .002)
+        q(6.3, 6.5, 7.0, 8.05, BROWN, .008); q(6.42, 7.5, 6.88, 7.9, SAND, .012); q(6.2, 6.42, 7.1, 6.52, BROWN, .009)
+        q(7.0, 6.85, 7.22, 6.95, BROWN, .008); q(7.22, 6.85, 7.32, 7.75, BROWN, .008); q(7.1, 7.7, 7.32, 7.82, BROWN, .009)
         zz2 = 5.06 if not back else 4.54; zz = zz2
-        for i, c in enumerate(('#b23a2c', OCHRE, '#4f8a55', '#b23a2c', '#4f8a55', '#d8d4c4')):
+        for i, c in enumerate((SAND, OCHRE, SAND, '#a9654a', SAND, '#d8d4c4')):
             yy = 5.3 - i * .72
             q(5.95, yy, 7.65, yy + .58, DARK, .002); q(6.05, yy + .1, 6.7, yy + .48, c, .006); q(6.85, yy + .1, 7.55, yy + .48, c, .006)
     for x, z in ((5.2, 5.8), (8.4, 5.8), (5.2, 3.8), (8.4, 3.8), (-8.5, 6.4), (-7.2, 6.4)): m.rod((x, .02, z), (x, .85, z), .09, OCHRE, k=8); m.rod((x, .55, z), (x, .68, z), .095, BLACK, k=8, caps=False)
