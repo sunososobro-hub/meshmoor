@@ -1,4 +1,5 @@
 {
+	"ground": {},
 	"models": {
 		"adColumn": "styles/taiwan/lowpoly/street/ad_pillar.glb",
 		"transmissionTower": "styles/taiwan/lowpoly/street/transmission_tower.glb",
