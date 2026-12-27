@@ -315,7 +315,9 @@
 			"shoveStagger": 2,
 			"grabSafe": 1,
 			"regenDelay": 20,
-			"regenSeconds": 100
+			"regenSeconds": 100,
+			"crashSpeed": 7,
+			"crashDamage": 0.15
 		},
 		"light": {
 			"exposure": 1,
