@@ -617,6 +617,8 @@
 		"fight_swing": {"file": "base/sfx/fight/fight_swing.wav", "zh": "揮空", "group": "音效", "sub": "近戰"},
 		"fight_thud": {"file": "base/sfx/fight/fight_thud.wav", "zh": "鈍器打中", "group": "音效", "sub": "近戰"},
 		"fight_slash": {"file": "base/sfx/fight/fight_slash.wav", "zh": "刀砍中", "group": "音效", "sub": "近戰"},
+		"fight_hit_body": {"file": "base/sfx/fight/fight_hit_body.wav", "zh": "中彈（身體）", "group": "音效", "sub": "槍"},
+		"fight_hit_head": {"file": "base/sfx/fight/fight_hit_head.wav", "zh": "中彈（爆頭）", "group": "音效", "sub": "槍"},
 		"fight_fall": {"file": "base/sfx/fight/fight_fall.wav", "zh": "倒地", "group": "音效", "sub": "近戰"},
 		"fight_bitten": {"file": "base/sfx/fight/fight_bitten.wav", "zh": "被咬", "group": "音效", "sub": "近戰"},
 		"fight_shot": {"file": "base/sfx/fight/fight_shot.wav", "zh": "手槍", "group": "音效", "sub": "槍"},
