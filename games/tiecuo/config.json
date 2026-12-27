@@ -390,7 +390,7 @@
 		"female": {"zh": "路人・女", "group": "人物", "sub": "人物"},
 		"survivor_man": {"zh": "主角・年輕男子（工作外套、牛仔褲、背包）", "group": "人物", "sub": "人物"},
 		"survivor_young_man": {"zh": "寫實主角・年輕男子（工作外套、T 恤、牛仔褲）", "group": "人物", "sub": "人物"},
-		"raincoat_rider": {"zh": "主角套裝：雨衣、雨鞋、安全帽、口罩（#429，穿在任何身體外面）", "group": "人物", "sub": "人物"},
+		"raincoat_rider": {"zh": "主角套裝：雨衣、雨鞋、安全帽、口罩", "group": "人物", "sub": "人物"},
 		"people_clips": {"zh": "人物動作", "group": "人物", "sub": "人物"},
 		"people_moves": {"zh": "人物日常動作", "group": "人物", "sub": "人物"},
 		"hands_human": {"zh": "第一人稱的手（活人，右手）", "group": "人物", "sub": "人物"},
