@@ -301,7 +301,12 @@
 			"startMeals": 2,
 			"startMoney": 600,
 			"daysToTurn": 2,
-			"daysToFester": 4
+			"daysToFester": 4,
+			"pistolBody": 3,
+			"rifleBody": 2,
+			"pistolMag": 6,
+			"rifleMag": 10,
+			"reloadSeconds": 1.5
 		},
 		"light": {
 			"exposure": 1,
