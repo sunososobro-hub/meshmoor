@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "28d6c989aece98dee99a21d74e5a10970136efe8",
+   "ref": "295e0e575fa7eea1422af7f96373fdebf6684fa7",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 56.4,
+   "size_mb": 59.1,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -50,11 +50,11 @@
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "eaca34abee2c5da8604d54cc41f153428032e0ba",
+   "ref": "295e0e575fa7eea1422af7f96373fdebf6684fa7",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 59.5,
+   "size_mb": 60.2,
    "models": 51
   },
   "modern-lowpoly": {
@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "f991f0787f78df9828dd5b049ee797731f9cb5cf",
+   "ref": "295e0e575fa7eea1422af7f96373fdebf6684fa7",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 204.5,
-   "models": 442
+   "size_mb": 206.1,
+   "models": 446
   }
  }
 }
