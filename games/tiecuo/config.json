@@ -661,6 +661,10 @@
 		"casing_ring": {"file": "base/sfx/fight/casing_ring.wav", "zh": "彈殼落地", "group": "音效", "sub": "槍"},
 		"rifle_cock": {"file": "base/sfx/fight/rifle_cock.wav", "zh": "步槍上膛", "group": "音效", "sub": "槍"},
 		"rifle_indoor": {"file": "base/sfx/fight/rifle_indoor.wav", "zh": "步槍（屋內）", "group": "音效", "sub": "槍"},
+		"bullet_body_1": {"file": "base/sfx/fight/bullet_body_1.wav", "zh": "子彈打中身體 1", "group": "音效", "sub": "槍"},
+		"bullet_body_2": {"file": "base/sfx/fight/bullet_body_2.wav", "zh": "子彈打中身體 2", "group": "音效", "sub": "槍"},
+		"bullet_head": {"file": "base/sfx/fight/bullet_head.wav", "zh": "子彈爆頭", "group": "音效", "sub": "槍"},
+		"body_drop_concrete": {"file": "base/sfx/fight/body_drop_concrete.wav", "zh": "倒在水泥地", "group": "音效", "sub": "殭屍"},
 		"door_creak": {"file": "base/sfx/doors/door_creak.wav", "zh": "開門", "group": "音效", "sub": "門"}
 	},
 	"assets": {
