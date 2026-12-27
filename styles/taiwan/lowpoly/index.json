@@ -1449,48 +1449,8 @@
       5.83
      ]
     },
-    "store_front_a": {
-     "zh": "超商店面（暖色）",
-     "file": "street/store_front_a.glb",
-     "tris": 1511,
-     "size": [
-      8.1,
-      5.2,
-      2.5
-     ]
-    },
-    "store_front_b": {
-     "zh": "超商店面（冷色）",
-     "file": "street/store_front_b.glb",
-     "tris": 1341,
-     "size": [
-      8.1,
-      5.2,
-      2.5
-     ]
-    },
-    "store_front_a-gemini": {
-     "zh": "超商店面二版（暖色）",
-     "file": "street/store_front_a-gemini.glb",
-     "tris": 3056,
-     "size": [
-      8.8,
-      5.54,
-      7.15
-     ]
-    },
-    "store_front_b-gemini": {
-     "zh": "超商店面二版（冷色）",
-     "file": "street/store_front_b-gemini.glb",
-     "tris": 2708,
-     "size": [
-      8.8,
-      5.54,
-      7.15
-     ]
-    },
     "store_shell": {
-     "zh": "超商後殼",
+     "zh": "便利商店後殼",
      "file": "street/store_shell.glb",
      "tris": 22,
      "size": [
@@ -1547,6 +1507,26 @@
       0.38,
       0.7,
       0.38
+     ]
+    },
+    "store_front_plum": {
+     "zh": "便利商店（深紫）",
+     "file": "street/store_front_plum.glb",
+     "tris": 2389,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "store_front_brick": {
+     "zh": "便利商店（磚紅）",
+     "file": "street/store_front_brick.glb",
+     "tris": 2378,
+     "size": [
+      8.8,
+      5.54,
+      7.15
      ]
     }
    }
@@ -2643,7 +2623,7 @@
     "gas_station": {
      "zh": "加油站",
      "file": "shops/gas_station.glb",
-     "tris": 4464,
+     "tris": 4428,
      "size": [
       18.0,
       9.52,
