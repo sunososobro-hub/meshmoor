@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
-"""Gate: wired GLBs must be baked (no float COLOR_0/NORMAL). Usage: tools/check.py --config games/tiecuo/config.json"""
+"""Gate: wired GLBs must be baked (no float COLOR_0/NORMAL), and a config with "info" must name every model and sound. Usage: tools/check.py --config games/tiecuo/config.json"""
 import argparse, json, os, struct, sys
 ap=argparse.ArgumentParser(); ap.add_argument('--config',required=True); a=ap.parse_args()
 cfg=json.load(open(a.config)); bad=[]
+# names and groups for the gallery: one line in "info" for every model, and every sound complete
+if 'info' in cfg:
+    bad+=[f'{k} has no info' for k in cfg['models'] if k not in cfg['info']]
+    bad+=[f'{k} info without a model' for k in cfg['info'] if k not in cfg['models']]
+    for k,v in [*cfg['info'].items(),*cfg.get('sounds',{}).items()]:
+        if not all(v.get(f) for f in ('zh','group','sub')): bad.append(f'{k} needs zh, group and sub')
+        elif v['group'] not in cfg['groups']: bad.append(f'{k} group {v["group"]} is not in "groups"')
+    bad+=[f'{k} sound file is missing' for k,v in cfg.get('sounds',{}).items() if not os.path.isfile(v.get('file',''))]
 for key,path in cfg['models'].items():
     if not path.endswith('.glb') or not os.path.exists(path): continue
     d=open(path,'rb').read(20)
