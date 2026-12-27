@@ -306,7 +306,16 @@
 			"rifleBody": 2,
 			"pistolMag": 6,
 			"rifleMag": 10,
-			"reloadSeconds": 1.5
+			"reloadSeconds": 1.5,
+			"lungeSeconds": 0.6,
+			"struggleSeconds": 3,
+			"escapePresses": 6,
+			"coatBlocks": 2,
+			"biteDamage": 0.25,
+			"shoveStagger": 2,
+			"grabSafe": 1,
+			"regenDelay": 20,
+			"regenSeconds": 100
 		},
 		"light": {
 			"exposure": 1,
