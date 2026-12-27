@@ -283,6 +283,7 @@
 		"bank_shard"
 	],
 	"tuning": {
+		"traffic": {"townSpacing": 32, "mountainSpacing": 300, "scooterShare": 0.55},
 		"start": {"day": 30, "hotDead": 1, "homeDead": 1, "ruralDead": 1, "weeklyRise": 0.09, "billhook": 1, "pistol": 1, "rounds": 6},
 		"game": {
 			"daySeconds": 240,
