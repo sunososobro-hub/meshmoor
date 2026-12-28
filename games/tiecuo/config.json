@@ -652,6 +652,7 @@
 		"shutter_rattle": {"file": "base/sfx/doors/shutter_rattle.wav", "zh": "鐵捲門上鎖晃動", "group": "音效", "sub": "門"},
 		"wind_loop": {"file": "base/sfx/ambience/wind_loop.wav", "zh": "風（循環）", "group": "音效", "sub": "環境"},
 		"air_loop": {"file": "base/sfx/ambience/air_loop.wav", "zh": "環境底噪（循環）", "group": "音效", "sub": "環境"},
+		"river_loop": {"file": "base/sfx/ambience/river_loop.wav", "zh": "河水（循環）", "group": "音效", "sub": "環境"},
 		"wind_gust": {"file": "base/sfx/ambience/wind_gust.wav", "zh": "陣風", "group": "音效", "sub": "環境"},
 		"mask_breath": {"file": "base/sfx/ambience/mask_breath.wav", "zh": "呼吸（悶在帽子裡）", "group": "音效", "sub": "玩家"},
 		"groan_1": {"file": "base/sfx/zombie/groan_1.wav", "zh": "殭屍低吼", "group": "音效", "sub": "殭屍"},
