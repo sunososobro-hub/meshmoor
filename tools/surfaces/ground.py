@@ -25,3 +25,8 @@ for ours, theirs, mean in T:
     orm = load(theirs + '_orm'); rough = orm[..., 1] if orm is not None else load(theirs + '_r')[..., 0]
     save(np.stack([rough, rough * 0, rough * 0], 2), ours + '_mask')
 a = tone(load('ground/grass_hi_1024_c', 1024), (190, 190, 190)); save(a, 'generic_terrain_color'); save(load('ground/grass_hi_1024_n', 1024), 'generic_terrain_normal')
+
+# Flat soil has a dedicated bake so its damp earth and embedded gravel stay
+# consistent across the color, normal and roughness maps.
+from urban_mud import bake_all
+bake_all()
