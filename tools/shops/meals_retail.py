@@ -186,6 +186,8 @@ def eatery():
     # duct up the right side wall
     for a, b_ in (((3.55, .1, -1.05), (3.55, 3.9, -1.05)), ((3.55, 3.9, -1.05), (3.55, 3.9, -1.9)), ((3.55, 3.9, -1.9), (3.55, 4.95, -1.9))): m.rod(a, b_, .11, INOXD, k=8)
     lamps(m, (-.5, 1.6), -.3)
+    from back import backs
+    backs(m, '#9a3a30', '#e6b53a', extra=lambda b, s: b.vent(1.3, 2.75, .36), sides=('left',))
     return m
 
 def parcel(m, x, y, s, z, col):
@@ -244,6 +246,8 @@ def retail():
     m.box(3.45, 2.2, -.8, 3.85, 2.85, .15, '#d8d8d2'); m.rod((3.85, 2.52, -.45), (3.88, 2.52, -.45), .25, INOXD, k=12); m.rod((3.88, 2.52, -.45), (3.89, 2.52, -.45), .07, '#d8d8d2', k=8)
     for zz in (-.7, .05): m.box(3.45, 2.14, zz - .03, 3.8, 2.2, zz + .03, FRAME)
     m.box(-.6, .1, f, 1.1, .16, f + .5, '#a9a498')
+    from back import backs
+    backs(m, '#2f7f7a', '#dfb647', -1, lambda b, s: b.ac(-1.35, 2.5), sides=('left',))
     return m
 
 SHOPS = [(fast_food, 'fast_food_shop', '速食店', {'vehicles/scooter': [[-2.3, .11, 2.55, 90]]}),
