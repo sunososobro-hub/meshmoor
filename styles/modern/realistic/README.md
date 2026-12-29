@@ -90,9 +90,18 @@ Lorries as they are seen in Taiwanese streets. Our own designs: no real make, ba
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
 
-## Bank beside a road (9): `nature/bank/`
+## Bank beside a road (10): `nature/bank/`
 
-What covers a slope beside a road: knee-high grass, low grass that lies over the kerb, grass with seeds, a patch 2.7 m wide for further away, and three slate stones (boulder, slab, shard) that sit half in the earth. The grass is bent blades coloured by their corners, 144 triangles near, 32 to 48 `_mid`, 26 to 39 `_far`, no picture; base at 0. `TEXCOORD_0.y` and `TEXCOORD_1.x` = how much a corner moves in the wind. The stones share one picture, `tex/bank_stone_c.webp`, so all of them fit in one draw call. Made by `tools/nature/bank.py`; laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
+What covers a slope beside a road: knee-high grass, low grass that lies over the kerb, grass with seeds, a patch 2.7 m wide for further away, and three slate stones (boulder, slab, shard) that sit half in the earth. The grass is bent blades coloured by their corners, 144 triangles near, 32 to 48 `_mid`, 26 to 39 `_far`, no picture; base at 0. `TEXCOORD_0.y` and `TEXCOORD_1.x` = how much a corner moves in the wind. `earth_bank` is a bare slope of soil with stones in it, 3.6 x 2.0 m and 1.1 m high, to be placed by itself; its higher back is towards -z. The stones and the slope share one set of PBR maps, `tex/bank_stone_{c,n,orm}.webp` (orm: R occlusion, G roughness; no light or shade in the colour), so all of them fit in one draw call.
+
+| | near | `_mid` | `_far` |
+|---|---|---|---|
+| `bank_boulder` | 396 | 196 | 102 |
+| `bank_slab` | 396 | 194 | 66 |
+| `bank_shard` | 298 | 138 | 22 |
+| `earth_bank` | 1,110 | 350 | 90 |
+
+Grass by `tools/nature/bank.py`, stones and slope by `tools/nature/bank_pbr.py` (colour and relief from ambientCG Rock023, Rock051, Ground103, all CC0); the grass and stones are laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
 
 `bank_face_a` and `_b` (its mirror) are bare rock for land too steep for grass: patches 14 m wide and 8 m deep, stored without the slope they lie on (y = height over the slope, -z uphill). Add the slope when drawing (`lean` in partmoor): they never float, and look like a cliff on slopes of 0.9 to 2.2 metres per metre. Overlap them. 2,300 triangles, 760 `_mid`, 140 `_far`, one picture `tex/bank_face_c.webp`. Made by `tools/nature/bank_face.py` from `slate_cliff`.
 
