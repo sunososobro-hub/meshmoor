@@ -33,7 +33,8 @@ def noise(P, cell, seed):
 def fbm(P, cell, seed): return sum(noise(P, cell / 2 ** o, seed + o) * .5 ** o for o in range(4)) / 1.875
 def lay(a, b, t): return a + (b - a) * np.clip(t, 0, 1)[..., None]
 
-def paint(path):
+def picture(path):
+    """the dead colour picture, RGBA bytes"""
     V, U, T, parts, A = read(path); S = A.shape[0]; rgb = A[..., :3].copy()
     eyes = V[slice(*parts['eye'])]; eyes = [eyes[eyes[:, 0] < 0].mean(0), eyes[eyes[:, 0] > 0].mean(0)]
     mid = (eyes[0] + eyes[1]) / 2; mouth = mid + [0, -.068, .012]
@@ -45,7 +46,7 @@ def paint(path):
         if not ok.any(): continue
         ys, xs = np.nonzero(ok); P = M[ys, xs]; c = rgb[ys, xs]; lum = c @ [.3, .59, .11]
         wet = lambda amount, cell, s: sm(.56 - amount * .12, .60 - amount * .12, fbm(P, cell, s) * .75 + noise(P, cell / 6, s + 9) * .25)
-        blood = lambda s: lay(np.broadcast_to(DARK, c.shape), BLOOD, sm(.35, .65, noise(P, .025, s)))
+        blood = lambda s: lay(np.broadcast_to(DARK, c.shape), BLOOD, sm(.35, .65, fbm(P, .035, s)))
         if name in ('head', 'arm', 'hand'):
             # ash grey, a little cold: not green
             c = lay(c, lum[:, None] * col(222, 226, 232) * 1.18 + .03, np.full(len(c), .93))
@@ -72,15 +73,15 @@ def paint(path):
                 c[near] = lay(c, c * col(214, 120, 104), sm(.007, .012, d))[near]
         if name == 'hair':
             c = lay(c, c * col(150, 146, 140), np.full(len(c), .6))
-        if name in ('tee', 'jeans', 'shoe'):
+        if name in ('tee', 'jacket', 'jeans', 'shoe'):
             grime = sm(.38, .66, fbm(P, .12, 31)); c = lay(c, c * col(146, 130, 112), .8 * grime)
             if name != 'shoe':
                 # tears: the flesh under it, a pale frayed edge around
-                t = fbm(P * [1, 2.4, 1], .14, 41 if name == 'tee' else 43) * .8 + noise(P, .012, 44) * .2
-                cut = .645 if name == 'tee' else .665
+                t = fbm(P * [1, 2.4, 1], .14, 41 if name in ('tee', 'jacket') else 43) * .8 + noise(P, .012, 44) * .2
+                cut = .645 if name in ('tee', 'jacket') else .665
                 c = lay(c, np.clip(c * 1.35, 0, 1), sm(cut - .035, cut - .012, t))
                 c = lay(c, lay(np.broadcast_to(DARK, c.shape), FLESH, sm(.4, .7, noise(P, .02, 45))), sm(cut - .006, cut + .006, t))
-            if name == 'tee':
+            if name in ('tee', 'jacket'):
                 # one big soak from the mouth down the chest, and a bite at one shoulder: what is seen from afar
                 chin = mouth[1] - .07
                 bib = np.linalg.norm((P[:, :2] - [.02, chin - .14]) / [.13, .23], axis=1) + (fbm(P, .06, 51) - .5) * 2.2
@@ -98,8 +99,11 @@ def paint(path):
         if len(tri): seen |= raster(U[tri] * S, V[tri], S, S)[1]
     from scipy.ndimage import distance_transform_edt as edt
     d, j = edt(~seen, return_indices=True); near = (~seen) & (d < 6); rgb[near] = rgb[j[0][near], j[1][near]]
+    return np.round(np.dstack([rgb, A[..., 3]]) * 255).astype('u1')
+
+def paint(path):
     out = Path(path).with_name(Path(path).stem + '_dead.webp')
-    Image.fromarray(np.round(np.dstack([rgb, A[..., 3]]) * 255).astype('u1'), 'RGBA').save(out, quality=90)
+    Image.fromarray(picture(path), 'RGBA').save(out, quality=90)
     print(out, out.stat().st_size)
 
 if __name__ == '__main__':
