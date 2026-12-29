@@ -353,6 +353,8 @@
 	"groups": ["人物", "武器與手持", "建物", "街道與車輛", "自然", "家具", "貼圖", "介面與字型", "音效"],
 	"info": {
 		"cockpitCar": {"zh": "汽車駕駛座內裝", "group": "街道與車輛", "sub": "交通工具"},
+		"handsRide": {"zh": "騎車的手（第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
+		"cockpitScooter": {"zh": "機車車頭（第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
 		"adColumn": {"zh": "廣告柱", "group": "街道與車輛", "sub": "路邊設施"},
 		"transmissionTower": {"zh": "電塔", "group": "街道與車輛", "sub": "路邊設施"},
 		"utilityPole": {"zh": "電線杆", "group": "街道與車輛", "sub": "路邊設施"},
@@ -945,7 +947,7 @@
 		"studentManDead": {"file": "styles/taiwan/realistic/characters/people/student_man_dead.webp", "zh": "年輕男的死亡模樣", "group": "貼圖", "sub": "人物"},
 		"grandpaDead": {"file": "styles/taiwan/realistic/characters/people/grandpa_dead.webp", "zh": "阿公的死亡模樣", "group": "貼圖", "sub": "人物"},
 		"homeBackground": {"file": "home-bg.jpg", "zh": "首頁主視覺", "group": "介面與字型", "sub": "保留圖", "at": "art"},
-		"titleSign": {"file": "tin_sign_title.webp", "zh": "《鐵皮末日》招牌", "group": "介面與字型", "sub": "保留圖", "at": "art"},
+		"titleSign": {"file": "tin_sign_title.webp", "zh": "《屍戰鬼島》招牌", "group": "介面與字型", "sub": "保留圖", "at": "art"},
 		"chooseBackground": {"file": "choose-bg.jpg", "zh": "選角頁背景", "group": "介面與字型", "sub": "保留圖", "at": "art"},
 		"choosePanel": {"file": "choose-panel.webp", "zh": "選角頁面板", "group": "介面與字型", "sub": "保留圖", "at": "art"},
 		"favicon": {"file": "images/favicon.png", "zh": "網頁小圖示", "group": "介面與字型", "sub": "圖示", "at": "site"},
