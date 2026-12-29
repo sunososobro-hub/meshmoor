@@ -70,6 +70,8 @@ def repack(g, binary, arrays, changes):
         return len(views)-1
 
     for im in g.get('images', []):
+        if 'uri' in im:  # A4 resolves local image references before simplification
+            continue
         view = g['bufferViews'][im['bufferView']]
         start = view.get('byteOffset', 0)
         im['bufferView'] = append(binary[start:start+view['byteLength']])
