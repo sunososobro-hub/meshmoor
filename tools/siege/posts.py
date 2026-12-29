@@ -1,4 +1,4 @@
-"""Hexagonal palace lantern, harbour lamp post, Christmas lamp post, second round (#300), low-poly, each in three sizes: near, _mid, _far (level q = 0, 1, 2). python3 tools/siege/posts.py [name ...]
+"""Hexagonal palace lantern, harbour lamp post, Christmas lamp post, second round (#300), low-poly, each in three sizes: near, _mid, _far (level q = 0, 1, 2). python3 tools/siege/posts.py [name ...], then python3 tools/bake.py on the files it wrote
 These replace the three functions of the same names in lighting.py (#160): run this file, not that one, for these parts. The lamp posts carry vertex colours, so the glass glows from its middle at no extra cost."""
 import os, sys
 import numpy as np
@@ -17,7 +17,7 @@ def rib(K, key, P, up, side, w, h, fine=True):
 
 # ---------------------------------------------------------------- red silk festival lantern
 def hex_lantern_post(q):
-    K = Kit(); A, G, D, T, B = ('amber', 0), ('brass', 0), ('brown', 0), ('post', 0), ('brown_2', '7d4527'); Y = ('brass_2', 'dca544'); c6 = [pi / 3 * k for k in range(7)]; L = lambda key, p, cr=25, caps=True: K(*key).lathe(p, 6, crease=cr, caps=caps)
+    K = Kit(); A, G, D, T, B = ('amber', 0), ('brass', 0), ('brown', 0), ('post', 0), ('brown', 0); Y = ('brass', 0); c6 = [pi / 3 * k for k in range(7)]; L = lambda key, p, cr=25, caps=True: K(*key).lathe(p, 6, crease=cr, caps=caps)
     L(A, [(.386, .5), (.386, 1.34)], 25, False)
     # base: stepped tray with a waist and gold lines
     L(D, [(.2, .352), (.4, .372), (.43, .4), (.52, .418), (.52, .452), (.49, .462), (.49, .5), (.38, .502)] if q == 0 else [(.3, .352), (.52, .418), (.52, .452), (.49, .5), (.38, .502)] if q == 1 else [(.3, .352), (.52, .43), (.39, .502)])
