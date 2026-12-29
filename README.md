@@ -19,22 +19,22 @@
 ![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
 
 </details>
-<details><summary><b>台灣・低模</b>　150 個</summary><br>
+<details><summary><b>台灣・低模</b>　230 個</summary><br>
 
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
 </details>
-<details><summary><b>台灣・寫實</b>　14 個</summary><br>
+<details><summary><b>台灣・寫實</b>　34 個</summary><br>
 
 ![台灣・寫實的模型照片](docs/shots/taiwan-realistic.webp)
 
 </details>
-<details><summary><b>現代・低模</b>　22 個</summary><br>
+<details><summary><b>現代・低模</b>　25 個</summary><br>
 
 ![現代・低模的模型照片](docs/shots/modern-lowpoly.webp)
 
 </details>
-<details><summary><b>現代・寫實</b>　134 個</summary><br>
+<details><summary><b>現代・寫實</b>　224 個</summary><br>
 
 ![現代・寫實的模型照片](docs/shots/modern-realistic.webp)
 
