@@ -558,6 +558,36 @@
       0.34
      ],
      "parts": []
+    },
+    "bank_face_a": {
+     "zh": "貼坡岩壁",
+     "file": "nature/bank/bank_face_a.glb",
+     "mid": "nature/bank/bank_face_a_mid.glb",
+     "far": "nature/bank/bank_face_a_far.glb",
+     "tris": 2299,
+     "tris_mid": 760,
+     "tris_far": 140,
+     "size": [
+      12.37,
+      5.57,
+      7.99
+     ],
+     "parts": []
+    },
+    "bank_face_b": {
+     "zh": "貼坡岩壁（鏡像）",
+     "file": "nature/bank/bank_face_b.glb",
+     "mid": "nature/bank/bank_face_b_mid.glb",
+     "far": "nature/bank/bank_face_b_far.glb",
+     "tris": 2299,
+     "tris_mid": 760,
+     "tris_far": 140,
+     "size": [
+      12.37,
+      5.57,
+      7.99
+     ],
+     "parts": []
     }
    }
   },
@@ -878,7 +908,7 @@
     "arm_bandage": {
      "zh": "手臂包紮帶",
      "file": "props/arm_bandage.glb",
-     "tris": 4298,
+     "tris": 2636,
      "size": [
       0.13,
       0.14,
@@ -4460,7 +4490,7 @@
     "litter_glass": {
      "zh": "碎玻璃",
      "file": "street/litter_glass.glb",
-     "tris": 1955,
+     "tris": 1921,
      "size": [
       1.87,
       0.03,
@@ -4472,7 +4502,7 @@
     "litter_paper": {
      "zh": "紙屑紙板",
      "file": "street/litter_paper.glb",
-     "tris": 2754,
+     "tris": 2974,
      "size": [
       2.46,
       0.07,
