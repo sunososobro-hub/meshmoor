@@ -19,7 +19,7 @@ An ageing luxury liner: mahogany, brass, red velvet, cream paint. `index.json` l
 - Movable parts (doors, trunk lid, slot lever, roulette wheel, shower curtain, seat) are separate nodes with the origin on the hinge or axle: just rotate the node.
 - `buffet_table`, `kitchen_counter` and `balcony_railing` are 1.6 m wide and can be placed end to end.
 - Textures are shared in `tex/`, not embedded: keep the folder layout. Soft shadows are baked into vertex colours (`COLOR_0`).
-- All geometry and textures are made by code: `tools/cruise/textures.py` and `tools/cruise/shapes.py` (`pip install bpy opencv-python-headless`). Change a shape there and run `python3 tools/cruise/shapes.py <name>`. `display_case` and `costume_rack` (with its `_mid`) come from `tools/cruise/showcase.py`, `beach_cabin` and `ad_board` from `tools/cruise/leisure.py`. `roulette_table`, and `roulette_skirt`, `lounger_towel` (each with its `_mid`) come from `tools/cruise/hiding.py`. `grand_piano`, and `folding_screen`, `theatre_seat`, `prop_trunk` (each with its `_mid`) come from `tools/cruise/salon.py`, their pictures from `python3 tools/cruise/salon_tex.py styles/modern/realistic/tex`; they have material names of their own (`FrenchPolish`, `Plush`, `PianoLacquer`, `Hide` ...). `watertight_door`, `fire_box` and `emergency_phone` (with its `_mid`) come from `tools/cruise/alarms.py`; `trash_cart` from `tools/cruise/carts.py`, `staff_locker`, `laundry_cart` and `roll_cage` (both with `_mid`) and `towel_cart` from `tools/cruise/backstage.py`, `bookcase` and `double_bed` (with its `_mid`) from `tools/cruise/cabin.py`; the door's `leaf` is one mesh, a child of `body`.
+- All geometry and textures are made by code: `tools/cruise/textures.py` and `tools/cruise/shapes.py` (`pip install bpy opencv-python-headless`). Change a shape there and run `python3 tools/cruise/shapes.py <name>`. `display_case` and `costume_rack` (with its `_mid`) come from `tools/cruise/showcase.py`, `beach_cabin` and `ad_board` from `tools/cruise/leisure.py`. `roulette_table`, and `roulette_skirt`, `lounger_towel` (each with its `_mid`) come from `tools/cruise/hiding.py`. `grand_piano`, and `folding_screen`, `theatre_seat`, `prop_trunk` (each with its `_mid`) come from `tools/cruise/salon.py`, their pictures from `python3 tools/cruise/salon_tex.py styles/modern/realistic/tex`; they have material names of their own (`FrenchPolish`, `Plush`, `PianoLacquer`, `Hide` ...). `watertight_door`, `fire_box` and `emergency_phone` (with its `_mid`) come from `tools/cruise/alarms.py`; `trash_cart` from `tools/cruise/carts.py`, `staff_locker`, `laundry_cart` and `roll_cage` (both with `_mid`) and `towel_cart` from `tools/cruise/backstage.py`, `bookcase` and `double_bed` (with its `_mid`) from `tools/cruise/cabin.py`; `grand_stair`, `service_stair`, `gallery_edge`, `pipe_rack` and `skylight` from `tools/cruise/stairs.py`; the door's `leaf` is one mesh, a child of `body`.
 - Reference sheets: `docs/refs/cruise/`.
 - People in `characters/`: 8 passengers and crew, each with a `_zombie` on the same body, first person hands, and `people_clips.glb` with every motion. `people_moves.glb`: everyday walking, jogging, running and three ways of standing with both hands free, feet that do not slide, and holding a forearm up to be looked at (`tools/moves/moves.py`). Made by `tools/cruise/people.py` (needs the MakeHuman data, see its top); 15-bone rig shared with the `civ_*` villagers. The two crew members then get their uniform from `tools/cruise/crew.py`: running `people.py` for them brings the old torn shirt back.
 
@@ -90,9 +90,20 @@ Lorries as they are seen in Taiwanese streets. Our own designs: no real make, ba
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
 
-## Bank beside a road (7): `nature/bank/`
+## Bank beside a road (10): `nature/bank/`
 
-What covers a slope beside a road: knee-high grass, low grass that lies over the kerb, grass with seeds, a patch 2.7 m wide for further away, and three slate stones (boulder, slab, shard) that sit half in the earth. The grass is bent blades coloured by their corners, 144 triangles near, 32 to 48 `_mid`, 26 to 39 `_far`, no picture; base at 0. `TEXCOORD_0.y` and `TEXCOORD_1.x` = how much a corner moves in the wind. The stones share one picture, `tex/bank_stone_c.webp`, so all of them fit in one draw call. Made by `tools/nature/bank.py`; laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
+What covers a slope beside a road: knee-high grass, low grass that lies over the kerb, grass with seeds, a patch 2.7 m wide for further away, and three slate stones (boulder, slab, shard) that sit half in the earth. The grass is bent blades coloured by their corners, 144 triangles near, 32 to 48 `_mid`, 26 to 39 `_far`, no picture; base at 0. `TEXCOORD_0.y` and `TEXCOORD_1.x` = how much a corner moves in the wind. `earth_bank` is a bare slope of soil with stones in it, 3.6 x 2.0 m and 1.1 m high, to be placed by itself; its higher back is towards -z. The stones and the slope share one set of PBR maps, `tex/bank_stone_{c,n,orm}.webp` (orm: R occlusion, G roughness; no light or shade in the colour), so all of them fit in one draw call.
+
+| | near | `_mid` | `_far` |
+|---|---|---|---|
+| `bank_boulder` | 396 | 196 | 102 |
+| `bank_slab` | 396 | 194 | 66 |
+| `bank_shard` | 298 | 138 | 22 |
+| `earth_bank` | 1,110 | 350 | 90 |
+
+Grass by `tools/nature/bank.py`, stones and slope by `tools/nature/bank_pbr.py` (colour and relief from ambientCG Rock023, Rock051, Ground103, all CC0); the grass and stones are laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
+
+`bank_face_a` and `_b` (its mirror) are bare rock for land too steep for grass: patches 14 m wide and 8 m deep, stored without the slope they lie on (y = height over the slope, -z uphill). Add the slope when drawing (`lean` in partmoor): they never float, and look like a cliff on slopes of 0.9 to 2.2 metres per metre. Overlap them. 2,300 triangles, 760 `_mid`, 140 `_far`, one picture `tex/bank_face_c.webp`. Made by `tools/nature/bank_face.py` from `slate_cliff`.
 
 ## Hill wood (13): `nature/forest/`
 
