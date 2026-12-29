@@ -43,7 +43,7 @@ def grand_stair(m, lite=0):
     def run(mat, x0, x1, lift, ang=35): m.grid(mat, [[(x0, y, z), (x1, y, z)] for y, z in prof(lift)], ang=ang)
     for s in (-1, 1): a, b = sorted((s * 1.27, s * 2.4)); run('Marble', a, b, 0)
     run('Velvet', -1.3, 1.3, .010, 60)
-    for s in (-1, 1): a, b = sorted((s * 1.13, s * 1.20)); run('Gold|1,.92,.62', a, b, .0125, 60)
+    for s in (-1, 1): a, b = sorted((s * 1.13, s * 1.20)); run('Brass|.95,.86,.66', a, b, .0125, 60)
     for s in (-1, 1):                                                                  # the woven edge of the carpet
         Q = []; P0, P1 = prof(0), prof(.010)
         for i in range(len(P0) - 1): q = [(s * 1.3, *P0[i]), (s * 1.3, *P1[i]), (s * 1.3, *P1[i + 1]), (s * 1.3, *P0[i + 1])]; Q.append(q if s < 0 else q[::-1])
@@ -103,7 +103,7 @@ def service_stair(m, lite=0):
         for a, b, q in zip(xs, xs[1:], c): put(m, 'Yellow|' + q, [[(a, y, z + .012), (b, y, z + .012), (b, y, z - .040), (a, y, z - .040)], [(a, y - .018, z + .0125), (b, y - .018, z + .0125), (b, y, z + .012), (a, y, z + .012)]], 'x')
     for s in (-1, 1):
         sec = [(.0, .10), (.066, .10), (.066, .085), (.012, .085), (.012, -.225), (.066, -.225), (.066, -.24), (.0, -.24)]; f = lambda z, a, b: (s * (w + a), max(0, (L / 2 - z) * H / L + h + b), z)
-        zz = [L / 2 + .0, L / 2 - .10, L / 2 - .40, -L / 2]; loft(m, 'Steel|.50,.53,.55', [[f(z, a, b) for a, b in sec] for z in zz], (0, 0), ang=20, grain='z')
+        zz = [L / 2 + .0, L / 2 - .10, L / 2 - .40, -L / 2]; loft(m, 'Plate', [[f(z, a, b) for a, b in sec] for z in zz], (0, 0), ang=20, grain='z', k=400)   # one spot of the plate picture: smooth painted steel, no extra material
         x = s * .745; g = lambda t, y: (x, H * t + y, L / 2 - L * t)
         top = [g(.024, .40), g(.022, .80), g(.026, .90), g(.040, .985), g(.060, 1.0), g(.955, 1.0), g(.970, .99), g(.978, .95), g(.980, .55)]; rod(m, 'Yellow', top, .021, 7, (0, 0), ang=70, up=(1, 0, 0))
         rod(m, 'Yellow', [g(.024, .585), g(.980, .585)], .015, 6, (0, 0), up=(1, 0, 0), ang=70)
@@ -112,7 +112,7 @@ def service_stair(m, lite=0):
             rod(m, 'Yellow', [(x0, y0, z0), (x0, H * t + max(e, .62), z0)], .017, 7, (0, 0), up=(1, 0, 0), ang=70)
             with m.at(x0, y0 - .004, z0, rot('x', np.degrees(np.arctan2(H, L)))):
                 bx(m, 'Iron|1.0,1.0,1.0', 0, .008, 0, .058, .014, .13, 'y')
-                for q in (-.045, .045): m.lathe('Steel', [(.011, .014), (.011, .024), (0, .026)], 5, 0, 0, q, ang=30)
+                for q in (-.045, .045): m.lathe('Iron', [(.011, .014), (.011, .024), (0, .026)], 5, 0, 0, q, ang=30)
             m.lathe('Yellow', [(.030, .010), (.018, .040)], 7, x0, y0, z0, ang=60)
             if 0 < i < 7: m.ball('Yellow', x0, H * t + .585, z0, .024, 6)
 
@@ -152,7 +152,7 @@ def pipe_rack(m, lite=0):
     band('CrewWhite|.16,.42,.22', -.10, *big, .10); band('CrewWhite|.12,.28,.52', .05, *sml, .09, 8)
     for x in (-.28, .28, .74): band('Steel', x, *exh, .028)
     y, z, r = fire; ring('RedEnamel|.8,.8,.8', .10, y, z, [(r, -.055), (r + .010, -.050), (r + .010, .050), (r, .055)], 8)       # tee and sprinkler
-    m.lathe('Brass', [(.017, -.105), (.017, -.075), (.024, -.070), (.024, -.04)], 6, .10, y, z); m.lathe('Brass', [(0, -.139), (.030, -.137), (.030, -.133), (.004, -.131), (.004, -.105)], 8, .10, y, z)
+    m.lathe('Steel|1,.76,.38', [(.017, -.105), (.017, -.075), (.024, -.070), (.024, -.04)], 6, .10, y, z); m.lathe('Steel|1,.76,.38', [(0, -.139), (.030, -.137), (.030, -.133), (.004, -.131), (.004, -.105)], 8, .10, y, z)
     y, z, r = wat; ring('Steel|.8,.8,.8', .45, y, z, [(r, -.05), (r + .008, -.045), (r + .008, -.012), (r + .014, -.010), (r + .014, .010), (r + .008, .012), (r + .008, .045), (r, .05)], 8)
     # trapeze: slotted channel on threaded rods, one clamp for each pipe
     x = -.5; sweep(m, 'Iron|1,1,1', [(x, -.10, -1.35), (x, -.10, 1.35)], [(-.025, -.025), (-.025, .025), (.025, .025), (.025, -.025)], grain='z')
