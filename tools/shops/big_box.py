@@ -297,6 +297,13 @@ BLACK = '#26282a'
 def arrow(m, x, z):                                 # painted on the ground, pointing to -z
     m.box(x - .12, .02, z - .2, x + .12, .03, z + 1.0, PAINT); m.tri((x - .4, .031, z - .2), (x, .031, z - 1.0), (x + .4, .031, z - .2), PAINT, [(0, 1, 0)] * 3)
 
+def station_back(m):
+    """back of the station building (#378): door, barred windows, meter, AC, downpipe"""
+    from back import Face, DADO
+    f = Face(m, 'back'); f.P = lambda u, v, d: (-4.4 - u, v - .08, -6.63 - d)      # u from the middle of the building
+    f.door(-2.6, '#45433f', '#7a5640'); f.window(-.6, 1.35, 1.2, .8); f.window(1.3, 1.75, .7, .5, 3)
+    f.meter(2.35, 1.05); f.ac(.4, 2.2); f.pipe(3.55, .1, 2.75); f.pipe(-3.65, .1, 2.75)
+
 def gas_station():
     m = Mesh()
     CONC, COL = '#aeaba0', '#a9adac'
@@ -355,6 +362,7 @@ def gas_station():
             yy = 5.3 - i * .72
             q(5.95, yy, 7.65, yy + .58, DARK, .002); q(6.05, yy + .1, 6.7, yy + .48, c, .006); q(6.85, yy + .1, 7.55, yy + .48, c, .006)
     for x, z in ((5.2, 5.8), (8.4, 5.8), (5.2, 3.8), (8.4, 3.8), (-8.5, 6.4), (-7.2, 6.4)): m.rod((x, .02, z), (x, .85, z), .09, OCHRE, k=8); m.rod((x, .55, z), (x, .68, z), .095, BLACK, k=8, caps=False)
+    station_back(m)
     return m
 
 SHOPS = [(supermarket, 'supermarket', '超市', {}), (hypermarket, 'hypermarket', '大賣場', {}), (gas_station, 'gas_station', '加油站', {})]
