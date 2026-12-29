@@ -177,4 +177,4 @@ def paint():
     return np.clip(c * (.42 + .58 * ao[..., None]) * .56, 0, 1)
 c = paint(); c = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
 w = lambda f, a, q: cv2.imwrite(f'{OUT}/tex/{f}.jpg', np.clip(a[..., ::-1] * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, q])
-w('rocks_c', c, 84); w('rocks_n', n, 84); w('rocks_orm', np.dstack([ao, np.clip(.86 - .08 * ss(.05, .3, curv[..., 1]), 0, 1), ao * 0]), 80); print('mean', c[hit].mean(0), n[hit].mean(0), 'used', hit.mean())
+w('rocks_c', c, 84); w('rocks_n', nd.gaussian_filter(n, (.7, .7, 0)), 84); w('rocks_orm', np.dstack([ao, np.clip(.86 - .08 * ss(.05, .3, curv[..., 1]), 0, 1), ao * 0]), 80); print('mean', c[hit].mean(0), n[hit].mean(0), 'used', hit.mean())
