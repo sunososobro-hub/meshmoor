@@ -244,6 +244,16 @@
      ],
      "mid": "nature/river_rocks_mid.glb",
      "far": "nature/river_rocks_far.glb"
+    },
+    "grass_tuft": {
+     "zh": "草叢（一叢，白底，鋪整片用）",
+     "file": "nature/grass_tuft.glb",
+     "tris": 30,
+     "size": [
+      0.23,
+      0.3,
+      0.27
+     ]
     }
    }
   },
@@ -1323,6 +1333,16 @@
       1.06,
       1.12
      ]
+    },
+    "shopping_bag": {
+     "zh": "塑膠提袋",
+     "file": "handheld/shopping_bag.glb",
+     "tris": 268,
+     "size": [
+      0.19,
+      0.46,
+      0.35
+     ]
     }
    }
   },
@@ -1427,6 +1447,86 @@
       7.63,
       2.09,
       6.0
+     ]
+    },
+    "store_shell": {
+     "zh": "便利商店後殼",
+     "file": "street/store_shell.glb",
+     "tris": 22,
+     "size": [
+      8.12,
+      5.14,
+      4.06
+     ]
+    },
+    "traffic_light": {
+     "zh": "紅綠燈",
+     "file": "street/traffic_light.glb",
+     "tris": 1004,
+     "size": [
+      5.06,
+      6.79,
+      0.83
+     ]
+    },
+    "street_lamp": {
+     "zh": "路燈",
+     "file": "street/street_lamp.glb",
+     "tris": 256,
+     "size": [
+      0.52,
+      8.64,
+      2.38
+     ]
+    },
+    "transformer_box": {
+     "zh": "變電箱",
+     "file": "street/transformer_box.glb",
+     "tris": 793,
+     "size": [
+      1.74,
+      1.75,
+      0.98
+     ]
+    },
+    "mailbox_pair": {
+     "zh": "郵筒（一對）",
+     "file": "street/mailbox_pair.glb",
+     "tris": 226,
+     "size": [
+      1.24,
+      1.58,
+      0.48
+     ]
+    },
+    "traffic_cone": {
+     "zh": "交通錐",
+     "file": "street/traffic_cone.glb",
+     "tris": 140,
+     "size": [
+      0.38,
+      0.7,
+      0.38
+     ]
+    },
+    "store_front_plum": {
+     "zh": "便利商店（深紫）",
+     "file": "street/store_front_plum.glb",
+     "tris": 2389,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "store_front_brick": {
+     "zh": "便利商店（磚紅）",
+     "file": "street/store_front_brick.glb",
+     "tris": 2378,
+     "size": [
+      8.8,
+      5.54,
+      7.15
      ]
     }
    }
@@ -1557,6 +1657,49 @@
      "zh": "樓層側牆和後牆",
      "file": "house_parts/walls/shell.glb",
      "tris": 976,
+     "size": [
+      4.5,
+      3.3,
+      12.15
+     ],
+     "sockets": {
+      "window_half": [
+       [
+        -1.0,
+        1.0,
+        -12.0,
+        180
+       ]
+      ],
+      "window_bath": [
+       [
+        1.2,
+        1.75,
+        -12.0,
+        180
+       ]
+      ],
+      "ac": [
+       [
+        -1.9,
+        0.45,
+        -12.0,
+        180
+       ]
+      ],
+      "up": [
+       [
+        0,
+        3.3,
+        0
+       ]
+      ]
+     }
+    },
+    "shell_plain": {
+     "zh": "樓層側牆和後牆（側牆乾淨，髒污給遊戲畫）",
+     "file": "house_parts/walls/shell_plain.glb",
+     "tris": 670,
      "size": [
       4.5,
       3.3,
@@ -1894,6 +2037,991 @@
       2.1,
       1.55,
       0.99
+     ]
+    },
+    "skirting": {
+     "zh": "踢腳板",
+     "file": "house_parts/interior/skirting.glb",
+     "tris": 10,
+     "size": [
+      1.0,
+      0.1,
+      0.01
+     ]
+    },
+    "door_frame": {
+     "zh": "室內門框",
+     "file": "house_parts/interior/door_frame.glb",
+     "tris": 52,
+     "size": [
+      1.58,
+      2.49,
+      0.04
+     ]
+    },
+    "shutter_curtain": {
+     "zh": "鐵捲門的門片（往上推就開）",
+     "file": "house_parts/ground_floor/shutter_curtain.glb",
+     "tris": 1176,
+     "size": [
+      3.6,
+      2.56,
+      0.1
+     ]
+    },
+    "shutter_frame": {
+     "zh": "鐵捲門的捲箱和軌道",
+     "file": "house_parts/ground_floor/shutter_frame.glb",
+     "tris": 210,
+     "size": [
+      3.8,
+      2.75,
+      0.24
+     ]
+    },
+    "room_open": {
+     "zh": "一樓空屋（沒有東西，天花板留樓梯口）",
+     "file": "house_parts/ground_floor/room_open.glb",
+     "tris": 360,
+     "size": [
+      4.5,
+      3.6,
+      8.82
+     ],
+     "sockets": {
+      "window_half": [
+       [
+        1.1,
+        1.0,
+        -12.0,
+        180
+       ]
+      ],
+      "stairs": [
+       [
+        1.635,
+        0.15,
+        -7.6,
+        180
+       ]
+      ]
+     }
+    },
+    "stairs": {
+     "zh": "室內樓梯（磨石子，一層）",
+     "file": "house_parts/interior/stairs.glb",
+     "tris": 568,
+     "size": [
+      1.0,
+      3.3,
+      3.62
+     ]
+    },
+    "stair_rail": {
+     "zh": "樓梯扶手（鐵欄杆、木扶手）",
+     "file": "house_parts/interior/stair_rail.glb",
+     "tris": 416,
+     "size": [
+      0.08,
+      4.13,
+      3.56
+     ]
+    },
+    "floor_rail": {
+     "zh": "樓梯口欄杆（1 公尺）",
+     "file": "house_parts/interior/floor_rail.glb",
+     "tris": 144,
+     "size": [
+      1.02,
+      0.95,
+      0.06
+     ]
+    },
+    "rail_post": {
+     "zh": "欄杆柱",
+     "file": "house_parts/interior/rail_post.glb",
+     "tris": 74,
+     "size": [
+      0.08,
+      1.04,
+      0.08
+     ]
+    },
+    "shutter_curtain_door": {
+     "zh": "鐵捲門的門片（中間有小門洞）",
+     "file": "house_parts/ground_floor/shutter_curtain_door.glb",
+     "tris": 1505,
+     "size": [
+      3.6,
+      2.56,
+      0.2
+     ]
+    }
+   }
+  },
+  "doors": {
+   "zh": "房門",
+   "items": {
+    "door_wood_narrow": {
+     "zh": "窄木門",
+     "file": "doors/door_wood_narrow.glb",
+     "tris": 60,
+     "size": [
+      1.2,
+      2.06,
+      0.19
+     ]
+    },
+    "door_wood_wide": {
+     "zh": "寬木門",
+     "file": "doors/door_wood_wide.glb",
+     "tris": 60,
+     "size": [
+      1.4,
+      2.3,
+      0.19
+     ]
+    }
+   }
+  },
+  "signs": {
+   "zh": "店招牌",
+   "items": {
+    "shop_sign_01": {
+     "zh": "招牌：麵店",
+     "file": "signs/shop_sign_01.glb",
+     "tris": 598,
+     "size": [
+      4.27,
+      2.26,
+      1
+     ]
+    },
+    "shop_sign_02": {
+     "zh": "招牌：藥局",
+     "file": "signs/shop_sign_02.glb",
+     "tris": 696,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_03": {
+     "zh": "招牌：五金行",
+     "file": "signs/shop_sign_03.glb",
+     "tris": 404,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_04": {
+     "zh": "招牌：髮廊",
+     "file": "signs/shop_sign_04.glb",
+     "tris": 675,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_05": {
+     "zh": "招牌：自助餐",
+     "file": "signs/shop_sign_05.glb",
+     "tris": 763,
+     "size": [
+      4.27,
+      3.82,
+      1
+     ]
+    },
+    "shop_sign_06": {
+     "zh": "招牌：機車行",
+     "file": "signs/shop_sign_06.glb",
+     "tris": 772,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_07": {
+     "zh": "招牌：銀樓",
+     "file": "signs/shop_sign_07.glb",
+     "tris": 817,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_08": {
+     "zh": "招牌：眼鏡行",
+     "file": "signs/shop_sign_08.glb",
+     "tris": 647,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_09": {
+     "zh": "招牌：早餐店",
+     "file": "signs/shop_sign_09.glb",
+     "tris": 591,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_10": {
+     "zh": "招牌：水果行",
+     "file": "signs/shop_sign_10.glb",
+     "tris": 374,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_11": {
+     "zh": "招牌：文具行",
+     "file": "signs/shop_sign_11.glb",
+     "tris": 418,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_12": {
+     "zh": "招牌：牛肉麵店",
+     "file": "signs/shop_sign_12.glb",
+     "tris": 781,
+     "size": [
+      4.27,
+      3.82,
+      1
+     ]
+    },
+    "shop_sign_13": {
+     "zh": "招牌：洗衣店",
+     "file": "signs/shop_sign_13.glb",
+     "tris": 471,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_14": {
+     "zh": "招牌：彩券行",
+     "file": "signs/shop_sign_14.glb",
+     "tris": 519,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_15": {
+     "zh": "招牌：飲料店",
+     "file": "signs/shop_sign_15.glb",
+     "tris": 597,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    },
+    "shop_sign_16": {
+     "zh": "招牌：牙醫",
+     "file": "signs/shop_sign_16.glb",
+     "tris": 636,
+     "size": [
+      4.27,
+      3.04,
+      1
+     ]
+    }
+   }
+  },
+  "shops": {
+   "zh": "店面建築",
+   "items": {
+    "drink_shop": {
+     "zh": "飲料店",
+     "file": "shops/drink_shop.glb",
+     "tris": 3317,
+     "size": [
+      7.2,
+      6.2,
+      5.6
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        2.55,
+        0.11,
+        2.25,
+        75
+       ]
+      ]
+     }
+    },
+    "breakfast_shop": {
+     "zh": "早餐店",
+     "file": "shops/breakfast_shop.glb",
+     "tris": 3571,
+     "size": [
+      7.2,
+      6.2,
+      5.6
+     ],
+     "sockets": {
+      "outdoor/stool_red": [
+       [
+        -2.55,
+        0.11,
+        2.1,
+        0
+       ],
+       [
+        -1.75,
+        0.11,
+        2.45,
+        0
+       ],
+       [
+        -0.95,
+        0.11,
+        2.05,
+        0
+       ],
+       [
+        0.2,
+        0.11,
+        1.5,
+        0
+       ],
+       [
+        0.9,
+        0.11,
+        1.5,
+        0
+       ],
+       [
+        0.2,
+        0.11,
+        2.65,
+        0
+       ],
+       [
+        0.9,
+        0.11,
+        2.65,
+        0
+       ]
+      ],
+      "outdoor/table_wood": [
+       [
+        0.55,
+        0.11,
+        2.08,
+        0
+       ]
+      ],
+      "vehicles/scooter": [
+       [
+        2.6,
+        0.11,
+        2.3,
+        75
+       ]
+      ]
+     }
+    },
+    "coffee_shop": {
+     "zh": "咖啡店",
+     "file": "shops/coffee_shop.glb",
+     "tris": 4806,
+     "size": [
+      7.6,
+      6.46,
+      5.6
+     ]
+    },
+    "fast_food_shop": {
+     "zh": "速食店",
+     "file": "shops/fast_food_shop.glb",
+     "tris": 3798,
+     "size": [
+      7.2,
+      9.75,
+      5.6
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        -2.3,
+        0.11,
+        2.55,
+        90
+       ]
+      ]
+     }
+    },
+    "hot_pot_eatery": {
+     "zh": "小吃火鍋店",
+     "file": "shops/hot_pot_eatery.glb",
+     "tris": 5124,
+     "size": [
+      7.26,
+      6.2,
+      5.6
+     ],
+     "sockets": {
+      "outdoor/stool_red": [
+       [
+        0.5499999999999999,
+        0.1,
+        0.55,
+        0
+       ],
+       [
+        1.75,
+        0.1,
+        0.55,
+        0
+       ],
+       [
+        1.15,
+        0.1,
+        0.0,
+        0
+       ],
+       [
+        1.15,
+        0.1,
+        1.1,
+        0
+       ],
+       [
+        1.6,
+        0.1,
+        -0.75,
+        0
+       ],
+       [
+        2.8000000000000003,
+        0.1,
+        -0.75,
+        0
+       ],
+       [
+        2.2,
+        0.1,
+        -1.3,
+        0
+       ],
+       [
+        2.2,
+        0.1,
+        -0.19999999999999996,
+        0
+       ],
+       [
+        -0.39999999999999997,
+        0.1,
+        -0.9,
+        0
+       ],
+       [
+        0.8,
+        0.1,
+        -0.9,
+        0
+       ],
+       [
+        0.2,
+        0.1,
+        -1.4500000000000002,
+        0
+       ],
+       [
+        0.2,
+        0.1,
+        -0.35,
+        0
+       ]
+      ],
+      "outdoor/table_wood": [
+       [
+        1.15,
+        0.1,
+        0.55,
+        0
+       ],
+       [
+        2.2,
+        0.1,
+        -0.75,
+        0
+       ],
+       [
+        0.2,
+        0.1,
+        -0.9,
+        0
+       ]
+      ]
+     }
+    },
+    "retail_shop": {
+     "zh": "零售門市",
+     "file": "shops/retail_shop.glb",
+     "tris": 3328,
+     "size": [
+      7.49,
+      6.6,
+      5.6
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        -2.3,
+        0.11,
+        2.55,
+        90
+       ]
+      ]
+     }
+    },
+    "supermarket": {
+     "zh": "超市",
+     "file": "shops/supermarket.glb",
+     "tris": 7038,
+     "size": [
+      13.4,
+      7.26,
+      9.3
+     ]
+    },
+    "hypermarket": {
+     "zh": "大賣場",
+     "file": "shops/hypermarket.glb",
+     "tris": 9946,
+     "size": [
+      31.0,
+      14.6,
+      26.5
+     ]
+    },
+    "gas_station": {
+     "zh": "加油站",
+     "file": "shops/gas_station.glb",
+     "tris": 4428,
+     "size": [
+      18.0,
+      9.52,
+      14.0
+     ]
+    }
+   }
+  },
+  "civic": {
+   "zh": "公共建築",
+   "items": {
+    "post_office": {
+     "zh": "郵局",
+     "file": "civic/post_office.glb",
+     "tris": 6342,
+     "size": [
+      7.2,
+      7.0,
+      5.6
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        2.45,
+        0.11,
+        2.45,
+        80
+       ]
+      ]
+     }
+    },
+    "bank": {
+     "zh": "銀行",
+     "file": "civic/bank.glb",
+     "tris": 6930,
+     "size": [
+      9.2,
+      9.38,
+      7.6
+     ],
+     "sockets": {
+      "street/bench_park": [
+       [
+        3.3,
+        0.11,
+        2.6,
+        0
+       ]
+      ]
+     }
+    },
+    "train_station": {
+     "zh": "火車站",
+     "file": "civic/train_station.glb",
+     "tris": 9358,
+     "size": [
+      14.4,
+      9.07,
+      9.2
+     ],
+     "sockets": {
+      "street/bench_park": [
+       [
+        -5.9,
+        0.11,
+        3.6,
+        0
+       ],
+       [
+        -4.2,
+        0.11,
+        3.6,
+        0
+       ],
+       [
+        4.2,
+        0.11,
+        3.6,
+        0
+       ],
+       [
+        5.9,
+        0.11,
+        3.6,
+        0
+       ]
+      ]
+     }
+    },
+    "metro_entrance": {
+     "zh": "捷運出入口",
+     "file": "civic/metro_entrance.glb",
+     "tris": 3590,
+     "size": [
+      6.4,
+      4.99,
+      7.6
+     ]
+    },
+    "police_station": {
+     "zh": "派出所",
+     "file": "civic/police_station.glb",
+     "tris": 4556,
+     "size": [
+      11.0,
+      10.3,
+      8.8
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        -4.5,
+        0.12,
+        3.1,
+        180
+       ],
+       [
+        -3.1,
+        0.12,
+        3.1,
+        180
+       ],
+       [
+        3.1,
+        0.12,
+        3.1,
+        180
+       ],
+       [
+        4.5,
+        0.12,
+        3.1,
+        180
+       ]
+      ]
+     }
+    },
+    "fire_station": {
+     "zh": "消防隊",
+     "file": "civic/fire_station.glb",
+     "tris": 14884,
+     "size": [
+      11.6,
+      14.37,
+      9.4
+     ]
+    },
+    "school": {
+     "zh": "學校",
+     "file": "civic/school.glb",
+     "tris": 13108,
+     "size": [
+      14.0,
+      14.25,
+      9.0
+     ]
+    },
+    "hospital": {
+     "zh": "醫院",
+     "file": "civic/hospital.glb",
+     "tris": 14448,
+     "size": [
+      16.4,
+      21.0,
+      13.4
+     ]
+    },
+    "community_center": {
+     "zh": "活動中心",
+     "file": "civic/community_center.glb",
+     "tris": 11450,
+     "size": [
+      10.8,
+      12.05,
+      10.0
+     ]
+    },
+    "church": {
+     "zh": "教堂",
+     "file": "civic/church.glb",
+     "tris": 9061,
+     "size": [
+      8.8,
+      13.15,
+      16.4
+     ]
+    },
+    "public_toilet": {
+     "zh": "公廁",
+     "file": "civic/public_toilet.glb",
+     "tris": 8262,
+     "size": [
+      10.2,
+      5.85,
+      8.0
+     ]
+    }
+   }
+  },
+  "homes": {
+   "zh": "住宅",
+   "items": {
+    "townhouse": {
+     "zh": "透天厝",
+     "file": "homes/townhouse.glb",
+     "tris": 2802,
+     "size": [
+      5.27,
+      14.01,
+      8.92
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        -1.6,
+        0.0,
+        4.5,
+        100
+       ]
+      ]
+     }
+    },
+    "walkup_apartment": {
+     "zh": "老公寓",
+     "file": "homes/walkup_apartment.glb",
+     "tris": 7266,
+     "size": [
+      12.45,
+      19.43,
+      9.63
+     ],
+     "sockets": {
+      "vehicles/scooter": [
+       [
+        -5.0,
+        0.0,
+        5.1,
+        180
+       ],
+       [
+        -4.0,
+        0.0,
+        5.1,
+        180
+       ],
+       [
+        4.0,
+        0.0,
+        5.1,
+        180
+       ],
+       [
+        5.0,
+        0.0,
+        5.1,
+        180
+       ]
+      ]
+     }
+    },
+    "highrise_apartment": {
+     "zh": "電梯大樓",
+     "file": "homes/highrise_apartment.glb",
+     "tris": 9690,
+     "size": [
+      22.7,
+      43.3,
+      16.3
+     ]
+    },
+    "sanheyuan": {
+     "zh": "三合院",
+     "file": "homes/sanheyuan.glb",
+     "tris": 7626,
+     "size": [
+      22.0,
+      7.22,
+      17.79
+     ]
+    },
+    "tin_house_2f": {
+     "zh": "鐵皮屋",
+     "file": "homes/tin_house_2f.glb",
+     "tris": 2754,
+     "size": [
+      8.23,
+      9.16,
+      6.69
+     ]
+    }
+   }
+  },
+  "construction": {
+   "zh": "蓋房子",
+   "items": {
+    "site_floor_net": {
+     "zh": "鋼骨樓層（防塵網）",
+     "file": "construction/site_floor_net.glb",
+     "tris": 544,
+     "size": [
+      18.7,
+      3.36,
+      12.7
+     ]
+    },
+    "site_floor_slab": {
+     "zh": "鋼骨樓層（灌好樓板）",
+     "file": "construction/site_floor_slab.glb",
+     "tris": 768,
+     "size": [
+      18.0,
+      4.51,
+      12.0
+     ]
+    },
+    "site_floor_frame": {
+     "zh": "鋼骨樓層（只有鋼架）",
+     "file": "construction/site_floor_frame.glb",
+     "tris": 372,
+     "size": [
+      17.94,
+      3.27,
+      11.94
+     ]
+    },
+    "site_top": {
+     "zh": "鋼骨樓頂",
+     "file": "construction/site_top.glb",
+     "tris": 168,
+     "size": [
+      17.94,
+      2.4,
+      11.94
+     ]
+    },
+    "site_fence": {
+     "zh": "工地圍籬",
+     "file": "construction/site_fence.glb",
+     "tris": 1536,
+     "size": [
+      23.12,
+      4.5,
+      17.12
+     ]
+    }
+   }
+  },
+  "rural": {
+   "zh": "鄉下工業",
+   "items": {
+    "factory": {
+     "zh": "工廠",
+     "file": "rural/factory.glb",
+     "tris": 9392,
+     "size": [
+      12.4,
+      9.77,
+      10.8
+     ]
+    },
+    "warehouse": {
+     "zh": "倉庫",
+     "file": "rural/warehouse.glb",
+     "tris": 8508,
+     "size": [
+      17.0,
+      9.19,
+      12.6
+     ]
+    },
+    "farmhouse": {
+     "zh": "農舍",
+     "file": "rural/farmhouse.glb",
+     "tris": 6982,
+     "size": [
+      11.4,
+      5.76,
+      8.4
+     ]
+    },
+    "betel_stall": {
+     "zh": "檳榔攤",
+     "file": "rural/betel_stall.glb",
+     "tris": 4918,
+     "size": [
+      4.4,
+      4.75,
+      4.4
+     ]
+    },
+    "tin_shed": {
+     "zh": "鐵皮棚",
+     "file": "rural/tin_shed.glb",
+     "tris": 6938,
+     "size": [
+      9.4,
+      5.96,
+      7.2
      ]
     }
    }
