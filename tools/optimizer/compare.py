@@ -25,9 +25,7 @@ MODELS = {f'styles/taiwan/lowpoly/{k}.glb': v for k, v in SAMPLES.items()}
 
 def compare(out, three, chrome, rounds=8, frames=30):
     report = json.loads((out / 'report.json').read_text())
-    sources = {f'/{path}': three / path for path in [
-        'build/three.module.js', 'examples/jsm/loaders/GLTFLoader.js',
-        'examples/jsm/utils/BufferGeometryUtils.js']}
+    sources = {}
     models = []
     for i, (path, name) in enumerate(MODELS.items()):
         row = report[path]
@@ -36,6 +34,23 @@ def compare(out, three, chrome, rounds=8, frames=30):
         sources[urls[1]] = out / path if row['status'] == 'candidate' else Path(path)
         models.append(dict(name=name, path=path, urls=urls,
                            tris=[row[k]['triangles'] for k in ('before', 'after')]))
+
+    data = render(three, chrome, sources, Path(__file__).with_suffix('.js'),
+                  dict(models=models, rounds=rounds, frames=frames))
+    (out / 'comparison.jpg').write_bytes(base64.b64decode(data.pop('sheet')))
+    data['median_fps'] = {v: median(b['fps'] for b in data['blocks'] if b['version'] == v)
+                          for v in ['before', 'after']}
+    (out / 'benchmark.json').write_text(json.dumps(data, indent=2)+'\n')
+    print(data['renderer'], data['median_fps'])
+    for path, record in data['models'].items():
+        print(path, record['changedPixels'])
+
+
+def render(three, chrome, sources, script, args):
+    scripts = {f'/{path}': three / path for path in [
+        'build/three.module.js', 'examples/jsm/loaders/GLTFLoader.js',
+        'examples/jsm/utils/BufferGeometryUtils.js']}
+    sources.update(scripts)
 
     def serve(route):
         path = urlsplit(route.request.url).path
@@ -54,17 +69,11 @@ def compare(out, three, chrome, rounds=8, frames=30):
         page = browser.new_page()
         page.route('**/*', serve)
         page.goto('http://localhost/')
-        js = Path(__file__).with_suffix('.js').read_text()
-        data = page.evaluate(js, dict(models=models, rounds=rounds, frames=frames))
+        js = script.read_text()
+        data = page.evaluate(js, args)
         data['chromium'] = browser.version
         browser.close()
-    (out / 'comparison.jpg').write_bytes(base64.b64decode(data.pop('sheet')))
-    data['median_fps'] = {v: median(b['fps'] for b in data['blocks'] if b['version'] == v)
-                          for v in ['before', 'after']}
-    (out / 'benchmark.json').write_text(json.dumps(data, indent=2)+'\n')
-    print(data['renderer'], data['median_fps'])
-    for path, record in data['models'].items():
-        print(path, record['changedPixels'])
+    return data
 
 
 if __name__ == '__main__':
