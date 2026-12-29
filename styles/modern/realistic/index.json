@@ -2085,6 +2085,54 @@
      "parts": [],
      "note": "身體跟活人版完全一樣，遠版用活人的 _mid、_far；皮膚和眼睛會微微發光"
     },
+    "hands_glove_work": {
+     "zh": "第一人稱的手套（工地粗工手套）",
+     "file": "characters/hands_glove_work.glb",
+     "tris": 6706,
+     "size": [
+      0.16,
+      0.13,
+      0.55
+     ],
+     "parts": [],
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+    },
+    "hands_glove_work_grip": {
+     "zh": "第一人稱的手套（握拳）",
+     "file": "characters/hands_glove_work_grip.glb",
+     "tris": 6706,
+     "size": [
+      0.16,
+      0.13,
+      0.55
+     ],
+     "parts": [],
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+    },
+    "hands_glove_work_trigger": {
+     "zh": "第一人稱的手套（扣扳機）",
+     "file": "characters/hands_glove_work_trigger.glb",
+     "tris": 6706,
+     "size": [
+      0.16,
+      0.13,
+      0.55
+     ],
+     "parts": [],
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+    },
+    "hands_glove_work_support": {
+     "zh": "第一人稱的手套（托槍管）",
+     "file": "characters/hands_glove_work_support.glb",
+     "tris": 6706,
+     "size": [
+      0.16,
+      0.13,
+      0.55
+     ],
+     "parts": [],
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+    },
     "hands_human": {
      "zh": "第一人稱的手（活人，右手）",
      "file": "characters/hands_human.glb",
@@ -4232,12 +4280,64 @@
       }
      },
      "note": "三軸，後輪是雙輪。滾筒 drum 繞自己的 Z 軸轉；車頭改 Paint、滾筒改 Drum、螺旋色帶改 Stripe；chute 是出料槽，可左右擺"
+    },
+    "scooter_commuter": {
+     "zh": "通勤速克達",
+     "parts": [],
+     "note": "直立靜態整車，含輪組，無品牌",
+     "file": "vehicles/cars/scooter_commuter.glb",
+     "tris": 9644,
+     "size": [
+      0.75,
+      1.19,
+      1.86
+     ],
+     "mid": "vehicles/cars/scooter_commuter_mid.glb",
+     "tris_mid": 4368,
+     "far": "vehicles/cars/scooter_commuter_far.glb",
+     "tris_far": 1804
     }
    }
   },
   "weapons": {
    "zh": "槍",
    "items": {
+    "compact_smg": {
+     "zh": "短衝鋒槍",
+     "file": "weapons/compact_smg.glb",
+     "tris": 6760,
+     "size": [
+      0.048,
+      0.278,
+      0.622
+     ],
+     "parts": [],
+     "note": "紅點鏡、短護木、垂直握把、抽拉式槍托、直彈匣（可用方框切出）；槍口朝 +z，原點在握把中間，左手握把 z 0.21；通用外型，沒有廠牌字樣；tools/smg.py"
+    },
+    "worn_carbine": {
+     "zh": "舊卡賓槍",
+     "file": "weapons/worn_carbine.glb",
+     "tris": 13672,
+     "size": [
+      0.052,
+      0.281,
+      0.886
+     ],
+     "parts": [],
+     "note": "紅點鏡、纏繩膠帶護木、垂直握把、槍托纏布；槍口朝 +z，原點在握把中間，左手握把 z 0.26；通用外型，沒有廠牌字樣；tools/firearms_worn.py"
+    },
+    "worn_pistol": {
+     "zh": "舊手槍",
+     "file": "weapons/worn_pistol.glb",
+     "tris": 7222,
+     "size": [
+      0.03,
+      0.146,
+      0.217
+     ],
+     "parts": [],
+     "note": "下掛槍燈、握把纏布、螺紋槍口；同 worn_carbine"
+    },
     "service_pistol": {
      "zh": "制式手槍",
      "file": "weapons/service_pistol.glb",
@@ -4323,26 +4423,34 @@
     "scooter_fallen": {
      "zh": "倒地機車",
      "file": "vehicles/wrecks/scooter_fallen.glb",
-     "tris": 3781,
+     "tris": 5499,
      "size": [
       2.06,
       0.74,
-      1.85
+      1.86
      ],
      "parts": [],
-     "note": "側倒、散落碎片"
+     "note": "側倒、散落碎片",
+     "mid": "vehicles/wrecks/scooter_fallen_mid.glb",
+     "tris_mid": 3537,
+     "far": "vehicles/wrecks/scooter_fallen_far.glb",
+     "tris_far": 1921
     },
     "scooter_burnt": {
      "zh": "燒毀機車",
      "file": "vehicles/wrecks/scooter_burnt.glb",
-     "tris": 2561,
+     "tris": 3443,
      "size": [
       2.35,
       0.75,
-      1.82
+      1.83
      ],
      "parts": [],
-     "note": "只剩鐵架和輪框"
+     "note": "只剩鐵架和輪框",
+     "mid": "vehicles/wrecks/scooter_burnt_mid.glb",
+     "tris_mid": 2253,
+     "far": "vehicles/wrecks/scooter_burnt_far.glb",
+     "tris_far": 1287
     },
     "sedan_wrecked": {
      "zh": "撞毀轎車",

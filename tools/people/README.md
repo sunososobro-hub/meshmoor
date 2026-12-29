@@ -15,3 +15,8 @@ git clone --depth 1 https://github.com/makehumancommunity/makehuman
 MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/person.py survivor_young_man styles/taiwan/realistic/characters/people
 ```
 一個人約 4 分鐘；`PEOPLE_CACHE` 把模擬過的布留著，只改畫法時約 1.5 分鐘。用到的 MakeHuman 檔案列在 `SOURCES_people.json`（跑 `person.py` 會更新）。改完用看圖工具正面、背面、側臉、手都看過再推。
+
+## 套裝（穿在任何身體外面）
+`MH_DATA=… python3 tools/people/outfit.py styles/taiwan/realistic/characters/outfits` → `raincoat_rider.glb`（長雨衣、雨鞋、舊安全帽、口罩、工地手套、厚圍巾；顏色在頂點上，15 根骨頭）。遊戲照穿的人的骨頭位置挪動每個點，蓋住的身體面不畫。跑完再跑 `tools/bake.py`。
+
+`zombie.py`：喪屍圖的最後一步（灰皮、血衣、深眼窩）。`people.py` 跑完後對 uncle、office_woman、worker、auntie、student_man、grandpa 的 glb 跑一次，蓋掉 `_dead.webp`。

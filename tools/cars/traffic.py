@@ -248,6 +248,11 @@ def car(name, level, skin):
         if m['name']=='Glass':
             m['pbrMetallicRoughness'].update(baseColorFactor=[.038,.069,.078,.61 if wreck else .56],
                                              roughnessFactor=.29 if wreck else .086)
+    if not level:      # the floor #361 put on the near copies (tools/rough.py): no plastic shine
+        for m in materials:
+            pbr = m['pbrMetallicRoughness']
+            if not any(k in m['name'].lower() for k in ('glass', 'mirror')) and pbr.get('roughnessFactor', 1) < .65:
+                pbr['roughnessFactor'] = .65
     entries = []
     for node in j['nodes']:
         if 'mesh' not in node:

@@ -5,6 +5,8 @@ Shapes and colours follow the realistic reference pictures of 2026-12-26: open f
 import json, math, os
 from food_drink import *
 
+# the fast food shop's own colours (tin-apocalypse #578): dark teal with faded salmon, never red with yellow
+TEALD, SALM = '#33645f', '#dcb298'
 BRICK, CREAMT, CGROUT, SALMON, ROOFC, SILVER, RED, YEL, TEAL, GLINT = '#a5563f', '#d3c6a6', '#968a72', '#b07f68', '#8d8b84', '#c3c8ca', '#c23b2a', '#eeb52f', '#2f9a96', '#b9d3d6'
 
 def frames(m, x0, x1, y0, y1, z, n, rail=None, col=BLACKM):
@@ -43,7 +45,7 @@ def burger(m, x, y, s, z):
 def fries(m, x, y, s, z):
     for i, (dx, h) in enumerate(((-.18, .48), (-.09, .62), (0, .54), (.09, .68), (.18, .5))):
         rect(m, x + (dx - .035) * s, y + .3 * s, x + (dx + .035) * s, y + (.3 + h * .65) * s, z + i * .001, ('#f6d24c', '#eab53a')[i % 2])
-    poly(m, [(x - .18 * s, y), (x + .18 * s, y), (x + .27 * s, y + .42 * s), (x - .27 * s, y + .42 * s)], z + .006, RED); oval(m, x, y + .2 * s, .08 * s, .08 * s, z + .008, YEL)
+    poly(m, [(x - .18 * s, y), (x + .18 * s, y), (x + .27 * s, y + .42 * s), (x - .27 * s, y + .42 * s)], z + .006, TEALD); oval(m, x, y + .2 * s, .08 * s, .08 * s, z + .008, SALM)
 
 def booth(m, x, y, z):
     """table with a bench back on each side, seen through the window"""
@@ -100,11 +102,11 @@ def fast_food():
     m.box(-2.85, .1, f - .12, .95, .22, f, '#8e8a80'); m.box(-2.85, 2.55, f - .25, .95, 3.05, f - .05, CREAMT)
     frames(m, -2.82, .92, .22, 2.55, f - .1, 5, 2.15)
     for x in (-.93, -.78): m.box(x - .015, .95, f - .06, x + .015, 1.45, f - .02, SILVER)
-    for i, c in enumerate((RED, RED, YEL, YEL, YEL, RED, RED)):
+    for i, c in enumerate((TEALD, SALM, TEALD, SALM, TEALD, SALM, TEALD)):
         x0, x1 = -3.05 + i * .6, -3.05 + (i + 1) * .6
         quadz(m, (x0, 2.62, f + .8), (x1, 2.62, f + .8), (x1, 3.08, f + .1), (x0, 3.08, f + .1), c)
         quadz(m, (x0, 2.45, f + .8), (x1, 2.45, f + .8), (x1, 2.62, f + .8), (x0, 2.62, f + .8), c)
-    for x, c in ((-3.05, RED), (1.15, RED)): m.tri((x, 2.62, f + .8), (x, 3.08, f + .1), (x, 2.62, f + .1), c); m.tri((x, 2.62, f + .8), (x, 2.62, f + .1), (x, 3.08, f + .1), c)
+    for x, c in ((-3.05, TEALD), (1.15, TEALD)): m.tri((x, 2.62, f + .8), (x, 3.08, f + .1), (x, 2.62, f + .1), c); m.tri((x, 2.62, f + .8), (x, 2.62, f + .1), (x, 3.08, f + .1), c)
     # litter bin by the door, wall lamp
     m.box(.95, .11, f + .15, 1.4, .85, f + .55, '#8e8a80'); m.box(.92, .85, f + .12, 1.43, .98, f + .58, BLACKM); rect(m, 1.05, .6, 1.3, .75, f + .553, BLACKM)
     m.box(-3.15, 2.0, f, -2.98, 2.3, f + .12, BLACKM)
@@ -121,12 +123,12 @@ def fast_food():
         m.rod((x, top + .1, z - .06), (x, y1, z - .06), .045, BLACKM, k=5); m.beam((x, top + .1, .2), (x, y0 + .5, z - .08), .06, BLACKM)
     for xa, xb in ((-2.65, -1.4), (-1.4, -.15)): m.beam((xa, top + .15, z - .06), (xb, y0, z - .06), .04, BLACKM); m.beam((xb, top + .15, z - .06), (xa, y0, z - .06), .04, BLACKM)
     m.box(-2.85, y0, z, .05, y1, z + .14, '#4a4d4c'); zz = z + .145
-    rect(m, -2.75, y0 + .1, -.05, y1 - .1, zz, YEL); rect(m, -2.75, y0 + .1, -.05, y0 + .55, zz + .002, RED); rect(m, -2.75, y0 + .55, -.05, y0 + .65, zz + .003, '#e8762c')
+    rect(m, -2.75, y0 + .1, -.05, y1 - .1, zz, SALM); rect(m, -2.75, y0 + .1, -.05, y0 + .55, zz + .002, TEALD); rect(m, -2.75, y0 + .55, -.05, y0 + .65, zz + .003, '#8fa79a')
     fries(m, -2.25, y0 + .38, 1.2, zz + .006); burger(m, -1.4, y0 + .32, 1.45, zz + .02); drink_cup(m, -.55, y0 + .35, 1.05, zz + .006)
     return m
 
 def drink_cup(m, x, y, s, z):
-    poly(m, [(x - .2 * s, y), (x + .2 * s, y), (x + .28 * s, y + .8 * s), (x - .28 * s, y + .8 * s)], z, RED)
+    poly(m, [(x - .2 * s, y), (x + .2 * s, y), (x + .28 * s, y + .8 * s), (x - .28 * s, y + .8 * s)], z, TEALD)
     rect(m, x - .235 * s, y + .28 * s, x + .235 * s, y + .48 * s, z + .003, PAPER)
     rect(m, x - .31 * s, y + .8 * s, x + .31 * s, y + .9 * s, z + .004, PAPER)
     poly(m, [(x + .02 * s, y + .9 * s), (x + .09 * s, y + .9 * s), (x + .21 * s, y + 1.18 * s), (x + .14 * s, y + 1.18 * s)], z + .004, BLACKM)
