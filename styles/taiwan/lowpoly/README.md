@@ -8,6 +8,9 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 |---|---|---|
 | `nature/` | 植物石頭 | trees, bamboo, fern, flower pots, rock, tetrapod |
 | `buildings/` | 建築攤位 | old-street house, ten shops, stalls, pavilion, huts |
+| `shops/` | 店面建築 | one-storey shops that stand alone (drink stand, breakfast shop, coffee shop, two-storey fast food, open-front hot pot eatery, retail store), 7.2 × 5.6 m plot, origin in its middle, plinth down to y = -1; `sockets` says where stools, tables and scooters go; `tools/shops/` |
+| `civic/` | 公共建築 | post office, bank, train station, metro entrance, police station, fire station, school, hospital (green cross), community centre, church, public toilet; own emblems, no lettering; origin in the middle of the plot, plinth down to y = -1; `sockets` says where scooters and benches go; `tools/civic/` |
+| `homes/` | 住宅 | townhouse, five-storey walk-up, 12-storey lift tower, three-sided courtyard house, two-storey sheet-metal house; whole buildings, origin in the middle of the plot, walls down to y = -1; `sockets` says where scooters go; `tools/homes/` |
 | `temple/` | 廟宇 | columns, furnace, incense burner, stone lions, offering table, lighthouse |
 | `lighting/` | 燈籠路燈 | lanterns, stone lanterns, lamp posts |
 | `festival/` | 節慶 | dragon and lion dance, glove puppets, Christmas trees, snowman |
@@ -17,7 +20,10 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 | `outdoor/` | 戶外家具 | bench, railing, tables, tent, telescope, basketball hoop |
 | `handheld/` | 手持小物 | broom, umbrella, camera, helmet, street snacks |
 | `street/`, `machines/` | 路邊設施、機具 | utility pole, wires, bus stop, cranes, wind turbine; `tools/street/build.py`, `tools/street/machines.py` |
+| `construction/` | 蓋房子 | half-built steel high-rise floors to stack, site fence; `tools/street/site.py` |
 | `house_parts/` | 房屋零件 | townhouse (透天厝) in pieces: arcade, shutters, walls, windows, air conditioners, tin roofs, water tanks; `tools/house/build.py` |
+| `doors/` | 房門 | one wooden leaf, narrow and wide; origin at the hinge on the floor, the leaf runs along +x, same on both sides |
+| `signs/` | 店招牌 | 16 shop signs with made-up names: a board over the arcade and a blade sign; placed like a townhouse (front wall z = 0, faces +z), 4.5 m wide. Lettering outlines from Noto Sans CJK TC Black (SIL OFL 1.1) |
 
 ## 房屋零件怎麼拼
 
