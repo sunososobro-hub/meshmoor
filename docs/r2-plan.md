@@ -29,10 +29,13 @@ R2 → 遊戲內建。只維護這一套（owner 2026-12-24：不要維持兩套
 | `v/<遊戲>/version.json`、`config.json` | 正式站現在用哪一版、遊戲設定。會被新的蓋掉，瀏覽器最多記 1 分鐘 |
 | `v/main.json` | 最新 commit 的清單，給測試站用 |
 
+`games/tiecuo/config.json`：這款遊戲現在只讀這裡的 `info`、`groups`（圖鑑的中文名、分類）；用哪些檔、數值多少改在遊戲自己那邊。其他段落是留給舊版快取遊戲的，不要刪。各段的意思：`models`（代號 → 檔案，形狀不能改，舊版遊戲在讀）、`info`（每個代號的中文名 `zh`、大類 `group`、小類 `sub`）、`sounds`（音效代號的 `file`、`zh`、`group`、`sub`）、`groups`（大類順序）。改名、換分類、換檔只改這裡；改完跑 `python3 tools/check.py --config games/tiecuo/config.json`。
+
 - 每個 commit 各有一張清單。檔案用內容命名，所以沒變的檔只存一份。2026-12-24 全部 44 個 commit 合起來約 90 MB。
 - 沒變的檔網址也不變，換版本時玩家只重新下載有改的檔。
 - 清單只收 `base/`、`styles/`、`games/` 這類資料夾，不收 `docs/`、`tools/` 和根目錄的檔。
 - `r/` 和 `o/` 只會新增，不會改也不會刪。已上線的版本不會消失。
+- **手機版小檔**：大貼圖另有一份一半大小的，放在 `phone/`，清單裡叫 `<路徑>@phone`。遊戲在手機上先找這個名字，沒有再用原本的。原檔改過後跑 `python3 tools/phone.py`；忘了跑也不會壞，過期的小檔不會進清單，手機就拿大檔。
 - **搬資料夾**：在 `tools/r2/moved.json` 加一行「新位置, 舊位置」，之後的清單就同時有新舊兩種名字，走 R2 的遊戲不用改、不用重新部署。`python3 tools/r2/upload.py --list <commit>` 印出一個 commit 的清單。
 
 ## 遊戲怎麼接

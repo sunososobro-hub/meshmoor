@@ -82,5 +82,8 @@
 ["styles/modern/realistic/", "styles/modern-realistic/"],
 ["styles/taiwan/realistic/", "styles/taiwan-realistic/"],
 ["styles/taiwan/lowpoly/", "styles/taiwan-lowpoly/"],
-["styles/three-kingdoms/lowpoly/", "styles/three-kingdoms-lowpoly/"]
+["styles/three-kingdoms/lowpoly/", "styles/three-kingdoms-lowpoly/"],
+["base/sfx/battle/", "base/sfx/"],
+["styles/taiwan/lowpoly/street/store_front_plum.glb", "styles/taiwan/lowpoly/street/store_front_a-gemini.glb"],
+["styles/taiwan/lowpoly/street/store_front_brick.glb", "styles/taiwan/lowpoly/street/store_front_b-gemini.glb"]
 ]
