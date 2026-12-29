@@ -3,10 +3,9 @@
 grass   bent blades without a picture, coloured by their corners: dark at the root, here and there a dry one. Near 2 faces a blade, `_mid` fewer and
         wider ones, `_far` fewer still. NORMAL points mostly up, so a slope of grass takes the light of the slope. TEXCOORD_0.y = TEXCOORD_1.x = how much it
         moves in the wind, TEXCOORD_1.y = a number per blade
-stones  the slate of ../slate_* (tools/nature/rocks.py and riverside.py), three sizes with their three levels on one picture, so all stones are one draw call"""
-import io, json, math, os, struct
+stones and the earth_bank are made by bank_pbr.py"""
+import json, math, os, struct
 import numpy as np
-from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); NAT = os.path.join(HERE, '../../styles/modern/realistic/nature'); OUT = os.path.join(NAT, 'bank'); os.makedirs(OUT + '/tex', exist_ok=True)
 V = lambda *a: np.array(a, float)
 
@@ -57,27 +56,3 @@ grass('bank_grass_a', 11, .42, (.48, .86), .55, .95, .10, (48, 16, 13), (.022, .
 grass('bank_grass_b', 12, .50, (.24, .46), .75, .90, .14, (48, 16, 13), (.020, .056, .11))                       # low, lies over the edge of a road
 grass('bank_grass_c', 13, .34, (.70, 1.05), .32, .85, .22, (38, 13, 11), (.017, .045, .085), stalks=(5, 2, 1))   # high, with seeds
 grass('bank_sweep', 14, 1.35, (.45, .95), .45, .90, .14, (48, 32, 26), (.055, .15, .30), ((0, .5, 1), (0, 1), (0, 1)))   # a patch 2.7 m wide, for where single tufts are too many
-
-# ---------- stones ----------
-CELLS = {('boulder', ''): (0, 0, 512), ('slab', ''): (512, 0, 512), ('shard', ''): (0, 512, 512), ('boulder', '_mid'): (512, 512, 256), ('slab', '_mid'): (768, 512, 256), ('shard', '_mid'): (512, 768, 256), ('boulder', '_far'): (768, 768, 128), ('slab', '_far'): (896, 768, 128), ('shard', '_far'): (768, 896, 128)}
-def fill(im):
-    """colour for the empty parts of a picture, from what is beside them: no black edges on small copies"""
-    a = np.asarray(im, float); ok = a.sum(2) > 24; a = a * ok[..., None]; w = ok.astype(float)
-    for _ in range(40):
-        s, n = np.zeros_like(a), np.zeros_like(w)
-        for d in ((0, 1), (0, -1), (1, 0), (-1, 0)): s += np.roll(a * w[..., None], d, (0, 1)); n += np.roll(w, d, (0, 1))
-        new = (w == 0) & (n > 0); a[new] = s[new] / n[new][:, None]; w[new] = 1
-    a[w == 0] = a[ok].mean(0); return Image.fromarray(a.clip(0, 255).astype('u1'))
-def stones():
-    sheet = Image.new('RGB', (1024, 1024), (72, 70, 67)); T = {5126: '<f4', 5123: '<u2', 5125: '<u4', 5121: 'u1', 5122: '<i2', 5120: 'i1'}
-    for (kind, end), (x, y, s) in CELLS.items():
-        b = open(f'{NAT}/slate_{kind}{end}.glb', 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); at = 28 + l
-        def read(i): a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; n = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}[a['type']]; t = np.dtype(T[a['componentType']]); o = at + v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride', t.itemsize * n); return np.ndarray((a['count'], n), t, b, o, (st, t.itemsize)).astype(float)
-        p = j['meshes'][0]['primitives'][0]; P, N, U, I = (read(q) for q in (p['attributes']['POSITION'], p['attributes']['NORMAL'], p['attributes']['TEXCOORD_0'], p['indices']))
-        v = j['bufferViews'][j['images'][j['textures'][j['materials'][0]['pbrMetallicRoughness']['baseColorTexture']['index']]['source']]['bufferView']]; o = at + v.get('byteOffset', 0); sheet.paste(fill(Image.open(io.BytesIO(b[o:o + v['byteLength']])).convert('RGB').resize((s, s), 3)), (x, y))
-        # weathered: light on top, darker towards the earth it stands in
-        up, h = N[:, 1:2], (P[:, 1:2] / P[:, 1].max()).clip(0, 1); C = np.repeat((.62 + .38 * h) * (.88 + .12 * up), 3, 1)
-        write(f'{OUT}/bank_{kind}{end}.glb', dict(POSITION=P, NORMAL=N, TEXCOORD_0=(U.clip(0, 1) * (s - 2) + 1 + V(x, y)) / 1024, TEXCOORD_1=np.zeros((len(P), 2)), COLOR_0=C), I.astype(int), 'tex/bank_stone_c.webp')
-    a = np.asarray(sheet, float) / 255; a = a.clip(0, 1) ** .62; sheet = Image.fromarray((a * V(1.02, 1., .93) * 255).clip(0, 255).astype('u1'))     # lying in the open they are bleached and dusty, not wet
-    sheet.save(OUT + '/tex/bank_stone_c.webp', quality=88, method=6)
-stones()

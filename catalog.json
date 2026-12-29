@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "6eda9a9531e0da4d9e684d47b4d9895bd3880433",
+   "ref": "e7748f329a508438b3712385ea894da4666ff991",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 64.5,
+   "size_mb": 64.6,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -29,7 +29,7 @@
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms/realistic",
-   "ref": "6b2243f8524c31f0058b1fbe0d610c9ce2afce72",
+   "ref": "b341c4ffa468e49555a2587663c057873975dae7",
    "license": "CC0 1.0",
    "credit": "",
    "size_mb": 25.8,
@@ -39,48 +39,48 @@
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "0ae8317ed47cfac169dd6422d145f6a9810a7232",
+   "ref": "bdac119414164b756c48acf66f30710c6ad96970",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 30.0,
+   "size_mb": 29.8,
    "models": 318
   },
   "taiwan-realistic": {
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "aef538a8a39aab57c45a1b9ceba74b12e885693a",
+   "ref": "d146c9a1df4165b01b6f0eea7adeebf2d0476f3b",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 60.6,
-   "models": 51
+   "size_mb": 66.1,
+   "models": 53
   },
   "modern-lowpoly": {
    "name_zh": "現代低模",
    "look": "low-poly, baseball gear and ballpark",
    "path": "styles/modern/lowpoly",
-   "ref": "aef538a8a39aab57c45a1b9ceba74b12e885693a",
+   "ref": "7a0d86d230aa4e91d2db2b92f34ba1ca30d29412",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 3.9,
+   "size_mb": 4.0,
    "models": 25
   },
   "modern-realistic": {
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "aef538a8a39aab57c45a1b9ceba74b12e885693a",
+   "ref": "f709959f459255b6c8eb4ac7961b93cfed377691",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 206.4,
-   "models": 448
+   "size_mb": 205.3,
+   "models": 466
   }
  }
 }
