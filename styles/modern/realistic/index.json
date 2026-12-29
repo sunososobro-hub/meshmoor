@@ -4286,6 +4286,18 @@
   "weapons": {
    "zh": "槍",
    "items": {
+    "compact_smg": {
+     "zh": "短衝鋒槍",
+     "file": "weapons/compact_smg.glb",
+     "tris": 6760,
+     "size": [
+      0.048,
+      0.278,
+      0.622
+     ],
+     "parts": [],
+     "note": "紅點鏡、短護木、垂直握把、抽拉式槍托、直彈匣（可用方框切出）；槍口朝 +z，原點在握把中間，左手握把 z 0.21；通用外型，沒有廠牌字樣；tools/smg.py"
+    },
     "worn_carbine": {
      "zh": "舊卡賓槍",
      "file": "weapons/worn_carbine.glb",

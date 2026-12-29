@@ -11,7 +11,7 @@ Original color is multiplied, never replaced. No textures added.
 Re-runnable: already-baked files are detected via extras.aoBaked and skipped
 unless --force.
 """
-import json, math, struct, sys
+import json, math, struct, subprocess, sys
 from pathlib import Path
 
 BATCH1 = [
@@ -125,6 +125,8 @@ def bake(path, force=False):
     gltf.setdefault("extras",{})["aoBaked"] = True
     gltf["buffers"][0]["byteLength"] = len(bin_)
     write_glb(path, gltf, bin_)
+    # the library does not store float COLOR_0 (docs/refine.md)
+    subprocess.run([sys.executable, str(Path(__file__).with_name("bake.py")), str(path)], check=True)
     print("baked", path)
 
 if __name__ == "__main__":

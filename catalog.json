@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "295e0e575fa7eea1422af7f96373fdebf6684fa7",
+   "ref": "b00f313a130a1f3a797bafdc49b2ed911a2f7d9b",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 59.1,
+   "size_mb": 63.5,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -39,29 +39,29 @@
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "16e461c03d3b12d79d81d3056fe429fe47f285e9",
+   "ref": "8371543086dda8f86d00224e573b0621053be395",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 26.7,
-   "models": 310
+   "size_mb": 30.0,
+   "models": 318
   },
   "taiwan-realistic": {
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "295e0e575fa7eea1422af7f96373fdebf6684fa7",
+   "ref": "aef538a8a39aab57c45a1b9ceba74b12e885693a",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 60.2,
+   "size_mb": 60.6,
    "models": 51
   },
   "modern-lowpoly": {
    "name_zh": "現代低模",
    "look": "low-poly, baseball gear and ballpark",
    "path": "styles/modern/lowpoly",
-   "ref": "74325729813be69406a5ed2f5be12a23ae728a5a",
+   "ref": "aef538a8a39aab57c45a1b9ceba74b12e885693a",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "295e0e575fa7eea1422af7f96373fdebf6684fa7",
+   "ref": "aef538a8a39aab57c45a1b9ceba74b12e885693a",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 206.1,
-   "models": 446
+   "size_mb": 206.4,
+   "models": 448
   }
  }
 }

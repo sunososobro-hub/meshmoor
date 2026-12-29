@@ -1449,48 +1449,8 @@
       5.83
      ]
     },
-    "store_front_a": {
-     "zh": "超商店面（暖色）",
-     "file": "street/store_front_a.glb",
-     "tris": 1511,
-     "size": [
-      8.1,
-      5.2,
-      2.5
-     ]
-    },
-    "store_front_b": {
-     "zh": "超商店面（冷色）",
-     "file": "street/store_front_b.glb",
-     "tris": 1341,
-     "size": [
-      8.1,
-      5.2,
-      2.5
-     ]
-    },
-    "store_front_a-gemini": {
-     "zh": "超商店面二版（暖色）",
-     "file": "street/store_front_a-gemini.glb",
-     "tris": 3056,
-     "size": [
-      8.8,
-      5.54,
-      7.15
-     ]
-    },
-    "store_front_b-gemini": {
-     "zh": "超商店面二版（冷色）",
-     "file": "street/store_front_b-gemini.glb",
-     "tris": 2708,
-     "size": [
-      8.8,
-      5.54,
-      7.15
-     ]
-    },
     "store_shell": {
-     "zh": "超商後殼",
+     "zh": "便利商店後殼",
      "file": "street/store_shell.glb",
      "tris": 22,
      "size": [
@@ -1547,6 +1507,26 @@
       0.38,
       0.7,
       0.38
+     ]
+    },
+    "store_front_plum": {
+     "zh": "便利商店（深紫）",
+     "file": "street/store_front_plum.glb",
+     "tris": 2389,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "store_front_brick": {
+     "zh": "便利商店（磚紅）",
+     "file": "street/store_front_brick.glb",
+     "tris": 2378,
+     "size": [
+      8.8,
+      5.54,
+      7.15
      ]
     }
    }
@@ -2643,7 +2623,7 @@
     "gas_station": {
      "zh": "加油站",
      "file": "shops/gas_station.glb",
-     "tris": 4464,
+     "tris": 4428,
      "size": [
       18.0,
       9.52,
@@ -2789,6 +2769,56 @@
       11.6,
       14.37,
       9.4
+     ]
+    },
+    "school": {
+     "zh": "學校",
+     "file": "civic/school.glb",
+     "tris": 13108,
+     "size": [
+      14.0,
+      14.25,
+      9.0
+     ]
+    },
+    "hospital": {
+     "zh": "醫院",
+     "file": "civic/hospital.glb",
+     "tris": 14448,
+     "size": [
+      16.4,
+      21.0,
+      13.4
+     ]
+    },
+    "community_center": {
+     "zh": "活動中心",
+     "file": "civic/community_center.glb",
+     "tris": 11450,
+     "size": [
+      10.8,
+      12.05,
+      10.0
+     ]
+    },
+    "church": {
+     "zh": "教堂",
+     "file": "civic/church.glb",
+     "tris": 9061,
+     "size": [
+      8.8,
+      13.15,
+      16.4
+     ]
+    },
+    "public_toilet": {
+     "zh": "公廁",
+     "file": "civic/public_toilet.glb",
+     "tris": 8262,
+     "size": [
+      10.2,
+      5.85,
+      8.0
      ]
     }
    }
@@ -2937,6 +2967,61 @@
       23.12,
       4.5,
       17.12
+     ]
+    }
+   }
+  },
+  "rural": {
+   "zh": "鄉下工業",
+   "items": {
+    "factory": {
+     "zh": "工廠",
+     "file": "rural/factory.glb",
+     "tris": 9392,
+     "size": [
+      12.4,
+      9.77,
+      10.8
+     ]
+    },
+    "warehouse": {
+     "zh": "倉庫",
+     "file": "rural/warehouse.glb",
+     "tris": 8508,
+     "size": [
+      17.0,
+      9.19,
+      12.6
+     ]
+    },
+    "farmhouse": {
+     "zh": "農舍",
+     "file": "rural/farmhouse.glb",
+     "tris": 6982,
+     "size": [
+      11.4,
+      5.76,
+      8.4
+     ]
+    },
+    "betel_stall": {
+     "zh": "檳榔攤",
+     "file": "rural/betel_stall.glb",
+     "tris": 4918,
+     "size": [
+      4.4,
+      4.75,
+      4.4
+     ]
+    },
+    "tin_shed": {
+     "zh": "鐵皮棚",
+     "file": "rural/tin_shed.glb",
+     "tris": 6938,
+     "size": [
+      9.4,
+      5.96,
+      7.2
      ]
     }
    }
