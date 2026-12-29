@@ -3,3 +3,4 @@ Before adding, moving or renaming any file, read `docs/tree-rules.md` (where it 
 Pull before you push, never force-push, never touch another game's `games/` folder or version file; after changing models run `python3 tools/catalog.py --update`. New or changed models also need a new photo: `tools/shots.mjs` (how to run is at its top).
 Before collecting models from game repos into this library, read `docs/intake.md` (licence and sensitivity rules).
 Before committing any GLB, run `python3 tools/bake.py <file.glb>` on it (weld + quantize; `COLOR_0`/`NORMAL` must not be stored as float — see the spec in `docs/refine.md`).
+CI fails when an asset grows over `tools/budget.json`; see `docs/budget.md`.
