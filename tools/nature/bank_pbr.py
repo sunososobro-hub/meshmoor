@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 CELLS = {('earth_bank', ''): (0, 0, 512), ('bank_boulder', ''): (512, 0, 512), ('bank_slab', ''): (0, 512, 512), ('bank_shard', ''): (512, 512, 256),
          ('earth_bank', '_mid'): (768, 512, 256), ('bank_boulder', '_mid'): (512, 768, 256), ('bank_slab', '_mid'): (768, 768, 128), ('bank_shard', '_mid'): (896, 768, 128),
          ('earth_bank', '_far'): (768, 896, 128), ('bank_boulder', '_far'): (896, 896, 64), ('bank_slab', '_far'): (960, 896, 64), ('bank_shard', '_far'): (896, 960, 64)}
-TRIS = {'bank_boulder': (398, 198, 104), 'bank_slab': (398, 196, 68), 'bank_shard': (300, 140, 24), 'earth_bank': (1180, 390, 98)}
+TRIS = {'bank_boulder': (398, 198, 104), 'bank_slab': (398, 196, 68), 'bank_shard': (300, 140, 24), 'earth_bank': (1200, 400, 100)}
 
 def source(kind):
     """the dense slate stone: positions (y up) and triangles"""
@@ -52,39 +52,59 @@ def stone_high(kind, P, F, seed):
     disp *= np.clip(co[:, 2] / .06, 0, 1)      # the foot stays where it is
     put(o.data, co + n * disp[:, None]); return o
 
-# ---------- the earth mound: x across 3.2 m, the road side towards +z, 1.05 m high at the back ----------
+# ---------- the earth mound: x across 3.2 m, the road side towards +z, 1.0 m high near the back ----------
+def outline(a):
+    """how far the foot reaches at angle a, 1 = the plain oval"""
+    return 1 + .9 * fbm(np.c_[np.cos(a), np.sin(a), np.zeros(a.size)], 1.4, 12).clip(-.15, .15) * .8
+
 def ground(x, z):
-    """height of the mound at (x, z); 0 all around its ragged outline"""
+    """height of the mound at (x, z); 0 on and outside its outline"""
     p = np.c_[x.ravel(), z.ravel(), np.zeros(x.size)]
-    wx = x + .16 * fbm(p, 1.6, 3).reshape(x.shape); wz = z + .14 * fbm(p, 1.9, 4).reshape(x.shape)
-    across = np.clip(1 - np.abs(wx / 1.6) ** 2.6, 0, 1) ** .8
-    t = (.92 - wz) / 1.45                                             # 0 at the foot, 1 at the crest
-    front = np.clip(t, 0, 1) ** 1.15; back = np.clip((wz + .9) / .37, 0, 1) ** .6
-    h = 1.02 * across * np.where(wz > -.53, front, back)
-    gully = np.abs(fbm(np.c_[x.ravel() * 2.6, z.ravel() * .5, np.zeros(x.size)], 1.3, 8)).reshape(x.shape)
-    h *= 1 - .22 * np.clip(1 - gully * 3.5, 0, 1)
-    h += (fbm(p, 2.6, 5).reshape(x.shape) * .075 + fbm(p, 7., 6).reshape(x.shape) * .025) * np.clip(h / .2, 0, 1)
+    a = np.arctan2(z.ravel() / .95, x.ravel() / 1.62); rho = (np.hypot(x.ravel() / 1.62, z.ravel() / .95) / outline(a)).reshape(x.shape)
+    edge = np.clip(1 - rho ** 3.2, 0, 1) ** .75
+    front = np.clip((1.0 - z) / 1.45, 0, 1) ** .9; back = np.clip((z + 1.0) / .55, 0, 1) ** .7
+    h = 1.16 * edge * np.minimum(front, back)
+    gully = np.abs(fbm(np.c_[x.ravel() * 1.5, z.ravel() * .35, np.zeros(x.size)], 1., 8)).reshape(x.shape)
+    h *= 1 - .09 * np.clip(1 - gully * 2.5, 0, 1) ** 2
+    h += (fbm(p, 2.2, 5).reshape(x.shape) * .065 + fbm(p, 7., 6).reshape(x.shape) * .018) * np.clip(h / .2, 0, 1)
     return np.clip(h, 0, None)
 
-def grid(nx, nz):
-    x, z = np.meshgrid(np.linspace(-1.68, 1.68, nx), np.linspace(-.98, .98, nz)); h = ground(x, z)
-    P = np.c_[x.ravel(), h.ravel(), z.ravel()]; i = np.arange(nx * nz).reshape(nz, nx); a, b, c, d = (q.ravel() for q in (i[:-1, :-1], i[:-1, 1:], i[1:, 1:], i[1:, :-1]))
-    F = np.r_[np.c_[a, d, b], np.c_[b, d, c]]; F = F[(P[F, 1] > .004).any(1)]         # the flat rim is not drawn
-    used = np.unique(F); new = np.zeros(len(P), int); new[used] = np.arange(len(used)); return P[used], new[F]
+def polar(sectors, rings):
+    """rings around the middle, so the outline stays a smooth line however few triangles there are"""
+    a = np.arange(sectors) * 2 * math.pi / sectors; rho = (np.arange(1, rings + 1) / rings) ** .85; R = outline(a)
+    x = np.r_[0, np.outer(rho, np.cos(a) * 1.62 * R).ravel()]; z = np.r_[0, np.outer(rho, np.sin(a) * .95 * R).ravel()]; P = np.c_[x, ground(x, z), z]
+    at = lambda i, k: 1 + i * sectors + k % sectors
+    F = [(0, at(0, k + 1), at(0, k)) for k in range(sectors)]
+    for i in range(rings - 1):
+        for k in range(sectors): F += [(at(i, k), at(i + 1, k + 1), at(i + 1, k)), (at(i, k), at(i, k + 1), at(i + 1, k + 1))]
+    return P, np.array(F)
+
+def stones():
+    """the stones half sunk in the face, largest first: (x, z, height, radius, turn, number)"""
+    rng = np.random.default_rng(31); got = []
+    for k in range(120):
+        x, z = rng.uniform(-1.3, 1.3), rng.uniform(-.6, .75); r = .022 + .11 * rng.random() ** 2.8; turn = (rng.uniform(.1, .5), rng.uniform(-.3, .3), rng.uniform(0, 6.3))
+        h = ground(np.array([x]), np.array([z]))[0]
+        if h > .05: got.append((x, z, h, r, turn, k))
+    return sorted(got, key=lambda q: -q[3])
+
+def stone(st, detail, name):
+    x, z, h, r, turn, k = st
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=detail, radius=r)
+    for v in bm.verts: v.co *= 1 + .45 * MN.noise(v.co * (2.2 / r) + Vector((k, 0, 0))); v.co.z *= .7
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); q = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(q)
+    q.location = (x, -z, h + r * .05); q.rotation_euler = turn; return q
 
 def earth_high():
-    P, F = grid(260, 160); o = mesh('hi', P, F)
-    # stones half sunk in the face
-    rng = np.random.default_rng(31); parts = [o]
-    for k in range(150):
-        x, z = rng.uniform(-1.35, 1.35), rng.uniform(-.7, .75); h = ground(np.array([x]), np.array([z]))[0]
-        if h < .05: continue
-        r = .018 + .075 * rng.random() ** 2.5
-        bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
-        for v in bm.verts: v.co *= 1 + .45 * MN.noise(v.co * 25 + Vector((k, 0, 0))); v.co.z *= .55
-        me = bpy.data.meshes.new('pebble'); bm.to_mesh(me); bm.free(); q = bpy.data.objects.new('pebble', me); bpy.context.scene.collection.objects.link(q)
-        q.location = (x, -z, h - r * .12); q.rotation_euler = (rng.uniform(.1, .6), rng.uniform(-.3, .3), rng.uniform(0, 6.3)); q['stone'] = True; parts.append(q)
+    o = mesh('hi', *polar(420, 110)); parts = [o]
+    for st in stones(): q = stone(st, 3, 'pebble'); q['stone'] = True; parts.append(q)
     return parts
+
+def earth_low(level):
+    o = mesh('lo', *polar(*((58, 8), (30, 5), (18, 3))[level])); parts = [stone(st, 1, 'rock') for st in stones()[:(12, 4, 0)[level]]]
+    if parts:
+        only(*parts, o); bpy.ops.object.join(); o = bpy.context.object; bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    return o
 
 # ---------- materials for the bake: everything is given off as light, so no shade gets into it ----------
 def image(path, colour=True):
@@ -114,7 +134,7 @@ def decimated(P, F, tris):
 
 def low(kind, level, P, F):
     tris = TRIS[kind][level]
-    if kind == 'earth_bank': o = decimated(*grid(*((70, 44), (40, 26), (18, 12))[level]), tris)
+    if kind == 'earth_bank': o = earth_low(level)
     else:
         o = decimated(P, F, tris); co = coords(o.data)     # the same box as before
         want = np.c_[P[:, 0], -P[:, 2], P[:, 1]]; lo, hi = co.min(0), co.max(0); co = want.min(0) + (co - lo) / (hi - lo) * np.ptp(want, axis=0); put(o.data, co)
@@ -176,7 +196,7 @@ def main():
         bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.world = bpy.data.worlds.new('w'); sc.world.light_settings.distance = .35
         if kind == 'earth_bank':
             P = F = None; his = earth_high()
-            soil = material('soil', [f'{GROUND}/dirt_c.jpg', f'{GROUND}/gravel_1024_c.webp'], 1.1, (.93, .9, .86), 2.3); pebble = material('pebble', [f'{GROUND}/cliff_rock_1024_c.webp'], 2.2, (.92, .88, .8))
+            soil = material('soil', [f'{GROUND}/dirt_c.jpg', f'{GROUND}/gravel_1024_c.webp'], 1.1, (1.2, 1.14, 1.04), 2.3); pebble = material('pebble', [f'{GROUND}/cliff_rock_1024_c.webp'], 2.2, (.82, .76, .64))
             for q in his: q.data.materials.clear(); q.data.materials.append(pebble if q.get('stone') else soil)
             reach = .09
         else:

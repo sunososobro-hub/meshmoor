@@ -519,9 +519,9 @@
      "file": "nature/bank/bank_boulder.glb",
      "mid": "nature/bank/bank_boulder_mid.glb",
      "far": "nature/bank/bank_boulder_far.glb",
-     "tris": 1634,
-     "tris_mid": 690,
-     "tris_far": 106,
+     "tris": 396,
+     "tris_mid": 196,
+     "tris_far": 102,
      "size": [
       1.65,
       0.9,
@@ -534,9 +534,9 @@
      "file": "nature/bank/bank_slab.glb",
      "mid": "nature/bank/bank_slab_mid.glb",
      "far": "nature/bank/bank_slab_far.glb",
-     "tris": 1038,
-     "tris_mid": 494,
-     "tris_far": 68,
+     "tris": 396,
+     "tris_mid": 194,
+     "tris_far": 66,
      "size": [
       1.32,
       0.31,
@@ -549,13 +549,28 @@
      "file": "nature/bank/bank_shard.glb",
      "mid": "nature/bank/bank_shard_mid.glb",
      "far": "nature/bank/bank_shard_far.glb",
-     "tris": 386,
-     "tris_mid": 196,
-     "tris_far": 24,
+     "tris": 298,
+     "tris_mid": 138,
+     "tris_far": 22,
      "size": [
       0.43,
       0.13,
       0.34
+     ],
+     "parts": []
+    },
+    "earth_bank": {
+     "zh": "裸露土坡",
+     "file": "nature/bank/earth_bank.glb",
+     "mid": "nature/bank/earth_bank_mid.glb",
+     "far": "nature/bank/earth_bank_far.glb",
+     "tris": 1110,
+     "tris_mid": 350,
+     "tris_far": 90,
+     "size": [
+      3.59,
+      1.12,
+      2.03
      ],
      "parts": []
     }
