@@ -4460,7 +4460,7 @@
     "litter_glass": {
      "zh": "碎玻璃",
      "file": "street/litter_glass.glb",
-     "tris": 1955,
+     "tris": 1921,
      "size": [
       1.87,
       0.03,
@@ -4472,7 +4472,7 @@
     "litter_paper": {
      "zh": "紙屑紙板",
      "file": "street/litter_paper.glb",
-     "tris": 2754,
+     "tris": 2974,
      "size": [
       2.46,
       0.07,
