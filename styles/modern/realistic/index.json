@@ -4671,6 +4671,30 @@
      ],
      "parts": [],
      "note": "騎樓店面，鐵捲門沿用 shutter_dented"
+    },
+    "bollard": {
+     "zh": "港邊繫船柱",
+     "file": "street/bollard.glb",
+     "tris": 470,
+     "size": [
+      0.42,
+      0.49,
+      0.41
+     ],
+     "parts": [],
+     "note": "紅漆鑄鐵柱，立在碼頭邊"
+    },
+    "tyre_fender": {
+     "zh": "輪胎護舷",
+     "file": "street/tyre_fender.glb",
+     "tris": 436,
+     "size": [
+      0.83,
+      1.09,
+      0.23
+     ],
+     "parts": [],
+     "note": "舊輪胎加兩條鐵鍊；背面 z=0 貼在碼頭牆上"
     }
    }
   }
