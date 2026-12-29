@@ -509,6 +509,7 @@
 		"service_rifle": {"zh": "制式步槍", "group": "武器與手持", "sub": "槍械"},
 		"worn_pistol": {"zh": "舊手槍", "group": "武器與手持", "sub": "槍械"},
 		"worn_carbine": {"zh": "舊卡賓槍", "group": "武器與手持", "sub": "槍械"},
+		"belt_mg": {"zh": "彈鏈機槍", "group": "武器與手持", "sub": "槍械"},
 		"compact_smg": {"zh": "短衝鋒槍", "group": "武器與手持", "sub": "槍械"},
 		"pistol_casing": {"zh": "手槍彈殼", "group": "武器與手持", "sub": "槍械"},
 		"zombie_tongue": {"zh": "殭屍長舌", "group": "武器與手持", "sub": "近戰"},

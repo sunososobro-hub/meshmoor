@@ -4347,6 +4347,18 @@
   "weapons": {
    "zh": "槍",
    "items": {
+    "belt_mg": {
+     "zh": "彈鏈機槍",
+     "file": "weapons/belt_mg.glb",
+     "tris": 8984,
+     "size": [
+      0.137,
+      0.254,
+      1.038
+     ],
+     "parts": [],
+     "note": "方形散熱套筒、喇叭形槍口、折起的兩腳架、左側彈箱和彈鏈（可用方框切出）；槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/mg3.py"
+    },
     "compact_smg": {
      "zh": "短衝鋒槍",
      "file": "weapons/compact_smg.glb",
