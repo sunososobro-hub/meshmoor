@@ -573,6 +573,36 @@
       2.03
      ],
      "parts": []
+    },
+    "bank_face_a": {
+     "zh": "貼坡岩壁",
+     "file": "nature/bank/bank_face_a.glb",
+     "mid": "nature/bank/bank_face_a_mid.glb",
+     "far": "nature/bank/bank_face_a_far.glb",
+     "tris": 2299,
+     "tris_mid": 760,
+     "tris_far": 140,
+     "size": [
+      12.37,
+      5.57,
+      7.99
+     ],
+     "parts": []
+    },
+    "bank_face_b": {
+     "zh": "貼坡岩壁（鏡像）",
+     "file": "nature/bank/bank_face_b.glb",
+     "mid": "nature/bank/bank_face_b_mid.glb",
+     "far": "nature/bank/bank_face_b_far.glb",
+     "tris": 2299,
+     "tris_mid": 760,
+     "tris_far": 140,
+     "size": [
+      12.37,
+      5.57,
+      7.99
+     ],
+     "parts": []
     }
    }
   },
