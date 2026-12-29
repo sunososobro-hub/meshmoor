@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 KEEP = sys.argv[2] if len(sys.argv) > 2 else None                                                       # a .npz: the bakes are kept there, and a second run only repaints
 # box: x0 x1 height z0 z1 of the file (three.js axes), fixed: the game places and sinks the stones by it. tris: near, mid, far
 KIND = {'rock_boulder': dict(box=(-.5908, .6172, .6975, -.4959, .4971), tris=(900, 198, 48), step=.0062),
-        'rock_slab': dict(box=(-.3898, .4244, .2623, -.3347, .2609), tris=(500, 110, 26), step=.0037),
+        'rock_slab': dict(box=(-.3898, .4244, .1500, -.3347, .2609), field=.2623, tris=(500, 110, 26), step=.0037),
         'rock_chunk': dict(box=(-.1677, .1465, .2130, -.1549, .1358), tris=(260, 56, 28), step=.0018)}
 
 _L = np.random.default_rng(5).uniform(-1, 1, (48, 48, 48)).astype(np.float32)
@@ -53,7 +53,7 @@ def boulder(X, Y, Z, fine=True):
     ledge = np.maximum.reduce([.475 - z + .10 * x + .012 * noise(x, y, z, 6, 33, 2), y + .06 + .22 * x + .02 * noise(x, y, z, 5, 34, 2), -(x + .75)]); d = smax(d, -ledge, .012)      # a slab gone from the front of the top: a ledge
     d = chips(d, X, Y, Z, [(.55, -.38, .50, .17), (-.56, -.40, .30, .16), (.10, -.52, .47, .10), (.62, .22, .47, .15), (-.48, .30, .60, .16), (-.22, -.55, .12, .10), (.30, .05, .80, .15)], 40)
     if not fine: return d
-    d = d - .0065 * beds(x, y, z, (.10, .06), 17, 4) - .003 * beds(x, y, z, (.10, .06), 47, 5)
+    d = d - .0018 * beds(x, y, z, (.10, .06), 17, 4) - .0008 * beds(x, y, z, (.10, .06), 47, 5)
     d = crack(d, X, Y, Z, (.80, .25, -.35), .055, .0085, .075, 50, .035); d = crack(d, X, Y, Z, (.15, .1, 1), .235, .006, .045, 51, .02); d = crack(d, X, Y, Z, (-.6, .8, .25), .16, .005, .04, 52, .03)
     return d + .006 * noise(X, Y, Z, 14, 60, 4, .6)
 def slab(X, Y, Z, fine=True):
@@ -68,21 +68,21 @@ def slab(X, Y, Z, fine=True):
     d = chips(d, X, Y, Z, [(.44, -.27, .16, .14), (-.42, -.24, .15, .13), (.02, -.43, .16, .14), (.42, .28, .20, .14)], 95)
     if not fine: return d
     d = crack(d, X, Y, Z, (.75, .55, .1), -.07, .0035, .03, 97, .018); d = crack(d, X, Y, Z, (-.3, .9, .15), -.05, .003, .025, 98, .015)
-    return d - .0014 * beds(x, y, h, (0, 0), 130, 6) + .0022 * noise(X, Y, Z, 34, 99, 4, .6)
+    return d - .0004 * beds(x, y, h, (0, 0), 130, 6) + .0022 * noise(X, Y, Z, 34, 99, 4, .6)
 def chunk(X, Y, Z, fine=True):
     w = .005; x, y, z = X + w * noise(X, Y, Z, 8, 1), Y + w * noise(X, Y, Z, 8, 2), Z + w * noise(X, Y, Z, 8, 3)
     F = [(-75, 4, .122), (-22, 17, .148), (35, -7, .128), (92, 12, .132), (150, -4, .135), (-145, 14, .140), (-90, 52, .172), (35, 62, .186), (160, 74, .188)]
     d = split(x, y, z, F, 110, .0035, .0035)
     d = chips(d, X, Y, Z, [(.205, -.175, .14, .125), (-.215, -.145, .10, .10), (-.05, -.205, .22, .12), (.19, .16, .20, .115), (-.155, .20, .16, .105), (.03, -.225, .01, .10)], 120)
     if not fine: return d
-    d = d - .0014 * beds(x, y, z, (.35, -.2), 75, 7); d = crack(d, X, Y, Z, (.5, .3, .8), .105, .0017, .014, 130, .008)
+    d = d - .0004 * beds(x, y, z, (.35, -.2), 75, 7); d = crack(d, X, Y, Z, (.5, .3, .8), .105, .0017, .014, 130, .008)
     return d + .0013 * noise(X, Y, Z, 70, 131, 4, .6)
 FIT = {}; FIELD = dict(rock_boulder=boulder, rock_slab=slab, rock_chunk=chunk)
 
 def solid(k, fine):
     """mesh of the field fitted to the box: points (Blender axes), triangles, curvature at two sizes (+ on edges, - in hollows)"""
     g = KIND[k]; x0, x1, h, z0, z1 = g['box']; st = g['step'] * (1 if fine else 1.8); m = .06 * (x1 - x0) + 4 * st
-    ax = [np.arange(a - m, b + m, st, np.float32) for a, b in ((x0, x1), (-z1, -z0), (0, h))]; ax[2] = np.arange(-4 * st, h * 1.15, st, np.float32)
+    ax = [np.arange(a - m, b + m, st, np.float32) for a, b in ((x0, x1), (-z1, -z0), (0, h))]; ax[2] = np.arange(-4 * st, g.get('field', h) * 1.15, st, np.float32)
     X, Y, Z = np.meshgrid(*ax, indexing='ij', copy=False); d = FIELD[k](X, Y, Z, fine).astype(np.float32); d = np.maximum(d, -Z)
     lab, n = nd.label(d < 0); 
     if n > 1: big = 1 + np.argmax(nd.sum_labels(np.ones_like(d), lab, range(1, n + 1))); d[(lab != big) & (lab > 0)] = st
@@ -164,9 +164,9 @@ def paint():
     x, y, z = pos[..., 0] + which * 5., pos[..., 1], pos[..., 2]; u = np.array([.75, 1.6, 2.6])[which]; f = np.array([1., 1.6, 3.4])[which]; H = np.array([KIND[k]['box'][2] for k in KIND])[which]
     dip = np.array([(.10, .06), (.07, -.05), (.35, -.2)])[which]; h = z + dip[..., 0] * pos[..., 0] + dip[..., 1] * pos[..., 1]
     side = lambda a: nd.map_coordinates(lum, [(-h * u * S) % S, (a * u * S) % S], order=1, mode='grid-wrap'); wx = on[..., 0] ** 2; wy = on[..., 1] ** 2; beds_ = (side(y) * wx + side(x + .37) * wy) / np.maximum(wx + wy, 1e-4)
-    up = ss(.55, .9, on[..., 2]); grain = 1 + .16 * noise(x * f, y * f, z * f, 60, 3, 4, .7); g = (1 + (beds_ - 1) * .55) * (1 - up) * (.5 + .5 * grain) + grain * up; g = g * (1 + .07 * noise(x * f, y * f, z * f, 120, 5, 2))
+    up = ss(.55, .9, on[..., 2]); grain = 1 + .16 * noise(x * f, y * f, z * f, 60, 3, 4, .7); g = (1 + (beds_ - 1) * .12) * (1 - up) * (.5 + .5 * grain) + grain * up; g = g * (1 + .07 * noise(x * f, y * f, z * f, 120, 5, 2))
     base = np.array([(.255, .232, .196), (.225, .215, .195), (.275, .243, .198)])[which]; c = base * np.clip(g, .35, 1.6)[..., None]
-    b = (.5 * noise(x * f * .15, y * f * .15, h * f, 13, 8, 3) * (1 - .6 * up))[..., None]; c = c * (1 + .20 * b) * (1 + b * np.array([.07, 0, -.08]))      # beds a little lighter or browner
+    b = (.5 * noise(x * f * .15, y * f * .15, h * f, 13, 8, 3) * (1 - .6 * up))[..., None]; c = c * (1 + .04 * b) * (1 + b * np.array([.015, 0, -.018]))      # beds a little lighter or browner
     rust = ss(.25, .9, noise(x * f, y * f, z * f, 3.2, 12, 4))[..., None]; c = c * (1 - rust * .55) + c * np.array([1.18, .95, .68]) * rust * .55
     fine, wide = curv[..., 0], curv[..., 1]; edge = ss(.05, .34, wide + .5 * fine)[..., None]; c = c * (1 + .50 * edge) + .018 * edge                       # worn edges pale, hollows dark
     hole = ss(.03, .30, -(wide + .6 * fine))[..., None]; c = c * (1 - .50 * hole)
