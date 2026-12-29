@@ -379,23 +379,44 @@ def military_backpack():
 
 def arm_bandage():
     """a gauze wrap with a blood patch towards +z, for an upper arm along y: inner radius 0.058 m, 0.11 m tall, centred on the axis"""
-    m = Kit(21); n = 64
-    spots = [(.0, .058, .017), (.012, .05, .013), (-.016, .064, .011), (.02, .07, .007), (.006, .036, .007), (-.024, .046, .005), (.034, .055, .004), (.004, .02, .003)]   # blood: (round the arm, height, radius), uneven blots
-    Y = np.linspace(0, .11, 34); P = []
-    for y in Y:                                               # one wrapped tube; the layers of gauze show as small steps
-        lay = (y * 34 + .35 * math.sin(y * 90)) % 1
-        P.append([V((.0622 + .0024 * lay + e) * math.sin(t), y + .004 * math.sin(t + 1) * math.sin(math.pi * y / .11), (.0622 + .0024 * lay + e) * math.cos(t)) for t, e in ((t, .0005 * math.sin(9 * t + y * 200)) for t in np.arange(n) * 2 * math.pi / n)])
-    for i in range(len(Y) - 1):
-        for j in range(n):
-            q = [P[i][j], P[i][(j + 1) % n], P[i + 1][(j + 1) % n], P[i + 1][j]]; nn = [V(p[0], 0, p[2]) / math.hypot(p[0], p[2]) for p in q]
-            for ix in ((0, 1, 2), (0, 2, 3)):
-                c = sum(q[k] for k in ix) / 3; u = math.atan2(c[0], c[2]) * .064
-                d = min(math.hypot(u - a_, (c[1] - y_) * 1.2) / r for a_, y_, r in spots) + .28 * math.sin(u * 700 + c[1] * 310) * math.sin(c[1] * 520 - u * 230)
-                col = '#63110d' if d < .7 else '#86291d' if d < 1.0 else '#b9806a' if d < 1.3 else '#d9d3c4'
-                m.tri([q[k] for k in ix], col, 'burlap', [nn[k] for k in ix])
-    m.box((-.052, .05, -.043), (.03, .014, .006), '#c9c2ae', 'burlap', rot('y', 50))
-    m.tube([(-.05, .03, -.045), (-.062, -.005, -.052), (-.058, -.03, -.05)], .004, '#cfc8b6', 'burlap', 5)
-    m.ground(0)
+    m = Kit(21); n = 48
+    at = lambda t, y, r: V(r * math.sin(t), y, r * math.cos(t))
+    def band(y0, y1, col, amp, ph, r):                          # one slanting turn of gauze: a lifted lower edge, tucked at the top
+        rows = []
+        for k, (f, dr) in enumerate(((0, -.0016), (.04, .0012), (.5, .0006), (1, -.0004))):
+            rows.append([at(t, float(np.clip(y0 + (y1 - y0) * f + amp * math.sin(t + ph) + .0009 * math.sin(7 * t + ph * 3) * (k < 2), .001, .115)), r + dr + .0004 * math.sin(5 * t + ph + k)) for t in np.arange(n) * 2 * math.pi / n])
+        for row, (a, b) in enumerate(zip(rows, rows[1:])):
+            for j in range(n):
+                q = [a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]]; nn = [V(p[0], 0, p[2]) / math.hypot(p[0], p[2]) for p in q]
+                for ix in ((0, 1, 2), (0, 2, 3)): m.tri([q[k] for k in ix], '#a29b8a' if row == 0 and amp else col, 'flat', [nn[k] for k in ix])
+    band(0, .112, '#c9c2b1', 0, 0, .0605)                       # the layer underneath, so no gap shows the arm
+    for i, (y, col) in enumerate(zip((.002, .022, .042, .062, .082), ('#d9d3c4', '#d2ccbc', '#ded8ca', '#cfc8b7', '#dbd5c6'))):
+        band(y + .002, y + .032, col, .0045 if i % 2 else -.0038, .7 * i, .0627 + .0001 * i)
+    def stain(u0, y0, r, col, lift, k=28, sq=1.):                # a soaked-through blot with a ragged edge, lying on the wrap (u = metres round the arm)
+        ph = m.rng.uniform(0, 6, 3); a = np.arange(k) * 2 * math.pi / k
+        rr = r * (1 + .22 * np.sin(2 * a + ph[0]) + .16 * np.sin(3 * a + ph[1]) + .1 * np.sin(7 * a + ph[2]) + m.rng.uniform(-.09, .09, k))
+        def P(i, f): u = u0 + f * rr[i] * math.cos(a[i]); return at(u / lift, y0 + f * rr[i] * math.sin(a[i]) * sq, lift)
+        c = at(u0 / lift, y0, lift); steps = (.34, .67, 1.) if r > .012 else (1.,)
+        for i in range(k):
+            j = (i + 1) % k; prev = None
+            for f in steps:
+                q = [c, P(i, f), P(j, f)] if prev is None else [P(i, prev), P(i, f), P(j, f), P(j, prev)]
+                for ix in (((0, 1, 2),) if prev is None else ((0, 1, 2), (0, 2, 3))):
+                    p = [q[t] for t in ix]; out = V(p[0][0], 0, p[0][2])
+                    if np.cross(p[1] - p[0], p[2] - p[0]) @ out < 0: p = p[::-1]
+                    m.tri(p, col, 'canvas', [V(v[0], 0, v[2]) / math.hypot(v[0], v[2]) for v in p])
+                prev = f
+    stain(.002, .056, .03, '#b08069', .0652, sq=.85)             # the pale rim where it has dried
+    stain(.0, .058, .022, '#86291d', .0655, sq=.85); stain(.015, .046, .012, '#86291d', .0656); stain(-.017, .066, .01, '#86291d', .0657)
+    stain(-.002, .058, .012, '#63110d', .0659); stain(.009, .051, .006, '#63110d', .066, 14)
+    stain(.003, .033, .0055, '#86291d', .0655, 10, 2.4)          # a run downwards
+    for u, y, r in ((.033, .07, .0035), (-.03, .04, .0028), (.026, .032, .002), (-.022, .083, .0022)): stain(u, y, r, '#86291d', .0655, 8)
+    m.box((-.0525, .056, -.043), (.02, .016, .007), '#c4bda9', 'burlap', rot('y', 50))                        # the knot and its two ends
+    m.tube([(-.052, .054, -.045), (-.062, .02, -.05), (-.058, -.024, -.05)], [.0042, .0036, .0022], '#cfc8b6', 'burlap', 5)
+    m.tube([(-.052, .058, -.045), (-.065, .042, -.04), (-.068, .012, -.033)], [.004, .0032, .002], '#d6d0c0', 'burlap', 5)
+    A = np.concatenate([f[0] for f in m.F]); lo, hi = A.min(0), A.max(0); to0, to1 = V(-.0658, 0, -.0647), V(.065, .1406, .0646); k = (to1 - to0) / (hi - lo)     # same outline as before
+    for i, (p, nm, tl, c, g) in enumerate(m.F):
+        nn = nm / k; m.F[i] = ((p - lo) * k + to0, nn / np.linalg.norm(nn, axis=1)[:, None], tl, c, g)
     return m
 
 def glb_tris(path):
