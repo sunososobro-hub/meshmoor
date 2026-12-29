@@ -566,7 +566,7 @@
      "far": "nature/bank/bank_face_a_far.glb",
      "tris": 2299,
      "tris_mid": 760,
-     "tris_far": 209,
+     "tris_far": 140,
      "size": [
       12.37,
       5.57,
@@ -581,7 +581,7 @@
      "far": "nature/bank/bank_face_b_far.glb",
      "tris": 2299,
      "tris_mid": 760,
-     "tris_far": 209,
+     "tris_far": 140,
      "size": [
       12.37,
       5.57,

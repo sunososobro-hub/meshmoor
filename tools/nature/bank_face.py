@@ -9,7 +9,7 @@ import numpy as np, meshoptimizer as mo
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); NAT = os.path.join(HERE, '../../styles/modern/realistic/nature'); OUT = os.path.join(NAT, 'bank')
 LEAN, ZERO, MIDDLE = 1.4, .75, 4.0          # rise per metre; the part of the relief that lies on the ground; the height of the cliff that comes to 0, 0
-LEVELS = {'': 2300, '_mid': 760, '_far': 210}
+LEVELS = {'': 2300, '_mid': 760, '_far': 140}
 T = {5126: '<f4', 5123: '<u2', 5125: '<u4', 5121: 'u1', 5122: '<i2', 5120: 'i1'}
 step = lambda v, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1))
 unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-9)
