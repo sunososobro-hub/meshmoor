@@ -359,6 +359,7 @@
 	"groups": ["人物", "武器與手持", "建物", "街道與車輛", "自然", "家具", "貼圖", "介面與字型", "音效"],
 	"info": {
 		"cockpitCar": {"zh": "汽車駕駛座內裝", "group": "街道與車輛", "sub": "交通工具"},
+		"handsRideZombie": {"zh": "騎車的手（殭屍，第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
 		"handsRide": {"zh": "騎車的手（第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
 		"cockpitScooter": {"zh": "機車車頭（第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
 		"adColumn": {"zh": "廣告柱", "group": "街道與車輛", "sub": "路邊設施"},
@@ -497,6 +498,7 @@
 		"hands_human_grip": {"zh": "第一人稱的手（握拳拿東西）", "group": "人物", "sub": "第一人稱的手"},
 		"hands_human_trigger": {"zh": "第一人稱的手（食指扣扳機）", "group": "人物", "sub": "第一人稱的手"},
 		"hands_human_support": {"zh": "第一人稱的手（托著槍管前段）", "group": "人物", "sub": "第一人稱的手"},
+		"hands_zombie": {"zh": "第一人稱的手（殭屍）", "group": "人物", "sub": "第一人稱的手"},
 		"hands_glove_work": {"zh": "第一人稱的手套（工地粗工手套）", "group": "人物", "sub": "第一人稱的手"},
 		"hands_glove_work_grip": {"zh": "第一人稱的手套（握拳）", "group": "人物", "sub": "第一人稱的手"},
 		"hands_glove_work_trigger": {"zh": "第一人稱的手套（扣扳機）", "group": "人物", "sub": "第一人稱的手"},

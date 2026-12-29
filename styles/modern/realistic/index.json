@@ -2276,6 +2276,21 @@
      ],
      "note": "坐姿，手往前握方向盤；骨架跟 athletes 同一副。轉骨頭 head 就會轉頭。放進車裡：臀部在 y 約 0.87 m"
     },
+    "hands_zombie_ride": {
+     "zh": "殭屍的手・握把手",
+     "file": "characters/hands_zombie_ride.glb",
+     "tris": 11296,
+     "size": [
+      0.813,
+      0.227,
+      0.471
+     ],
+     "parts": [
+      "hand_l",
+      "hand_r"
+     ],
+     "note": "位置、節點、原點和 hands_glove_ride 相同（moto_cockpit 的把手），皮膚用 hands_zombie 的貼圖；tools/cars/ride_zombie.py"
+    },
     "hands_glove_ride": {
      "zh": "騎車手套雙手（第一人稱）",
      "file": "characters/hands_glove_ride.glb",
