@@ -33,6 +33,7 @@
 | `sfx/battle/battle_start.mp3` | an army starting its attack, 8 s | same |
 | `sfx/battle/`: `war_drum`, `gong`, `crossbow_volley`, `fire_arrows_hit_wood`, `ram_hits_gate`, `millstone_drop`, `sword_on_shield`, `army_run_steps` | single battle sounds, 1.1 to 1.5 s each, one event per file | same |
 | `sfx/steps/step_{road,tile,soil}.wav` | one footstep on each kind of floor, 0.1 to 0.2 s. Vary pitch and volume a little on each play | made by code (noise and tones) for this library; CC0 |
+| `sfx/steps/step_{road,tile,soil}_{1..4}.wav`, `sfx/ambience/{street_loop,birds_insects_loop}.wav` | single footsteps, four versions per floor, 0.13 to 0.22 s; street rumble and birds with insects, 11.5 s each, repeat | synthesized by `tools/sfx_steps.py` (noise and tones, no samples); CC0 |
 | `sfx/fight/fight_{swing,thud,slash,fall,shot,empty,bitten}.wav` | close-fight and gun sounds, 0.1 to 1.1 s. Delays are built in: `thud` and `slash` hit 0.08 s in, `fall` 0.5 s in | same |
 | `sfx/doors/shutter_{roll,rattle}.wav` | a roll-up shutter going up or down (2.5 s, ends with a thud), and a locked one being shaken (0.45 s) | same |
 | `sfx/ambience/{wind_loop,air_loop}.wav`, `wind_gust.wav` | quiet wind and air, 3 s each, loop without a gap; one gust, 3.5 s | same |

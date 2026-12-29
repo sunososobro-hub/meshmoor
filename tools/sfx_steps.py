@@ -7,7 +7,8 @@ Generates into base/sfx/:
   ambience/birds_insects_loop.wav          loopable birds + insects
 
 Run from repo root:  python3 tools/sfx_steps.py
-Deterministic (fixed seeds); stdlib only.
+Stdlib only. The loops use fixed seeds; footstep seeds come from hash(), which
+changes between runs, so a rerun gives new footstep takes.
 """
 import math, os, random, struct, wave
 
