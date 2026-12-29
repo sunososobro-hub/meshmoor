@@ -188,7 +188,7 @@
     "banana": {
      "zh": "香蕉",
      "file": "nature/banana.glb",
-     "tris": 1312,
+     "tris": 1410,
      "size": [
       3.26,
       3.24,
@@ -224,7 +224,7 @@
     "acacia": {
      "zh": "相思樹",
      "file": "nature/acacia.glb",
-     "tris": 2112,
+     "tris": 2293,
      "size": [
       5.45,
       7.37,
@@ -456,7 +456,7 @@
     "column": {
      "zh": "紅柱",
      "file": "temple/column.glb",
-     "tris": 1422,
+     "tris": 1438,
      "size": [
       0.82,
       5,
@@ -508,11 +508,11 @@
     "lighthouse": {
      "zh": "燈塔",
      "file": "temple/lighthouse.glb",
-     "tris": 1596,
+     "tris": 1754,
      "size": [
       3.4,
-      10.86,
-      3.4
+      11.2,
+      3.46
      ]
     },
     "lotus_lamp": {
