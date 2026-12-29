@@ -2,7 +2,7 @@
   python3 tools/r2/upload.py --dry-run     what would be stored, no network
 Bucket layout:
   o/<git blob sha>.<ext>   one file. Same content = same name, so an unchanged file is stored once however many commits use it
-  r/<commit>.json          {"ref": commit, "files": {path: "<git blob sha>.<ext>"}}, written after its files, so a list never names a missing file
+  r/<commit>.json          {"ref": commit, "date": commit time, "files": {path: "<git blob sha>.<ext>"}}, written after its files, so a list never names a missing file
   v/<game>/version.json    copy of games/<game>/version.json: the commit the live game uses. Same for config.json. Replaced on every push
   v/main.json              the list of the newest commit, for test sites
 A big file with a small copy for phones also has the entry '<path>@phone' (tools/phone.py).
@@ -43,9 +43,13 @@ def files_of(commit):
             if path.startswith(new) if new.endswith('/') else path.split(PHONE)[0] == new: out.setdefault(old + path[len(new):], out[path])
     return out
 
+def list_of(commit, files):
+    """one list. `date` is when the commit was made: games show it beside the version they loaded"""
+    return {'ref': commit, 'date': git('show', '-s', '--format=%cI', commit).decode().strip(), 'files': files}
+
 def live_files():
     """the pointers in v/, checked: a broken version file must not reach players"""
-    head = git('rev-parse', 'HEAD').decode().strip(); out = {'v/main.json': pack({'ref': head, 'files': files_of(head)})}
+    head = git('rev-parse', 'HEAD').decode().strip(); out = {'v/main.json': pack(list_of(head, files_of(head)))}
     for path in git('ls-tree', '-r', '--name-only', 'HEAD', 'games/').decode().split('\n'):
         p = path.split('/')
         if len(p) != 3 or p[2] not in LIVE: continue
@@ -82,7 +86,7 @@ def main():
     if dry: return
     with ThreadPoolExecutor(JOBS) as pool:
         list(pool.map(lambda n: call('PUT', 'o/' + n, git('cat-file', 'blob', n.split('.')[0])), names))
-        list(pool.map(lambda c: call('PUT', f'r/{c}.json', pack({'ref': c, 'files': lists[c]})), commits))
+        list(pool.map(lambda c: call('PUT', f'r/{c}.json', pack(list_of(c, lists[c]))), commits))
     for k, body in live.items(): call('PUT', k, body)
     print('done')
 
