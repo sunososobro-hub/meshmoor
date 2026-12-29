@@ -1,5 +1,5 @@
 """Taiwan countryside plants and river stones, vertex colours only: python3 tools/nature/tropics.py
-betel_palm, banana, giant_taro, rice_patch, acacia (newer: acacia.py), river_rocks, each with _mid and _far; also writes their entries in index.json."""
+betel_palm, banana (newer: banana.py), giant_taro, rice_patch, acacia (newer: acacia.py), river_rocks, each with _mid and _far; also writes their entries in index.json."""
 import json, math, os, random, struct
 import numpy as np
 from coast import A, OUT, Part, UP, around, unit
