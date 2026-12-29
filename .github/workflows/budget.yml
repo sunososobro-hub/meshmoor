@@ -1,0 +1,17 @@
+# Size gate for assets (docs/budget.md): they go live without passing through a game repo, so the check is here
+name: budget
+on:
+  pull_request:
+  push: {branches: [main]}
+permissions: {contents: read}
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - run: python3 -m unittest discover -s tools -p 'test_budget.py'
+      - run: python3 tools/check.py --budget
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
