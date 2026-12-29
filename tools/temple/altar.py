@@ -1,5 +1,6 @@
 """Gold ingot, three-legged bronze burner and lotus lamp, second round (#304), low-poly. python3 tools/temple/altar.py [name ...]
-Same nodes, materials and box as before (tools/siege/temple_more.py made the first round and still does the writing); a colour that was not there gets a node of its own."""
+Same nodes, materials and box as before (tools/siege/temple_more.py made the first round and still does the writing); no new materials, so no extra draws.
+Afterwards: python3 tools/bake.py styles/taiwan/lowpoly/temple/{gold_ingot,incense_burner_bronze,lotus_lamp}.glb (#371)."""
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../siege'))
@@ -7,11 +8,10 @@ import temple_more
 from festival import Kit, V, cos, mix, pi, sin, unit
 from lighting import polar
 from lighting_more import CHAR, write
-temple_more.NEW.update({'gold_ingot': ('body_2',), 'lotus_lamp': ('body_2',)})
 
 def gold_ingot():
     """a boat on an oval foot: the sides swell, the ends sweep up to round tips, a dome sits in a groove; the character for luck stands out on both sides"""
-    K = Kit(); G, D = ('body_1', 0), ('body_2', '9a6416'); n = 18; T = [pi / 2 + 2 * pi * k / n for k in range(n + 1)]
+    K = Kit(); G = ('body_1', 0); n = 18; T = [pi / 2 + 2 * pi * k / n for k in range(n + 1)]
     rim = lambda a: .076 + .084 * abs(sin(a)) ** 3
     def hull(a, t):
         """t = 0 at the foot, 1 at the rim"""
@@ -29,7 +29,7 @@ def gold_ingot():
         for s in CHAR['吉']:
             P = [(V(s[i], s[i + 1]), s[i + 2] / 2) for i in range(0, len(s), 3)]
             for (a, wa), (b, wb) in zip(P, P[1:]):
-                d = unit(b - a); m = V(-d[1], d[0]); K.face(D, [on(p[0] * .036, .04 + p[1] * .029, side) for p in (a - m * wa, b - m * wb, b + m * wb, a + m * wa)], (0, 0, side), 75)
+                d = unit(b - a); m = V(-d[1], d[0]); q = [tuple(on(p[0] * .036, .04 + p[1] * .029, side)) for p in (a - m * wa, b - m * wb, b + m * wb, a + m * wa)]; K(*G).poly(q, None, 75, (0, -1, 0))   # normals down: the strokes read dark without a second material
     return K
 
 def incense_burner_bronze():
@@ -63,7 +63,7 @@ def incense_burner_bronze():
 
 def lotus_lamp():
     """three open rings of folded petals with tips turned out, on a round lotus leaf; a seed pod holds a small candle"""
-    K = Kit(); P, F, B, C = ('petals_1', 0), ('flame_1', 0), ('body_1', 0), ('body_2', 'f4e7c6')
+    K = Kit(); P, F, B = ('petals_1', 0), ('flame_1', 0), ('body_1', 0)
     def petal(a, w, path, cup):
         """path: (radius, height, width share) root to tip; the two halves meet in a sharp fold, so each petal shows a light and a dark half"""
         o, s = V(sin(a), 0, cos(a)), V(cos(a), 0, -sin(a)); pts = [o * r + V(0, y, 0) for r, y, _ in path]; rows = []
@@ -81,7 +81,7 @@ def lotus_lamp():
     for k in range(n):                                                                                                         # leaf: every second vein raised
         j = (k + 1) % n; K.face(B, [mid[k], mid[j], edge[j], edge[k]], (0, 1, 0), 12); K.face(B, [mid[k], mid[j], V(0, .03, 0)], (0, 1, 0), 30); K.face(B, [V(0, 0, 0), edge[j], edge[k]], (0, -1, 0), 40)
     K(*B).lathe([(.05, .012), (.03, .06), (.034, .13), (.06, .205), (.062, .222), (.02, .226)], 9, crease=40, caps=False)
-    K(*C).lathe([(.024, .215), (.024, .288), (.019, .296), (0, .29)], 8, crease=40, caps=False)
+    K(*P).lathe([(.024, .215), (.024, .288), (.019, .296), (0, .29)], 7, crease=40, caps=False)
     K(*F).lathe([(0, .296), (.016, .308), (.025, .333), (.019, .368), (.008, .404), (0, .432)], 8, crease=80, caps=False)
     return K
 
