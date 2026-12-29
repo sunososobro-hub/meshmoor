@@ -4526,11 +4526,11 @@
     "trash_bags": {
      "zh": "黑垃圾袋堆",
      "file": "street/trash_bags.glb",
-     "tris": 3354,
+     "tris": 3045,
      "size": [
-      2.22,
+      1.99,
       0.94,
-      1.44
+      1.23
      ],
      "parts": []
     },

@@ -211,9 +211,49 @@ def trash_bag(m, c, r):
     for s in (-1, 1): m.tube([top + V(0, r * .07, 0), top + V(s * r * .14, r * .24, m.rng.uniform(-.05, .05)), top + V(s * r * .28, r * .2, 0)], [r * .06, r * .045, .008], col, 'plastic', 6, gloss=True)
 
 def trash_bags():
-    m = Kit(14)
-    for x, z, r, y in ((-.45, 0, .36, 0), (.2, -.12, .42, 0), (.68, .2, .3, 0), (-.05, .36, .28, 0), (-.18, -.12, .3, .43), (.42, .12, .25, .46), (-.8, .34, .22, 0)): trash_bag(m, (x, y, z), r)
-    for i in range(9): sheet(m, spot(m, 1.0) * V(1.1, 1, .7) + V(0, 0, .15), .18, .24, '#c9c6b8', 'paper', .02, m.rng.uniform(0, 360))
+    """tied rubbish bags, creased and slumped: pleats gathering into a knotted neck with two ears, tins and bottles spilt in front"""
+    m = Kit(14); K = 17
+    def bag(x, y, z, r, h, col, lean=(0., 0.), gloss=True):
+        ph = m.rng.uniform(0, 6, 3); pl = int(m.rng.integers(5, 7)); P = []
+        # (height, radius, pleat depth, random creasing)
+        prof = ((0, .72, 0, .03), (.04, 1.0, .02, .07), (.2, 1.13, .03, .10), (.42, 1.04, .05, .12), (.62, .86, .09, .11), (.79, .6, .17, .08), (.9, .3, .30, .05), (.98, .12, .3, 0), (1.04, .10, .1, 0), (1.11, .19, .5, .06))
+        for i, (t, w, d, j) in enumerate(prof):
+            ring = []
+            for k in range(K):
+                a = k * 2 * math.pi / K + .12 * i * (t > .7)
+                f = 1 + d * (2 * abs(math.sin(pl * a / 2 + ph[0])) - 1) + j * m.rng.normal(0, 1) + .08 * math.sin(2 * a + ph[1]) * (t < .7)
+                lift = (0 if i == 0 else m.rng.normal(0, j * .22) * h) + .06 * h * math.sin(3 * a + ph[2]) * (.2 < t < .9)
+                e = np.clip(t, 0, 1) ** 2
+                ring.append(V(x + lean[0] * e + r * w * f * math.cos(a), y + max(0, t * h + lift), z + lean[1] * e + r * w * f * math.sin(a)))
+            P.append(ring)
+        m.rings(P, col, 'plastic', (True, False), gloss=gloss)
+        top = V(x + lean[0], y + h * 1.04, z + lean[1])
+        m.tube([top - V(0, .02, 0), top + V(0, .025, 0)], r * .13, col, 'plastic', 7, gloss=True)     # the knot
+        a = m.rng.uniform(0, 6)
+        for s in (-1, 1):                                                                             # the two tied-off corners
+            u = V(math.cos(a), 0, math.sin(a)) * s; v = V(-u[2], 0, u[0]); base = top + V(0, .03, 0)
+            mid = base + u * r * .2 + V(0, r * m.rng.uniform(.14, .24), 0); tip = base + u * r * m.rng.uniform(.34, .48) + V(0, r * m.rng.uniform(.04, .26), 0)
+            m.tri([base - v * r * .09, base + v * r * .09, mid + v * r * .11], col, 'plastic', gloss=True); m.tri([base - v * r * .09, mid + v * r * .11, mid - v * r * .1], col, 'plastic', gloss=True)
+            m.tri([mid - v * r * .1, mid + v * r * .11, tip], col, 'plastic', gloss=True)
+    BK = ('#232527', '#1b1c1e', '#2e3133')
+    bag(-.46, 0, -.02, .34, .62, BK[0], (.05, .03))
+    bag(.18, 0, -.16, .39, .72, BK[1], (-.06, -.02))
+    bag(.66, 0, .2, .27, .42, '#39577a', (.09, .03))                       # a blue bag
+    bag(-.04, 0, .34, .25, .34, BK[2], (-.05, .1))
+    bag(-.16, .42, -.1, .27, .4, BK[2], (.12, .07))
+    bag(.44, .4, .1, .21, .3, '#c9cbc4', (.11, .04), False)                # a white shop bag of rubbish
+    bag(-.79, 0, .32, .2, .27, BK[1], (-.1, .06))
+    # what fell out of the torn one: tins, bottles, peel, paper
+    for x, z, a, col in ((.36, .52, .3, '#8f2f2a'), (.5, .46, 2.1, '#a9adaf'), (-.45, .5, 1.2, '#a9adaf'), (.23, .6, 4.0, '#2f6b4f')):
+        d = V(math.cos(a), 0, math.sin(a)) * .055; p = V(x, .034, z); m.tube([p - d, p + d], .033, col, 'steel', 8)
+    for x, z, a in ((.56, .58, 2.7), (-.3, .57, .4)):
+        d = V(math.cos(a), 0, math.sin(a)); p = V(x, .036, z); m.tube([p - d * .1, p + d * .03, p + d * .07, p + d * .12], [.035, .035, .014, .014], '#7f9a94', 'plastic', 8, gloss=True)
+    for i in range(14): p = spot(m, .25) * V(1.4, 1, .6) + V(.3, 0, .5); shard(m, p, m.rng.uniform(.015, .04), m.rng.choice(['#8a6a33', '#6f7440', '#b8a98a', '#5b4636']), 'flat', .006)
+    for i in range(9): sheet(m, spot(m, 1.0) * V(1.1, 1, .7) + V(0, 0, .15), .18, .24, m.rng.choice(['#c9c6b8', '#c9c6b8', '#a5865c']), 'paper', .02, m.rng.uniform(0, 360))
+    # same outline as before
+    A = np.concatenate([f[0] for f in m.F]); lo, hi = A.min(0), A.max(0); to0, to1 = V(-1.033, 0, -.56), V(.96, .935, .667); k = (to1 - to0) / (hi - lo)
+    for i, (p, n, tl, c, g) in enumerate(m.F):
+        nn = n / k; m.F[i] = ((p - lo) * k + to0, nn / np.linalg.norm(nn, axis=1)[:, None], tl, c, g)
     return m
 
 def dumpster():
