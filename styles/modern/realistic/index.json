@@ -4325,6 +4325,22 @@
       }
      },
      "note": "三軸，後輪是雙輪。滾筒 drum 繞自己的 Z 軸轉；車頭改 Paint、滾筒改 Drum、螺旋色帶改 Stripe；chute 是出料槽，可左右擺"
+    },
+    "scooter_commuter": {
+     "zh": "通勤速克達",
+     "parts": [],
+     "note": "直立靜態整車，含輪組，無品牌",
+     "file": "vehicles/cars/scooter_commuter.glb",
+     "tris": 9644,
+     "size": [
+      0.75,
+      1.19,
+      1.86
+     ],
+     "mid": "vehicles/cars/scooter_commuter_mid.glb",
+     "tris_mid": 4368,
+     "far": "vehicles/cars/scooter_commuter_far.glb",
+     "tris_far": 1804
     }
    }
   },
@@ -4452,26 +4468,34 @@
     "scooter_fallen": {
      "zh": "倒地機車",
      "file": "vehicles/wrecks/scooter_fallen.glb",
-     "tris": 3781,
+     "tris": 5499,
      "size": [
       2.06,
       0.74,
-      1.85
+      1.86
      ],
      "parts": [],
-     "note": "側倒、散落碎片"
+     "note": "側倒、散落碎片",
+     "mid": "vehicles/wrecks/scooter_fallen_mid.glb",
+     "tris_mid": 3537,
+     "far": "vehicles/wrecks/scooter_fallen_far.glb",
+     "tris_far": 1921
     },
     "scooter_burnt": {
      "zh": "燒毀機車",
      "file": "vehicles/wrecks/scooter_burnt.glb",
-     "tris": 2561,
+     "tris": 3443,
      "size": [
       2.35,
       0.75,
-      1.82
+      1.83
      ],
      "parts": [],
-     "note": "只剩鐵架和輪框"
+     "note": "只剩鐵架和輪框",
+     "mid": "vehicles/wrecks/scooter_burnt_mid.glb",
+     "tris_mid": 2253,
+     "far": "vehicles/wrecks/scooter_burnt_far.glb",
+     "tris_far": 1287
     },
     "sedan_wrecked": {
      "zh": "撞毀轎車",
@@ -4483,7 +4507,11 @@
       4.5
      ],
      "parts": [],
-     "note": "由 sedan_body_mid 改：車頭撞凹、玻璃破、鏽斑、右前輪沒氣"
+     "note": "由 sedan_body_mid 改：車頭撞凹、玻璃破、鏽斑、右前輪沒氣",
+     "mid": "vehicles/wrecks/sedan_wrecked_mid.glb",
+     "tris_mid": 16178,
+     "far": "vehicles/wrecks/sedan_wrecked_far.glb",
+     "tris_far": 6613
     }
    }
   },
