@@ -22,3 +22,11 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 - `billboards/`: see its `index.json`. Pictures are the owner's own AI-generated images, cut out; CC0
 - `crowd/`: riflemen for drawing two hundred at once. `rifle_soldiers.json` lists the clips (idle, walk, run, aim, fire, reload, duck, fall…) and where each array starts; `rifle_soldiers_mesh.json` is the mesh plus baked bone matrices as base64. Built from `army_cloth.glb` and `army_clips.glb` with our own rifle motions. `rifle_hand_mesh.json` is the first-person left hand
 - 八卦山之役正在用這裡的 `weapons/`、`crowd/`、兩張 `*_sheet`：檔名、零件名（`root` `turn` `slide` `tube` `bolt` `lever`）、原點、方向不要改
+
+## characters/people（隨機台灣人）
+
+不是 glb：兩個 `.bin` 加一張貼圖，由 partmoor 的 `people` 零件用編號生出人。看那個資料夾的 README。CC0 1.0。
+
+## Family altar (`furniture/altar_table.glb`)
+
+長案桌、八仙桌、神明燈、香爐、公媽牌位、牆上掛圖。1.69 × 2.18 × 0.84 m, base at y = 0, front +z; the back of the hanging (z = -0.41) goes on the wall. Uses the textures in `../../modern/realistic/tex/` (the painting is `altar_scroll_c.jpg`, drawn by code). CC0 1.0: `python3 tools/house/furniture.py altar_table`.
