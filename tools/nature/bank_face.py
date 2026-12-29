@@ -35,11 +35,24 @@ W = np.stack([x, y, Q[:, 2]], 1); f = np.cross(W[I[:, 1]] - W[I[:, 0]], W[I[:, 2
 M = (n - (0, 0, .8 * LEAN)).clip(-1, 1); hollow = .80 + .20 * step(r, -1.2, 1.0)
 
 src = open(HERE + '/bank.py').read(); ns = dict(json=json, os=os, struct=struct, np=np); exec(src[src.index('def write('):src.index('# ---------- grass')], ns)       # the same file layout as the others of this folder
+def pair(F):
+    """the same triangles, but two that share an edge follow each other: partmoor draws such a pair as one four-cornered face, a lonely one costs as much as two"""
+    edge = {}; [edge.setdefault(tuple(sorted((int(t[k]), int(t[(k + 1) % 3])))), []).append(i) for i, t in enumerate(F) for k in range(3)]; near = [set() for _ in F]
+    for q in edge.values():
+        if len(q) == 2: near[q[0]].add(q[1]); near[q[1]].add(q[0])
+    left, out, lonely = set(range(len(F))), [], []
+    while left:         # the one with the fewest neighbours first, or it stays alone
+        i = min(left, key=lambda i: (len(near[i]), i)); left.discard(i); mates = near[i]; m = min(mates, key=lambda m: (len(near[m]), m), default=None)
+        if m is None: lonely.append(i)
+        else: out += [i, m]; left.discard(m)
+        for g in (i, m):
+            if g is not None: [near[h].discard(g) for h in near[g]]
+    return F[out + lonely]
 # the package leaves the kinds of its arguments open, and numbers of 8 bytes arrive broken
 _p, _n, _f, _u = ctypes.c_void_p, ctypes.c_size_t, ctypes.c_float, ctypes.c_uint; simplify = mo.simplifier.lib.meshopt_simplifyWithAttributes; simplify.argtypes = None; simplify.restype = _n
 def cut(want):
     out = np.zeros(I.size, np.uint32); at_, V, X, K = I.ravel().copy(), W.astype(np.float32), np.ascontiguousarray(np.c_[U * 6, n].astype(np.float32)), np.array([.5, .5, .25, .25, .25], np.float32); q = lambda a: _p(a.ctypes.data)
-    c = simplify(q(out), q(at_), _n(at_.size), q(V), _n(len(V)), _n(12), q(X), _n(20), q(K), _n(5), _p(None), _n(want * 3), _f(1.), _u(mo.SIMPLIFY_PRUNE), _p(None)); F = out[:c].copy(); used, F = np.unique(F, return_inverse=True); return used, F.reshape(-1, 3)
+    c = simplify(q(out), q(at_), _n(at_.size), q(V), _n(len(V)), _n(12), q(X), _n(20), q(K), _n(5), _p(None), _n(want * 3), _f(1.), _u(mo.SIMPLIFY_PRUNE), _p(None)); F = out[:c].copy(); used, F = np.unique(F, return_inverse=True); return used, pair(F.reshape(-1, 3))
 for end, want in LEVELS.items():
     used, F = cut(want)
     for name, side in (('a', 1), ('b', -1)):
