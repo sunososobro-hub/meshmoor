@@ -923,7 +923,7 @@
     "arm_bandage": {
      "zh": "手臂包紮帶",
      "file": "props/arm_bandage.glb",
-     "tris": 4298,
+     "tris": 2636,
      "size": [
       0.13,
       0.14,
@@ -4505,7 +4505,7 @@
     "litter_glass": {
      "zh": "碎玻璃",
      "file": "street/litter_glass.glb",
-     "tris": 1955,
+     "tris": 1921,
      "size": [
       1.87,
       0.03,
@@ -4517,7 +4517,7 @@
     "litter_paper": {
      "zh": "紙屑紙板",
      "file": "street/litter_paper.glb",
-     "tris": 2754,
+     "tris": 2974,
      "size": [
       2.46,
       0.07,
@@ -4541,22 +4541,22 @@
     "trash_bags": {
      "zh": "黑垃圾袋堆",
      "file": "street/trash_bags.glb",
-     "tris": 3354,
+     "tris": 3045,
      "size": [
-      2.22,
+      1.99,
       0.94,
-      1.44
+      1.23
      ],
      "parts": []
     },
     "sign_fallen": {
      "zh": "倒下的路牌",
      "file": "street/sign_fallen.glb",
-     "tris": 4199,
+     "tris": 2768,
      "size": [
-      5.13,
-      0.34,
-      1.66
+      5.23,
+      0.33,
+      1.67
      ],
      "parts": [],
      "note": "綠底、無文字"
