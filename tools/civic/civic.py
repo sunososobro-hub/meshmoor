@@ -1,4 +1,4 @@
-"""Public buildings: styles/taiwan/lowpoly/civic/ (post office, bank, train station, metro entrance, police station, fire station).
+"""Public buildings: styles/taiwan/lowpoly/civic/ (post office, bank, train station, metro entrance, police station, fire station). The second set (school, hospital, community centre, church, toilet) is public.py.
   python3 tools/civic/civic.py        needs numpy
 Same rules as tools/shops: one mesh, vertex colours, no texture, no lettering, emblems are our own plain shapes. Metres, origin at the middle of the
 plot, ground at y = 0, front +z, plinth down to y = -1. Loose things (scooter, bench) are not in the file: index.json "sockets" says where they go."""

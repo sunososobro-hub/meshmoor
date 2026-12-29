@@ -2770,6 +2770,56 @@
       14.37,
       9.4
      ]
+    },
+    "school": {
+     "zh": "學校",
+     "file": "civic/school.glb",
+     "tris": 13108,
+     "size": [
+      14.0,
+      14.25,
+      9.0
+     ]
+    },
+    "hospital": {
+     "zh": "醫院",
+     "file": "civic/hospital.glb",
+     "tris": 14448,
+     "size": [
+      16.4,
+      21.0,
+      13.4
+     ]
+    },
+    "community_center": {
+     "zh": "活動中心",
+     "file": "civic/community_center.glb",
+     "tris": 11450,
+     "size": [
+      10.8,
+      12.05,
+      10.0
+     ]
+    },
+    "church": {
+     "zh": "教堂",
+     "file": "civic/church.glb",
+     "tris": 9061,
+     "size": [
+      8.8,
+      13.15,
+      16.4
+     ]
+    },
+    "public_toilet": {
+     "zh": "公廁",
+     "file": "civic/public_toilet.glb",
+     "tris": 8262,
+     "size": [
+      10.2,
+      5.85,
+      8.0
+     ]
     }
    }
   },
