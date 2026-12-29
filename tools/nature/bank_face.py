@@ -19,13 +19,13 @@ def read(i): a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; n = {
 p = j['meshes'][0]['primitives'][0]; P, N, U, I = (read(q) for q in (p['attributes']['POSITION'], p['attributes']['NORMAL'], p['attributes']['TEXCOORD_0'], p['indices'])); I = I.astype(np.uint32).reshape(-1, 3)
 I = I[(U[I][:, :, 1] < .955).all(1)]        # without the tufts of grass, whose colours lie along the lower edge of the picture
 v = j['bufferViews'][j['images'][0]['bufferView']]; o = at + v.get('byteOffset', 0); A = np.asarray(Image.open(io.BytesIO(b[o:o + v['byteLength']])).convert('RGB'), float)
-# colour for the empty parts, from what is beside them; then lighter: dry and dusty, not the wet rock of a river
+# colour for the empty parts, from what is beside them; then lighter and greyer: dry and dusty, not the wet rock of a river
 ok = A.sum(2) > 24; w = ok.astype(float); A = A * w[..., None]
 for _ in range(24):
     s, n = np.zeros_like(A), np.zeros_like(w)
     for d in ((0, 1), (0, -1), (1, 0), (-1, 0)): s += np.roll(A * w[..., None], d, (0, 1)); n += np.roll(w, d, (0, 1))
     new = (w == 0) & (n > 0); A[new] = s[new] / n[new][:, None]; w[new] = 1
-A[w == 0] = A[ok].mean(0); A = (A / 255).clip(0, 1) ** .72 * np.array((1.03, 1., .92)); Image.fromarray((A * 255).clip(0, 255).astype('u1')).save(OUT + '/tex/bank_face_c.webp', quality=84, method=6)
+A[w == 0] = A[ok].mean(0); g = A @ np.array((.3, .6, .1)); A = g[..., None] + (A - g[..., None]) * .55; A = (A / 255).clip(0, 1) ** .72 * np.array((1.02, 1., .96)); Image.fromarray((A * 255).clip(0, 255).astype('u1')).save(OUT + '/tex/bank_face_c.webp', quality=84, method=6)
 
 x, y, z = P.T; r = z - ZERO; r = r - 4.2 * (1 - step(y, -.62, 1.5)) - 2.5 * step(np.abs(x), 5.2, 6.8) - 1.5 * step(y, 6.6, 8.2)      # every rim goes down into the ground
 r = np.where(r < -.6, -.6 - 1.4 * np.tanh((-.6 - r) / 1.4), r); I = I[(r[I] > -.95).any(1)]      # and what lies deeper is left out
