@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Gate: wired GLBs must be baked (no float COLOR_0/NORMAL), and a config with "info" must name every model and sound. Usage: tools/check.py --config games/tiecuo/config.json"""
+"""Gate: wired GLBs must be baked (no float COLOR_0/NORMAL), and a config with "info" must name every model and sound. Usage: tools/check.py --config games/tiecuo/config.json
+--budget: assets must not grow past tools/budget.json (docs/budget.md)."""
 import argparse, json, os, struct, sys
-ap=argparse.ArgumentParser(); ap.add_argument('--config',required=True); a=ap.parse_args()
+ap=argparse.ArgumentParser(); m=ap.add_mutually_exclusive_group(required=True); m.add_argument('--config'); m.add_argument('--budget',action='store_true',help='size gate, see docs/budget.md'); a,rest=ap.parse_known_args()
+if a.budget:
+    import budget; sys.exit(budget.main(rest))
+if rest: ap.error(f'unknown {rest}')
 cfg=json.load(open(a.config)); bad=[]
 # names and groups for the gallery: one line in "info" for every model, and every sound complete
 if 'info' in cfg:
