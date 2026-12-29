@@ -178,22 +178,90 @@ def dumpster():
     return m
 
 def sign_fallen():
-    m = Kit(16); G = '#1f6b4a'; W = '#d9ddd6'
+    """a direction sign knocked flat: creased board with one corner curled up, showing its ribbed aluminium back; kinked post still on its torn-out footing"""
+    m = Kit(16); G = '#1f6b4a'; W = '#dfe2da'; AL = '#a3a8a9'; ST = '#9a9fa2'; RU = '#7a4d35'
+    X, Z = 1.2, .6
+    nx, nz = .6, -.8                                      # the corner past this crease line is folded back over the face
+    def P(x, z, d=0.):
+        y = .022 * math.sin(x * 2.1 + .6) * math.sin(z * 2.7) - .045 * math.exp(-((x + .35) ** 2 + (z - .1) ** 2) / .07)
+        t = nx * x + nz * z - .74; a = 0.; u = t
+        if t > 0:
+            r = .045; a = min(t / r, 2.93); u = r * math.sin(a) + (t - r * a) * math.cos(a); y += r * (1 - math.cos(a)) + (t - r * a) * math.sin(a)
+        k = u - t - d * math.sin(a)
+        return V(x + nx * k, y + d * math.cos(a), z + nz * k)
+    cuts = [-9.] + [.045 * 2.93 * i / 6 for i in range(7)] + [9.]     # the sheet is cut along the fold's own lines, so the bend is clean
+    def clip(poly, lo, hi):
+        for sign, lim in ((1, lo), (-1, hi)):
+            out = []
+            for i, a in enumerate(poly):
+                b = poly[(i + 1) % len(poly)]; da = sign * (nx * a[0] + nz * a[1] - .74 - lim); db = sign * (nx * b[0] + nz * b[1] - .74 - lim)
+                if da >= 0: out.append(a)
+                if da * db < 0: out.append(a + (b - a) * (da / (da - db)))
+            poly = out
+        return poly
+    def patch(c, d, col, tile='paint', gloss=False, down=False):
+        """four (x, z) corners laid on the bent board, cut fine enough to follow it"""
+        c = [np.array(q, float) for q in c]
+        nu = max(1, math.ceil(max(np.linalg.norm(c[1] - c[0]), np.linalg.norm(c[2] - c[3])) / .34)); nv = max(1, math.ceil(max(np.linalg.norm(c[3] - c[0]), np.linalg.norm(c[2] - c[1])) / .34))
+        g = lambda u, v: (c[0] * (1 - u) + c[1] * u) * (1 - v) + (c[3] * (1 - u) + c[2] * u) * v
+        for i in range(nu):
+            for j in range(nv):
+                q = [g(i / nu, j / nv), g((i + 1) / nu, j / nv), g((i + 1) / nu, (j + 1) / nv), g(i / nu, (j + 1) / nv)]
+                for lo, hi in zip(cuts, cuts[1:]):
+                    piece = clip(q, lo, hi)
+                    for k in range(1, len(piece) - 1):
+                        t = (piece[0], piece[k], piece[k + 1])
+                        up = (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) - (t[1][0] - t[0][0]) * (t[2][1] - t[0][1])
+                        if abs(up) < 1e-7: continue
+                        if (up < 0) != down: t = t[::-1]
+                        m.tri([P(*v, d) for v in t], col, tile, None, gloss)
     n = m.mark()
-    m.box((0, 0, 0), (2.4, .05, 1.2), G, 'paint')
-    for y in (.028, ):
-        for x, z, w, d in ((0, .53, 2.26, .035), (0, -.53, 2.26, .035), (1.13, 0, .035, 1.09), (-1.13, 0, .035, 1.09)): m.box((x, y, z), (w, .006, d), W, 'paint', bev=.001)
-    # an arrow and blank bars where the writing was
-    m.poly([(-.95, .029, -.06), (-.95, .029, .06), (-.62, .029, .06), (-.62, .029, -.06)][::1], W, 'paint')
-    m.poly([(-.62, .029, -.15), (-.62, .029, .15), (-.4, .029, 0)], W, 'paint')
-    for x, z, w in ((.1, -.2, .5), (.68, -.2, .42), (.2, .12, .68), (.78, .12, .26)): m.box((x, .028, z), (w, .006, .13), '#b7c4ba', 'paint', bev=.001)
-    for z in (-.3, .3): m.box((0, -.045, z), (2.3, .04, .08), '#7d8285', 'steel')
-    m.move(n, rot('y', -12) @ rot('z', 4) @ rot('x', -5), (-.7, .17, .1))
-    # its post, snapped off and lying under one edge
-    m.tube([(-.6, .08, .5), (.9, .09, .42), (2.9, .075, .35)], .068, '#9a9fa2', 'steel', 12)
-    m.tube([(2.9, .075, .35), (3.05, .09, .33)], [.075, .03], '#6c5142', 'rust', 8)
-    for x in (.4, .9): m.box((x, .09, .45), (.06, .2, .2), '#7d8285', 'steel')
-    for i in range(10): brick(m, spot(m, .4) + V(2.9, 0, .4), tuple(m.rng.uniform(.04, .13, 3)), '#8a867e', 'concrete')
+    xs = [-X, -.9, -.6, -.3, 0, .3, .6, .9, X]; zs = [-Z, -.3, 0, .3, Z]
+    for i in range(len(xs) - 1):
+        for j in range(len(zs) - 1):
+            x0, x1, z0, z1 = xs[i], xs[i + 1], zs[j], zs[j + 1]; col = G if (i, j) != (2, 2) else '#2d5f48'
+            patch(((x0, z0), (x1, z0), (x1, z1), (x0, z1)), .012, col); patch(((x0, z0), (x1, z0), (x1, z1), (x0, z1)), -.012, AL, 'steel', down=True)
+    for a, b, k in ((xs, -Z, 'x'), (xs, Z, 'x'), (zs, -X, 'z'), (zs, X, 'z')):
+        e = lambda u: (u, b) if k == 'x' else (b, u)
+        for u, w in zip(a, a[1:]):
+            p0, p1 = np.array(e(u), float), np.array(e(w), float); s0, s1 = (nx * q[0] + nz * q[1] - .74 for q in (p0, p1))
+            ts = [0, 1] + [(c - s0) / (s1 - s0) for c in cuts[1:-1] if abs(s1 - s0) > 1e-9 and 0 < (c - s0) / (s1 - s0) < 1]
+            for t0, t1 in zip(sorted(ts), sorted(ts)[1:]):
+                p, q = p0 + (p1 - p0) * t0, p0 + (p1 - p0) * t1
+                m.poly([P(*p, .012), P(*q, .012), P(*q, -.012), P(*p, -.012)], AL, 'steel')
+    def stripe(x0, z0, x1, z1, col=W, d=.016): patch(((x0, z0), (x1, z0), (x1, z1), (x0, z1)), d, col)
+    for z in (-.55, .515): stripe(-1.15, z, 1.15, z + .035)
+    for x in (-1.15, 1.115): stripe(x, -.515, x + .035, .515)
+    stripe(-.98, -.055, -.66, .055); patch(((-.68, -.17), (-.43, 0), (-.43, 0), (-.68, .17)), .016, W)                        # arrow
+    for x, z, w in ((-.2, -.31, .58), (.48, -.31, .4), (-.2, .09, .72), (.62, .09, .24)): stripe(x, z, x + w, z + .15, '#c3cdc3')
+    for x, z, w in ((-.2, -.11, .46), (-.2, .29, .5)): stripe(x, z, x + w, z + .05, '#9fb8a6')                               # smaller lines under them
+    patch(((-.95, -.4), (-.68, -.4), (-.71, -.22), (-.92, -.22)), .016, W); patch(((-.92, -.375), (-.71, -.375), (-.74, -.245), (-.89, -.245)), .019, '#2b4f8a')   # road shield
+    for k in range(9):                                                                                                        # scrapes down to metal
+        x, z, a, l = m.rng.uniform(-.9, .8), m.rng.uniform(-.4, .4), m.rng.normal(.35, .12), m.rng.uniform(.1, .3); e = (x + l * math.cos(a), z + l * math.sin(a))
+        patch(((x, z), e, (e[0], e[1] + .009), (x, z + .009)), .0195, '#8d9391' if k % 3 else RU, 'steel')
+    for x in (-1.08, 1.08):
+        for z in (-.47, .47): m.tube([P(x, z, .01), P(x, z, .026)], .018, ST, 'steel', 6)
+    for z in (-.33, .33):                                                                                                     # back ribs, following the fold
+        m.tube([P(x, z, -.038) for x in np.linspace(-1.12, 1.12, 17)], .024, '#777d80', 'steel', 4)
+    R = rot('y', -12) @ rot('z', 1.5) @ rot('x', -3.5); m.move(n, R, (-.72, .1, .09))
+    # the post: round steel, kinked where it was hit, under the board and out to the footing it tore up
+    path = [V(-.95, .075, .52), V(-.1, .07, .47), V(.75, .07, .42), V(1.25, .068, .33), V(1.5, .066, .17), V(2.05, .085, .2), V(2.82, .14, .33)]
+    m.tube(path, [.062] * len(path), ST, 'steel', 12)
+    for i in (3, 4): m.tube([path[i] - (path[i + 1] - path[i - 1]) * .09, path[i] + (path[i + 1] - path[i - 1]) * .09], .066, RU, 'rust', 12, cap=False)   # rust where the paint cracked
+    for x, z in ((-.55, .495), (.2, .455)):
+        m.tube([(x - .035, .07, z), (x + .035, .07, z)], .08, '#6f7578', 'steel', 12)
+        m.box((x, .09, z - .09), (.07, .03, .14), '#6f7578', 'steel')
+    d = path[-1] - path[-2]; d /= np.linalg.norm(d); e = path[-1]
+    m.tube([e - d * .02, e + d * .025], .125, '#70757a', 'steel', 10)                                                          # base plate
+    k = len(m.F); m.tube([e + d * .025, e + d * .16, e + d * .29], [.155, .17, .135], '#a5a197', 'concrete', 9)                 # plug of concrete
+    for i in range(4):
+        a = i * math.pi / 2 + .5; s = V(0, math.cos(a), math.sin(a)); p = e + s * .09
+        m.tube([p - d * .02, p - d * .085], .013, RU, 'rust', 5)
+        q = e + d * .29 + s * .08; m.tube([q, q + d * .07 + s * .02, q + d * .1 + s * .06], .009, RU, 'rust', 4)
+    for i in range(9): blob(m, e + V(m.rng.uniform(.02, .2), 0, m.rng.uniform(-.3, .34)) * V(1, 0, 1), m.rng.uniform(.035, .075), m.rng.uniform(.012, .028), '#5e5142', 'concrete', .35, 6, 3)
+    for i in range(12): p = spot(m, .38) + V(2.7, 0, .42); brick(m, p, tuple(m.rng.uniform(.03, .1, 3)), m.rng.choice(['#8a867e', '#77726a', '#3b3d3e']), 'concrete')
+    for i in range(7): shard(m, V(m.rng.uniform(.3, 1.6), 0, m.rng.uniform(-.55, .2)), m.rng.uniform(.012, .03), m.rng.choice([W, G, AL]), 'paint', .004, False)
+    low = min(f[0][:, 1].min() for f in m.F); m.move(0, t=(0, -.01 - low, 0))
     return m
 
 def pole_fallen():

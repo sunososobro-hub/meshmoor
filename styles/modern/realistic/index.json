@@ -4507,11 +4507,11 @@
     "sign_fallen": {
      "zh": "倒下的路牌",
      "file": "street/sign_fallen.glb",
-     "tris": 4199,
+     "tris": 2768,
      "size": [
-      5.13,
-      0.34,
-      1.66
+      5.23,
+      0.33,
+      1.67
      ],
      "parts": [],
      "note": "綠底、無文字"
