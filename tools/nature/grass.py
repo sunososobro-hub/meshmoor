@@ -2,7 +2,8 @@
   python3 tools/nature/grass.py [output folder]      default: styles/three-kingdoms/realistic/nature
 attributes: POSITION, NORMAL, TEXCOORD_0 = (side 0/1, height along the blade 0..1), TEXCOORD_1 = (half width in metres, a random number per blade), COLOR_0 linear.
 The game widens a blade along the line between two neighbouring vertices with u = 0 and u = 1 at the same height, so every pair must stay together, in that order.
-A clump = a few crowns; blades leave a crown together, arch over and bleach towards the tip; old leaves lie flat under them; seed heads are stalks with real side branches."""
+A clump = a few crowns; blades leave a crown together, arch over and bleach towards the tip; old leaves lie flat under them; seed heads are stalks with real side branches.
+Keep the arrays as floats and do NOT run tools/bake.py on these files: the reader in army-at-the-walls (game/grass.js, natureGlb) refuses 8-bit normals and colours, and then no grass is drawn at all."""
 import json, os, struct, sys
 import numpy as np
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/three-kingdoms/realistic/nature')
@@ -13,11 +14,11 @@ UP = np.array([0, 1., 0])
 # crowns, their spread, foot radius; long / short / flat blades; heights; half width mm; lean, curl; seed heads; colours; share of broken blades;
 # mid = (blades, heads); far = (blades, heads); light = mean brightness of near, mid, far (the game's ground tint is set to it); box = the clump's own box, kept from the first version
 KIND = {
- 'dry_grass_tall': dict(crowns=4, R=.115, foot=.034, long=28, short=20, flat=6, h=(.46, .80), low=(.16, .36), w=(2.2, 3.9), lean=.16, curl=1.25, heads=6, pal=[0, 1, 2, 2, 3], kink=.10, mid=(14, 5), far=(4, 1), light=(0.216, 0.217, 0.151), bleach=1, box=((-.674, -.516), (.592, .852, .595))),
+ 'dry_grass_tall': dict(crowns=4, R=.115, foot=.034, long=24, short=18, flat=5, h=(.46, .80), low=(.16, .36), w=(2.2, 3.9), lean=.16, curl=1.25, heads=5, pal=[0, 1, 2, 2, 3], kink=.10, mid=(14, 5), far=(4, 1), light=(0.216, 0.217, 0.151), bleach=1, box=((-.674, -.516), (.592, .852, .595))),
  'dry_grass_tuft': dict(crowns=7, R=.150, foot=.040, long=36, short=36, flat=8, h=(.26, .50), low=(.13, .29), w=(2.2, 3.8), lean=.24, curl=1.30, heads=0, pal=[0, 0, 1, 2, 3], kink=.10, mid=(24, 0), far=(6, 0), light=(0.204, 0.207, 0.155), bleach=1, box=((-.501, -.435), (.502, .391, .425))),
- 'dry_grass_short': dict(crowns=13, R=.225, foot=.030, long=30, short=52, flat=6, h=(.14, .25), low=(.08, .18), w=(1.9, 3.3), lean=.34, curl=1.20, heads=0, pal=[0, 1, 3, 4, 4], kink=.04, mid=(24, 0), far=(6, 0), light=(0.155, 0.16, 0.126), bleach=0.45, box=((-.416, -.381), (.310, .223, .322))),
- 'dry_grass_bent': dict(crowns=4, R=.120, foot=.036, long=36, short=18, flat=22, h=(.30, .60), low=(.10, .26), w=(2.0, 3.6), lean=.70, curl=1.05, heads=0, pal=[0, 1, 2, 3, 3], kink=.42, mid=(24, 0), far=(6, 0), light=(0.18, 0.18, 0.147), bleach=1, box=((-.561, -.726), (.555, .428, .585))),
- 'dry_grass_stalks': dict(fallen=True, crowns=3, R=.080, foot=.034, long=9, short=9, flat=3, h=(.30, .58), low=(.12, .30), w=(1.6, 2.6), lean=.14, curl=.85, heads=7, pal=[1, 3, 3, 2], kink=.18, mid=(13, 6), far=(2, 2), light=(0.203, 0.183, 0.156), bleach=1, box=((-.517, -.207), (.332, .985, .376))),
+ 'dry_grass_short': dict(crowns=13, R=.225, foot=.030, long=22, short=52, flat=6, h=(.14, .25), low=(.08, .18), w=(2.1, 3.6), bends=[0, .35, .7, 1], lean=.34, curl=1.20, heads=0, pal=[0, 1, 3, 4, 4], kink=.04, mid=(24, 0), far=(6, 0), light=(0.155, 0.16, 0.126), bleach=0.45, box=((-.416, -.381), (.310, .223, .322))),
+ 'dry_grass_bent': dict(crowns=4, R=.120, foot=.036, long=36, short=18, flat=20, h=(.30, .60), low=(.10, .26), w=(2.0, 3.6), lean=.70, curl=1.05, heads=0, pal=[0, 1, 2, 3, 3], kink=.42, mid=(24, 0), far=(6, 0), light=(0.18, 0.18, 0.147), bleach=1, box=((-.561, -.726), (.555, .428, .585))),
+ 'dry_grass_stalks': dict(fallen=True, crowns=3, R=.080, foot=.034, long=8, short=5, flat=2, h=(.30, .58), low=(.12, .30), w=(1.9, 3.0), bends=[0, .35, .7, 1], lean=.14, curl=.85, heads=5, pal=[1, 3, 3, 2], kink=.18, mid=(13, 5), far=(2, 2), light=(0.203, 0.183, 0.156), bleach=1, box=((-.517, -.207), (.332, .985, .376))),
 }
 unit = lambda v: v / np.linalg.norm(v)
 
@@ -102,8 +103,8 @@ def clump(g, B, lod, widen=1.):
     upright = fitter(B, g['box'], 1.)                       # stalks are not pulled sideways
     if lod == 0:
         for b in L:
-            ts = {'long': [0, .22, .5, .78, 1], 'short': [0, .45, 1], 'flat': [0, .5, 1]}[b['kind']]
-            if b['kink']: k = b['kink'][0]; ts = [0, k * .55, k, k + .05, 1]
+            ts = {'long': g.get('bends', [0, .22, .5, .78, 1]), 'short': [0, .45, 1], 'flat': [0, .5, 1]}[b['kind']]
+            if b['kink']: k = b['kink'][0]; ts = [0, k, k + .05, 1] if 'bends' in g else [0, k * .55, k, k + .05, 1]
             M.ribbon(b, ts, BLADE)
         M.fit = upright
         for b in H: head(M, b, 0)
