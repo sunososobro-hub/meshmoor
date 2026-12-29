@@ -508,11 +508,11 @@
     "lighthouse": {
      "zh": "燈塔",
      "file": "temple/lighthouse.glb",
-     "tris": 1596,
+     "tris": 1754,
      "size": [
       3.4,
-      10.86,
-      3.4
+      11.2,
+      3.46
      ]
     },
     "lotus_lamp": {
