@@ -7,11 +7,11 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "6eda9a9531e0da4d9e684d47b4d9895bd3880433",
+   "ref": "e7748f329a508438b3712385ea894da4666ff991",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
-   "size_mb": 64.5,
+   "size_mb": 64.6,
    "models": 0
   },
   "three-kingdoms-lowpoly": {
@@ -39,23 +39,23 @@
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "0ae8317ed47cfac169dd6422d145f6a9810a7232",
+   "ref": "14b84a51b63908d9c2880d5b95179fb2a347f198",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 30.0,
+   "size_mb": 29.8,
    "models": 318
   },
   "taiwan-realistic": {
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "aef538a8a39aab57c45a1b9ceba74b12e885693a",
+   "ref": "d146c9a1df4165b01b6f0eea7adeebf2d0476f3b",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 60.6,
-   "models": 51
+   "size_mb": 66.1,
+   "models": 53
   },
   "modern-lowpoly": {
    "name_zh": "現代低模",
@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "aef538a8a39aab57c45a1b9ceba74b12e885693a",
+   "ref": "bac16c2fbb688126a4e4c1c10962a339f0c0114b",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 206.4,
-   "models": 448
+   "size_mb": 206.1,
+   "models": 456
   }
  }
 }

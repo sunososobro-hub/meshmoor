@@ -60,12 +60,11 @@ def tree_round(q):
     L += [((math.sin(a) * .82, y, math.cos(a) * .92), (.84, .76, .90)) for a, y in ((.75, 2.85), (2.3, 3.0), (3.75, 2.8), (5.35, 2.95))]
     L += [((.08, 3.42, -.05), (1.0, .80, 1.05))]
     core = [((0, 2.45, 0), (1.12, 1.0, 1.28))]; bury = hides(L + core, (.86, .99, .9)[q])
-    ball(P['top'], *core[0], (10, 6, 5)[q], (6, 4, 3)[q], random.Random(2), .06, hides(L))
-    rows = [[(0, 42), (25, 71), (50, 99), (80, 136)], [(0, 50), (31, 86), (65, 126)], []][q]; n = (9, 7, 5)[q]
+    ball(P['top'], *core[0], (10, 6, 4)[q], (6, 4, 3)[q], random.Random(2), .06, hides(L))
+    rows = [[(0, 42), (25, 71), (50, 99), (80, 136)], [(0, 50), (31, 86), (65, 126)], [(0, 64), (40, 118)]][q]; n = (9, 7, 5)[q]
     for i, (c, r) in enumerate(L):
         rnd = random.Random(40 + i)
-        if q == 2: ball(P['canopy'], c, r, 5, 3, rnd, .1, bury)
-        else: leafy(P['canopy'], c, r, (A(*c) - mid) * (1, .6, 1) + UP * .85, n, rows, rnd, .14, bury, P['top'])
+        leafy(P['canopy'], c, r, (A(*c) - mid) * (1, .6, 1) + UP * .85, n - (q == 2 and i < 6), rows, rnd, .14, bury, P['top'] if q < 2 else None)
     return P
 
 def flower(part, p, d, r, rnd):
@@ -85,10 +84,10 @@ def cherry_tree(q):
         L.append((d * l + UP * y, A(r, r * .62, r), 0))
     for a, l, y, r in ((.8, .95, 4.70, 1.0), (2.5, .90, 4.60, .98), (4.0, 1.0, 4.72, 1.0), (5.4, .80, 4.85, .92)): L.append((around(a) * l + UP * y, A(r, r * .66, r), 1))
     L.append((A(.05, 5.15, 0), A(.95, .60, .95), 2)); C = [(c, r) for c, r, _ in L]; core = (A(0, 4.25, 0), A(1.35, .60, 1.35)); bury = hides(C + [core], (.9, .93, .82)[q])
-    ball(P['c2'], *core, (9, 7, 6)[q], (5, 4, 3)[q], random.Random(5), .05, hides(C))
+    ball(P['c2'], *core, (9, 7, 5)[q], (5, 4, 3)[q], random.Random(5), .05, hides(C))
     for i, (c, r, t) in enumerate(L):
         rnd = random.Random(90 + i); up = P[('c1', 'c4', 'c4')[t] if i % 3 else ('c4', 'c1', 'c4')[t]]
-        if q == 2: up = P['c3'] if i in (2, 7) else up; ball(up, c, r, 5, 3, rnd, .1, bury); continue
+        if q == 2: up = P['c3'] if i in (2, 7) else up; leafy(up, c, r, c * A(.35, 0, .35) + UP * 1.6, 4 if i in (1, 4) else 5, [(0, 64), (40, 122)], rnd, .10, bury); continue
         leafy(up, c, r, c * A(.35, 0, .35) + UP * 1.6, (9, 6)[q], [[(0, 40), (24, 68), (50, 97), (79, 140)], [(0, 50), (31, 86), (65, 132)]][q], rnd, .10, bury, P['c3'] if t else P['c2'])
         for k in range((6, 0)[q]):                         # open blossoms on the outside of the cloud
             d = unit(c * A(.5, 0, .5) + A(rnd.gauss(0, 1), rnd.uniform(-.1, 1.4), rnd.gauss(0, 1))); p = c + d * r * 1.02
