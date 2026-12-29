@@ -111,11 +111,38 @@ def litter_bricks():
     return m
 
 def litter_glass():
-    m = Kit(12)
-    for i in range(170):
-        p = spot(m, 1.0); shard(m, p, m.rng.choice([.015, .025, .04, .075], p=[.45, .3, .18, .07]), m.rng.choice(['#b9d2d2', '#9dbcbc', '#d8e6e4', '#86a89c']), 'flat', .004, True)
-    for i in range(3):
-        p = spot(m, .7); a = m.rng.uniform(0, 3); d = V(math.cos(a), 0, math.sin(a)) * .42; m.box(p + V(0, .014, 0), (.44, .028, .035), '#8f9294', 'steel', rot('y', -math.degrees(a)))
+    """a smashed window: lengths of aluminium frame still holding teeth of glass, a broken bottle, splinters around"""
+    m = Kit(12); AL = '#9ba0a1'
+    def pane(pts, y, col):                                       # one thin piece of glass with a bright broken edge
+        c = sum(pts) / len(pts); top = [p + V(0, y, 0) for p in pts]; mid = c + V(0, y, 0)
+        for i in range(len(pts)):
+            j = (i + 1) % len(pts); a, b = top[i], top[j]; ia, ib = a + (mid - a) * .12, b + (mid - b) * .12
+            t = [mid, ib, ia]; s = [ia, ib, b, a]
+            if np.cross(t[1] - t[0], t[2] - t[0])[1] < 0: t = t[::-1]; s = s[::-1]
+            m.tri(t, col, 'flat', None, True); m.poly(s, '#e4f0ee', 'flat', True)
+    def frame(c, yaw, L, other):
+        R = rot('y', yaw); at = lambda x, y, z: c + R @ V(x, y, z)
+        for x, z, w, d, a in ((0, 0, L, .045, 0), (-L / 2 + .02, other / 2, .045, other, 0)):
+            m.box(at(x, .011, z), (w, .022, d), AL, 'steel', R); m.box(at(x, .025, z), (w * .97 if w > d else .014, .006, .014 if w > d else d * .97), '#3a3d3e', 'rubber', R, bev=.001)
+        x = -L / 2 + .06
+        while x < L / 2 - .08:                                    # teeth of glass still in the groove
+            w = m.rng.uniform(.06, .14); h = m.rng.uniform(.05, .24)
+            pane([at(x, 0, .02), at(min(x + w, L / 2), 0, .02), at(x + w * m.rng.uniform(.15, .9), 0, .02 + h)], .018, m.rng.choice(['#a9c6c4', '#93b4b2']))
+            x += w + m.rng.uniform(.005, .03)
+        m.tube([at(L / 2, .011, 0), at(L / 2 + .06, .015, .02)], [.011, .006], AL, 'steel', 5)        # torn end
+    frame(V(-.22, 0, -.36), 14, .72, .42); frame(V(.38, 0, .34), 196, .5, .24)
+    for i in range(9):                                            # big pieces that fell flat
+        p = spot(m, .72); n = int(m.rng.integers(3, 6)); a = np.sort(m.rng.uniform(0, 2 * math.pi, n)) if i % 2 else np.arange(n) * 2 * math.pi / n + m.rng.uniform(0, 6)
+        r = m.rng.uniform(.05, .13); pane([p + V(math.cos(t), 0, math.sin(t)) * r * m.rng.uniform(.4, 1.3) for t in a], .006 + i * .0006, m.rng.choice(['#b9d2d2', '#9dbcbc', '#c9dcda']))
+    for i in range(96):
+        p = spot(m, 1.02); shard(m, p, m.rng.choice([.012, .02, .032, .05], p=[.4, .32, .2, .08]), m.rng.choice(['#b9d2d2', '#9dbcbc', '#d8e6e4', '#86a89c']), 'flat', .004, True)
+    BR = '#6b4420'                                                # what is left of a bottle: its neck and curved brown pieces
+    d = V(.8, 0, .6); p = V(-.3, .014, .3); m.tube([p, p + d * .02, p + d * .07, p + d * .078, p + d * .095], [.014, .013, .012, .014, .014], BR, 'flat', 10, False, True)
+    for i in range(14):
+        q = p - d * .05 + spot(m, .13) * V(1, 0, 1) - V(0, .014, 0); pane([q + V(math.cos(t), 0, math.sin(t)) * m.rng.uniform(.012, .045) for t in (0.3, 2.2, 4.4)], .005, BR)
+    A = np.concatenate([f[0] for f in m.F]); lo, hi = A.min(0), A.max(0); to0, to1 = V(-0.919, 0, -1.023), V(0.95, 0.028, 1.038); k = (to1 - to0) / (hi - lo)       # same outline as before
+    for i, (p, n, tl, c, g) in enumerate(m.F):
+        nn = n / k; m.F[i] = ((p - lo) * k + to0, nn / np.linalg.norm(nn, axis=1)[:, None], tl, c, g)
     return m
 
 def sheet(m, p, w, d, col, tile, lift, yaw):
@@ -126,11 +153,47 @@ def sheet(m, p, w, d, col, tile, lift, yaw):
             q = [G[j][i], G[j + 1][i], G[j + 1][i + 1], G[j][i + 1]]; m.tri([q[0], q[1], q[2]], col, tile); m.tri([q[0], q[2], q[3]], col, tile)
 
 def litter_paper():
+    """newspapers folded and blown open, leaflets, balled paper, flattened cartons and crushed cups"""
     m = Kit(13)
-    for i in range(34):
-        big = m.rng.random() < .25; sheet(m, spot(m, 1.3), *((.4, .55) if big else (.21, .297)), m.rng.choice(['#d8d5c8', '#c9c6b8', '#e2e0d6', '#b9ad8f']), 'paper', .012, m.rng.uniform(0, 360))
-    for i in range(7): sheet(m, spot(m, 1.1), .3 * m.rng.uniform(.6, 1.4), .25, '#a5865c', 'cardboard', .02, m.rng.uniform(0, 360))
-    for i in range(16): blob(m, spot(m, 1.2), .035 * m.rng.uniform(.7, 1.6), .028, '#d4d1c5', 'paper', .45)
+    def laid(p, yaw, w, d, col, tile='paper', fold=.03, curl=.0, printing=0):
+        ph = m.rng.uniform(0, 6, 2); R = rot('y', yaw); sx = 1 if m.rng.random() < .5 else -1
+        def P(u, v, up=0.):                                    # u, v in -.5..(.5): creased down the middle, one corner lifted
+            y = .004 + p[1] + fold * max(0., 1 - abs(u) * 3.2) + curl * max(0., sx * u + v - .45) / .55 + .004 * math.sin(u * 9 + ph[0]) * math.sin(v * 8 + ph[1])
+            return p * V(1, 0, 1) + R @ V(u * w, 0, v * d) + V(0, max(.001, y) + up, 0)
+        def patch(u0, v0, u1, v1, c, t, up):
+            us = sorted({u0, u1, *[x for x in (-.31, 0, .31) if u0 < x < u1]}); vs = [v0, (v0 + v1) / 2, v1] if v1 - v0 > .5 else [v0, v1]
+            for a, b in zip(us, us[1:]):
+                for e, f in zip(vs, vs[1:]):
+                    q = [P(a, e, up), P(a, f, up), P(b, f, up), P(b, e, up)]; m.tri([q[0], q[1], q[2]], c, t); m.tri([q[0], q[2], q[3]], c, t)
+        patch(-.5, -.5, .5, .5, col, tile, 0)
+        if printing == 1:                                       # a newspaper page: masthead band, a photo, columns of print
+            patch(-.45, -.45, .45, -.33, '#3c3d3b', 'flat', .0025)
+            side = m.rng.choice([-1, 1]); photo = m.rng.choice(['#6f7670', '#7a6a58', '#566274', '#8a5048'])
+            patch(*((-.45, -.27, -.04, .06) if side < 0 else (.04, -.27, .45, .06)), photo, 'flat', .0025)
+            for c in range(3):
+                x = -.45 + c * .315; top = .11 if (c < 1.5) == (side < 0) else -.27
+                for k in range(3):
+                    y0 = top + k * (.45 - top) / 3; patch(x, y0, x + .27, y0 + (.45 - top) / 3 - .06, '#8f8e86', 'paper', .0025)
+        elif printing == 2:                                     # a leaflet: colour block and two bars
+            patch(-.4, -.42, .4, -.02, m.rng.choice(['#b0473c', '#d0a23a', '#3f7a6a', '#44618c']), 'flat', .0025)
+            for y0 in (.12, .26): patch(-.36, y0, m.rng.uniform(.1, .38), y0 + .06, '#55564f', 'flat', .0025)
+    for i in range(8): laid(spot(m, 1.2) + V(0, m.rng.uniform(0, .008), 0), m.rng.uniform(0, 360), .52, .38, m.rng.choice(['#d8d5c8', '#cbc7b6', '#c2b999']), fold=m.rng.uniform(.01, .035), curl=m.rng.uniform(0, .04), printing=1)
+    for i in range(9): laid(spot(m, 1.3) + V(0, m.rng.uniform(0, .01), 0), m.rng.uniform(0, 360), .148, .21, m.rng.choice(['#e6e3d8', '#e8d9a0', '#d9e0da']), fold=0, curl=.03, printing=2)
+    for i in range(8): laid(spot(m, 1.35), m.rng.uniform(0, 360), .21, .297, m.rng.choice(['#dddbd0', '#cfccbd']), fold=m.rng.uniform(0, .02), curl=.035)
+    for i in range(5):                                          # flattened cartons with their flaps
+        p = spot(m, 1.05) + V(0, .006, 0); a = m.rng.uniform(0, 360); R = rot('y', a); w, d = m.rng.uniform(.26, .42), m.rng.uniform(.2, .3); c = m.rng.choice(['#a5865c', '#96764e'])
+        m.box(p, (w, .012, d), c, 'cardboard', R, bev=.003)
+        for s in (-1, 1): m.box(p + R @ V(0, .004, s * (d / 2 + .045)), (w * .96, .006, .085), '#b09266', 'cardboard', R @ rot('x', -s * 9), bev=.001)
+        m.box(p + V(0, .0075, 0), (w * .98, .002, .045), '#c3ad7e', 'flat', R, bev=.0005)                              # packing tape
+    for i in range(5):                                          # crushed paper cups
+        p = spot(m, 1.15); a = m.rng.uniform(0, 6); d = V(math.cos(a), 0, math.sin(a)) * .05; p = p + V(0, .03, 0)
+        m.tube([p - d, p, p + d], [.021, .022, .033], '#e5e2d8', 'paper', 8, cap=False)
+        m.tube([p + d * .55, p + d * .7], [.0315, .032], m.rng.choice(['#a2463a', '#3c6a58']), 'paper', 8, cap=False)
+        m.tube([p - d, p - d * .96], [.021, .021], '#c9c6ba', 'paper', 8)
+    for i in range(9): blob(m, spot(m, 1.2), .033 * m.rng.uniform(.8, 1.5), .026, m.rng.choice(['#d4d1c5', '#e2e0d6']), 'paper', .45, 8, 4)
+    A = np.concatenate([f[0] for f in m.F]); lo, hi = A.min(0), A.max(0); to0, to1 = V(-1.205, 0, -1.455), V(1.257, 0.0706, 1.239); k = (to1 - to0) / (hi - lo)       # same outline as before
+    for i, (p, n, tl, c, g) in enumerate(m.F):
+        nn = n / k; m.F[i] = ((p - lo) * k + to0, nn / np.linalg.norm(nn, axis=1)[:, None], tl, c, g)
     return m
 
 def blob(m, c, r, h, col, tile, rough=.2, k=9, j=6, gloss=False, flat=.35, smooth=False):
@@ -148,9 +211,49 @@ def trash_bag(m, c, r):
     for s in (-1, 1): m.tube([top + V(0, r * .07, 0), top + V(s * r * .14, r * .24, m.rng.uniform(-.05, .05)), top + V(s * r * .28, r * .2, 0)], [r * .06, r * .045, .008], col, 'plastic', 6, gloss=True)
 
 def trash_bags():
-    m = Kit(14)
-    for x, z, r, y in ((-.45, 0, .36, 0), (.2, -.12, .42, 0), (.68, .2, .3, 0), (-.05, .36, .28, 0), (-.18, -.12, .3, .43), (.42, .12, .25, .46), (-.8, .34, .22, 0)): trash_bag(m, (x, y, z), r)
-    for i in range(9): sheet(m, spot(m, 1.0) * V(1.1, 1, .7) + V(0, 0, .15), .18, .24, '#c9c6b8', 'paper', .02, m.rng.uniform(0, 360))
+    """tied rubbish bags, creased and slumped: pleats gathering into a knotted neck with two ears, tins and bottles spilt in front"""
+    m = Kit(14); K = 17
+    def bag(x, y, z, r, h, col, lean=(0., 0.), gloss=True):
+        ph = m.rng.uniform(0, 6, 3); pl = int(m.rng.integers(5, 7)); P = []
+        # (height, radius, pleat depth, random creasing)
+        prof = ((0, .72, 0, .03), (.04, 1.0, .02, .07), (.2, 1.13, .03, .10), (.42, 1.04, .05, .12), (.62, .86, .09, .11), (.79, .6, .17, .08), (.9, .3, .30, .05), (.98, .12, .3, 0), (1.04, .10, .1, 0), (1.11, .19, .5, .06))
+        for i, (t, w, d, j) in enumerate(prof):
+            ring = []
+            for k in range(K):
+                a = k * 2 * math.pi / K + .12 * i * (t > .7)
+                f = 1 + d * (2 * abs(math.sin(pl * a / 2 + ph[0])) - 1) + j * m.rng.normal(0, 1) + .08 * math.sin(2 * a + ph[1]) * (t < .7)
+                lift = (0 if i == 0 else m.rng.normal(0, j * .22) * h) + .06 * h * math.sin(3 * a + ph[2]) * (.2 < t < .9)
+                e = np.clip(t, 0, 1) ** 2
+                ring.append(V(x + lean[0] * e + r * w * f * math.cos(a), y + max(0, t * h + lift), z + lean[1] * e + r * w * f * math.sin(a)))
+            P.append(ring)
+        m.rings(P, col, 'plastic', (True, False), gloss=gloss)
+        top = V(x + lean[0], y + h * 1.04, z + lean[1])
+        m.tube([top - V(0, .02, 0), top + V(0, .025, 0)], r * .13, col, 'plastic', 7, gloss=True)     # the knot
+        a = m.rng.uniform(0, 6)
+        for s in (-1, 1):                                                                             # the two tied-off corners
+            u = V(math.cos(a), 0, math.sin(a)) * s; v = V(-u[2], 0, u[0]); base = top + V(0, .03, 0)
+            mid = base + u * r * .2 + V(0, r * m.rng.uniform(.14, .24), 0); tip = base + u * r * m.rng.uniform(.34, .48) + V(0, r * m.rng.uniform(.04, .26), 0)
+            m.tri([base - v * r * .09, base + v * r * .09, mid + v * r * .11], col, 'plastic', gloss=True); m.tri([base - v * r * .09, mid + v * r * .11, mid - v * r * .1], col, 'plastic', gloss=True)
+            m.tri([mid - v * r * .1, mid + v * r * .11, tip], col, 'plastic', gloss=True)
+    BK = ('#232527', '#1b1c1e', '#2e3133')
+    bag(-.46, 0, -.02, .34, .62, BK[0], (.05, .03))
+    bag(.18, 0, -.16, .39, .72, BK[1], (-.06, -.02))
+    bag(.66, 0, .2, .27, .42, '#39577a', (.09, .03))                       # a blue bag
+    bag(-.04, 0, .34, .25, .34, BK[2], (-.05, .1))
+    bag(-.16, .42, -.1, .27, .4, BK[2], (.12, .07))
+    bag(.44, .4, .1, .21, .3, '#c9cbc4', (.11, .04), False)                # a white shop bag of rubbish
+    bag(-.79, 0, .32, .2, .27, BK[1], (-.1, .06))
+    # what fell out of the torn one: tins, bottles, peel, paper
+    for x, z, a, col in ((.36, .52, .3, '#8f2f2a'), (.5, .46, 2.1, '#a9adaf'), (-.45, .5, 1.2, '#a9adaf'), (.23, .6, 4.0, '#2f6b4f')):
+        d = V(math.cos(a), 0, math.sin(a)) * .055; p = V(x, .034, z); m.tube([p - d, p + d], .033, col, 'steel', 8)
+    for x, z, a in ((.56, .58, 2.7), (-.3, .57, .4)):
+        d = V(math.cos(a), 0, math.sin(a)); p = V(x, .036, z); m.tube([p - d * .1, p + d * .03, p + d * .07, p + d * .12], [.035, .035, .014, .014], '#7f9a94', 'plastic', 8, gloss=True)
+    for i in range(14): p = spot(m, .25) * V(1.4, 1, .6) + V(.3, 0, .5); shard(m, p, m.rng.uniform(.015, .04), m.rng.choice(['#8a6a33', '#6f7440', '#b8a98a', '#5b4636']), 'flat', .006)
+    for i in range(9): sheet(m, spot(m, 1.0) * V(1.1, 1, .7) + V(0, 0, .15), .18, .24, m.rng.choice(['#c9c6b8', '#c9c6b8', '#a5865c']), 'paper', .02, m.rng.uniform(0, 360))
+    # same outline as before
+    A = np.concatenate([f[0] for f in m.F]); lo, hi = A.min(0), A.max(0); to0, to1 = V(-1.033, 0, -.56), V(.96, .935, .667); k = (to1 - to0) / (hi - lo)
+    for i, (p, n, tl, c, g) in enumerate(m.F):
+        nn = n / k; m.F[i] = ((p - lo) * k + to0, nn / np.linalg.norm(nn, axis=1)[:, None], tl, c, g)
     return m
 
 def dumpster():
@@ -178,22 +281,90 @@ def dumpster():
     return m
 
 def sign_fallen():
-    m = Kit(16); G = '#1f6b4a'; W = '#d9ddd6'
+    """a direction sign knocked flat: creased board with one corner curled up, showing its ribbed aluminium back; kinked post still on its torn-out footing"""
+    m = Kit(16); G = '#1f6b4a'; W = '#dfe2da'; AL = '#a3a8a9'; ST = '#9a9fa2'; RU = '#7a4d35'
+    X, Z = 1.2, .6
+    nx, nz = .6, -.8                                      # the corner past this crease line is folded back over the face
+    def P(x, z, d=0.):
+        y = .022 * math.sin(x * 2.1 + .6) * math.sin(z * 2.7) - .045 * math.exp(-((x + .35) ** 2 + (z - .1) ** 2) / .07)
+        t = nx * x + nz * z - .74; a = 0.; u = t
+        if t > 0:
+            r = .045; a = min(t / r, 2.93); u = r * math.sin(a) + (t - r * a) * math.cos(a); y += r * (1 - math.cos(a)) + (t - r * a) * math.sin(a)
+        k = u - t - d * math.sin(a)
+        return V(x + nx * k, y + d * math.cos(a), z + nz * k)
+    cuts = [-9.] + [.045 * 2.93 * i / 6 for i in range(7)] + [9.]     # the sheet is cut along the fold's own lines, so the bend is clean
+    def clip(poly, lo, hi):
+        for sign, lim in ((1, lo), (-1, hi)):
+            out = []
+            for i, a in enumerate(poly):
+                b = poly[(i + 1) % len(poly)]; da = sign * (nx * a[0] + nz * a[1] - .74 - lim); db = sign * (nx * b[0] + nz * b[1] - .74 - lim)
+                if da >= 0: out.append(a)
+                if da * db < 0: out.append(a + (b - a) * (da / (da - db)))
+            poly = out
+        return poly
+    def patch(c, d, col, tile='paint', gloss=False, down=False):
+        """four (x, z) corners laid on the bent board, cut fine enough to follow it"""
+        c = [np.array(q, float) for q in c]
+        nu = max(1, math.ceil(max(np.linalg.norm(c[1] - c[0]), np.linalg.norm(c[2] - c[3])) / .34)); nv = max(1, math.ceil(max(np.linalg.norm(c[3] - c[0]), np.linalg.norm(c[2] - c[1])) / .34))
+        g = lambda u, v: (c[0] * (1 - u) + c[1] * u) * (1 - v) + (c[3] * (1 - u) + c[2] * u) * v
+        for i in range(nu):
+            for j in range(nv):
+                q = [g(i / nu, j / nv), g((i + 1) / nu, j / nv), g((i + 1) / nu, (j + 1) / nv), g(i / nu, (j + 1) / nv)]
+                for lo, hi in zip(cuts, cuts[1:]):
+                    piece = clip(q, lo, hi)
+                    for k in range(1, len(piece) - 1):
+                        t = (piece[0], piece[k], piece[k + 1])
+                        up = (t[1][1] - t[0][1]) * (t[2][0] - t[0][0]) - (t[1][0] - t[0][0]) * (t[2][1] - t[0][1])
+                        if abs(up) < 1e-7: continue
+                        if (up < 0) != down: t = t[::-1]
+                        m.tri([P(*v, d) for v in t], col, tile, None, gloss)
     n = m.mark()
-    m.box((0, 0, 0), (2.4, .05, 1.2), G, 'paint')
-    for y in (.028, ):
-        for x, z, w, d in ((0, .53, 2.26, .035), (0, -.53, 2.26, .035), (1.13, 0, .035, 1.09), (-1.13, 0, .035, 1.09)): m.box((x, y, z), (w, .006, d), W, 'paint', bev=.001)
-    # an arrow and blank bars where the writing was
-    m.poly([(-.95, .029, -.06), (-.95, .029, .06), (-.62, .029, .06), (-.62, .029, -.06)][::1], W, 'paint')
-    m.poly([(-.62, .029, -.15), (-.62, .029, .15), (-.4, .029, 0)], W, 'paint')
-    for x, z, w in ((.1, -.2, .5), (.68, -.2, .42), (.2, .12, .68), (.78, .12, .26)): m.box((x, .028, z), (w, .006, .13), '#b7c4ba', 'paint', bev=.001)
-    for z in (-.3, .3): m.box((0, -.045, z), (2.3, .04, .08), '#7d8285', 'steel')
-    m.move(n, rot('y', -12) @ rot('z', 4) @ rot('x', -5), (-.7, .17, .1))
-    # its post, snapped off and lying under one edge
-    m.tube([(-.6, .08, .5), (.9, .09, .42), (2.9, .075, .35)], .068, '#9a9fa2', 'steel', 12)
-    m.tube([(2.9, .075, .35), (3.05, .09, .33)], [.075, .03], '#6c5142', 'rust', 8)
-    for x in (.4, .9): m.box((x, .09, .45), (.06, .2, .2), '#7d8285', 'steel')
-    for i in range(10): brick(m, spot(m, .4) + V(2.9, 0, .4), tuple(m.rng.uniform(.04, .13, 3)), '#8a867e', 'concrete')
+    xs = [-X, -.9, -.6, -.3, 0, .3, .6, .9, X]; zs = [-Z, -.3, 0, .3, Z]
+    for i in range(len(xs) - 1):
+        for j in range(len(zs) - 1):
+            x0, x1, z0, z1 = xs[i], xs[i + 1], zs[j], zs[j + 1]; col = G if (i, j) != (2, 2) else '#2d5f48'
+            patch(((x0, z0), (x1, z0), (x1, z1), (x0, z1)), .012, col); patch(((x0, z0), (x1, z0), (x1, z1), (x0, z1)), -.012, AL, 'steel', down=True)
+    for a, b, k in ((xs, -Z, 'x'), (xs, Z, 'x'), (zs, -X, 'z'), (zs, X, 'z')):
+        e = lambda u: (u, b) if k == 'x' else (b, u)
+        for u, w in zip(a, a[1:]):
+            p0, p1 = np.array(e(u), float), np.array(e(w), float); s0, s1 = (nx * q[0] + nz * q[1] - .74 for q in (p0, p1))
+            ts = [0, 1] + [(c - s0) / (s1 - s0) for c in cuts[1:-1] if abs(s1 - s0) > 1e-9 and 0 < (c - s0) / (s1 - s0) < 1]
+            for t0, t1 in zip(sorted(ts), sorted(ts)[1:]):
+                p, q = p0 + (p1 - p0) * t0, p0 + (p1 - p0) * t1
+                m.poly([P(*p, .012), P(*q, .012), P(*q, -.012), P(*p, -.012)], AL, 'steel')
+    def stripe(x0, z0, x1, z1, col=W, d=.016): patch(((x0, z0), (x1, z0), (x1, z1), (x0, z1)), d, col)
+    for z in (-.55, .515): stripe(-1.15, z, 1.15, z + .035)
+    for x in (-1.15, 1.115): stripe(x, -.515, x + .035, .515)
+    stripe(-.98, -.055, -.66, .055); patch(((-.68, -.17), (-.43, 0), (-.43, 0), (-.68, .17)), .016, W)                        # arrow
+    for x, z, w in ((-.2, -.31, .58), (.48, -.31, .4), (-.2, .09, .72), (.62, .09, .24)): stripe(x, z, x + w, z + .15, '#c3cdc3')
+    for x, z, w in ((-.2, -.11, .46), (-.2, .29, .5)): stripe(x, z, x + w, z + .05, '#9fb8a6')                               # smaller lines under them
+    patch(((-.95, -.4), (-.68, -.4), (-.71, -.22), (-.92, -.22)), .016, W); patch(((-.92, -.375), (-.71, -.375), (-.74, -.245), (-.89, -.245)), .019, '#2b4f8a')   # road shield
+    for k in range(9):                                                                                                        # scrapes down to metal
+        x, z, a, l = m.rng.uniform(-.9, .8), m.rng.uniform(-.4, .4), m.rng.normal(.35, .12), m.rng.uniform(.1, .3); e = (x + l * math.cos(a), z + l * math.sin(a))
+        patch(((x, z), e, (e[0], e[1] + .009), (x, z + .009)), .0195, '#8d9391' if k % 3 else RU, 'steel')
+    for x in (-1.08, 1.08):
+        for z in (-.47, .47): m.tube([P(x, z, .01), P(x, z, .026)], .018, ST, 'steel', 6)
+    for z in (-.33, .33):                                                                                                     # back ribs, following the fold
+        m.tube([P(x, z, -.038) for x in np.linspace(-1.12, 1.12, 17)], .024, '#777d80', 'steel', 4)
+    R = rot('y', -12) @ rot('z', 1.5) @ rot('x', -3.5); m.move(n, R, (-.72, .1, .09))
+    # the post: round steel, kinked where it was hit, under the board and out to the footing it tore up
+    path = [V(-.95, .075, .52), V(-.1, .07, .47), V(.75, .07, .42), V(1.25, .068, .33), V(1.5, .066, .17), V(2.05, .085, .2), V(2.82, .14, .33)]
+    m.tube(path, [.062] * len(path), ST, 'steel', 12)
+    for i in (3, 4): m.tube([path[i] - (path[i + 1] - path[i - 1]) * .09, path[i] + (path[i + 1] - path[i - 1]) * .09], .066, RU, 'rust', 12, cap=False)   # rust where the paint cracked
+    for x, z in ((-.55, .495), (.2, .455)):
+        m.tube([(x - .035, .07, z), (x + .035, .07, z)], .08, '#6f7578', 'steel', 12)
+        m.box((x, .09, z - .09), (.07, .03, .14), '#6f7578', 'steel')
+    d = path[-1] - path[-2]; d /= np.linalg.norm(d); e = path[-1]
+    m.tube([e - d * .02, e + d * .025], .125, '#70757a', 'steel', 10)                                                          # base plate
+    k = len(m.F); m.tube([e + d * .025, e + d * .16, e + d * .29], [.155, .17, .135], '#a5a197', 'concrete', 9)                 # plug of concrete
+    for i in range(4):
+        a = i * math.pi / 2 + .5; s = V(0, math.cos(a), math.sin(a)); p = e + s * .09
+        m.tube([p - d * .02, p - d * .085], .013, RU, 'rust', 5)
+        q = e + d * .29 + s * .08; m.tube([q, q + d * .07 + s * .02, q + d * .1 + s * .06], .009, RU, 'rust', 4)
+    for i in range(9): blob(m, e + V(m.rng.uniform(.02, .2), 0, m.rng.uniform(-.3, .34)) * V(1, 0, 1), m.rng.uniform(.035, .075), m.rng.uniform(.012, .028), '#5e5142', 'concrete', .35, 6, 3)
+    for i in range(12): p = spot(m, .38) + V(2.7, 0, .42); brick(m, p, tuple(m.rng.uniform(.03, .1, 3)), m.rng.choice(['#8a867e', '#77726a', '#3b3d3e']), 'concrete')
+    for i in range(7): shard(m, V(m.rng.uniform(.3, 1.6), 0, m.rng.uniform(-.55, .2)), m.rng.uniform(.012, .03), m.rng.choice([W, G, AL]), 'paint', .004, False)
+    low = min(f[0][:, 1].min() for f in m.F); m.move(0, t=(0, -.01 - low, 0))
     return m
 
 def pole_fallen():
@@ -316,23 +487,44 @@ def military_backpack():
 
 def arm_bandage():
     """a gauze wrap with a blood patch towards +z, for an upper arm along y: inner radius 0.058 m, 0.11 m tall, centred on the axis"""
-    m = Kit(21); n = 64
-    spots = [(.0, .058, .017), (.012, .05, .013), (-.016, .064, .011), (.02, .07, .007), (.006, .036, .007), (-.024, .046, .005), (.034, .055, .004), (.004, .02, .003)]   # blood: (round the arm, height, radius), uneven blots
-    Y = np.linspace(0, .11, 34); P = []
-    for y in Y:                                               # one wrapped tube; the layers of gauze show as small steps
-        lay = (y * 34 + .35 * math.sin(y * 90)) % 1
-        P.append([V((.0622 + .0024 * lay + e) * math.sin(t), y + .004 * math.sin(t + 1) * math.sin(math.pi * y / .11), (.0622 + .0024 * lay + e) * math.cos(t)) for t, e in ((t, .0005 * math.sin(9 * t + y * 200)) for t in np.arange(n) * 2 * math.pi / n)])
-    for i in range(len(Y) - 1):
-        for j in range(n):
-            q = [P[i][j], P[i][(j + 1) % n], P[i + 1][(j + 1) % n], P[i + 1][j]]; nn = [V(p[0], 0, p[2]) / math.hypot(p[0], p[2]) for p in q]
-            for ix in ((0, 1, 2), (0, 2, 3)):
-                c = sum(q[k] for k in ix) / 3; u = math.atan2(c[0], c[2]) * .064
-                d = min(math.hypot(u - a_, (c[1] - y_) * 1.2) / r for a_, y_, r in spots) + .28 * math.sin(u * 700 + c[1] * 310) * math.sin(c[1] * 520 - u * 230)
-                col = '#63110d' if d < .7 else '#86291d' if d < 1.0 else '#b9806a' if d < 1.3 else '#d9d3c4'
-                m.tri([q[k] for k in ix], col, 'burlap', [nn[k] for k in ix])
-    m.box((-.052, .05, -.043), (.03, .014, .006), '#c9c2ae', 'burlap', rot('y', 50))
-    m.tube([(-.05, .03, -.045), (-.062, -.005, -.052), (-.058, -.03, -.05)], .004, '#cfc8b6', 'burlap', 5)
-    m.ground(0)
+    m = Kit(21); n = 48
+    at = lambda t, y, r: V(r * math.sin(t), y, r * math.cos(t))
+    def band(y0, y1, col, amp, ph, r):                          # one slanting turn of gauze: a lifted lower edge, tucked at the top
+        rows = []
+        for k, (f, dr) in enumerate(((0, -.0016), (.04, .0012), (.5, .0006), (1, -.0004))):
+            rows.append([at(t, float(np.clip(y0 + (y1 - y0) * f + amp * math.sin(t + ph) + .0009 * math.sin(7 * t + ph * 3) * (k < 2), .001, .115)), r + dr + .0004 * math.sin(5 * t + ph + k)) for t in np.arange(n) * 2 * math.pi / n])
+        for row, (a, b) in enumerate(zip(rows, rows[1:])):
+            for j in range(n):
+                q = [a[j], a[(j + 1) % n], b[(j + 1) % n], b[j]]; nn = [V(p[0], 0, p[2]) / math.hypot(p[0], p[2]) for p in q]
+                for ix in ((0, 1, 2), (0, 2, 3)): m.tri([q[k] for k in ix], '#a29b8a' if row == 0 and amp else col, 'flat', [nn[k] for k in ix])
+    band(0, .112, '#c9c2b1', 0, 0, .0605)                       # the layer underneath, so no gap shows the arm
+    for i, (y, col) in enumerate(zip((.002, .022, .042, .062, .082), ('#d9d3c4', '#d2ccbc', '#ded8ca', '#cfc8b7', '#dbd5c6'))):
+        band(y + .002, y + .032, col, .0045 if i % 2 else -.0038, .7 * i, .0627 + .0001 * i)
+    def stain(u0, y0, r, col, lift, k=28, sq=1.):                # a soaked-through blot with a ragged edge, lying on the wrap (u = metres round the arm)
+        ph = m.rng.uniform(0, 6, 3); a = np.arange(k) * 2 * math.pi / k
+        rr = r * (1 + .22 * np.sin(2 * a + ph[0]) + .16 * np.sin(3 * a + ph[1]) + .1 * np.sin(7 * a + ph[2]) + m.rng.uniform(-.09, .09, k))
+        def P(i, f): u = u0 + f * rr[i] * math.cos(a[i]); return at(u / lift, y0 + f * rr[i] * math.sin(a[i]) * sq, lift)
+        c = at(u0 / lift, y0, lift); steps = (.34, .67, 1.) if r > .012 else (1.,)
+        for i in range(k):
+            j = (i + 1) % k; prev = None
+            for f in steps:
+                q = [c, P(i, f), P(j, f)] if prev is None else [P(i, prev), P(i, f), P(j, f), P(j, prev)]
+                for ix in (((0, 1, 2),) if prev is None else ((0, 1, 2), (0, 2, 3))):
+                    p = [q[t] for t in ix]; out = V(p[0][0], 0, p[0][2])
+                    if np.cross(p[1] - p[0], p[2] - p[0]) @ out < 0: p = p[::-1]
+                    m.tri(p, col, 'canvas', [V(v[0], 0, v[2]) / math.hypot(v[0], v[2]) for v in p])
+                prev = f
+    stain(.002, .056, .03, '#b08069', .0652, sq=.85)             # the pale rim where it has dried
+    stain(.0, .058, .022, '#86291d', .0655, sq=.85); stain(.015, .046, .012, '#86291d', .0656); stain(-.017, .066, .01, '#86291d', .0657)
+    stain(-.002, .058, .012, '#63110d', .0659); stain(.009, .051, .006, '#63110d', .066, 14)
+    stain(.003, .033, .0055, '#86291d', .0655, 10, 2.4)          # a run downwards
+    for u, y, r in ((.033, .07, .0035), (-.03, .04, .0028), (.026, .032, .002), (-.022, .083, .0022)): stain(u, y, r, '#86291d', .0655, 8)
+    m.box((-.0525, .056, -.043), (.02, .016, .007), '#c4bda9', 'burlap', rot('y', 50))                        # the knot and its two ends
+    m.tube([(-.052, .054, -.045), (-.062, .02, -.05), (-.058, -.024, -.05)], [.0042, .0036, .0022], '#cfc8b6', 'burlap', 5)
+    m.tube([(-.052, .058, -.045), (-.065, .042, -.04), (-.068, .012, -.033)], [.004, .0032, .002], '#d6d0c0', 'burlap', 5)
+    A = np.concatenate([f[0] for f in m.F]); lo, hi = A.min(0), A.max(0); to0, to1 = V(-.0658, 0, -.0647), V(.065, .1406, .0646); k = (to1 - to0) / (hi - lo)     # same outline as before
+    for i, (p, nm, tl, c, g) in enumerate(m.F):
+        nn = nm / k; m.F[i] = ((p - lo) * k + to0, nn / np.linalg.norm(nn, axis=1)[:, None], tl, c, g)
     return m
 
 def glb_tris(path):
