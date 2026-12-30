@@ -19,9 +19,9 @@ def new_cut(o, shirt='#6f8a7a', check=cuts.CHECK, undershirt='#e6e3d8', trousers
 def hip_bag(o, gear=carry.belt_and_bag, more=None):
     """a belt and a bag on the trousers; `gear`, `more`: somebody's own things on top (see uncle_v2.py)"""
     o.update(gear=gear, gear_paint={**o.get('gear_paint', {}), **carry.PAINT, **(more or {})}); return o
-def build(o, out, wet=True):
+def build(o, out, wet=True, skin=None):
     """the GLB, and beside it what it wears when dead"""
-    D = int(os.environ.get('DRAW', 4096)); person.build(o, out, D); dead_wet.dress(Path(out) / f"{o['name']}.glb", wet, {k: [x / D for x in v] for k, v in o['places'].items()})
+    D = int(os.environ.get('DRAW', 4096)); person.build(o, out, D); dead_wet.dress(Path(out) / f"{o['name']}.glb", wet, {k: [x / D for x in v] for k, v in o['places'].items()}, skin)
 
 if __name__ == '__main__':
     name, out, steps = sys.argv[1], sys.argv[2], sys.argv[3:] or ['cut', 'bag', 'wet']; assert set(steps) <= {'cut', 'bag', 'wet'}, steps

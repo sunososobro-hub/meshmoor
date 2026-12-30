@@ -37,3 +37,25 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 - 要換顏色、格子、褲管、袖長：從 Python 叫 `fine` → `new_cut(o, …)` → `hip_bag` → `build`。`new_cut` 是男裝版型，套到別人身上要拍圖看過。
 - `uncle_v2.py`：阿伯自己的組合（三步＋鑰匙、錶、筆）；`dense`、`cut` 是對照用的前兩步，不入庫。`shots.mjs`：同位置、同光線拍 2／8／15 公尺並排。
 - 其他七人（#984 T3）：`others_v2.py <輸出夾> [名字…]`，一人一列配方。手臂細的人用較合身的外衣（寬的袖子會在腋下皺破）；腰窄的人放寬 `tee_within`。記憶體 8 GB 一次只跑一個，跑死亡圖被砍就把 `person.build` 和 `dead_wet.dress` 分兩個程序。
+
+## 換新的頭（人人可用）
+描述裡加 `head=dict(...)`（`head.py`），身體和衣服一個點都不動，所以 `PEOPLE_CACHE` 裡的布可以沿用。例子：`uncle_v3.py`。
+
+| 欄位 | 管什麼 |
+|---|---|
+| `shape`、`age` | 只給頭用的 MakeHuman 滑桿和年紀，領口以下不變 |
+| `line` | 髮際線：從正面到後頸，離眼睛多高（角度見 `head.ANG`） |
+| `skin` | 一層層的膚色、曬黑、皺紋（同時是凹痕）、眼袋、嘴唇、痣、鬍渣（見 `head.face`） |
+| `hair` | 一層貼頭皮、一層髮束、一層散髮：`back` 往後梳的短髮、`short_beard` 小鬍子和下巴、`brows` 眉毛；新髮型在 `head.STYLES` 加一個函式 |
+| `sheet` | 髮片的圖：髮色、白髮比例 |
+
+死後：`upgrade.build(o, out, skin=head.dead)`。只試過男性；女性、長髮還沒有。頭髮現在是最花面數的一項（約 1.5 萬面，含鬍子）。
+
+## 瘦身（人人可用，#984 的後續）
+`MESHOPT=<npm 套件 meshoptimizer 1.x>/index.js python3 tools/people/slim.py <夾>/uncle_v3.glb uncle_v4` → `uncle_v4.glb` 和死後三張圖，舊檔不動。只讀做好的檔，不用 MakeHuman、Blender，約 20 秒。
+
+- **貼圖 2048 → 1024，但不是單純縮一半**：舊版面近一半是空的，後腦和臉一樣密。每一塊照邊剪下、照看得多近縮（`LOOK`、頭另有 `ACROSS`／`DOWN`），重新排滿。阿伯的臉留 79%、襯衫 60% 的密度（單純縮一半是 50%）。
+- 死後：顏色 1024、皺褶 512、反光 256。
+- 面數只從手、褲子、頭髮、鞋底省（`KEEP`），留下的點都是舊的，骨架、換色、分件照舊。頂點色存 8 位元。
+- 頭髮四周要留寬（`APART`）：不然遠看時縮圖會把旁邊衣服的血色混進頭髮。
+- 套到別人身上要拍圖看過（目前只做過阿伯）。
