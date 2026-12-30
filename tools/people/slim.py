@@ -151,7 +151,8 @@ def slim(src, name, S=1024, S_dead=(1024, 512, 256), S_live=(1024, 1024, 512), q
     print(f'{len(ps)} pieces, scale {scale:.3f}:', {'/'.join(sorted(p['names'])): round(p['look'] * scale, 2) for p in ps})
     kinds = ('colour', 'normal', 'orm'); out = lambda end: src.with_name(name + end); draw = lambda x, k, mode: redraw(pixels(x, mode), ps, lab, scale, spots, S, k)
     new = [webp(draw(x, k, 'RGBA' if k == 'colour' else 'RGB'), q, s, k) for x, k, q, s in zip(pics, kinds, quality, S_live)]
-    dead = [webp(draw(src.with_name(src.stem + e), k, 'RGBA' if k == 'colour' else 'RGB'), q, s, k) for e, k, q, s in zip(('_dead.webp', '_dead_normal.webp', '_dead_orm.webp'), kinds, quality_dead, S_dead)]
+    worn = src.with_name(src.stem + '_dead.webp').exists()                             # who is never seen dead (passers-by) has no such pictures
+    dead = [webp(draw(src.with_name(src.stem + e), k, 'RGBA' if k == 'colour' else 'RGB'), q, s, k) for e, k, q, s in zip(('_dead.webp', '_dead_normal.webp', '_dead_orm.webp'), kinds, quality_dead, S_dead) if worn]
     thin(meshes)
     for m in meshes.values():
         uv = m['TEXCOORD_0'] * O; px = np.clip(uv.astype(int), 0, O - 1); at = np.concatenate([big[p][px[a:b, 1], px[a:b, 0]] for p, (a, b) in m['parts'].items()]); res = np.zeros_like(uv)
