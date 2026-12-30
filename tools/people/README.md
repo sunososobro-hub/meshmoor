@@ -22,3 +22,6 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 `zombie.py`：喪屍圖的最後一步（灰皮、血衣、深眼窩）。`people.py` 跑完後對 uncle、office_woman、worker、auntie、student_man、grandpa 的 glb 跑一次，蓋掉 `_dead.webp`。
 
 `zombie_body.py`：已經有 GLB 的人 → 可以單獨載入的殭屍 `<名>_zombie.glb`（眼窩、臉頰凹下去，下巴歪掉張開，一邊肩膀下垂缺角，手指成爪，衣襬破，裡面是死後的底色圖；三級都跟著變，15 根骨頭和權重不動，做完自己檢查）。不用 MakeHuman、不用 Blender：`python3 tools/people/zombie_body.py styles/taiwan/realistic/characters/people/uncle.glb`。重做活人的 GLB 之後要重跑。
+
+`uncle_v2.py`：阿伯的新衣服，另存新檔 `uncle_v2.glb`（敞開的格子短袖襯衫、白汗衫、褲腳落在鞋上、皮帶、腰包、鑰匙、錶、筆；貼圖 2048）。`dense`、`cut` 是對照用的前兩步，不入庫。`dead_wet.py`：死後的三張圖，血有厚度、會反光（`_dead.webp`、`_dead_normal.webp`、`_dead_orm.webp`）。`shots.mjs`：同位置、同光線拍 2／8／15 公尺並排。
+第一次約 20 分鐘（布料比別人細一級），有 `PEOPLE_CACHE` 時約 2 分鐘。還要 `pip install rtree`。
