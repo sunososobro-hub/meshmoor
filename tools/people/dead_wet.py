@@ -34,6 +34,7 @@ def dress(path, wet=False, places=None):
     lip = np.zeros((S, S), bool)
     for q in ('lip',):
         if places and q in places: x, y, w_, h_ = [int(round(v * S)) for v in places[q]]; lip[y - 4:y + h_ + 4, x - 4:x + w_ + 4] = True
+    top = 'jacket' if 'jacket' in parts else 'tee'                                    # what is worn outermost: it tears
     for name, (a, b) in parts.items():
         tri = T[(T[:, 0] >= a) & (T[:, 0] < b)]
         if not len(tri): continue
@@ -44,14 +45,14 @@ def dress(path, wet=False, places=None):
             c = A[ys, xs, :3]; m, pool = soaked(P, mouth); m = m * (1. if name in CLOTH else .8); low = sm(.75, .15, P[:, 1])
             grime = sm(.36, .66, fbm(P, .12, 31)); c = lay(c, c * col(150, 134, 116), .75 * grime + .25 * low)
             hole = np.zeros(len(c)); fray = hole
-            if name in ('jacket', 'jeans'):                                               # tears: a pale edge of threads, dark under it
-                t = fbm(P * [1, 2.4, 1], .14, 41 if name == 'jacket' else 43) * .8 + noise(P, .012, 44) * .2; cut = .665 if name == 'jacket' else .675; fray = sm(cut - .03, cut - .010, t); hole = sm(cut - .004, cut + .004, t)
+            if name in (top, 'jeans'):                                                    # tears: a pale edge of threads, dark under it
+                t = fbm(P * [1, 2.4, 1], .14, 41 if name == top else 43) * .8 + noise(P, .012, 44) * .2; cut = .665 if name == top else .675; fray = sm(cut - .03, cut - .010, t); hole = sm(cut - .004, cut + .004, t)
                 c = lay(c, np.clip(c * 1.35, 0, 1), fray * (.6 + .4 * noise(P, .003, 46))); c = lay(c, lay(np.broadcast_to(col(30, 9, 8), c.shape), col(96, 34, 28), sm(.4, .7, noise(P, .02, 45))), hole)
             # a stain wider than the blood itself: what the cloth drank, old and brown
             rim = soaked(P + [0, .012, 0], mouth)[1]; c = lay(c, c * col(150, 74, 58), .8 * np.maximum(sm(0, .35, rim), sm(0, .5, m)))
             clot = fbm(P, .030, 62); thick = m * (.30 + .70 * sm(.30, .72, clot)); red = lay(lin(col(112, 9, 8)) * np.ones((len(c), 1)), lin(col(52, 5, 6)), sm(.1, 1., thick)); c = lay(c, np.clip(unlin(red / tint), 0, 1), .96 * sm(.12, .45, m))
             C[ys, xs] = np.clip(c, 0, 1); M[ys, xs] = m * (1 - hole); Pool[ys, xs] = pool; Hgt[ys, xs] = .9 * sm(.10, .5, m) + 1.1 * thick * sm(.3, .8, m) - 1.0 * hole + .35 * fray * (1 - hole)
-            if name == 'jacket':                                                          # the hem hangs in rags
+            if name == top:                                                               # the hem hangs in rags
                 hem = P[:, 1].min(); al[ys, xs] = np.where(P[:, 1] < hem + .052 * sm(.44, .74, noise(P * [1, .12, 1], .021, 71)) + .010 * noise(P, .004, 72) - .006, 0, 1)
         elif name in ('head', 'arm', 'hand'):                                             # skin: where zombie.py painted blood
             c = C[ys, xs]; m = sm(1.9, 3.4, c[:, 0] / (c[:, 1] + .03)) * sm(.03, .08, c[:, 0]); C[ys, xs] = lay(c, c * [.80, .85, .85], m); M[ys, xs] = m; Hgt[ys, xs] = m * (.5 + .7 * sm(.4, .65, fbm(P, .012, 63)))

@@ -23,5 +23,16 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 
 `zombie_body.py`：已經有 GLB 的人 → 可以單獨載入的殭屍 `<名>_zombie.glb`（眼窩、臉頰凹下去，下巴歪掉張開，一邊肩膀下垂缺角，手指成爪，衣襬破，裡面是死後的底色圖；三級都跟著變，15 根骨頭和權重不動，做完自己檢查）。不用 MakeHuman、不用 Blender：`python3 tools/people/zombie_body.py styles/taiwan/realistic/characters/people/uncle.glb`。重做活人的 GLB 之後要重跑。
 
-`uncle_v2.py`：阿伯的新衣服，另存新檔 `uncle_v2.glb`（敞開的格子短袖襯衫、白汗衫、褲腳落在鞋上、皮帶、腰包、鑰匙、錶、筆；貼圖 2048）。`dense`、`cut` 是對照用的前兩步，不入庫。`dead_wet.py`：死後的三張圖，血有厚度、會反光（`_dead.webp`、`_dead_normal.webp`、`_dead_orm.webp`）。`shots.mjs`：同位置、同光線拍 2／8／15 公尺並排。
-第一次約 20 分鐘（布料比別人細一級），有 `PEOPLE_CACHE` 時約 2 分鐘。還要 `pip install rtree`。
+## 換新衣服（人人可用，#984）
+`MH_DATA=… PEOPLE_CACHE=/tmp/cloth python3 tools/people/upgrade.py <people.py 的名字> <輸出夾> [cut] [bag] [wet]` → `<名>_v2.glb`（原檔不動）。不寫步驟就三步全做。第一次約 20 分鐘（布料細一級），有 `PEOPLE_CACHE` 時約 2 分鐘。還要 `pip install rtree`。
+
+| 步驟 | 檔案 | 看得出的距離（阿伯實測） |
+|---|---|---|
+| `cut` 新版型：敞開的格子短袖襯衫、白汗衫、褲腳落在鞋上 | `cuts.py` | 15 公尺 |
+| `bag` 皮帶和腰包（大件配件） | `carry.py` | 8 公尺 |
+| `wet` 死後的三張圖，血有厚度、會反光（`_dead.webp`、`_dead_normal.webp`、`_dead_orm.webp`） | `dead_wet.py` | 2 公尺 |
+
+- 跑完、入庫前照規矩跑 `tools/bake.py <名>_v2.glb`。
+- 只加貼圖密度幾乎看不出來，不單獨做；新衣服片數多，才跟著用 2048。鑰匙、錶、筆只有近看有用。
+- 要換顏色、格子、褲管、袖長：從 Python 叫 `fine` → `new_cut(o, …)` → `hip_bag` → `build`。`new_cut` 是男裝版型，套到別人身上要拍圖看過。
+- `uncle_v2.py`：阿伯自己的組合（三步＋鑰匙、錶、筆）；`dense`、`cut` 是對照用的前兩步，不入庫。`shots.mjs`：同位置、同光線拍 2／8／15 公尺並排。
