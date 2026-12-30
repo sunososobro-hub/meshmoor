@@ -9,3 +9,5 @@
 `survivor_*.glb`（青年、中年、老年，男女各一，穿外套）和 `student_man`、`office_woman`、`uncle`、`auntie`、`grandpa`、`grandma`、`worker`、`shopkeeper`（短袖的路人）：寫實的一整個人，近中遠三級、底色／法線／ORM 三張貼圖、可換衣服顏色，由 `tools/people` 做，做法和怎麼加人看那裡的 README。路人另有 `mask`、`sleeves` 兩個網格（口罩、長袖），預設不在場景裡。`<名>_dead.webp` 是同一個人死後的底色圖，換上去就是殭屍。`uncle_zombie.glb`、`survivor_young_woman_zombie.glb` 是連身形也變了的殭屍版（`tools/people/zombie_body.py`），單獨載入就能用。沒有照任何真人做。身體網格取自 MakeHuman（CC0，用到的檔列在 `SOURCES_people.json`），衣服、頭髮、鞋和所有貼圖都是程式做的。CC0 1.0。
 
 `uncle_v2.glb`：阿伯的新衣服（近 4.8 萬面、中 1.4 萬、遠 4 千，貼圖 2048），骨架和零件名跟 `uncle` 一樣，多了 `jacket` 和小配件。死後多兩張：`uncle_v2_dead_normal.webp`、`uncle_v2_dead_orm.webp`（濕血的起伏和反光）。重做：`tools/people/uncle_v2.py`。
+
+`uncle_v3.glb`：衣服同 `uncle_v2`，換了頭：有年紀的臉、灰白短髮、小鬍子和下巴鬍（近 5.5 萬面、中 1.6 萬、遠 4.8 千）。死後三張圖（`_dead`、`_dead_normal`、`_dead_orm`）的皮膚也重畫：屍斑、混濁的眼睛，血不蓋住五官。重做：`tools/people/uncle_v3.py`。

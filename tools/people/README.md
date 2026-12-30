@@ -36,3 +36,16 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 - 只加貼圖密度幾乎看不出來，不單獨做；新衣服片數多，才跟著用 2048。鑰匙、錶、筆只有近看有用。
 - 要換顏色、格子、褲管、袖長：從 Python 叫 `fine` → `new_cut(o, …)` → `hip_bag` → `build`。`new_cut` 是男裝版型，套到別人身上要拍圖看過。
 - `uncle_v2.py`：阿伯自己的組合（三步＋鑰匙、錶、筆）；`dense`、`cut` 是對照用的前兩步，不入庫。`shots.mjs`：同位置、同光線拍 2／8／15 公尺並排。
+
+## 換新的頭（人人可用）
+描述裡加 `head=dict(...)`（`head.py`），身體和衣服一個點都不動，所以 `PEOPLE_CACHE` 裡的布可以沿用。例子：`uncle_v3.py`。
+
+| 欄位 | 管什麼 |
+|---|---|
+| `shape`、`age` | 只給頭用的 MakeHuman 滑桿和年紀，領口以下不變 |
+| `line` | 髮際線：從正面到後頸，離眼睛多高（角度見 `head.ANG`） |
+| `skin` | 一層層的膚色、曬黑、皺紋（同時是凹痕）、眼袋、嘴唇、痣、鬍渣（見 `head.face`） |
+| `hair` | 一層貼頭皮、一層髮束、一層散髮：`back` 往後梳的短髮、`short_beard` 小鬍子和下巴、`brows` 眉毛；新髮型在 `head.STYLES` 加一個函式 |
+| `sheet` | 髮片的圖：髮色、白髮比例 |
+
+死後：`upgrade.build(o, out, skin=head.dead)`。只試過男性；女性、長髮還沒有。頭髮現在是最花面數的一項（約 1.5 萬面，含鬍子）。
