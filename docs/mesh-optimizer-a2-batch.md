@@ -52,3 +52,33 @@ LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=4 python3 tools/optimizer/compare_a2_batc
 ~~~
 
 輸出 assets/ 只含通過的候選（相對路徑與原庫一致），a2-1/ 與 a2-2/ 留存中間候選，report.json 保存每個輸入的 SHA-256、理由和驗收，benchmark.json 保存每組 FPS。需指定原庫根目錄作工作目錄，輸出目錄必須不存在。不得將新檔自動覆蓋正式素材。重跑時先更新正在精修和互動模型排除清單。
+
+## 入庫補驗（2026-12-30）
+
+草稿 PR 的第二次提交包含 24 個已烘焙候選，取代原來的 25 件離線候選提案。木桌原有 BYTE NORMAL 未宣告量化擴充且沒有四位元組 stride，修正後檔案超過原始預算，因此不修改。
+
+- 24 件檔案 8,217,648 → 6,609,564 B（−19.57%），繪製 267 → 243（−8.99%），幾何緩衝 5,374,336 → 4,339,624 B（−19.25%），三角形 96,374 不變。18 個原本浮點法線或色彩的候選改成對齊的整數格式；其餘屬性、索引、UV、材質和節點結構相對於上一輪候選保持原樣。
+- 使用獨立的入庫烘焙路徑 `bake.py --a2-safe`，不改一般烘焙行為。重跑 24 件位元組一致，15 項單元測試與完整候選快照資產預算通過。
+- Khronos glTF Validator 2.0.0-dev.3.10，24 件零錯誤。金爐有一條既有切線空間警告，原檔相同。
+- Chromium 158 / Three.js r188 / ANGLE SwiftShader WebGL2，24 件原版和入庫候選各五個視角，真實 GLTFLoader/PBR 材質（含透明）共 120 組，輪廓差異為 0，單一像素色頻最大差 4/255，各視角最大平均色頻差 0.081/255。詳細數值見 [入庫資料](mesh-optimizer-a2-admission.json)。
+
+以 20 件同場 960×768、12 對 AB/BA、每版每對 12 幀，固定相機，逐幀 glFinish + 單像素讀回同步（不含載入或螢幕更新）。20 件繪製 225 → 201。
+
+| 軟體渲染場景 | 原版 FPS | 入庫候選 FPS | 原版 P95 ms | 入庫候選 P95 ms |
+| --- | ---: | ---: | ---: | ---: |
+| 20 模型 | 25.02 | 25.72 | 53.0 | 53.3 |
+| 9 個材質合併 | 75.39 | 70.74 | 19.9 | 23.5 |
+
+配對增幅中位數分別 −1.11%、−1.40%。首輪沒有逐幀讀回，資料只供辨識同步差異。不能據此宣稱手機 FPS 改善。WebGPU SwiftShader 兩次建立 backend 後無法渲染（外部 Instance reference 已失效），無有效 WebGPU 數據。未改 Tin、版本、部署、既有 LOD 或其他人的精修。
+
+重現：在 PR 父提交的原始資產快照執行候選生成、畫面驗證與入庫流程。
+
+~~~sh
+python3 tools/optimizer/finalize_a2.py ../a2-candidates --out ../a2-admission
+python3 -m unittest discover -s tools -p test_finalize_a2.py
+npm install --prefix /tmp/a2-browser @sparticuz/chromium@158.0.1 playwright-core three@0.188.0 gltf-validator@2.0.0-dev.3.10
+A2_TOOLS=/tmp/a2-browser node tools/optimizer/verify_a2_browser.mjs ../a2-admission
+A2_GPU=1 A2_TOOLS=/tmp/a2-browser node tools/optimizer/verify_a2_browser.mjs ../a2-admission
+~~~
+
+工具使用軟體 GPU，實機驗證另外執行。Catalog 記錄 origin/main 的已發布快照，草稿階段維持原樣，合併時才依 repo 流程更新。
