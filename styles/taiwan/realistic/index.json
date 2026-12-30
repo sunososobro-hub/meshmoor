@@ -360,6 +360,23 @@
      "note": "長案桌加八仙桌、神明燈、香爐、公媽牌位、牆上掛圖；背面 z=-0.41 貼牆"
     }
    }
+  },
+  "animals": {
+   "zh": "動物",
+   "items": {
+    "stray_dog": {
+     "zh": "流浪狗",
+     "file": "animals/stray_dog.glb",
+     "tris": 7772,
+     "size": [
+      0.22,
+      0.7,
+      0.76
+     ],
+     "mid": "animals/stray_dog_mid.glb",
+     "far": "animals/stray_dog_far.glb"
+    }
+   }
   }
  }
 }
