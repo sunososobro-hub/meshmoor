@@ -30,3 +30,8 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 ## Family altar (`furniture/altar_table.glb`)
 
 長案桌、八仙桌、神明燈、香爐、公媽牌位、牆上掛圖。1.69 × 2.18 × 0.84 m, base at y = 0, front +z; the back of the hanging (z = -0.41) goes on the wall. Uses the textures in `../../modern/realistic/tex/` (the painting is `altar_scroll_c.jpg`, drawn by code). CC0 1.0: `python3 tools/house/furniture.py altar_table`.
+
+## animals (動物)
+
+- `animals/stray_dog`: Taiwanese street dog, black and tan, nick in the left ear, tail curled over the back. 0.50 m at the withers, soles at y = 0, front +z. Near 7,772 triangles, `_mid` 2,997, `_far` 798; all three share `tex/stray_dog.jpg` (1024). No skeleton yet: body, legs, head and tail are one closed mesh with rings of quads; ears, eyes and claws are separate pieces, so give them the weights of the head and toes by hand
+- Made by `tools/animals/stray_dog.py` (Blender) from the owner's four-view drawing `tools/animals/stray_dog_ref.jpg`
