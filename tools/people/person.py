@@ -4,7 +4,7 @@ Needs numpy scipy opencv numba trimesh embreex bpy pillow. Takes two to six minu
 import sys, os, json, struct, io, numpy as np, trimesh, cv2
 from PIL import Image
 from scipy.spatial import cKDTree
-import body as b, cloth as c, wardrobe as w, skin, hair, paint, ink
+import body as b, cloth as c, wardrobe as w, skin, hair, paint, ink, head
 from ink import lin, hexc
 TRI = lambda F: (lambda T: T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])])(np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]]))
 def tri(F, *C):
@@ -50,7 +50,7 @@ def occlusion(rays, P, N, far=.22, n=48, off=.0015):
 def build(o, out, S=2048):
     """o: the description, see people.py"""
     log = lambda *a: print(o['name'], *a, flush=True); sex = o['sex']; k_ = o['height'] / 1.75
-    B = b.shape(sex, o['height'], o.get('muscle', .5), o.get('weight', .5), o.get('age', 0.), o.get('face', {})); X, J = b.stand(B); Xd, Jd = b.stand(B, arm_out=np.radians(34)); fit = w.Fit(Xd, Jd, J); W = b.weights(); w.LV = o.get('split', 2)
+    B = b.shape(sex, o['height'], o.get('muscle', .5), o.get('weight', .5), o.get('age', 0.), o.get('face', {})); X, J = b.stand(B); Xd, Jd = b.stand(B, arm_out=np.radians(34)); fit = w.Fit(Xd, Jd, J); W = b.weights(); X = head.reshape(o, X, J) if o.get('head') else X; w.LV = o.get('split', 2)
     # ---- clothes
     P = {}
     o['wear_tints'] = {}
@@ -70,7 +70,7 @@ def build(o, out, S=2048):
         F, i, V = c.compact(b.quads(f'helper-{s}-eye')[0], X); F = F[V[F][:, :, 2].min(1) > e[2] + ER * .1]; n = V - (e - [0, 0, .004]); n /= np.linalg.norm(n, axis=1, keepdims=True); put(0, 'eye', V, F, (.5 + (V - e)[:, :2] * [1, -1] / (ER * 2.05))[F], 'eye', W[i] * 0 + np.eye(15)[2], '#ffffff', n, np.clip(1.02 - .5 * ink.sm(e[1] + ER * .10, e[1] + ER * .55, V[:, 1]), 0, 1), keep=True)
     charts['eye'] = [1, 1]; ladies = sex == 'female'
     for s in 'lr':
-        for q in ('2',) if ladies else ():
+        for q in ('2',) if ladies or o.get('head') else ():
             F, i, V = c.compact(b.quads(f'helper-{s}-eyelashes-{q}')[0], X); d = np.linalg.norm(V - EC['lr'.index(s)], axis=1); t = np.clip((d - d.min()) / np.ptp(d), 0, 1); a = np.arctan2(V[:, 0] - EC['lr'.index(s)][0], V[:, 2] - EC['lr'.index(s)][2]); n = V - EC['lr'.index(s)]; n /= np.linalg.norm(n, axis=1, keepdims=True); V = V - n * (.35 if not ladies else .1) * (t * .006)[:, None]; put(0, 'lash', V, F, np.stack([np.clip((a - a.min()) / np.ptp(a), 0, 1), t], 1)[F], 'lash', W[i] * 0 + np.eye(15)[2], '#ffffff', n, keep=True)
     charts['lash'] = [1, 1]
     # arms and hands
@@ -112,7 +112,7 @@ def build(o, out, S=2048):
     if 'cap' in st and P:
         q = list(P.values())[-1]; f = q['F'][0]; n_ = q['V'][:q['n'][0]]; f = f[n_[f][:, :, 1].min(1) > ny - .38 * k_]; F, i, V = c.compact(f, n_); shoulders.append((V, np.concatenate([F[:, [0, 1, 2]], F[:, [0, 2, 3]]])))
         for r_ in [p for p in parts[1] if p['name'].endswith('_collar') or p['name'].endswith('_crew')]: shoulders.append((r_['V'], r_['T']))
-    locks = [hair.comb(X, BT[hd | (X[BT][:, :, 1].min(1) > ny)], ey, st, sex, o.get('recede', 0), o.get('seed', 1), over=shoulders)]
+    locks = head.grow(X, BT[hd | (X[BT][:, :, 1].min(1) > ny)], eyes, o) if o.get('head') else [hair.comb(X, BT[hd | (X[BT][:, :, 1].min(1) > ny)], ey, st, sex, o.get('recede', 0), o.get('seed', 1), over=shoulders)]
     if o['hair'] == 'tied': locks.append(hair.tail(HV))
     for V, F, U, N, sh in locks:
         Wh = np.tile(np.eye(15)[2], (len(V), 1)); t = ink.sm(ny + .0, ny - .10 * k_, V[:, 1]); Wh[:, 2] = 1 - t * .7; Wh[:, 1] = t * .7; put(0, 'hair', V, F, U, 'hair', Wh, '#ffffff', N, sh, keep=True)
@@ -151,9 +151,9 @@ def build(o, out, S=2048):
         x, y, ww, hh = reg[q]; s = np.s_[y:y + hh, x:x + ww]; CO[s] = co; NO[s] = n; OR[s][..., 0] = ao; OR[s][..., 1] = ro; done[s] = True
         if al is not None: AL[s] = al
     ps0 = solid(0); RA = Rays(*scene(ps0)); sk = o.get('skin', {}); hi, HF = HL
-    ao = np.ones(len(X)); ao[hi] = occlusion(RA, X[hi], HN[hi], .10); A_, N_, ro, a_, _ = skin.face(X, tri(hi[HF], hu)[0], tri(hi[HF], hu)[1], eyes, ao, S // 2, sex, **sk); lay('head', A_, N_, ro, .35 + .65 * a_)
+    ao = np.ones(len(X)); ao[hi] = occlusion(RA, X[hi], HN[hi], .10); A_, N_, ro, a_, _ = (head.face if o.get('head') else skin.face)(X, tri(hi[HF], hu)[0], tri(hi[HF], hu)[1], eyes, ao, S // 2, sex, **(o['head']['skin'] if o.get('head') else sk)); lay('head', A_, N_, ro, .35 + .65 * a_)
     lay('eye', *paint.eye(S // 8, b.MH, o.get('iris', (58, 36, 24))), .9)
-    cc, nn, rr, al = paint.locks(S // 4, sk.get('hair', (26, 21, 20)), sk.get('grey', 0.)); lay('hair', cc, nn, rr, 1., al); cc, al = paint.lashes(S // 8, S // 32); lay('lash', cc, [0, 0, 1.], .8, 1., al)
+    cc, nn, rr, al = head.sheet(S // 4, **o['head'].get('sheet', {})) if o.get('head') else paint.locks(S // 4, sk.get('hair', (26, 21, 20)), sk.get('grey', 0.)); lay('hair', cc, nn, rr, 1., al); cc, al = paint.lashes(S // 8, S // 32); lay('lash', cc, [0, 0, 1.], .8, 1., al)
     for tag in ('arm', 'hand'):
         if tag not in reg: continue
         p = next(q for q in parts[0] if q['name'] == tag and q['V'][:, 0].mean() < 0); x, y, ww, hh = reg[tag]; a = occlusion(RA, p['V'], p['N'], .08); M, ok, _ = ink.raster((p['A'] * S - [x, y])[:], np.concatenate([p['V'], a[:, None]], 1)[p['T']], ww, hh); M = ink.fill(M, ok); tips, kn = paint.fingers(X, HN, J) if tag == 'hand' else ([], []); A_, N_, ro = skin.limb(M[..., :3], M[..., 3], tips, kn, 1000 / (px * dens[tag]), sk.get('tone', 0.), sex, sk.get('old', 0.), sk.get('weather', .3)); lay(tag, A_, N_, ro, .4 + .6 * M[..., 3])
@@ -177,8 +177,8 @@ def build(o, out, S=2048):
             if p['name'] in ('shoe', 'sole') or p['name'].split('_')[-1] in ('lip', 'crew', 'collar'): p['tint'] = p['tint'] * (.45 + .55 * occlusion(RA, p['V'], p['N'], .12, 32))[:, None]
     more = {n: join([p for p in parts[0] if p['name'] == n], S) for n in ('mask', 'sleeves') if any(p['name'] == n for p in parts[0])}; parts[0] = [p for p in parts[0] if p['name'] not in more]
     levels = [join(parts[0], S), None, None]; cut = o.get('cuts', (.30, .075)); body_parts = [p for p in parts[0] if p['keep']]; rest1 = [p for p in parts[1] if not p['keep']]
-    m1 = [thin(p, {'hair': .42, 'lash': 0, 'eye': .5, 'head': .34, 'hand': .30, 'arm': .35}[p['name']]) for p in body_parts]; levels[1] = join([p for p in m1 if p] + rest1, S)
-    m2 = [thin(p, {'hair': .16, 'lash': 0, 'eye': 0, 'head': .10, 'hand': .06, 'arm': .12}[p['name']]) for p in body_parts] + [thin(p, .30) for p in rest1 if 'lip' not in p['name']]; levels[2] = join([p for p in m2 if p], S)
+    m1 = [thin(p, {'hair': .38 if o.get('head') else .42, 'lash': 0, 'eye': .5, 'head': .34, 'hand': .30, 'arm': .35}[p['name']]) for p in body_parts]; levels[1] = join([p for p in m1 if p] + rest1, S)
+    m2 = [thin(p, {'hair': .13 if o.get('head') else .16, 'lash': 0, 'eye': 0, 'head': .10, 'hand': .06, 'arm': .12}[p['name']]) for p in body_parts] + [thin(p, .30) for p in rest1 if 'lip' not in p['name']]; levels[2] = join([p for p in m2 if p], S)
     log('triangles', [len(x['T']) for x in levels]); pics = [np.dstack([CO, AL]), NO * .5 + .5, OR]; os.makedirs(out, exist_ok=True)
     if o.get('dead'): import undead; mth = X[np.maximum(b.touched('mouth/mouth-lowerlip-volume-incr', len(X)), b.touched('mouth/mouth-upperlip-volume-incr', len(X))) > .6].mean(0); dd = undead.paint(CO, reg, S, mth, EC, lambda p_: skin.head_uv(p_, y0, y1), o.get('seed', 1))[j[0], j[1]]; open(os.path.join(out, o['name'] + '_dead.webp'), 'wb').write(webp(np.dstack([dd, AL]), 86, o.get('size', S)))
     save(os.path.join(out, o['name'] + '.glb'), levels, J, pics, o.get('size', S), o, more); return levels, pics

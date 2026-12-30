@@ -26,8 +26,9 @@ def soaked(P, mouth):
     drops = np.maximum(sm(.80, .82, noise(P * [1, .7, 1], .007, 60) * .72 + fbm(P, .16, 61) * .46), sm(.84, .86, noise(P * [1, .6, 1], .016, 64) * .72 + fbm(P, .2, 65) * .46))
     return np.clip(np.maximum(np.maximum(pool, runs), .9 * drops), 0, 1), pool
 
-def dress(path, wet=False, places=None):
-    path = Path(path); pic = zombie.picture(path); S = pic.shape[0]; out = lambda n: path.with_name(path.stem + n)
+def dress(path, wet=False, places=None, skin=None):
+    """skin: another way to paint what is not cloth, path -> (RGBA 0..1, where blood lies), see head.dead"""
+    path = Path(path); pic, bled = (zombie.picture(path), None) if not skin else skin(path); pic = pic if not skin else np.round(pic * 255).astype('u1'); S = pic.shape[0]; out = lambda n: path.with_name(path.stem + n)
     if not wet: Image.fromarray(pic, 'RGBA').save(out('_dead.webp'), quality=88, method=6); return
     V, U, T, parts, A = zombie.read(path); N0 = picture(path, 1, S, 'RGB') * 2 - 1; O0 = picture(path, 2, S, 'RGB'); C0 = tints(path); eyes = V[slice(*parts['eye'])]; mid = (eyes[eyes[:, 0] < 0].mean(0) + eyes[eyes[:, 0] > 0].mean(0)) / 2; mouth = mid + [0, -.068, .012]
     C = pic[..., :3] / 255.; al = A[..., 3].copy(); Hgt, M, Pool, mm, own = np.zeros((S, S)), np.zeros((S, S)), np.zeros((S, S)), np.full((S, S), 1.), np.zeros((S, S), bool)
@@ -55,7 +56,7 @@ def dress(path, wet=False, places=None):
             if name == top:                                                               # the hem hangs in rags
                 hem = P[:, 1].min(); al[ys, xs] = np.where(P[:, 1] < hem + .052 * sm(.44, .74, noise(P * [1, .12, 1], .021, 71)) + .010 * noise(P, .004, 72) - .006, 0, 1)
         elif name in ('head', 'arm', 'hand'):                                             # skin: where zombie.py painted blood
-            c = C[ys, xs]; m = sm(1.9, 3.4, c[:, 0] / (c[:, 1] + .03)) * sm(.03, .08, c[:, 0]); C[ys, xs] = lay(c, c * [.80, .85, .85], m); M[ys, xs] = m; Hgt[ys, xs] = m * (.5 + .7 * sm(.4, .65, fbm(P, .012, 63)))
+            c = C[ys, xs]; m = sm(1.9, 3.4, c[:, 0] / (c[:, 1] + .03)) * sm(.03, .08, c[:, 0]) if bled is None else bled[ys, xs]; C[ys, xs] = lay(c, c * [.80, .85, .85], m); M[ys, xs] = m; Hgt[ys, xs] = m * (.5 + .7 * sm(.4, .65, fbm(P, .012, 63)))
     for X in (C, Hgt[..., None], M[..., None]): X[lip] = 0 if X is not C else np.clip(A[..., :3] * col(150, 120, 100), 0, 1)[lip]
     d, j = edt(~own, return_indices=True); near = (~own) & (d < 8); fill = lambda X: X[j[0], j[1]]
     M, Hgt, mm = fill(M), fill(Hgt), fill(mm); C[near] = fill(C)[near]; al = np.where(near, fill(al), al)
