@@ -19,9 +19,9 @@ def trousers(tint, leg=.083, waist=1.0, end=.030):
         for k in 'LR': fit.hits += [(s['V'], s['F']) for s in w.shoe(fit, k, '#ffffff', detail=.3)[:2]]                       # the legs break on the shoes
         a, e = waist * fit.k, end * fit.k; p = w.trousers(fit, name, tint, a, e, wide=.017, leg=leg, grow=.075, bend=.6, stiff=12, mass=.28, frames=50); p['paint'] = slacks(e, a); return p
     return make
-def open_shirt(tint, check=CHECK, sleeve=.97):
+def open_shirt(tint, check=CHECK, sleeve=.97, **fit_):
     def make(fit, name):
-        h, op = .775 * fit.k, gap(fit.k); p = w.top(fit, name, tint, h, sleeve, wide=.024, loose=.036, puff=.75, neck=.014, opening=op, stiff=9, bend=.35, mass=.2, grow=.05, frames=50); p['paint'] = checked(h, sleeve, op, check); p['trim'] = {'collar': dict(stand=.020, fall=.050)}; p['bare_edge'] = True; return p       # its hem is torn by holes in the picture when dead
+        h, op = .775 * fit.k, gap(fit.k); p = w.top(fit, name, tint, h, sleeve, **{**dict(wide=.024, loose=.036, puff=.75, neck=.014, opening=op, stiff=9, bend=.35, mass=.2, grow=.05, frames=50), **fit_}); p['paint'] = checked(h, sleeve, op, check); p['trim'] = {'collar': dict(stand=.020, fall=.050)}; p['bare_edge'] = True; return p       # its hem is torn by holes in the picture when dead
     return make
 
 # ---- the cloth

@@ -36,6 +36,7 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 - 只加貼圖密度幾乎看不出來，不單獨做；新衣服片數多，才跟著用 2048。鑰匙、錶、筆只有近看有用。
 - 要換顏色、格子、褲管、袖長：從 Python 叫 `fine` → `new_cut(o, …)` → `hip_bag` → `build`。`new_cut` 是男裝版型，套到別人身上要拍圖看過。
 - `uncle_v2.py`：阿伯自己的組合（三步＋鑰匙、錶、筆）；`dense`、`cut` 是對照用的前兩步，不入庫。`shots.mjs`：同位置、同光線拍 2／8／15 公尺並排。
+- 其他七人（#984 T3）：`others_v2.py <輸出夾> [名字…]`，一人一列配方。手臂細的人用較合身的外衣（寬的袖子會在腋下皺破）；腰窄的人放寬 `tee_within`。記憶體 8 GB 一次只跑一個，跑死亡圖被砍就把 `person.build` 和 `dead_wet.dress` 分兩個程序。
 
 ## 換新的頭（人人可用）
 描述裡加 `head=dict(...)`（`head.py`），身體和衣服一個點都不動，所以 `PEOPLE_CACHE` 裡的布可以沿用。例子：`uncle_v3.py`。
