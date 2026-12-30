@@ -57,7 +57,7 @@ def build(o, out, S=2048):
     for name, make in o['wear'].items(): P[name] = make(fit, name); o['wear_tints'][name] = P[name]['tint']; P[name]['V'] = fit.beside_arms(fit.settle(P[name]['V'], P[name]['W']), P[name]['W']); P[name]['V0s'] = fit.settle(P[name]['V0'], P[name]['W']); log(name)
     fit2 = w.Fit(X, J); shoes = {k: [w.shoe(fit2, k, '#ffffff', detail=d) for d in (1, .3)] for k in 'LR'}
     # ---- parts for each of the two finest levels: dict(V, T, U corner values in chart units, chart, W, tint, N)
-    lv = w.LV; FL = [lv - 1, max(0, lv - 2)]; parts = [[], []]; charts = {}
+    lv = w.LV; FL = o.get('mesh_levels', [lv - 1, max(0, lv - 2)]); parts = [[], []]; charts = {}
     def put(l, name, V, F, U, chart, Wv, tint, N=None, shade=None, keep=False):
         T, Uc = tri(F, U); N = c.normals(V, T) if N is None else N; parts[l].append(dict(name=name, V=V, T=T, U=Uc, chart=chart, W=Wv, tint=np.broadcast_to(lin(hexc(tint)), (len(V), 3)) * (np.ones(len(V)) if shade is None else shade)[:, None], N=N, keep=keep))
         if chart not in charts: charts[chart] = [0, 0]
@@ -83,14 +83,18 @@ def build(o, out, S=2048):
     # clothes and what is built onto them
     for name, p in P.items():
         for l, f in enumerate(FL):
-            n = p['n'][f]; V = p['V'][:n]; NN = c.normals(p['V'], p['F'][-1])[:n] if f == lv - 1 else c.normals(V, p['F'][f])
+            n = p['n'][f]; V = p['V'][:n]; NN = c.normals(p['V'], p['F'][-1])[:n] if f == FL[0] else c.normals(V, p['F'][f])
             for q in np.unique(p['chart'][f]): m = p['chart'][f] == q; F, i, V_, N_, W_ = c.compact(p['F'][f][m], V, NN, p['W'][:n]); put(l, name, V_, F, p['U'][f][m], f'{name}{q}', W_, p['tint'], N_)
-            if l == 0 or o.get('lips1'):
+            if (l == 0 or o.get('lips1')) and not p.get('bare_edge'):
                 for s in w.lips(p, f): put(l, name + '_lip', s['V'], s['F'], s['U'], 'lip', s['W'], p['tint'], shade=np.full(len(s['V']), .8))
             for kind, args in p.get('trim', {}).items(): s = getattr(w, kind)(p, f, fit2, p['tint'], **args) if kind != 'crew' else w.crew(p, f, fit2, p['tint'], **args); put(l, name + '_' + kind, s['V'], s['F'], s['U'], s['chart'], s['W'], p['tint'])
     for k in 'LR':
         for l in (0, 1):
             for s in shoes[k][l]: put(l, s['name'], s['V'], s['F'], s['U'], s['chart'], s['W'], o['shoes'] if s['name'] == 'shoe' else '#ffffff' if s['chart'] == 'sole' else '#777777')
+    # things carried and worn that are no cloth: gear(fit, clothes, level) -> strips, each painted by o['gear_paint'][chart]
+    if o.get('gear'):
+        for l in (0, 1):
+            for s in o['gear'](fit2, P, l): put(l, s['name'], s['V'], s['F'], s['U'], s['chart'], s['W'], s['tint'])
     # worn by some, some of the time: meshes of their own
     extra = []
     if o.get('extras'):
@@ -122,20 +126,21 @@ def build(o, out, S=2048):
             if p['name'] in ('hair', 'lash', 'eye', 'mask', 'sleeves'): continue
             m = p['V'][p['T']].mean(1); n = np.cross(p['V'][p['T'][:, 1]] - p['V'][p['T'][:, 0]], p['V'][p['T'][:, 2]] - p['V'][p['T'][:, 0]]); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12; D = around(n, dome(40)); t = R0.first(np.repeat(m + n * .003, 40, 0), D.reshape(-1, 3)).reshape(-1, 40); seen = (t > .5).sum(1) >= 1
             if 'lip' in p['name']: seen |= (R0.first(np.repeat(m - n * .003, 40, 0), -D.reshape(-1, 3)).reshape(-1, 40) > .5).any(1)
-            near = cKDTree(m[seen]).query(m, distance_upper_bound=.10 if p['name'] == 'tee' else .032 if p['name'] == 'jeans' else .05 if 'lip' not in p['name'] else .01)[0] if seen.any() else np.full(len(m), np.inf); k = np.isfinite(near)
+            near = cKDTree(m[seen]).query(m, distance_upper_bound=o.get('tee_margin', .10) if p['name'] == 'tee' else .032 if p['name'] == 'jeans' else .05 if 'lip' not in p['name'] else .01)[0] if seen.any() else np.full(len(m), np.inf); k = np.isfinite(near)
+            if p['name'].startswith('tee') and o.get('tee_within'): k &= np.abs(m[:, 0]) < o['tee_within']       # under an open shirt: only what the opening can show
             if p['name'] == 'head': k = m[:, 1] > -9 if o.get('open_neck') else k | (m[:, 1] > ny)
             p['T'], p['U'] = p['T'][k], p['U'][k]
         parts[l] = [p for p in parts[l] if len(p['T'])]
     log('seen', sum(len(p['T']) for p in parts[0]))
     # ---- places in the picture
     fixed = {'head': (0, 0, S // 2, S // 2), 'hair': (S // 2, 0, S // 4, S // 4), 'eye': (S // 2 + S // 4, 0, S // 8, S // 8), 'lash': (S // 2 + S // 4, S // 8, S // 8, S // 32)}; blocked = [(0, 0, S, S // 4), (0, S // 4, S // 2, S // 2)]; blocked = [(0, 0, S // 2, S // 2), (S // 2, 0, S // 2 + S // 4, S // 4), (S // 2 + S // 4, 0, S // 2 + S // 4 + S // 8, S // 8 + S // 32)]
-    dens = {'mask': 1., 'sleeves': .7, 'hand': 1.5, 'arm': 1.05, 'shoe': 1.25, 'sole': .7, 'lip': .35, 'crew': 1.2, 'collar': 1.1}; used = [q for q in charts if q not in fixed and any(p['chart'] == q for p in parts[0])]
+    dens = {'mask': 1., 'sleeves': .7, 'hand': 1.5, 'arm': 1.05, 'shoe': 1.25, 'sole': .7, 'lip': .35, 'crew': 1.2, 'collar': 1.1, **o.get('dens_', {})}; used = [q for q in charts if q not in fixed and any(p['chart'] == q for p in parts[0])]
     lo, hi_ = 100., 3000.
     for _ in range(22):
         px = (lo + hi_) / 2; bx = [(int(np.ceil(charts[q][0] * px * dens.get(q, o.get('dens', {}).get(q.rstrip('0123456789'), 1)))) + 24, int(np.ceil(charts[q][1] * px * dens.get(q, o.get('dens', {}).get(q.rstrip('0123456789'), 1)))) + 24) for q in used]; r = pack(bx, S, blocked)
         if r is None: hi_ = px
         else: lo = px; place = r; best = px, bx
-    px, bx = best; reg = dict(fixed); reg.update({q: (place[i][0] + 12, place[i][1] + 12, bx[i][0] - 24, bx[i][1] - 24) for i, q in enumerate(used)}); log('pixels a metre', round(px))
+    px, bx = best; reg = dict(fixed); reg.update({q: (place[i][0] + 12, place[i][1] + 12, bx[i][0] - 24, bx[i][1] - 24) for i, q in enumerate(used)}); o['places'] = reg; log('pixels a metre', round(px))
     def place_uv(p): x, y, ww, hh = reg[p['chart']]; e = np.array(charts[p['chart']]); pad = 1.5 if p['chart'] in fixed else 0; return (np.array([x, y]) + pad + np.minimum(p['U'] / e, 1) * [ww - 2 * pad, hh - 2 * pad]) / S
     for l in (0, 1):
         for p in parts[l]: p['A'] = place_uv(p) if p['chart'] in reg else None
@@ -159,11 +164,12 @@ def build(o, out, S=2048):
             tag = f'{name}{q}'
             if tag not in reg: continue
             m = p['chart'][-1] == q; x, y, ww, hh = reg[tag]; sc = np.array([ww, hh]) / charts[tag]; T, U = tri(F[m], p['U'][-1][m] * sc); M, ok, _ = ink.raster(U, np.concatenate([p['V0s'], NF, a[:, None], cav[:, None]], 1)[T], ww, hh)
-            f = lv - 1; m = p['chart'][f] == q; Fl = p['F'][f][m]; Vl = p['V'][:p['n'][f]]; Nl = NF[:p['n'][f]]; T, U = tri(Fl, p['U'][f][m] * sc); e1, e2 = Vl[T[:, 1]] - Vl[T[:, 0]], Vl[T[:, 2]] - Vl[T[:, 0]]; d1, d2 = U[:, 1] - U[:, 0], U[:, 2] - U[:, 0]; det = d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]; det = np.where(np.abs(det) < 1e-9, 1e-9, det)[:, None]; tu = (e1 * d2[:, 1:] - e2 * d1[:, 1:]) / det; tv = (e2 * d1[:, :1] - e1 * d2[:, :1]) / det
+            f = FL[0]; m = p['chart'][f] == q; Fl = p['F'][f][m]; Vl = p['V'][:p['n'][f]]; Nl = NF[:p['n'][f]]; T, U = tri(Fl, p['U'][f][m] * sc); e1, e2 = Vl[T[:, 1]] - Vl[T[:, 0]], Vl[T[:, 2]] - Vl[T[:, 0]]; d1, d2 = U[:, 1] - U[:, 0], U[:, 2] - U[:, 0]; det = d1[:, 0] * d2[:, 1] - d1[:, 1] * d2[:, 0]; det = np.where(np.abs(det) < 1e-9, 1e-9, det)[:, None]; tu = (e1 * d2[:, 1:] - e2 * d1[:, 1:]) / det; tv = (e2 * d1[:, :1] - e1 * d2[:, :1]) / det
             L, ok2, _ = ink.raster(U, np.concatenate([Nl[T], np.repeat(tu[:, None], 3, 1), np.repeat(-tv[:, None], 3, 1)], 2), ww, hh); inside = ok & ok2; M, L = ink.fill(M, inside), ink.fill(L, inside); unit = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-12); nl = unit(L[..., :3]); tt = unit(L[..., 3:6] - nl * (L[..., 3:6] * nl).sum(-1, keepdims=True)); bb = unit(L[..., 6:] - nl * (L[..., 6:] * nl).sum(-1, keepdims=True)); nh = unit(M[..., 3:6]); n_ = np.stack([(nh * tt).sum(-1), (nh * bb).sum(-1), np.maximum((nh * nl).sum(-1), .2)], -1); n_ = unit(n_)
             edge = ink.edt(np.pad(inside, 1))[1:-1, 1:-1] / sc.mean() * 1000; look = dict(P=M[..., :3], edge=edge, mm=1000 / sc.mean(), cav=M[..., 7], ao=M[..., 6], chart=int(q), fit=fit2, k=k_, front=int(q) in (0, 4) or None); co, h_, ro = p['paint'](look); lay(tag, co * (.78 + .22 * M[..., 6:7]) * (1 + .05 * M[..., 7:8]), ink.add_n(n_, ink.nrm(h_, look['mm'])), ro, .3 + .7 * M[..., 6])
-    for q in ('crew', 'collar', 'shoe', 'sole', 'lip', 'mask', 'sleeves'):
-        if q in reg: x, y, ww, hh = reg[q]; e = charts[q]; co, h_, ro = getattr(paint, q)(ww, hh, e, 1000 * e[0] / ww, o); lay(q, co, ink.nrm(h_, 1000 * e[0] / ww), ro)
+    more_ = o.get('gear_paint', {})
+    for q in ('crew', 'collar', 'shoe', 'sole', 'lip', 'mask', 'sleeves', *[q for q in more_ if q not in ('crew', 'collar', 'shoe', 'sole', 'lip', 'mask', 'sleeves')]):
+        if q in reg: x, y, ww, hh = reg[q]; e = charts[q]; co, h_, ro = (more_.get(q) or getattr(paint, q))(ww, hh, e, 1000 * e[0] / ww, o); lay(q, co, ink.nrm(h_, 1000 * e[0] / ww), ro)
     j = ink.edt(~done, return_distances=False, return_indices=True); CO = CO[j[0], j[1]]; NO = NO[j[0], j[1]]; OR = OR[j[0], j[1]]
     # ---- occlusion on the points of what has no picture of its own for it
     for l in (0, 1):
