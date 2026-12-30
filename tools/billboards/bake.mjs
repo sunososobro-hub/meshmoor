@@ -34,7 +34,8 @@ for (const [name, zh, file] of selected) {
         }
         col.data[(y * S + x) * 4 + 3] = a;
       }
-    } for (let i = 0; i < S * S; i++) nor.data[i * 4 + 3] = 255;
+    }
+    for (let i = 0; i < S * S; i++) nor.data[i * 4 + 3] = 255;
     const b64 = I => { let t = ''; for (let i = 0; i < I.data.length; i += 8192) t += String.fromCharCode(...I.data.subarray(i, i + 8192)); return btoa(t) }; return { c: b64(col), n: b64(nor), fill: h / w, height: h }
   }, { file, name });
   for (const k of ['c', 'n']) fs.writeFileSync(`/tmp/${name}_${k}.rgba`, Buffer.from(r[k], 'base64')); items[name] = { zh, color: `${name}_c.webp`, normal: `${name}_n.webp`, from: file, height: +r.height.toFixed(2), fill: +r.fill.toFixed(3) }; console.log(name, items[name].fill)

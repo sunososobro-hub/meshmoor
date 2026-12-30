@@ -56,6 +56,14 @@
    "from": "styles/taiwan/lowpoly/nature/acacia.glb",
    "height": 7.33,
    "fill": 1
+  },
+  "betel_palm": {
+   "zh": "檳榔樹",
+   "color": "betel_palm_c.webp",
+   "normal": "betel_palm_n.webp",
+   "from": "styles/taiwan/lowpoly/nature/betel_palm.glb",
+   "height": 9.85,
+   "fill": 1
   }
  }
 }
