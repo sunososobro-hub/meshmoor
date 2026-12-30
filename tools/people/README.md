@@ -49,3 +49,12 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 | `sheet` | 髮片的圖：髮色、白髮比例 |
 
 死後：`upgrade.build(o, out, skin=head.dead)`。只試過男性；女性、長髮還沒有。頭髮現在是最花面數的一項（約 1.5 萬面，含鬍子）。
+
+## 瘦身（人人可用，#984 的後續）
+`MESHOPT=<npm 套件 meshoptimizer 1.x>/index.js python3 tools/people/slim.py <夾>/uncle_v3.glb uncle_v4` → `uncle_v4.glb` 和死後三張圖，舊檔不動。只讀做好的檔，不用 MakeHuman、Blender，約 20 秒。
+
+- **貼圖 2048 → 1024，但不是單純縮一半**：舊版面近一半是空的，後腦和臉一樣密。每一塊照邊剪下、照看得多近縮（`LOOK`、頭另有 `ACROSS`／`DOWN`），重新排滿。阿伯的臉留 79%、襯衫 60% 的密度（單純縮一半是 50%）。
+- 死後：顏色 1024、皺褶 512、反光 256。
+- 面數只從手、褲子、頭髮、鞋底省（`KEEP`），留下的點都是舊的，骨架、換色、分件照舊。頂點色存 8 位元。
+- 頭髮四周要留寬（`APART`）：不然遠看時縮圖會把旁邊衣服的血色混進頭髮。
+- 套到別人身上要拍圖看過（目前只做過阿伯）。
