@@ -10,4 +10,4 @@
 
 `uncle_v2.glb`：阿伯的新衣服（近 4.8 萬面、中 1.4 萬、遠 4 千，貼圖 2048），骨架和零件名跟 `uncle` 一樣，多了 `jacket` 和小配件。死後多兩張：`uncle_v2_dead_normal.webp`、`uncle_v2_dead_orm.webp`（濕血的起伏和反光）。重做：`tools/people/uncle_v2.py`。
 
-`uncle_v3.glb`：衣服同 `uncle_v2`，換了頭：有年紀的臉、灰白短髮、小鬍子和下巴鬍（近 5.7 萬面、中 1.7 萬、遠 5 千）。死後三張圖（`_dead`、`_dead_normal`、`_dead_orm`）的皮膚也重畫：屍斑、混濁的眼睛，血不蓋住五官。重做：`tools/people/uncle_v3.py`。
+`uncle_v3.glb`：衣服同 `uncle_v2`，換了頭：有年紀的臉、灰白短髮、小鬍子和下巴鬍（近 5.5 萬面、中 1.6 萬、遠 4.8 千）。死後三張圖（`_dead`、`_dead_normal`、`_dead_orm`）的皮膚也重畫：屍斑、混濁的眼睛，血不蓋住五官。重做：`tools/people/uncle_v3.py`。

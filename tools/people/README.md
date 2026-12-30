@@ -48,4 +48,4 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 | `hair` | 一層貼頭皮、一層髮束、一層散髮：`back` 往後梳的短髮、`short_beard` 小鬍子和下巴、`brows` 眉毛；新髮型在 `head.STYLES` 加一個函式 |
 | `sheet` | 髮片的圖：髮色、白髮比例 |
 
-死後：`upgrade.build(o, out, skin=head.dead)`。只試過男性；女性、長髮還沒有。頭髮現在是最花面數的一項（約 1.8 萬面）。
+死後：`upgrade.build(o, out, skin=head.dead)`。只試過男性；女性、長髮還沒有。頭髮現在是最花面數的一項（約 1.5 萬面，含鬍子）。
