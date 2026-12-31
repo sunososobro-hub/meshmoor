@@ -1,5 +1,5 @@
 """Straight stairs inside a house, their hand rail and the rail around the hole they come up through (styles/taiwan/lowpoly/house_parts/interior/).
-  python3 tools/house/stairs.py        needs numpy; also writes ground_floor/room_open.glb of build.py, the room they stand in
+  python3 tools/buildings/townhouse/stairs.py        needs numpy; also writes ground_floor/room_open.glb of build.py, the room they stand in
 stairs: 1 m wide around x = 0, foot at z = 0, y = 0, climbing 3.3 m towards -z over 3.6 m; the last riser is the edge of the upper floor. Stretch it to the storey.
 stair_rail: the same flight seen as a line at x = 0, for an open side. floor_rail: 1 m along x at z = 0, 0.95 high; posts at the left end only, `rail_post` closes the row.
 The underside and the sides are nearly white `tint`: the game gives the colour of the walls."""

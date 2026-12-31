@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Refine the existing hinged door leaves; one vertex-coloured mesh, no texture.
-From the repo root: python3 tools/house/refine_doors.py; then tools/bake.py.
+From the repo root: python3 tools/buildings/townhouse/refine_doors.py; then tools/bake.py.
 Hinge stays at x=0 on the floor. No stationary jamb or threshold is attached.
 """
 from pathlib import Path
 import json, struct
 import numpy as np
 
-OUT = Path(__file__).resolve().parents[2] / 'styles/taiwan/lowpoly/doors'
+OUT = Path(__file__).resolve().parents[3] / 'styles/taiwan/lowpoly/doors'
 
 def srgb(c):
     c = np.clip(np.array(c, dtype=float) / 255, 0, 1)

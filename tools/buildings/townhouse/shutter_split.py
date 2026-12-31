@@ -1,10 +1,10 @@
 """The roll-up shutter in two pieces, so that a game can roll it up: shutter_curtain (slats, bottom bar, handles, stickers) and shutter_frame (box, rails, switch).
-  python3 tools/house/shutter_split.py        needs numpy
+  python3 tools/buildings/townhouse/shutter_split.py        needs numpy
 Both are cut out of house_parts/ground_floor/shutter.glb and keep its origin, so together they are that file. The curtain has a back too: from inside the house one sees it.
 Move shutter_curtain straight up to open it: 2.35 m is all the way. It goes into the wall above; nothing in the files hides it."""
 import json, os, struct, sys
 import numpy as np
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.path.join(ROOT, 'styles/taiwan/lowpoly'); D = 'house_parts/ground_floor/'
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); OUT = os.path.join(ROOT, 'styles/taiwan/lowpoly'); D = 'house_parts/ground_floor/'
 TYPE = {5126: '<f4', 5125: '<u4', 5123: '<u2', 5121: 'u1'}; WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
 def read(path):
@@ -45,7 +45,7 @@ def save(name, parts):
         used, ix = np.unique(I, return_inverse=True); ix = ix.reshape(-1, 1).astype('<u2'); tris += len(ix) // 3; P = at['POSITION'][used]; lo.append(P.min(0)); hi.append(P.max(0))
         a = {k: put(v[used], {2: 'VEC2', 3: 'VEC3', 4: 'VEC4'}[v.shape[1]], 34962, k == 'POSITION') for k, v in at.items()}
         mats.append(mat); meshes.append({'name': n, 'primitives': [{'attributes': a, 'indices': put(ix, 'SCALAR', 34963), 'material': len(mats) - 1}]}); nodes.append({'name': n, 'mesh': len(meshes) - 1})
-    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/house/shutter_split.py'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'meshes': meshes, 'materials': mats, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(buf)}]}
+    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/buildings/townhouse/shutter_split.py'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'meshes': meshes, 'materials': mats, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(buf)}]}
     t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4)
     open(os.path.join(OUT, D, name + '.glb'), 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(buf)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(buf), 0x4E4942) + buf)
     return {'file': f'{D}{name}.glb', 'tris': tris, 'size': [round(float(v), 2) for v in np.max(hi, 0) - np.min(lo, 0)]}

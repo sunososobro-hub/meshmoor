@@ -1,5 +1,5 @@
 """The curtain of the roll-up shutter with a small door in it: shutter_curtain_door = shutter_curtain, the doorway cut out, a steel frame around it on both sides.
-  python3 tools/house/shutter_door.py        needs numpy; run shutter_split.py first
+  python3 tools/buildings/townhouse/shutter_door.py        needs numpy; run shutter_split.py first
 Same origin as shutter_curtain, and it goes up the same way. The doorway is x -1.75 to -0.55, 2.1 m high, the size of doors/door_wood_narrow.glb: hang that one at x = -1.75, z = -0.15 (hinge on the left as seen from the street, it runs along +x)."""
 import json, os
 import numpy as np

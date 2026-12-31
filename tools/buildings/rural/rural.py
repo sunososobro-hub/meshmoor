@@ -1,9 +1,11 @@
 """Countryside working buildings: styles/taiwan/lowpoly/rural/ (factory, warehouse, farmhouse, betel nut booth, tin shed).
-  python3 tools/rural/rural.py [name ...]        needs numpy
+  python3 tools/buildings/rural/rural.py [name ...]        needs numpy
 One mesh, vertex colours, no texture, no lettering, no real marks. Metres, origin at the middle of the plot, ground at y = 0, front +z, plinth down to y = -1."""
 import json, math, os, sys
-for d in ('street', 'shops'): sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', d))
+for d in ('street', 'shops'): sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', d))
 import numpy as np
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'civic'))
+from civic import put
 from build import Mesh, OUT
 
 CEMENT, FLOOR, CURB, CONC, CONC2, STEEL, DARK, FRAME, GLASS, WOOD, DWOOD, RUST, WHITE, YELLOW, BLACK = (
@@ -40,11 +42,6 @@ def slab(m, w, d, front=None):
     for i in range(nx):
         for j in range(nz):
             x, z = -w / 2 + .1 + i * sx, front + j * sz; face(m, [(x, .112, z), (x + sx - .05, .112, z), (x + sx - .05, .112, z + sz - .05), (x, .112, z + sz - .05)], shade(FLOOR, (1, .95, 1.03)[(i + j) % 3]), (0, 1, 0))
-
-def put(m, sub, deg, x=0., y=0., z=0.):
-    """add sub (built facing +z) turned about y and moved"""
-    a = math.radians(deg); R = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]])
-    m.p += [R @ p + (x, y, z) for p in sub.p]; m.n += [R @ n for n in sub.n]; m.c += sub.c
 
 def rect(m, x0, y0, x1, y1, z, col): face(m, [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)], col, (0, 0, 1))
 
