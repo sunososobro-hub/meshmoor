@@ -1,10 +1,10 @@
 """Work gloves (cotton knit, rubber-dipped palm) over the living first person hands (tiecuo #498): hands_human*.glb -> hands_glove_work*.glb.
-  python3 tools/cruise/hand_gloves.py      needs numpy, pillow
+  python3 tools/people/hands/hand_gloves.py      needs numpy, pillow
 The hand is puffed out along its normals (finger details are lost under the knit), the forearm stays bare skin. Which point is palm, finger or
 wrist is read from the open hand: every shape has the same points in the same order."""
 import io, json, os, struct, numpy as np
 from PIL import Image
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/modern/realistic/characters/')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/modern/realistic/characters/')
 NAMES = ['', '_grip', '_trigger', '_support']
 COTTON, RUBBER, CUFF = (205, 199, 184), (150, 52, 38), (188, 182, 168)
 
@@ -26,7 +26,7 @@ def knit(colour, rows, seed):
     out = io.BytesIO(); Image.fromarray(I.clip(0, 255).astype(np.uint8)).save(out, 'PNG', optimize=True); return out.getvalue()
 
 def write(path, prims, pictures):
-    j = dict(asset=dict(version='2.0', generator='meshmoor tools/cruise/hand_gloves.py'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name='hand', mesh=0)],
+    j = dict(asset=dict(version='2.0', generator='meshmoor tools/people/hands/hand_gloves.py'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name='hand', mesh=0)],
              meshes=[dict(name='person', primitives=[])], materials=[], textures=[], images=[], samplers=[dict(magFilter=9729, minFilter=9987)], accessors=[], bufferViews=[])
     body = bytearray()
     def view(raw):

@@ -1,13 +1,13 @@
 """First person hands of the cruise set, living and undead (issue 93): the drawn skin of docs/refs/cruise/crew_and_hands.jpg laid on joint by joint,
 nails, knuckles, veins, palm lines and pores, a jacket sleeve with elbow folds and buttons, and a white shirt cuff.
-  python3 tools/cruise/hands.py          needs numpy scipy opencv bpy (bpy only unwraps the skin)
+  python3 tools/people/hands/hands.py          needs numpy scipy opencv bpy (bpy only unwraps the skin)
 The hand itself (shape, pose, size) is the one made by people.py, taken from git (commit BASE). Right hand, fingers to -z, back up, wrist at the origin; the game mirrors it.
 All "plan" numbers are pixels of the living hand seen from above: x = (px / 4 - 100) mm, z = (py / 4 - 230) mm."""
 import os, io, json, struct, subprocess, numpy as np, cv2
 from scipy.interpolate import CubicSpline, RBFInterpolator
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter as gf, map_coordinates
 from scipy.spatial import cKDTree
-LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'); OUT = LIB + '/styles/modern/realistic/characters/'; TEX = LIB + '/styles/modern/realistic/tex/'; BASE = 'a6372dd'
+LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'); OUT = LIB + '/styles/modern/realistic/characters/'; TEX = LIB + '/styles/modern/realistic/tex/'; BASE = 'a6372dd'
 W, H, SK = 1536, 768, 1216; BTN = (SK - 26, H - 26)   # picture: skin on the left square, cloth in the strip on the right
 A = lambda *a: np.array(a, float)
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
@@ -235,7 +235,7 @@ def save(name, V, N, U, F):
         ac.append(d); return len(ac) - 1
     at = dict(POSITION=add(V, '<f4', 'VEC3', 34962, True), NORMAL=add(N, '<f4', 'VEC3', 34962), TEXCOORD_0=add(U, '<f4', 'VEC2', 34962)); i = add(F.ravel(), '<u2', 'SCALAR', 34963)
     while len(b) % 4: b.append(0)
-    j = dict(asset=dict(version='2.0', generator='meshmoor tools/cruise/hands.py'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name='hand', mesh=0)], meshes=[dict(name='person', primitives=[dict(attributes=at, indices=i, material=0)])], materials=[dict(name='Person', pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0, roughnessFactor=.74), normalTexture=dict(index=1), doubleSided=True)],
+    j = dict(asset=dict(version='2.0', generator='meshmoor tools/people/hands/hands.py'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name='hand', mesh=0)], meshes=[dict(name='person', primitives=[dict(attributes=at, indices=i, material=0)])], materials=[dict(name='Person', pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0, roughnessFactor=.74), normalTexture=dict(index=1), doubleSided=True)],
              textures=[dict(source=0, sampler=0), dict(source=1, sampler=0)], images=[dict(uri=f'../tex/{name}_c.jpg'), dict(uri=f'../tex/{name}_n.jpg')], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)], accessors=ac, bufferViews=bv, buffers=[dict(byteLength=len(b))])
     s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); open(OUT + name + '.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(b)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(b), b'BIN\0') + b)
 

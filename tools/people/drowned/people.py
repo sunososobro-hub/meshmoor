@@ -1,5 +1,5 @@
 """The nine people under water in 路燈: clothes that were really simulated (loose, almost weightless, a slow current), hair that floats, nine stances.
-  python3 tools/drowned/people.py [1 4 9]     all nine or some; writes styles/modern/realistic/apparitions/drowned_N.glb
+  python3 tools/people/drowned/people.py [1 4 9]     all nine or some; writes styles/modern/realistic/apparitions/drowned_N.glb
 Needs: pip install bpy (only for its ray casts) numpy scipy scikit-image libigl fast_simplification. About one minute each.
 build.mjs still holds the first versions and the spiral picture; after running that script, run this one again (it takes the picture and the size from
 the files that are there, so run it on files of the same outer size). Everything is made here from athletes/athlete_normal.glb; stances and clothes are invented.
@@ -13,7 +13,7 @@ from scipy.spatial.transform import Rotation
 from scipy.ndimage import gaussian_filter, map_coordinates
 from skimage.measure import marching_cubes
 
-SHELF = Path(__file__).resolve().parents[2] / 'styles/modern/realistic'
+SHELF = Path(__file__).resolve().parents[3] / 'styles/modern/realistic'
 CELL = .0125                                                  # metres between cloth points
 KEYS, MOVE, SETTLE = 8, 36, 44                                # steps of the stance, frames to get there, frames in the current
 TYPES = {5121: 'u1', 5123: 'u2', 5125: 'u4', 5126: 'f4'}; COMPS = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
@@ -252,7 +252,7 @@ def write(path, name, mats, nodes, png):
         if norm: q['normalized'] = True
         if low: q['min'], q['max'] = a.min(0).tolist(), a.max(0).tolist()
         acc.append(q); return len(acc) - 1
-    G = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/drowned/people.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': list(range(len(nodes)))}], 'nodes': [], 'meshes': [], 'materials': list(mats.values())}; order = list(mats)
+    G = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/people/drowned/people.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': list(range(len(nodes)))}], 'nodes': [], 'meshes': [], 'materials': list(mats.values())}; order = list(mats)
     for nm, mat, v, n, f, c, uv in nodes:
         at = {'POSITION': put(v.astype('f4'), 'VEC3', 34962, low=True), 'NORMAL': put(n.astype('f4'), 'VEC3', 34962)}
         if uv is not None: at['TEXCOORD_0'] = put(uv.astype('f4'), 'VEC2', 34962)

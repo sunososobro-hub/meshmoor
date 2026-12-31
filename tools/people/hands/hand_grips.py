@@ -2,10 +2,10 @@
   hands_human_grip      a fist around a handle: cleaver, bat, stick
   hands_human_trigger   the same with the first finger on a trigger
   hands_human_support   half closed, under something 5 cm thick (x through (0, -.047, -.090)): the front of a rifle
-  python3 tools/cruise/hand_grips.py          needs numpy
+  python3 tools/people/hands/hand_grips.py          needs numpy
 Right hand, fingers to -z, back up, wrist at the origin, as in hands_human. The handle runs along x through (0, -.038, -.088), about 16 mm thick each way, the thumb is at its -x end."""
 import json, os, struct, numpy as np
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/modern/realistic/characters/')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/modern/realistic/characters/')
 unit = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True)
 plan = lambda px, py: ((px / 4 - 100) / 1000, (py / 4 - 230) / 1000)      # as in hands.py
 #        knuckle, middle joint, last joint, tip: seen from above, pixels of hands.py
@@ -76,7 +76,7 @@ if __name__ == '__main__':
         j, body, V, N, at = read(OUT + 'hands_human.glb'); P, M = bend(V, N, pose)
         for key, a in (('POSITION', P), ('NORMAL', M)):
             o = j['bufferViews'][j['accessors'][at[key]]['bufferView']].get('byteOffset', 0); raw = a.astype('<f4').tobytes(); body[o:o + len(raw)] = raw
-        p = P.astype('<f4'); j['accessors'][at['POSITION']].update(min=p.min(0).tolist(), max=p.max(0).tolist()); j['asset']['generator'] = 'meshmoor tools/cruise/hand_grips.py'
+        p = P.astype('<f4'); j['accessors'][at['POSITION']].update(min=p.min(0).tolist(), max=p.max(0).tolist()); j['asset']['generator'] = 'meshmoor tools/people/hands/hand_grips.py'
         s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4)
         open(f'{OUT}hands_human_{name}.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(body)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(body), b'BIN\0') + body)
         print(name, P.min(0).round(3), P.max(0).round(3))

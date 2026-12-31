@@ -1,5 +1,5 @@
 """New evening dress, hair and shoes for two of the lady passengers (guest_4 navy lace with a stole, guest_6 plum wrap dress; living and undead, _mid, _far).
-  python3 tools/cruise/gowns.py [guest_4 guest_6]      needs what crew.py needs, and git history (the old files are read from commit BASE)
+  python3 tools/people/passengers/gowns.py [guest_4 guest_6]      needs what crew.py needs, and git history (the old files are read from commit BASE)
 Face, eyes, hands, bones and skirt weights are the ones made by people.py. New: one dress from neckline to hem (a smooth union measured off docs/refs/cruise/guests.jpg, folds pushed out where
 the drawing is light), neck, hair grown on the skull, heeled shoes, stole, pearls. Arms are built as drawn, then go down to the rest pose (crew.py does the same).
 Paint: the front and back drawing. Round the side the picture is folded back instead of stretched, so no streaks; the hair has a picture of its own, wrapped round the head."""

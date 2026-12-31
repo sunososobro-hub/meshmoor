@@ -1,8 +1,8 @@
 // The drowned (nine people with spiral faces), a truck driver and a rescue rope. All shapes are made here, from the body in athletes/athlete_normal.glb.
-//   npm i three@0.128 @gltf-transform/core @gltf-transform/functions meshoptimizer ; NODE_DIR=<node_modules> node tools/drowned/build.mjs
+//   npm i three@0.128 @gltf-transform/core @gltf-transform/functions meshoptimizer ; NODE_DIR=<node_modules> node tools/people/drowned/build.mjs
 // Change a person in PEOPLE (size, build, clothes, hair, stance) and run it again; it also refreshes their lines in index.json.
 import path from 'node:path'; import fs from 'node:fs'; import zlib from 'node:zlib'; import { createRequire } from 'node:module'; import { fileURLToPath, pathToFileURL } from 'node:url';
-const N = path.resolve(process.env.NODE_DIR), im = p => import(pathToFileURL(path.join(N, p)).href), SHELF = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../styles/modern/realistic');
+const N = path.resolve(process.env.NODE_DIR), im = p => import(pathToFileURL(path.join(N, p)).href), SHELF = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../styles/modern/realistic');
 const T = createRequire(import.meta.url)(path.join(N, 'three/build/three.js')), { NodeIO, Document } = await im('@gltf-transform/core/dist/index.js'), { weld, simplify, prune, unpartition } = await im('@gltf-transform/functions/dist/index.js'), { MeshoptSimplifier } = await im('meshoptimizer/index.js'); await MeshoptSimplifier.ready;
 const io = new NodeIO(), BODY_TRIS = 7000, TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const hash = (x, y) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
@@ -55,7 +55,7 @@ function mesh(doc, buffer, name, geometry, mat, matrix) {
   const n = g.attributes.position.count; p.setIndices(doc.createAccessor().setType('SCALAR').setArray(n < 65536 ? new Uint16Array(g.index.array) : new Uint32Array(g.index.array)).setBuffer(buffer)); return doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(p));
 }
 async function save(doc, file, keepUri) {                           // keepUri: pictures stay outside, as in the file it came from
-  const uris = doc.getRoot().listTextures().map(t => t.getURI()); await doc.transform(unpartition()); doc.getRoot().getAsset().generator = 'meshmoor tools/drowned/build.mjs';
+  const uris = doc.getRoot().listTextures().map(t => t.getURI()); await doc.transform(unpartition()); doc.getRoot().getAsset().generator = 'meshmoor tools/people/drowned/build.mjs';
   fs.mkdirSync(path.dirname(file), { recursive: true }); if (!keepUri) { fs.writeFileSync(file, await io.writeBinary(doc)); return; }
   const { json: g, resources } = await io.writeJSON(doc, {}), bin = Buffer.from(resources[Object.keys(resources).find(k => k.endsWith('.bin'))]); g.images = uris.map(uri => ({ uri })); g.buffers = [{ byteLength: bin.length }];
   const pad = (b, c) => Buffer.concat([b, Buffer.alloc((4 - b.length % 4) % 4, c)]), j = pad(Buffer.from(JSON.stringify(g)), 32), B = pad(bin, 0), h = Buffer.alloc(20), c = Buffer.alloc(8); h.write('glTF', 0); h.writeUInt32LE(2, 4); h.writeUInt32LE(28 + j.length + B.length, 8); h.writeUInt32LE(j.length, 12); h.write('JSON', 16); c.writeUInt32LE(B.length, 0); c.write('BIN\0', 4); fs.writeFileSync(file, Buffer.concat([h, j, c, B]));

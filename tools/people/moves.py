@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Everyday motions for the 15-bone people: python3 tools/moves/moves.py  ->  styles/modern/realistic/characters/people_moves.glb
+"""Everyday motions for the 15-bone people: python3 tools/people/moves.py  ->  styles/modern/realistic/characters/people_moves.glb
 
 Walk, Jog, Run, Stand, StandBack (hands behind the back), StandHips (hands on the hips), ShowArmL, ShowArmR (that
 forearm held up for somebody in front to look at; bone names, so L is the arm at -x). Both arms are free; the older Walk, Idle and Run of
@@ -131,7 +131,7 @@ def main():
             C.append(dict(sampler=len(S), target=dict(node=i, path='rotation'))); S.append(dict(input=ti, output=add(q, 'VEC4'), interpolation='LINEAR'))
         C.append(dict(sampler=len(S), target=dict(node=0, path='translation'))); S.append(dict(input=ti, output=add(np.array([p[1] for p in P]), 'VEC3'), interpolation='LINEAR')); an.append(dict(name=name, samplers=S, channels=C, extras=dict(metres=metres)))
     nodes = [{k: v for k, v in dict(name=n, children=[index[a] for a, b in BONES if b == n]).items() if v != []} for n, _ in BONES]
-    j = dict(asset=dict(version='2.0', generator='meshmoor tools/moves/moves.py'), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, animations=an, accessors=ac, bufferViews=bv, buffers=[dict(byteLength=len(B))])
+    j = dict(asset=dict(version='2.0', generator='meshmoor tools/people/moves.py'), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, animations=an, accessors=ac, bufferViews=bv, buffers=[dict(byteLength=len(B))])
     s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4)
     open(OUT, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(B)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(B), b'BIN\0') + B)
 

@@ -1,5 +1,5 @@
 """Undead skin of the eight cruise people in the grey green of hands_zombie, and sleeves without a seam for guest_4 and guest_6 (issue 114).
-  python3 tools/cruise/undead_skin.py [name ...]      needs what crew.py needs, and git history (the old files are read from commit BASE)
+  python3 tools/people/passengers/undead_skin.py [name ...]      needs what crew.py needs, and git history (the old files are read from commit BASE)
 Shapes, bones and names stay. Skin: the old pictures were lit bright green; the light and dark of that green goes through the colours measured on hands_zombie_c.jpg, then bruises, dirt and
 veins are laid on by place on the body (3D noise), so they run on across the borders of the picture. The glow of the skin is cut down, the eyes keep theirs.
 Sleeves: front and back drawing met in a jagged line down the side. Each arm now has a picture of its own, wrapped once round it, in the empty strip at the bottom of the atlas."""

@@ -1,6 +1,6 @@
 """The undead hands on the grips of a motorcycle: styles/modern/realistic/characters/hands_zombie_ride.glb
   python3 tools/cars/ride_zombie.py && python3 tools/bake.py styles/modern/realistic/characters/hands_zombie_ride.glb          needs numpy
-hands_zombie closed around a handle (hands_human_grip of tools/cruise/hand_grips.py) and hung where hands_glove_ride has its hands: nodes hand_l and hand_r,
+hands_zombie closed around a handle (hands_human_grip of tools/people/hands/hand_grips.py) and hung where hands_glove_ride has its hands: nodes hand_l and hand_r,
 origins on the steering axis, the frame of moto_cockpit.glb. The skin is the picture of hands_zombie, so the two always look alike."""
 import json, os, struct, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
