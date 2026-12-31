@@ -1,10 +1,10 @@
 """Cruise passengers and crew, living and undead. A MakeHuman body (CC0) is posed like the reference sheet, pushed out to the outline of
 the drawing, dressed (jacket skirts, dresses, caps, hair) and painted by projecting the front and back drawings and the head close-ups on it.
-  MH_DATA=<makehuman>/makehuman/data python3 tools/cruise/people.py [name ...]     needs numpy scipy opencv bpy
+  MH_DATA=<makehuman>/makehuman/data python3 tools/people/passengers/people.py [name ...]     needs numpy scipy opencv bpy
 Rig: the same 15 bones as styles/three-kingdoms/realistic/characters/civ_*.glb (all rest rotations zero), so their clips fit."""
 import os, sys, json, struct, numpy as np, cv2
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter1d as g1, gaussian_filter as gf
-ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(ME, '../..'); REF = LIB + '/docs/refs/cruise/'; OUT = LIB + '/styles/modern/realistic/characters/'; MH = os.environ.get('MH_DATA', '/tmp/mh/makehuman/data')
+ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(ME, '../../..'); REF = LIB + '/docs/refs/cruise/'; OUT = LIB + '/styles/modern/realistic/characters/'; MH = os.environ.get('MH_DATA', '/tmp/mh/makehuman/data')
 Q = 2688 / 2576.   # the numbers below were read off a 2576 px wide view of the sheets; the head sheet is in its own pixels
 # c: middle of the body in the front / back drawing, top: top of the head, sh / wr: shoulder joint and wrist beside the middle, hem: end of the loose cloth
 # head: middle, top, eyes, distance between the eyes, base of the nose, mouth, chin (px in heads.jpg)
@@ -239,7 +239,7 @@ def save(path, G, tex, glow, clips=None):
     for i, (n, par) in enumerate(BONES): t = J[i] - (J[BI[par]] if par else 0); kids = [BI[a] for a, b in BONES if b == n]; nodes.append({k: v for k, v in dict(name=n, translation=[round(float(x), 5) for x in t], children=kids).items() if v != []})
     nodes.append(dict(name='person', mesh=0, skin=0)); mat = dict(name='Person', pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicFactor=0, roughnessFactor=.82), doubleSided=True); images, tx = [dict(uri='../tex/' + tex)], [dict(source=0, sampler=0)]
     if glow: images.append(dict(uri='../tex/' + glow)); tx.append(dict(source=1, sampler=0)); mat |= dict(emissiveFactor=[1, 1, 1], emissiveTexture=dict(index=1))
-    j = dict(asset=dict(version='2.0', generator='meshmoor tools/cruise/people.py'), scene=0, scenes=[dict(nodes=[0, 15])], nodes=nodes, skins=[dict(joints=list(range(15)), inverseBindMatrices=im, skeleton=0)], meshes=[dict(name='person', primitives=[dict(attributes=at_, indices=ix, material=0)])], materials=[mat], textures=tx, images=images, samplers=[dict(wrapS=33071, wrapT=33071)], accessors=ac, bufferViews=bv, buffers=[dict(byteLength=len(B))])
+    j = dict(asset=dict(version='2.0', generator='meshmoor tools/people/passengers/people.py'), scene=0, scenes=[dict(nodes=[0, 15])], nodes=nodes, skins=[dict(joints=list(range(15)), inverseBindMatrices=im, skeleton=0)], meshes=[dict(name='person', primitives=[dict(attributes=at_, indices=ix, material=0)])], materials=[mat], textures=tx, images=images, samplers=[dict(wrapS=33071, wrapT=33071)], accessors=ac, bufferViews=bv, buffers=[dict(byteLength=len(B))])
     s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(B)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(B), b'BIN\0') + B)
 
 # ---------- motions: the villagers' Idle, Walk, Run, Fear, and new ones for the undead
@@ -298,7 +298,7 @@ def clips(path, src):
             for i in range(1, k): v[i] *= 1 if v[i] @ v[i - 1] >= 0 else -1
             C.append(dict(sampler=len(S), target=dict(node=nm[b], path='rotation'))); S.append(dict(input=ti, output=add(v, 'VEC4')))
         C.append(dict(sampler=len(S), target=dict(node=0, path='translation'))); S.append(dict(input=ti, output=add(np.array([o for _, o in R]), 'VEC3'))); an.append(dict(name=n, samplers=S, channels=C))
-    nodes = [{k: v for k, v in dict(name=n, children=[nm[a] for a, b in BONES if b == n]).items() if v != []} for n, _ in BONES]; j = dict(asset=dict(version='2.0', generator='meshmoor tools/cruise/people.py'), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, animations=an, accessors=ac, bufferViews=bv, buffers=[dict(byteLength=len(B))]); s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(B)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(B), b'BIN\0') + B)
+    nodes = [{k: v for k, v in dict(name=n, children=[nm[a] for a, b in BONES if b == n]).items() if v != []} for n, _ in BONES]; j = dict(asset=dict(version='2.0', generator='meshmoor tools/people/passengers/people.py'), scene=0, scenes=[dict(nodes=[0])], nodes=nodes, animations=an, accessors=ac, bufferViews=bv, buffers=[dict(byteLength=len(B))]); s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(B)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(B), b'BIN\0') + B)
 
 # ---------- first person hands: right forearm and hand, fingers towards -z, back of the hand up, wrist at the origin; mirror it for the left
 def hand(undead):

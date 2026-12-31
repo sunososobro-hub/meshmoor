@@ -1,7 +1,7 @@
 """New evening dress, hair and shoes for the lady guests (now: guest_2, the green satin gown; living and undead, _mid, _far).
 Face, arms, neck, hands and bones are the ones made by people.py, taken from git (commit BASE). New: one gown from neckline to hem with turned edges and
 straps, a waved bob, court shoes with heels.
-  python3 tools/cruise/ladies.py [guest_2]      needs numpy scipy opencv, and git history
+  python3 tools/people/passengers/ladies.py [guest_2]      needs numpy scipy opencv, and git history
 The picture is baked: every texel knows its place on the body, front and back drawing are blended there by the way the surface looks, so nothing has a seam at the side."""
 import os, sys, numpy as np, cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

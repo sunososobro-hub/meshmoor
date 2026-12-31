@@ -1,5 +1,7 @@
 # tools/people：寫實的現代台灣人
 
+最外層是台灣人的腳本；其他人物腳本見最後一節。
+
 一個描述（`people.py` 一筆）→ 一個 `styles/taiwan/realistic/characters/people/<名>.glb`。
 
 - **身體和臉**：MakeHuman 基礎網格和滑桿（CC0），`body.py`。手臂先張開穿衣服，再放下，腋下的布才不會打結。
@@ -59,3 +61,11 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 - 面數只從手、褲子、頭髮、鞋底省（`KEEP`），留下的點都是舊的，骨架、換色、分件照舊。頂點色存 8 位元。
 - 頭髮四周要留寬（`APART`）：不然遠看時縮圖會把旁邊衣服的血色混進頭髮。
 - 套到別人身上要拍圖看過（阿伯和其他七人做過）。沒有死亡圖的人（路人）只出 GLB。
+
+## 其他人物腳本（#447）
+| 在哪 | 做什麼 |
+|---|---|
+| `passengers/` | 郵輪乘客和船員（`people.py`），以及換裝和死後膚色（`crew.py` 是共用件） |
+| `hands/` | 第一人稱的手：裸手、握把、手套 |
+| `drowned/` | 水下的九個人和坐著的司機（救援繩是道具，在 `tools/drowned/rope.py`） |
+| `hero.py`、`moves.py`、`thick.py` | 主角、15 根骨頭的日常動作、身體加寬 |

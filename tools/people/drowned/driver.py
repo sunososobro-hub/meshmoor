@@ -1,10 +1,10 @@
 """Dress the seated driver: loose T-shirt, work trousers, boots, a sewn cap over cropped hair, calmer skin. Face, hands, pose and bones stay.
-  python3 tools/drowned/driver.py <folder with the driver_man.glb that build.mjs made> [out folder]     needs numpy scipy scikit-image fast_simplification libigl
+  python3 tools/people/drowned/driver.py <folder with the driver_man.glb that build.mjs made> [out folder]     needs numpy scipy scikit-image fast_simplification libigl
 Clothes are grown as distance fields around the seated body, then every point is taken back to the rest pose through its bones, so the file is skinned as before.
 build.mjs writes the plain driver over this one: run this again after it. Folds and seams are a guess, no photo was traced."""
 import sys, os, json, struct, numpy as np, igl, fast_simplification
 from scipy.spatial import cKDTree; from scipy.spatial.transform import Rotation; from scipy.ndimage import gaussian_filter, map_coordinates; from skimage.measure import marching_cubes
-LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'); SRC = sys.argv[1]; OUT = sys.argv[2] if len(sys.argv) > 2 else LIB + '/styles/modern/realistic/characters'
+LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..'); SRC = sys.argv[1]; OUT = sys.argv[2] if len(sys.argv) > 2 else LIB + '/styles/modern/realistic/characters'
 CT = {5121: 'u1', 5123: 'u2', 5125: 'u4', 5126: 'f4'}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 
 # ---------- read the body, seat it
@@ -228,6 +228,6 @@ hb, ht = hair_back(), hair_top(); top = max(float(np.quantile(hb[3], .99)), 1.);
 for m in J['meshes'][1:]:
     if m['name'] in NEW: plain(m, m['name'], *NEW[m['name']]); continue
     a = m['primitives'][0]; v, n, f = get(a['attributes']['POSITION']), get(a['attributes']['NORMAL']), get(a['indices']).reshape(-1, 3).astype(int); q = v.mean(0); t = (np.abs(v[:, 0]) - np.abs(v[:, 0]).min()) / np.ptp(np.abs(v[:, 0])); v[:, 2] -= .0036; mid = np.array([v[np.abs(t - k) < .13].mean(0) for k in t]); v = mid + (v - mid) * (np.array([1, .95, .55]) * (1 - .75 * ss(.55, 1, t))[:, None]); plain(m, m['name'], v, n, f, np.full((len(v), 3), .5))
-J.update(meshes=meshes, accessors=accs, bufferViews=views); J['asset']['generator'] = 'meshmoor tools/drowned/build.mjs + driver.py'; buf.extend(b'\0' * (-len(buf) % 4)); J['buffers'] = [{'byteLength': len(buf)}]; js = json.dumps(J, separators=(',', ':'), ensure_ascii=False).encode(); js += b' ' * (-len(js) % 4)
+J.update(meshes=meshes, accessors=accs, bufferViews=views); J['asset']['generator'] = 'meshmoor tools/people/drowned/build.mjs + driver.py'; buf.extend(b'\0' * (-len(buf) % 4)); J['buffers'] = [{'byteLength': len(buf)}]; js = json.dumps(J, separators=(',', ':'), ensure_ascii=False).encode(); js += b' ' * (-len(js) % 4)
 open(OUT + '/driver_man.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(buf)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(buf), b'BIN\0') + bytes(buf))
 A = np.concatenate(posed); s = np.array(next(q for q in J['nodes'] if q.get('name') == 'driver_man')['scale']); print('triangles', tris, 'KB', (28 + len(js) + len(buf)) // 1024, 'box', (A.min(0) * s).round(3), (A.max(0) * s).round(3))
