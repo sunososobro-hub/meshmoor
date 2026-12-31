@@ -6,14 +6,14 @@ Generates into base/sfx/:
   ambience/street_loop.wav                 loopable street rumble
   ambience/birds_insects_loop.wav          loopable birds + insects
 
-Run from repo root:  python3 tools/sfx_steps.py
+Run from repo root:  python3 tools/sounds/sfx_steps.py
 Stdlib only. The loops use fixed seeds; footstep seeds come from hash(), which
 changes between runs, so a rerun gives new footstep takes.
 """
 import math, os, random, struct, wave
 
 SR = 44100
-ROOT = os.path.join(os.path.dirname(__file__), "..", "base", "sfx")
+ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "base", "sfx")
 
 
 def write_wav(path, samples):
