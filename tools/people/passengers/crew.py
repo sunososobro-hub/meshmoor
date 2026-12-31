@@ -1,12 +1,12 @@
 """New uniform for the two ship's officers (crew_man, crew_woman, their undead versions, _mid, _far): one smooth shirt with real sleeves, collar, shoulder boards,
 belt and buckle, one pair of trousers, leather shoes. Head, cap, hair, neck and hands are the ones made by people.py, taken from the library itself (commit BASE).
-  python3 tools/cruise/crew.py [crew_man crew_woman]      needs numpy scipy opencv scikit-image bpy, and git history
+  python3 tools/people/passengers/crew.py [crew_man crew_woman]      needs numpy scipy opencv scikit-image bpy, and git history
 Shapes are smooth unions of simple bodies measured off docs/refs/cruise/crew_and_hands.jpg (they are built with the arms as drawn, then the arms go down to the rig's rest pose),
 painted by the front and back drawing. Towards the outline the drawing fades to plain cloth, the same in front and back, so there is no seam at the side."""
 import os, sys, json, struct, subprocess, numpy as np, cv2
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter1d as g1, gaussian_filter as gf
 from scipy.spatial import cKDTree
-ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.normpath(os.path.join(ME, '../..')); DIR = 'styles/modern/realistic/'; BASE = 'c938233'
+ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.normpath(os.path.join(ME, '../../..')); DIR = 'styles/modern/realistic/'; BASE = 'c938233'
 TW, TH = 1152, 768; Q = 2688 / 2576.
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 smax = lambda a, b, k: (a + b + np.sqrt((a - b) ** 2 + k * k)) / 2
@@ -277,7 +277,7 @@ def save(path, src, V, F, N, UV, W):
     o = np.argsort(-W, 1)[:, :4]; w = np.take_along_axis(W, o, 1); w = (w / w.sum(1, keepdims=True)).astype('f4'); d = git(DIR + f'characters/{src}.glb'); L = struct.unpack_from('<I', d, 12)[0]; j = json.loads(d[20:20 + L]); ib = -np.zeros(1); J = read(src)[6]; m4 = np.tile(np.eye(4, dtype='f4'), (15, 1, 1)); m4[:, 3, :3] = -J; B, bv, ac = b'', [], []
     for a, ty, tg in ((V.astype('f4'), 'VEC3', 34962), (N.astype('f4'), 'VEC3', 34962), (UV.astype('f4'), 'VEC2', 34962), (o.astype('u1'), 'VEC4', 34962), (w, 'VEC4', 34962), (F.reshape(-1).astype('<u2'), 'SCALAR', 34963), (m4.reshape(15, 16), 'MAT4', None)):
         a = np.ascontiguousarray(a); bv.append(dict(buffer=0, byteOffset=len(B), byteLength=a.nbytes, **({'target': tg} if tg else {}))); ac.append(dict(bufferView=len(bv) - 1, componentType={'f4': 5126, 'u2': 5123, 'u1': 5121}[a.dtype.str[1:]], count=len(a), type=ty, **(dict(min=a.min(0).tolist(), max=a.max(0).tolist()) if len(ac) == 0 else {}))); B += a.tobytes() + b'\0' * (-a.nbytes % 4)
-    j['meshes'][0]['primitives'][0].update(attributes=dict(POSITION=0, NORMAL=1, TEXCOORD_0=2, JOINTS_0=3, WEIGHTS_0=4), indices=5); j['skins'][0]['inverseBindMatrices'] = 6; j['accessors'], j['bufferViews'], j['buffers'] = ac, bv, [dict(byteLength=len(B))]; j['asset']['generator'] = 'meshmoor tools/cruise/crew.py'
+    j['meshes'][0]['primitives'][0].update(attributes=dict(POSITION=0, NORMAL=1, TEXCOORD_0=2, JOINTS_0=3, WEIGHTS_0=4), indices=5); j['skins'][0]['inverseBindMatrices'] = 6; j['accessors'], j['bufferViews'], j['buffers'] = ac, bv, [dict(byteLength=len(B))]; j['asset']['generator'] = 'meshmoor tools/people/passengers/crew.py'
     t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(B)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(B), b'BIN\0') + B)
 
 if __name__ == '__main__':

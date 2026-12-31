@@ -1,6 +1,6 @@
 """New evening dress for the three gentlemen (guest_1 velvet, guest_3 double-breasted, guest_5 ivory; living and undead, _mid, _far): one jacket with real sleeves, rolled lapels,
 collar, flaps and buttons, shirt collar, bow tie, cuffs, one pair of trousers, leather shoes. Head, hair and hands are the ones made by people.py, taken from git (commit BASE).
-  python3 tools/cruise/gents.py [guest_1 guest_3 guest_5]      needs what crew.py needs, and git history
+  python3 tools/people/passengers/gents.py [guest_1 guest_3 guest_5]      needs what crew.py needs, and git history
 Same way of working as crew.py (its helpers are used): shapes are smooth unions measured off docs/refs/cruise/guests.jpg with the arms as drawn, painted by the front and back drawing,
 which fades to plain cloth at the outline. The side of the head has a picture of its own, a blend of front and back, so no seam runs behind the ear."""
 import os, sys, numpy as np, cv2

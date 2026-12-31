@@ -5,7 +5,7 @@
 Metres, y up, nose to +z, origin on the ground, the rider's right is -x: the frame of vehicles/scooter.glb, grips at its grips."""
 import json, math, os, struct, sys, numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
-sys.path.insert(0, os.path.join(ROOT, 'tools/siege')); sys.path.insert(0, os.path.join(ROOT, 'tools/cruise'))
+sys.path.insert(0, os.path.join(ROOT, 'tools/siege')); sys.path.insert(0, os.path.join(ROOT, 'tools/people/hands'))
 from glbkit import Mesh
 import hand_grips as hg
 
