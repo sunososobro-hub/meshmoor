@@ -7,6 +7,7 @@ Skin, brows, beards, crossbow shape, bones and clips are copied as they are. Sho
 import json, os, struct, sys, numpy as np, cv2
 HERO, ARMY, OUT = sys.argv[1:4]; ME = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ME); sys.argv = [sys.argv[0], ARMY, OUT]
 import army_kit as K
+import lamellar
 from scipy.spatial import cKDTree
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
@@ -35,8 +36,8 @@ K.row = row
 
 # ---------------------------------------------------------------- the crossbowman's old file
 d = open(f'{HERO}/hero_xbow.glb', 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; J = json.loads(d[20:20 + n]); BIN = d[28 + n:]
-def acc(i):
-    a = J['accessors'][i]; v = J['bufferViews'][a['bufferView']]; t = {5126: '<f4', 5123: '<u2', 5121: 'u1', 5125: '<u4'}[a['componentType']]; k = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}[a['type']]; return np.frombuffer(BIN, t, a['count'] * k, v.get('byteOffset', 0) + a.get('byteOffset', 0)).reshape(-1, k)
+XBOW = sys.modules[__name__]                    # for lamellar: it reads J and BIN from here
+acc = lambda i: lamellar.acc(XBOW, i)
 assert len(J['materials']) == 4, 'this file already has the new armour'
 PRS = {m['name']: m['primitives'][0] for m in J['meshes']}; two = [{k: acc(i) for k, i in PRS[n]['attributes'].items()} for n in ('Cloth', 'Soldier')]; H = {k: np.concatenate([t[k] for t in two]) for k in two[0]}
 FACE = np.concatenate([acc(PRS['Cloth']['indices']).reshape(-1, 3).astype(int), acc(PRS['Soldier']['indices']).reshape(-1, 3).astype(int) + len(two[0]['POSITION'])])
@@ -75,34 +76,16 @@ def crop():
     for k in ('base', 'normal', 'orm'):
         I = cv2.imread(f'{HERO}/tex/hero_{k}.jpg'); assert I.shape[:2] == (2048, 2048); x, y, w, h = BOX; cv2.imwrite(f'{OUT}/tex/hero_{k}.jpg', I[y:y + h, x:x + w], [cv2.IMWRITE_JPEG_QUALITY, 93])
 def save():
-    n = len(J['images']); J['images'] += [{'uri': f'tex/army_kit_{k}.jpg'} for k in ('base', 'normal', 'orm')]; t = len(J['textures']); J['textures'] += [{'source': n + i, 'sampler': 0, 'name': f'tex/army_kit_{k}.jpg'} for i, k in enumerate(('base', 'normal', 'orm'))]
-    def dress(m): m['pbrMetallicRoughness']['baseColorTexture']['index'] = t; m['normalTexture']['index'] = t + 1; m['pbrMetallicRoughness']['metallicRoughnessTexture']['index'] = m['occlusionTexture']['index'] = t + 2; return m
-    M = J['materials']; dress(M[PRS['Cloth']['material']]); M.append(dress(json.loads(json.dumps(M[PRS['Soldier']['material']])))); PRS['Soldier']['material'] = len(M) - 1       # the old `Soldier` material stays for the crossbow
-    buf, av, bv, used, seen = bytearray(), [], [], {}, {}
-    def view(data, target=None): buf.extend(b'\0' * (-len(buf) % 4)); v = {'buffer': 0, 'byteOffset': len(buf), 'byteLength': len(data)}; v.update({'target': target} if target else {}); buf.extend(data); bv.append(v); return len(bv) - 1
-    def old(i):
-        if i in used: return used[i]
-        a = json.loads(json.dumps(J['accessors'][i]))
-        for o in [a] + [a['sparse'][k] for k in ('indices', 'values') if 'sparse' in a]:
-            if 'bufferView' not in o: continue
-            b = o['bufferView']; v = J['bufferViews'][b]; assert 'byteStride' not in v
-            if b not in seen: seen[b] = view(BIN[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']], v.get('target'))
-            o['bufferView'] = seen[b]
-        av.append(a); used[i] = len(av) - 1; return used[i]
-    def fresh(X, ct, ty, tg, norm=False, mm=False): a = {'bufferView': view(np.ascontiguousarray(X).tobytes(), tg), 'componentType': ct, 'count': len(X), 'type': ty}; a.update({'normalized': True} if norm else {}); a.update({'min': X.min(0).tolist(), 'max': X.max(0).tolist()} if mm else {}); av.append(a); return len(av) - 1
-    spec = dict(POSITION=(5126, 'VEC3', False, True), NORMAL=(5126, 'VEC3', False, False), TEXCOORD_0=(5123, 'VEC2', True, False), COLOR_0=(5123, 'VEC4', True, False), JOINTS_0=(5121, 'VEC4', False, False), WEIGHTS_0=(5121, 'VEC4', True, False)); xy = np.array(BOX[:2]) / 2048; wh = np.array(BOX[2:]) / 2048
-    for name, p in PRS.items():
-        if name in ('Cloth', 'Soldier'): A, F = K.joined(name); p['attributes'] = {k: fresh(A[k], *spec[k][:2], 34962, *spec[k][2:]) for k in A}; p['indices'] = fresh(F.astype('<u2'), 5123, 'SCALAR', 34963); continue
-        at = p['attributes']; U = (acc(at['TEXCOORD_0']) / 65535 - xy) / wh if name == 'w_xbow' else None
-        if U is not None: assert U.min() >= 0 and U.max() <= 1
-        p['attributes'] = {k: fresh((U * 65535 + .5).astype('<u2'), *spec[k][:2], 34962, *spec[k][2:]) if k == 'TEXCOORD_0' and U is not None else old(i) for k, i in at.items()}; p['indices'] = old(p['indices'])
-        if 'targets' in p: p['targets'] = [{k: old(i) for k, i in t_.items()} for t_ in p['targets']]
-    for s in J['skins']: s['inverseBindMatrices'] = old(s['inverseBindMatrices'])
-    for a in J['animations']:
-        for s in a['samplers']: s['input'], s['output'] = old(s['input']), old(s['output'])
-    buf.extend(b'\0' * (-len(buf) % 4)); J['accessors'], J['bufferViews'], J['buffers'] = av, bv, [{'byteLength': len(buf)}]; js = json.dumps(J, separators=(',', ':'), ensure_ascii=False).encode(); js += b' ' * (-len(js) % 4)
-    f = f'{OUT}/hero_xbow.glb'; open(f, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(buf)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(buf), b'BIN\0') + bytes(buf))
-    print('plates', K.NP[0], 'triangles', sum(av[p['indices']]['count'] // 3 for p in PRS.values()), 'KB', os.path.getsize(f) // 1024)
+    lamellar.use_sheet(XBOW, PRS)                                       # the old `Soldier` material stays for the crossbow
+    xy = np.array(BOX[:2]) / 2048; wh = np.array(BOX[2:]) / 2048
+    def new(m, p):
+        name = m['name']
+        if name in ('Cloth', 'Soldier'): return K.joined(name)
+        if name != 'w_xbow': return None
+        at = p['attributes']; U = (acc(at['TEXCOORD_0']) / 65535 - xy) / wh; assert U.min() >= 0 and U.max() <= 1
+        return {k: (U * 65535 + .5).astype('<u2') if k == 'TEXCOORD_0' else i for k, i in at.items()}, p['indices']
+    f = f'{OUT}/hero_xbow.glb'; lamellar.rewrite(XBOW, f, new)
+    print('plates', K.NP[0], 'triangles', sum(J['accessors'][p['indices']]['count'] // 3 for p in PRS.values()), 'KB', os.path.getsize(f) // 1024)
 if __name__ == '__main__':
     os.makedirs(f'{OUT}/tex', exist_ok=True); K.armour(); shoulders(); K.helmet(); n = len(K.PARTS); K.trimmings()
     x, y, w, h = K.CELL['tape']; X, Y, W_, H_ = K.CELL['strap']
