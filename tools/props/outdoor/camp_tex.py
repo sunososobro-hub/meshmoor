@@ -1,14 +1,15 @@
 """Pictures for the camp things: tent, war drum, millstone, and one repeating roof tile sheet. All painted here (CC0); the roof sheet starts
 from the owner's styles/three-kingdoms/realistic/characters/tex/roof_tile_base.jpg (CC0).
-  python3 tools/siege/camp_tex.py [tent war_drum millstone roof_tile]      writes styles/three-kingdoms/lowpoly/tex/<name>.webp, 1024 x 1024
+  python3 tools/props/outdoor/camp_tex.py [tent war_drum millstone roof_tile]      writes styles/three-kingdoms/lowpoly/tex/<name>.webp, 1024 x 1024
 v = 0 is the top row (glTF, flipY = false). tools/siege/camp.py holds the matching layouts."""
 import math, os, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'siege'))
 import where
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import step
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = where.TEX
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')); from base.paint import step
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../..'); OUT = where.TEX
 N = 1024
 hexc = lambda c: np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 def field(rng, h, w, fy, fx, wrap=False):

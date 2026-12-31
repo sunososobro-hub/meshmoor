@@ -1,12 +1,13 @@
-"""Things people hold: bowl, box, broom, brush, camera (#127), low-poly, at most 400 triangles each. python3 tools/siege/handheld.py [name ...]
+"""Things people hold: bowl, box, broom, brush, camera (#127), low-poly, at most 400 triangles each. python3 tools/props/handheld/handheld.py [name ...]
 Node and material names come from the glb already on the shelf; a colour that was not there gets a new node (body_4) and a new material (c_<hex>).
 The camera is one mesh with vertex colours, as before. Faces are single-sided, so every shape is closed or its back is buried."""
-import json, math, os, struct, sys
+import math, os, sys
 import numpy as np
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, disc, lin, mix, pi, read, sin, turn
 
-DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/handheld')
+DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/handheld')
 
 def save(K, name):
     """keys of K are ('body', '<hex>'); all colours in one mesh when the old file has vertex colours"""
@@ -30,9 +31,8 @@ def save(K, name):
             k = next((i for i, m in enumerate(mats) if m['name'] == 'c_' + c), None)
             if k is None: mats.append({'name': 'c_' + c, 'pbrMetallicRoughness': {'baseColorFactor': [*lin(c), 1], 'roughnessFactor': .85, 'metallicFactor': 0}}); k = len(mats) - 1
             add(*got[c], k)
-    j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/siege/handheld.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(nodes)]}], 'nodes': nodes + [{'name': name, 'children': list(range(len(nodes)))}], 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/handheld/handheld.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(nodes)]}], 'nodes': nodes + [{'name': name, 'children': list(range(len(nodes)))}], 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) / 1024:.1f} KB, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
 

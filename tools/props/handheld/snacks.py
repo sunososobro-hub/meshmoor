@@ -1,10 +1,11 @@
-"""Things people hold, second half (#132): helmet, wine jar, cup of snacks, candied haws, ice lolly; low-poly, at most 400 triangles each. python3 tools/siege/snacks.py [name ...]
+"""Things people hold, second half (#132): helmet, wine jar, cup of snacks, candied haws, ice lolly; low-poly, at most 400 triangles each. python3 tools/props/handheld/snacks.py [name ...]
 Node and material names come from the glb already on the shelf. The game paints every `tint` node (balls, fruit, ice) itself, so nothing here may depend on that colour.
 A colour that was not there gets a new node (body_3) and a new material (c_<hex>). Faces are single-sided, so every shape is closed or its back is buried."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, disc, lin, mix, pi, read, sin, turn, unit
 from handheld import DIR, save as save_painted
 
@@ -27,9 +28,8 @@ def save(K, name):
         p = v[:, :3]; at = {'POSITION': put(p, 'VEC3', 34962, min=p.min(0).tolist(), max=p.max(0).tolist()), 'NORMAL': put(v[:, 3:6], 'VEC3', 34962)}
         meshes.append({'primitives': [{'attributes': at, 'indices': put(i, 'SCALAR', 34963), 'material': m}]}); nodes.append({'name': n, 'mesh': len(nodes)})
     keep = sorted({t[1] for t in todo}); [q['primitives'][0].update(material=keep.index(q['primitives'][0]['material'])) for q in meshes]
-    j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/siege/snacks.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(nodes)]}], 'nodes': nodes + [{'name': name, 'children': list(range(len(nodes)))}], 'materials': [mats[i] for i in keep], 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/handheld/snacks.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(nodes)]}], 'nodes': nodes + [{'name': name, 'children': list(range(len(nodes)))}], 'materials': [mats[i] for i in keep], 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    glb.save(path, j, blob)
     P = np.concatenate([t[2][0][:, :3] for t in todo]); print(f'{name}: {sum(len(t[2][1]) for t in todo) // 3} tris, {os.path.getsize(path) / 1024:.1f} KB, from {P.min(0).round(3)} to {P.max(0).round(3)}, {[(t[0], mats[t[1]]["name"]) for t in todo]}')
 
 # ---------------------------------------------------------------- scooter helmet, the half-shell kind

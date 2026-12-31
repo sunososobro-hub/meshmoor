@@ -1,4 +1,4 @@
-"""Ballpark, ordinary quality (#197): scoreboard frame, light tower, batter's eye; low-poly, no textures. python3 tools/siege/park_frames.py [name ...]
+"""Ballpark, ordinary quality (#197): scoreboard frame, light tower, batter's eye; low-poly, no textures. python3 tools/props/sports/park_frames.py [name ...]
 cloudball gives each part one material of its own (painted steel, glowing lamp, dark green), so everything here is shape and normals. What the game does with them:
   tower: `mast` stands unturned, `lamp` is turned to face the field and every bit of it glows, so only things round enough to fit any turn go on the mast head;
   scoreboard: the score is a 26 x 10 m plane .35 m in front of `housing`, so from the field only the rim shows; the back is seen in the opening flight;

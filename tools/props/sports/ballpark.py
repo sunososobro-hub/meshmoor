@@ -1,9 +1,11 @@
-"""Ballpark, ordinary quality (#171): pitcher's mound and on-deck circle; low-poly. python3 tools/siege/ballpark.py [name ...]
+"""Ballpark, ordinary quality (#171): pitcher's mound and on-deck circle; low-poly. python3 tools/props/sports/ballpark.py [name ...]
 cloudball gives every part its own material: mound and mat have one colour each, the ring has the team's. The dugouts are in tools/buildings/ballpark/dugout.py (#168)."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/modern/lowpoly/ballpark/simple'); pi = np.pi
-V = lambda *a: np.array(a, float)
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
+from base.lowpoly import V
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/modern/lowpoly/ballpark/simple'); pi = np.pi
 unit = lambda v: np.asarray(v, float) / np.linalg.norm(v)
 lin = lambda c: np.where(np.asarray(c) <= .04045, np.asarray(c) / 12.92, ((np.asarray(c) + .055) / 1.055) ** 2.4)
 
@@ -23,7 +25,7 @@ class Kit:
 
 def write(name, parts):
     """parts: {node: (P, N, C or None, UV or None, F)}; everything else is taken over from the file being replaced"""
-    path = f'{DIR}/{name}.glb'; b = open(path, 'rb').read(); old = json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]]); blob, views, acc, meshes, tris, box = b'', [], [], [], 0, []
+    path = f'{DIR}/{name}.glb'; old = glb.load(path)[0]; blob, views, acc, meshes, tris, box = b'', [], [], [], 0, []
     def put(a, t, tgt, **k):
         nonlocal blob; d = a.tobytes(); st = {} if t == 'SCALAR' else {'byteStride': a.dtype.itemsize * a.shape[1]}; views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), 'target': tgt, **st}); blob += d + b'\0' * (-len(d) % 4)
         acc.append({'bufferView': len(views) - 1, 'componentType': {'f4': 5126, 'u2': 5123, 'i1': 5120}[a.dtype.str[1:]], 'count': len(a), 'type': t, **k}); return len(acc) - 1
@@ -35,9 +37,8 @@ def write(name, parts):
         if '_TINT' in was['attributes']: at['_TINT'] = put(np.zeros(len(P), '<f4'), 'SCALAR', 34962)
         assert set(at) == set(was['attributes']), (name, at, was['attributes']); tris += len(F); box += [P.min(0), P.max(0)]
         meshes.append({'name': o['name'], 'primitives': [{'attributes': at, 'indices': put(F.astype('<u2').ravel(), 'SCALAR', 34963), 'material': was['material']}]})
-    j = {**old, 'asset': {**old['asset'], 'generator': 'meshmoor tools/siege/ballpark.py'}, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j = {**old, 'asset': {**old['asset'], 'generator': 'meshmoor tools/props/sports/ballpark.py'}, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) / 1024:.1f} KB, {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
 # ---------------------------------------------------------------- pitcher's mound

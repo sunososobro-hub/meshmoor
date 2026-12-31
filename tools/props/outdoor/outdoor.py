@@ -1,12 +1,13 @@
-"""Things that stand outside (#143): basketball hoop, folding chair, gift box, picnic table; low-poly. python3 tools/siege/outdoor.py [name ...]
+"""Things that stand outside (#143): basketball hoop, folding chair, gift box, picnic table; low-poly. python3 tools/props/outdoor/outdoor.py [name ...]
 The game paints `tint` (chair) and `body` / `ribbon` (gift box) itself, so nothing may depend on those colours. Faces are single-sided except on the picnic table."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import snacks
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, lin, mix, pi, read, sin, unit
-DIR = snacks.DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/outdoor')
+DIR = snacks.DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/outdoor')
 
 def save_painted(K, name):
     """vertex colours, one mesh per old node; keys of K are (part, '<hex>')"""
@@ -23,9 +24,8 @@ def save_painted(K, name):
         v, i, c = np.concatenate(vs), np.concatenate(ix), np.concatenate(cs); p = v[:, :3]; box.extend([p.min(0), p.max(0)]); tris += len(i) // 3
         at = {'POSITION': put(p, 'VEC3', 34962, min=p.min(0).tolist(), max=p.max(0).tolist()), 'NORMAL': put(v[:, 3:6], 'VEC3', 34962), 'COLOR_0': put(c, 'VEC4', 34962, normalized=True)}
         meshes.append({'primitives': [{'attributes': at, 'indices': put(i, 'SCALAR', 34963), 'material': 0}]}); nodes.append({'name': o['name'], 'mesh': len(nodes)})
-    j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/siege/outdoor.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(nodes)]}], 'nodes': nodes + [{'name': name, 'children': list(range(len(nodes)))}], 'materials': old['materials'], 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/outdoor/outdoor.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(nodes)]}], 'nodes': nodes + [{'name': name, 'children': list(range(len(nodes)))}], 'materials': old['materials'], 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) / 1024:.1f} KB, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
 def beam(K, key, a, b, w, h, side=(1, 0, 0), bevel=0, caps=(1, 1), bottom=True):
