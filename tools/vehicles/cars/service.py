@@ -1,11 +1,12 @@
 """Big and official cars of our own design: city bus, coach, ambulance, patrol car, fire engine, and their wheels. No real make, badge, unit name or plate.
-Every distance is its own build (LOD 0 full, 1 mid, 2 far), as in tools/offroad/truck.py, whose helpers are used here.
-  python3 tools/cars/service.py <out folder> <name> [0|1|2] [--draft | --count]   (--draft: flat colours, no bake)      names: bus coach ambulance police fire wheel_heavy wheel_dual wheel_light
-  python3 tools/cars/service.py <out folder> [names] --index <shelf>                      tidy, copy to the shelf, write index.json; WORK as when they were made
+Every distance is its own build (LOD 0 full, 1 mid, 2 far), as in tools/vehicles/trucks/truck.py, whose helpers are used here.
+  python3 tools/vehicles/cars/service.py <out folder> <name> [0|1|2] [--draft | --count]   (--draft: flat colours, no bake)      names: bus coach ambulance police fire wheel_heavy wheel_dual wheel_light
+  python3 tools/vehicles/cars/service.py <out folder> [names] --index <shelf>                      tidy, copy to the shelf, write index.json; WORK as when they were made
 Build space as in kit.py: metres, z up, front = -y, left (driver) = +x."""
-import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE + '/../offroad')
+import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../trucks', HERE + '/../../offroad']
 import kit, truck as T
 from kit import *
+from base import glb
 from truck import box, prism, tube, lathe, cyl, pressed, bead, fine, near, face_out
 DRAFT = '--draft' in sys.argv
 if DRAFT: kit.surface = lambda name, color, rough=.6, metal=0., slot='Trim', **k: plain(dict(paint='Paint', accent='Accent').get(name, name), color, rough, metal)
@@ -794,27 +795,27 @@ def build(nm, L, out, draft=False, count=False):
     json.dump(info, open(f, 'w'))
 def hang(f):
     """node marking_<door> becomes a child of <door>, so letters go with it"""
-    b = open(f, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); N = {q['name']: i for i, q in enumerate(j['nodes'])}; kids = [k for k in N if k.startswith('marking_')]
+    j, B = glb.load(f); N = {q['name']: i for i, q in enumerate(j['nodes'])}; kids = [k for k in N if k.startswith('marking_')]
     if not kids: return
     for k in kids:
         q, p = j['nodes'][N[k]], j['nodes'][N[k[8:]]]; p.setdefault('children', []).append(N[k]); q.pop('translation', None); j['scenes'][0]['nodes'].remove(N[k])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); r = b[20 + n:]; open(f, 'wb').write(struct.pack('<III', 0x46546C67, 2, 20 + len(t) + len(r)) + struct.pack('<II', len(t), 0x4E4F534A) + t + r)
+    glb.save(f, j, B)
 def finish(f):
     """thin triangles can lose their normal: give them the face's; and save the big pictures smaller (as tools/offroad/pack.py)"""
     import cv2
-    b = bytearray(open(f, 'rb').read()); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = bytearray(b[28 + n:]); bad = 0
+    j, B = glb.load(f); B = bytearray(B); bad = 0
     def arr(k): a = j['accessors'][k]; w = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3}[a['type']]; return np.frombuffer(B, {5126: '<f4', 5123: '<u2', 5125: '<u4'}[a['componentType']], a['count'] * w, j['bufferViews'][a['bufferView']]['byteOffset']).reshape(-1, w)
     for p in [p for m in j['meshes'] for p in m['primitives']]:
         P, N, I = arr(p['attributes']['POSITION']), arr(p['attributes']['NORMAL']), arr(p['indices']).reshape(-1, 3); l = np.linalg.norm(N, axis=1); q = ~(abs(l - 1) < 4e-4)
         if not q.any(): continue
         bad += int(q.sum()); F = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); V = np.zeros((len(P), 3)); [np.add.at(V, I[:, k], F) for k in range(3)]; w = np.linalg.norm(V, axis=1, keepdims=True); V = np.where(w > 1e-12, V / np.maximum(w, 1e-12), [0, 1, 0]); N[q] = V[q]
-    im = {i['bufferView']: k for k, i in enumerate(j.get('images', []))}; out = b''; big = len(b) > 1.6e6
+    im = {i['bufferView']: k for k, i in enumerate(j.get('images', []))}; out = b''; big = os.path.getsize(f) > 1.6e6
     for v, d in enumerate(j['bufferViews']):
         x = bytes(B[d['byteOffset']:d['byteOffset'] + d['byteLength']])
         if v in im and big:
             a = cv2.imdecode(np.frombuffer(x, np.uint8), 1); k = im[v]; a = cv2.resize(a, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA) if k == 2 else a; x = cv2.imencode('.jpg', a, [cv2.IMWRITE_JPEG_QUALITY, (82, 84, 84)[k]])[1].tobytes()
         d['byteOffset'], d['byteLength'] = len(out), len(x); out += x + b'\0' * (-len(x) % 4)
-    j['buffers'][0]['byteLength'] = len(out); t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); return struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(out), 0x004E4942) + out, bad
+    j['buffers'][0]['byteLength'] = len(out); return glb.pack(j, out), bad
 def join_only():
     names = sorted({o.name.split('.')[0] for o in PARTS})
     for o in PARTS: o.data.attributes.new('nid', 'INT', 'FACE').data.foreach_set('value', [names.index(o.name.split('.')[0])] * len(o.data.polygons)); [o.data.uv_layers.remove(u) for u in list(o.data.uv_layers)]; o.data.uv_layers.new(name='UVMap')

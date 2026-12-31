@@ -1,11 +1,12 @@
 """Five street cars of our own design (no real make, no badge, no plate, no company name): small SUV, family SUV, seven-seater with sliding doors, square van, estate taxi; and their wheels.
-  python3 tools/cars/vans.py <out folder> <name> [--draft]     --draft: no baking, flat colours, near model only
-  python3 tools/cars/vans.py <out folder> pack <name> ...       shrink the pictures, copy the files to the shelf and write index.json (WORK as when they were made)
+  python3 tools/vehicles/cars/vans.py <out folder> <name> [--draft]     --draft: no baking, flat colours, near model only
+  python3 tools/vehicles/cars/vans.py <out folder> pack <name> ...       shrink the pictures, copy the files to the shelf and write index.json (WORK as when they were made)
 How a car is made: one smooth skin per car (Skin), wrapped round nose and tail. Every panel is an outline drawn on that skin (sheet), so light runs on over the gaps.
 Coordinates on the skin: u along the car (equal to y on the flanks, going on round the corners), z up. On the nose `a` and on the tail `b` count from the middle, left is +."""
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'offroad'))
+import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../trucks', HERE + '/../../offroad']
 from kit import *
 import kit
+from base import glb
 from bisect import bisect_right
 from pickup import soft, rr, inset, dense, arc, pad
 OUT = sys.argv[1]; DRAFT = '--draft' in sys.argv; PIV = {}; COARSE = 1.35
@@ -643,15 +644,15 @@ def lighter(J, q, small):
 
 ZH = dict(suv_small='小型休旅車身', suv_family='中型休旅車身', mpv='七人座車身', van_box='方頭廂型車車身', van_wheel='廂型車輪子', taxi_estate='計程車車身（旅行車）', suv_wheel='休旅車輪子')
 def pack(names):
-    import cv2, shutil, struct as st
-    shelf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'styles/modern/realistic'); os.makedirs(shelf + '/vehicles/cars', exist_ok=True); J = json.load(open(shelf + '/index.json', encoding='utf8')); its = J['categories'].setdefault('vehicles/cars', dict(zh='汽車', items={}))['items']
+    import cv2
+    shelf = os.path.join(HERE, '..', '..', '..', 'styles/modern/realistic'); os.makedirs(shelf + '/vehicles/cars', exist_ok=True); J = json.load(open(shelf + '/index.json', encoding='utf8')); its = J['categories'].setdefault('vehicles/cars', dict(zh='汽車', items={}))['items']
     for n in names:
         i = json.load(open(f'{W}/info_{n}.json'))[n]; e = dict(zh=ZH[n], file=f'vehicles/cars/{n}.glb', mid=f'vehicles/cars/{n}_mid.glb', far=f'vehicles/cars/{n}_far.glb', tris=i['tris'], tris_mid=i['tris_mid'], tris_far=i['tris_far'], size=i['size'], parts=list(i['pivots']))
         if i['pivots']: e['pivots'] = i['pivots']
         if n in NOTE: e['note'] = NOTE[n]
         its[n] = e
         for x in ('', '_mid', '_far'):
-            b = open(f'{OUT}/vehicles/cars/{n}{x}.glb', 'rb').read(); k = st.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + k]); B = bytearray(b[28 + k:]); im = {q['bufferView']: c for c, q in enumerate(j['images'])}; out = b''
+            j, B = glb.load(f'{OUT}/vehicles/cars/{n}{x}.glb'); B = bytearray(B); im = {q['bufferView']: c for c, q in enumerate(j['images'])}; out = b''
             for a in [p['attributes']['NORMAL'] for m in j['meshes'] for p in m['primitives']]:        # thinned copies hold slivers without a normal
                 v = j['bufferViews'][j['accessors'][a]['bufferView']]; N = np.frombuffer(B, '<f4', v['byteLength'] // 4, v['byteOffset']).reshape(-1, 3); L = np.linalg.norm(N, axis=1, keepdims=True); N[:] = np.where(L > 1e-6, N / np.maximum(L, 1e-6), [0, 1, 0])
             for v, d in enumerate(j['bufferViews']):
@@ -661,7 +662,7 @@ def pack(names):
                     if c == 2: p = cv2.resize(p, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
                     q = cv2.imencode('.jpg', p, [cv2.IMWRITE_JPEG_QUALITY, 82])[1].tobytes()
                 d['byteOffset'], d['byteLength'] = len(out), len(q); out += q + b'\0' * (-len(q) % 4)
-            j['buffers'][0]['byteLength'] = len(out); j['asset']['generator'] = 'meshmoor cars'; t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); f = f'{shelf}/vehicles/cars/{n}{x}.glb'; open(f, 'wb').write(st.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + st.pack('<II', len(t), 0x4E4F534A) + t + st.pack('<II', len(out), 0x004E4942) + out); print(os.path.basename(f), f'{os.path.getsize(f) / 1e6:.2f} MB')
+            j['buffers'][0]['byteLength'] = len(out); j['asset']['generator'] = 'meshmoor cars'; f = f'{shelf}/vehicles/cars/{n}{x}.glb'; glb.save(f, j, out); print(os.path.basename(f), f'{os.path.getsize(f) / 1e6:.2f} MB')
     open(shelf + '/index.json', 'w', encoding='utf8').write(json.dumps(J, ensure_ascii=False, indent=1) + '\n')
 NOTE = dict(suv_small='輪子用 suv_wheel：x=±0.775、y=0.335、z=1.29／-1.29；改顏色改 Paint', suv_family='輪子用 suv_wheel 放大 1.09：x=±0.80、y=0.365、z=1.38／-1.38；改顏色改 Paint', mpv='輪子用 suv_wheel：x=±0.79、y=0.335、z=1.46／-1.46；後門是滑門：先往外移 x ±0.07，再往後移 z -0.80；改顏色改 Paint', van_box='輪子用 van_wheel：x=±0.735、y=0.32、z=1.42／-1.20；後門是滑門：先往外移 x ±0.07，再往後移 z -1.15；改顏色改 Paint', taxi_estate='輪子用 suv_wheel 縮小 0.955：x=±0.75、y=0.32、z=1.36／-1.36；車頂燈是節點 roof_sign（亮燈改材質 SignLamp），藏起來就是一般旅行車；改顏色改 Paint')
 

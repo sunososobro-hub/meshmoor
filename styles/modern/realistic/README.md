@@ -57,11 +57,11 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms/realistic/nature`.
 - Water, spray, drops on the glass and mist belong to the game.
 
-CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, then `pack.py`; the river stones are `tools/nature/stones/river.py`, the valley plants `tools/nature/plants/valley/plants.py`). Body, wheel and roof rack now come from `truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
+CC0 1.0, original work, all made by code: `tools/vehicles/trucks/` (`vehicles.py`, `pickup.py`) and `tools/offroad/` (`gear.py`, then `pack.py`; the river stones are `tools/nature/stones/river.py`, the valley plants `tools/nature/plants/valley/plants.py`). Body, wheel and roof rack now come from `tools/vehicles/trucks/truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
 
 ## Everyday cars (`vehicles/cars/`): saloon, hatchback, city car, coupe, nineties saloon
 
-Our own designs: no real make, no badge, the plates are blank. Made by `tools/cars/sedans.py` (then `sedans_pack.py`), CC0.
+Our own designs: no real make, no badge, the plates are blank. Made by `tools/vehicles/cars/sedans.py` (then `sedans_pack.py`), CC0.
 
 - `sedan_body`, `hatchback_body`, `citycar_body`, `coupe_body`, `sedan_90s_body` come without wheels. Empty nodes `wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr` mark the hubs (right-hand ones are already turned round): hang a copy of the wheel there. `index.json` -> `wheels` says which wheel, its places and its scale.
 - `car_wheel_alloy` and `car_wheel_cap` turn about x, outside towards +x, radius 0.32 m.
@@ -72,7 +72,7 @@ Our own designs: no real make, no badge, the plates are blank. Made by `tools/ca
 
 ## Work trucks (`vehicles/cars/truck_*`): drop-side, canvas, box, garbage, concrete mixer
 
-Lorries as they are seen in Taiwanese streets. Our own designs: no real make, badge, office name or plate (plates are blank: nodes `plate_f`, `plate_r`). Made by `tools/cars/trucks.py`, CC0.
+Lorries as they are seen in Taiwanese streets. Our own designs: no real make, badge, office name or plate (plates are blank: nodes `plate_f`, `plate_r`). Made by `tools/vehicles/trucks/trucks.py`, CC0.
 
 - Bodies: `truck_flatbed`, `truck_canvas`, `truck_box`, `truck_garbage`, `truck_mixer`, each with `_mid` (beyond about 12 m) and `_far` (beyond about 40 m). They come without wheels.
 - Wheels: empty nodes `wheel_*` carry place, turn and scale: hang a copy of the wheel named in `index.json` (`wheel`) on each. A wheel turns about its own x. Outer rear wheels of a pair are put on the other way round, so they show their hollow side, as on real lorries.
@@ -133,7 +133,7 @@ A clay pot, a brown plastic pot and a polystyrene box grown full, as they stand 
 
 ## Street cars: SUVs, vans, taxi
 
-`vehicles/cars/`, made by `tools/cars/vans.py`. Our own designs: no real make, badge, plate or company name. All have `_mid` and `_far`; sizes, moving parts and wheel places (`note`) are in `index.json`.
+`vehicles/cars/`, made by `tools/vehicles/cars/vans.py`. Our own designs: no real make, badge, plate or company name. All have `_mid` and `_far`; sizes, moving parts and wheel places (`note`) are in `index.json`.
 
 - Bodies come without wheels. A wheel turns about x, outside towards +x; turn it 180 degrees about y for the right side.
 - Recolour with the colour of material `Paint` (white picture underneath). Number plates are blank.
@@ -147,7 +147,7 @@ CC0 1.0, original work, all made by code.
 
 ## Big and official cars: city bus, coach, ambulance, patrol car, fire engine
 
-`vehicles/cars/`, made by `tools/cars/service.py`, CC0. Our own designs: no real make, badge, unit name or plate; the ambulance has no protected emblem. Letters (救護車, 警察, 消防車) sit in node `marking`, those on a door or bonnet in `marking_<door>` (a child of it, so they move along); hide them if not wanted.
+`vehicles/cars/`, made by `tools/vehicles/cars/service.py`, CC0. Our own designs: no real make, badge, unit name or plate; the ambulance has no protected emblem. Letters (救護車, 警察, 消防車) sit in node `marking`, those on a door or bonnet in `marking_<door>` (a child of it, so they move along); hide them if not wanted.
 
 - `bus_city`, `coach`, `ambulance`, `police_car`, `fire_engine` come without wheels. `index.json` -> `wheels` says which wheel goes where (`file`, and `file_rear` where the back axle has twin tyres; places are for the left side, put a second one at -x turned 180 degrees about y). Wheels turn about x: `service_wheel_large` (front of big ones), `service_wheel_dual` (twin, behind), `service_wheel_small`.
 - Recolour with materials `Paint` and `Accent` (second colour); their pictures are white.
@@ -161,4 +161,4 @@ CC0 1.0, original work, all made by code.
 
 ## Ruined-city street pieces
 
-`street/`, `vehicles/wrecks/` and two things in `props/` (military backpack, arm bandage). Metres, front +z; `fire_escape` has its back at z = 0, its drop ladder ends 0.9 m above y = 0; `pole_fallen` starts at its stump (origin) and runs towards +x; `litter_*` are patches meant to be repeated and turned. One shared picture, `tex/debris_c.jpg` (16 tiles), with tint and soft shadow in `COLOR_0`. All made by code: `python3 tools/street/apocalypse.py [name ...]` (needs numpy, scipy, pillow); `vehicles/wrecks/sedan_wrecked.glb` is our `sedan_body_mid` crumpled and rusted by `python3 tools/street/wreck.py`. No text, no logo.
+`street/`, `vehicles/wrecks/` and two things in `props/` (military backpack, arm bandage). Metres, front +z; `fire_escape` has its back at z = 0, its drop ladder ends 0.9 m above y = 0; `pole_fallen` starts at its stump (origin) and runs towards +x; `litter_*` are patches meant to be repeated and turned. One shared picture, `tex/debris_c.jpg` (16 tiles), with tint and soft shadow in `COLOR_0`. All made by code: `python3 tools/street/apocalypse.py [name ...]` (needs numpy, scipy, pillow); `vehicles/wrecks/sedan_wrecked.glb` is our `sedan_body_mid` crumpled and rusted by `python3 tools/vehicles/wrecks/wreck.py`. No text, no logo.

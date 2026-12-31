@@ -1,11 +1,12 @@
 """The first person view of riding a motorcycle: an own design, no maker copied, no marks.
   vehicles/moto_cockpit.glb      nodes: body (tank, fairing, screen, dash, mirrors) and handlebar (its origin on the steering axis: turn it about y)
   characters/hands_glove_ride.glb   nodes: hand_l, hand_r in leather gloves and jacket sleeves, on the grips; origins on the steering axis too
-  python3 tools/cars/moto_fp.py     needs numpy
+  python3 tools/vehicles/bikes/moto_fp.py     needs numpy
 Metres, y up, nose to +z, origin on the ground, the rider's right is -x: the frame of vehicles/scooter.glb, grips at its grips."""
-import json, math, os, struct, sys, numpy as np
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
-sys.path.insert(0, os.path.join(ROOT, 'tools/siege')); sys.path.insert(0, os.path.join(ROOT, 'tools/people/hands'))
+import math, os, sys, numpy as np
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..')
+sys.path.insert(0, os.path.join(ROOT, 'tools/siege')); sys.path.insert(0, os.path.join(ROOT, 'tools/people/hands')); sys.path.append(os.path.join(ROOT, 'tools'))
+from base import glb
 from glbkit import Mesh
 import hand_grips as hg
 
@@ -158,7 +159,7 @@ def hand(side):
 
 def save(path, nodes):
     lin = lambda h: [(int(h[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)]
-    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/cars/moto_fp.py'}, 'scene': 0, 'scenes': [{'nodes': []}], 'nodes': [], 'meshes': [], 'materials': [], 'accessors': [], 'bufferViews': []}
+    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/vehicles/bikes/moto_fp.py'}, 'scene': 0, 'scenes': [{'nodes': []}], 'nodes': [], 'meshes': [], 'materials': [], 'accessors': [], 'bufferViews': []}
     blob = bytearray(); mats = {}
     def view(b, target):
         j['bufferViews'].append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(b), 'target': target}); blob.extend(b + b'\0' * (-len(b) % 4)); return len(j['bufferViews']) - 1
@@ -179,8 +180,8 @@ def save(path, nodes):
                           'indices': acc(I, 5123 if I.dtype == np.uint16 else 5125, 'SCALAR', 34963), 'material': mats[mat]})
         j['scenes'][0]['nodes'].append(len(j['nodes'])); j['meshes'].append({'name': name, 'primitives': prims})
         j['nodes'].append({'name': name, 'mesh': len(j['meshes']) - 1, 'translation': node.o.tolist()})
-    j['buffers'] = [{'byteLength': len(blob)}]; js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + bytes(blob))
+    j['buffers'] = [{'byteLength': len(blob)}]
+    glb.save(path, j, bytes(blob))
     print(os.path.basename(path), total, 'triangles', os.path.getsize(path) // 1024, 'KB')
 
 if __name__ == '__main__':

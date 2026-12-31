@@ -1,9 +1,10 @@
 """Five everyday cars of our own design (no real make, no badge; the plates are blank): saloon, five-door hatchback, boxy city car, two-door coupe, nineties saloon.
-  python3 tools/cars/sedans.py <out folder> <sedan|hatchback|citycar|coupe|sedan90|wheel_alloy|wheel_cap> [--look | --again | --far]
---again: write the files again from the saved bake; --far: only the far copy. Needs bpy, opencv-python-headless, scipy. Files go to <out folder>/vehicles/cars. Then: python3 tools/cars/sedans_pack.py"""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+  python3 tools/vehicles/cars/sedans.py <out folder> <sedan|hatchback|citycar|coupe|sedan90|wheel_alloy|wheel_cap> [--look | --again | --far]
+--again: write the files again from the saved bake; --far: only the far copy. Needs bpy, opencv-python-headless, scipy. Files go to <out folder>/vehicles/cars. Then: python3 tools/vehicles/cars/sedans_pack.py"""
+import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../trucks']
 from sedans_skin import *
 from kit import *
+from base import glb
 import pickup as pk
 from pickup import pad, soft, rr, inset
 OUT, WHICH = sys.argv[1], sys.argv[2]; LOOK = '--look' in sys.argv; mtx = Matrix
@@ -603,9 +604,9 @@ def lighter(J, s, target, level):
     o['names'] = J['names']; return o
 def finish(path, s):
     """empty nodes where the wheels go (right-hand ones turned round)"""
-    b = open(path, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = b[20 + n:]
+    j, B = glb.load(path)
     for nm, x, y in (('wheel_fl', s.tr, s.YF), ('wheel_fr', -s.tr, s.YF), ('wheel_rl', s.tr, s.YR), ('wheel_rr', -s.tr, s.YR)): j['nodes'].append(dict(name=nm, translation=[x, s.R, -y], **({} if s.R == .32 else {'scale': [s.R / .32] * 3}), **({'rotation': [0, 1, 0, 0]} if x < 0 else {}))); j['scenes'][0]['nodes'].append(len(j['nodes']) - 1)
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 20 + len(t) + len(B)) + struct.pack('<II', len(t), 0x4E4F534A) + t + B)
+    glb.save(path, j, B)
 FILES = dict(sedan='sedan_body', hatchback='hatchback_body', citycar='citycar_body', coupe='coupe_body', sedan90='sedan_90s_body', wheel_alloy='car_wheel_alloy', wheel_cap='car_wheel_cap')
 if __name__ == '__main__':
     reset(); mats(); s = CARS[WHICH](); n = FILES[WHICH]; wheel = WHICH.startswith('wheel'); KEEP = f'{W}/{n}.blend'; from collections import Counter; C_ = Counter()

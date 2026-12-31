@@ -2289,7 +2289,7 @@
       "hand_l",
       "hand_r"
      ],
-     "note": "位置、節點、原點和 hands_glove_ride 相同（moto_cockpit 的把手），皮膚用 hands_zombie 的貼圖；tools/cars/ride_zombie.py"
+     "note": "位置、節點、原點和 hands_glove_ride 相同（moto_cockpit 的把手），皮膚用 hands_zombie 的貼圖；tools/vehicles/bikes/ride_zombie.py"
     },
     "hands_glove_ride": {
      "zh": "騎車手套雙手（第一人稱）",

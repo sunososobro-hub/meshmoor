@@ -1,11 +1,12 @@
 """The off-road truck refined (issue 100): body, wheel and roof rack. Replaces body(), wheel() and rack() of vehicles.py; the cockpit stays there.
 Every distance has its own build (LOD 0 full, 1 mid, 2 far) instead of a decimated copy, so the light files have no holes.
-  python3 tools/offroad/truck.py <out folder> [wheel|body|rack] [0|1|2]      then tools/offroad/truck.py <out folder> --index <shelf>
+  python3 tools/vehicles/trucks/truck.py <out folder> [wheel|body|rack] [0|1|2]      then tools/vehicles/trucks/truck.py <out folder> --index <shelf>
 No pack.py for these: normals and pictures are finished here."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../offroad')
 import kit
 from kit import *
 from mathutils import noise as NZ
+from base import glb
 YELLOW = [.80, .42, .025]; LOD = 0
 _box, _prism, _tube, _lathe, _cyl = kit.box, kit.prism, kit.tube, kit.lathe, kit.cyl
 def box(c, s, mat, node='body', bev=.006, r=None, taper=(1, 1), seg=2):
@@ -274,7 +275,7 @@ def mud_layer(J):
 def patch(path, pic=None, q=None, orm=None):
     """put the mud picture in (EXT_texture_webp, as the trees do) and press the baked pictures again"""
     import cv2
-    b = open(path, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = b[28 + n:]; im = {i['bufferView']: k for k, i in enumerate(j['images'])}; out = b''
+    j, B = glb.load(path); im = {i['bufferView']: k for k, i in enumerate(j['images'])}; out = b''
     for v, d in enumerate(j['bufferViews']):
         x = B[d['byteOffset']:d['byteOffset'] + d['byteLength']]
         if v in im and q:
@@ -285,8 +286,8 @@ def patch(path, pic=None, q=None, orm=None):
     m = next((m for m in j['materials'] if m['name'] == 'Mud'), None)
     if m:
         x = open(pic, 'rb').read(); j['bufferViews'].append(dict(buffer=0, byteOffset=len(out), byteLength=len(x))); out += x + b'\0' * (-len(x) % 4); j['images'].append(dict(bufferView=len(j['bufferViews']) - 1, mimeType='image/webp')); j['textures'].append(dict(sampler=0, extensions=dict(EXT_texture_webp=dict(source=len(j['images']) - 1)))); m.pop('doubleSided', 0); m['pbrMetallicRoughness'] = dict(baseColorTexture=dict(index=len(j['textures']) - 1), roughnessFactor=.92, metallicFactor=0); m['alphaMode'] = 'BLEND'; j['extensionsUsed'] = j['extensionsRequired'] = ['EXT_texture_webp']
-    j['asset']['extras'] = dict(packed=1); j['buffers'][0]['byteLength'] = len(out); t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4)
-    open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(out), 0x004E4942) + out); print(os.path.basename(path), f'{os.path.getsize(path) / 1e3:.0f} KB', flush=True)
+    j['asset']['extras'] = dict(packed=1); j['buffers'][0]['byteLength'] = len(out)
+    glb.save(path, j, out); print(os.path.basename(path), f'{os.path.getsize(path) / 1e3:.0f} KB', flush=True)
 
 # ---------- wheel ----------
 def wheel():
