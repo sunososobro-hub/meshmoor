@@ -1,9 +1,9 @@
-"""Things people hold, last four (#138): cakes in a paper bag, grilled sausage, tea picker's basket, oil-paper umbrella; low-poly. python3 tools/siege/handheld_more.py [name ...]
+"""Things people hold, last four (#138): cakes in a paper bag, grilled sausage, tea picker's basket, oil-paper umbrella; low-poly. python3 tools/props/handheld/handheld_more.py [name ...]
 The game paints every `tint` node (cakes, sausage) itself, so nothing here may depend on that colour. Basket and umbrella are one mesh with vertex colours, as before.
 Faces are single-sided: whatever can be seen from both sides (bag, straps, umbrella) is built twice."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from base.lowpoly import Kit, V, cos, disc, mix, pi, sin, turn, unit
 from handheld import save as save_painted
 from snacks import save

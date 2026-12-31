@@ -1,17 +1,18 @@
 """Things at the temple's viewing terrace (#157): stone railing, red stool, wooden table (near and _mid), surfboard rack, coin telescope; low-poly.
-python3 tools/siege/lookout.py [name ...]     The _mid files are built here too, not decimated: that is what tore them before.
+python3 tools/props/outdoor/lookout.py [name ...]     The _mid files are built here too, not decimated: that is what tore them before.
 Node and material names, and the table's wood picture, are taken from the file on the shelf."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-import outdoor, snacks
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+import outdoor, snacks     # outdoor adds ../handheld, where snacks is
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, mix, pi, read, sin, unit
 from outdoor import DIR, beam
 
 def save_plain(K, name):
     """one mesh per old node, material as it was; keys of K are (node name, ''); a textured material gets uv from the position (wood grain along x)"""
-    path = f'{DIR}/{name}.glb'; old = read(path); raw = open(path, 'rb').read(); body = raw[28 + struct.unpack('<I', raw[12:16])[0]:]; blob, views, acc, meshes, tris, box = b'', [], [], [], 0, []
+    path = f'{DIR}/{name}.glb'; old = read(path); body = glb.load(path)[1]; blob, views, acc, meshes, tris, box = b'', [], [], [], 0, []
     def view(d, **k):
         nonlocal blob; views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), **k}); blob += d + b'\0' * (-len(d) % 4); return len(views) - 1
     def put(a, t, tgt, **k): acc.append({'bufferView': view(a.tobytes(), target=tgt), 'componentType': 5123 if a.dtype == np.uint16 else 5126, 'count': a.size if t == 'SCALAR' else len(a), 'type': t, **k}); return len(acc) - 1
@@ -22,9 +23,8 @@ def save_plain(K, name):
             n = np.abs(v[:, 3:6]); at['TEXCOORD_0'] = put(np.stack([np.where(n[:, 1] > .6, -2 * p[:, 2], 2 * p[:, 1]), 1 - p[:, 0]], 1).astype(np.float32), 'VEC2', 34962)
         meshes.append({**m, 'primitives': [{'attributes': at, 'indices': put(i.astype(np.uint16), 'SCALAR', 34963), 'material': mat}]})
     for g in old.get('images', []): w = old['bufferViews'][g['bufferView']]; g['bufferView'] = view(body[w.get('byteOffset', 0):][:w['byteLength']])
-    j = {**old, 'asset': {**old['asset'], 'generator': 'meshmoor tools/siege/lookout.py'}, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j = {**old, 'asset': {**old['asset'], 'generator': 'meshmoor tools/props/outdoor/lookout.py'}, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) / 1024:.1f} KB, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
 def moulding(K, key, S, x0, x1, crease=30, caps=True, skip=()):

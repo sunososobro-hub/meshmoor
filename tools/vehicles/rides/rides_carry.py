@@ -2,7 +2,7 @@
 Same nodes, materials, origin and outside size as flyers.py / rides.py, which still write the older versions: run this one last, then tools/bake.py on the three files. Front is +z."""
 import sys, os
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../siege', HERE + '/../..']
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../..']
 from base.lowpoly import V, cos, mix, pi, rad, sin, step, unit
 from flyers import Craft, RAW
 from rides import Ride, COL

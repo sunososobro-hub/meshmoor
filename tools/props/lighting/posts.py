@@ -1,11 +1,11 @@
-"""Hexagonal palace lantern, harbour lamp post, Christmas lamp post, second round (#300), low-poly, each in three sizes: near, _mid, _far (level q = 0, 1, 2). python3 tools/siege/posts.py [name ...], then python3 tools/bake.py on the files it wrote
+"""Hexagonal palace lantern, harbour lamp post, Christmas lamp post, second round (#300), low-poly, each in three sizes: near, _mid, _far (level q = 0, 1, 2). python3 tools/props/lighting/posts.py [name ...], then python3 tools/bake.py on the files it wrote
 These replace the three functions of the same names in lighting.py (#160): run this file, not that one, for these parts. The lamp posts carry vertex colours, so the glass glows from its middle at no extra cost."""
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../props/lighting'))
 import lighting
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, flutes, hook, leaf, mix, pi, polar, sin, tassel, unit
 
 def rib(K, key, P, up, side, w, h, fine=True):
@@ -103,10 +103,10 @@ def glow(mid, half, core, rim, square=False):
 GLASS = 'ffd98f'
 def save(K, name, light):
     """lighting.save, then the corners in the glass colour are repainted by `light`"""
-    lighting.save(K, name); path = f'{lighting.DIR}/{name}.glb'; b = bytearray(open(path, 'rb').read()); j = lighting.read(path); at = j['meshes'][0]['primitives'][0]['attributes']; start = 28 + int.from_bytes(b[12:16], 'little')
-    def view(k, t, w): a = j['accessors'][at[k]]; return np.frombuffer(b, t, a['count'] * w, start + j['bufferViews'][a['bufferView']]['byteOffset']).reshape(-1, w)
+    lighting.save(K, name); path = f'{lighting.DIR}/{name}.glb'; j, data = glb.load(path); b = bytearray(data); at = j['meshes'][0]['primitives'][0]['attributes']
+    def view(k, t, w): a = j['accessors'][at[k]]; return np.frombuffer(b, t, a['count'] * w, j['bufferViews'][a['bufferView']]['byteOffset']).reshape(-1, w)
     P, C = view('POSITION', np.float32, 3), view('COLOR_0', np.uint16, 4); lit = (C[:, :3] == [round(x * 65535) for x in lighting.lin(GLASS)]).all(1)
-    C[lit, :3] = np.round(np.clip(light(P[lit].astype(float)), 0, 1) * 65535); open(path, 'wb').write(b)
+    C[lit, :3] = np.round(np.clip(light(P[lit].astype(float)), 0, 1) * 65535); glb.save(path, j, b)
 
 def petals(K, key, tip, y, r, h, out, n, w, a0=0):
     """collar of rounded leaves standing against the post; the top of each leans out a little"""
