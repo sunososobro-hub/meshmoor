@@ -1,11 +1,11 @@
-"""1895 single-shot rifle, realistic (#245): rifle_single_shot. python3 tools/siege/rifle.py
+"""1895 single-shot rifle, realistic (#245): rifle_single_shot. python3 tools/weapons/guns/rifle.py
 The outside is a guess from pictures of the period (推測), a prop for looking at, not one exact model. File axes: muzzle to -Z (the `root` node turns it round), right hand side +X.
 Bagua Hill slides `bolt` back 0.085 and turns `lever` up: nodes, pivots and materials are taken over from the file being replaced. The aiming line (notch and blade) has not moved.
 The stock is unwrapped once, u along the gun and v round it, so its picture (drawn here) has no seam and carries the dark edges next to the metal."""
-import io, json, math, os, struct
+import io, math, os
 import numpy as np
 from PIL import Image
-from guns import Kit, DIR, turn_x, turn_y
+from guns import Kit, DIR, turn_x, turn_y, glb, Buffers
 S, C = 10, .036                       # built ten times too big (glbkit joins points closer than 0.1 mm); height of the barrel's middle
 Z0, Z1 = -.88, .41                    # the stretch of the stock that u covers
 
@@ -170,20 +170,14 @@ def picture(W=2048, H=512):
     f = io.BytesIO(); Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8)).save(f, 'JPEG', quality=88, subsampling=0, optimize=True); return f.getvalue()
 
 def write():
-    path = f'{DIR}/rifle_single_shot.glb'; b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); blob, views, acc, tris = b'', [], [], 0
+    path = f'{DIR}/rifle_single_shot.glb'; j = glb.load(path)[0]; out, tris = Buffers(), 0
     parts = [lever(), bolt_bright(), bolt_dark(), wood(), dark(), bright(), brass()]                # in the order of the file's meshes
-    def put(d, **k):
-        nonlocal blob; views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), **k}); blob += d + b'\0' * (-len(d) % 4); return len(views) - 1
     for i, (m, part) in enumerate(zip(j['meshes'], parts)):
-        part.tris = [([tuple(S * float(c) for c in p) for p in P], *r) for P, *r in part.tris]; V, I = part.build(); V[:, :3] /= S; tris += len(I) // 3; at = {}
-        for k, a, b0, w in (('POSITION', 0, 3, 'VEC3'), ('NORMAL', 3, 6, 'VEC3'), ('TEXCOORD_0', 6, 8, 'VEC2')):
-            q = V[:, a:b0]; at[k] = len(acc); acc.append({'bufferView': put(q.tobytes(), target=34962), 'componentType': 5126, 'count': len(q), 'type': w, **({'min': q.min(0).tolist(), 'max': q.max(0).tolist()} if a == 0 else {})})
-        acc.append({'bufferView': put(I.tobytes(), target=34963), 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}); m['primitives'][0].update(attributes=at, indices=len(acc) - 1, mode=4)
+        part.tris = [([tuple(S * float(c) for c in p) for p in P], *r) for P, *r in part.tris]; V, I = part.build(); V[:, :3] /= S; tris += len(I) // 3; out.mesh(m, V, I)
         print('  ', i, len(I) // 3, V[:, :3].min(0).round(4), V[:, :3].max(0).round(4))
-    j['images'] = [{'mimeType': 'image/jpeg', 'bufferView': put(picture())}]
-    j.update(accessors=acc, bufferViews=views, buffers=[{'byteLength': len(blob)}]); j['asset']['generator'] = 'meshmoor tools/siege/rifle.py'
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j['images'] = [{'mimeType': 'image/jpeg', 'bufferView': out.put(picture())}]
+    j.update(accessors=out.acc, bufferViews=out.views, buffers=[{'byteLength': len(out.blob)}]); j['asset']['generator'] = 'meshmoor tools/weapons/guns/rifle.py'
+    glb.save(path, j, out.blob)
     print(f'rifle_single_shot: {tris} triangles, {os.path.getsize(path) / 1024:.0f} KB')
 
 if __name__ == '__main__': write()

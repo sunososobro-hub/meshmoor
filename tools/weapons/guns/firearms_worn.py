@@ -1,6 +1,6 @@
 """Two worn guns for a hand in front of the eyes: styles/modern/realistic/weapons/worn_carbine.glb and worn_pistol.glb
-  python3 tools/firearms_worn.py && python3 tools/bake.py styles/modern/realistic/weapons/worn_*.glb
-Same frame as tools/firearms.py (metres, +Z forward, Y up, origin in the fist). Cord, tape and cloth wraps. No marks, no maker's name."""
+  python3 tools/weapons/guns/firearms_worn.py && python3 tools/bake.py styles/modern/realistic/weapons/worn_*.glb
+Same frame as tools/weapons/guns/firearms.py (metres, +Z forward, Y up, origin in the fist). Cord, tape and cloth wraps. No marks, no maker's name."""
 import math, random
 import bpy
 from mathutils import Vector

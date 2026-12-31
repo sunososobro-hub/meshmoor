@@ -1,14 +1,15 @@
 """Two service guns of no particular make, for a hand in front of the eyes: styles/modern/realistic/weapons/service_pistol.glb and service_rifle.glb
-  python3 tools/firearms.py          needs bpy (pip install bpy) and numpy
+  python3 tools/weapons/guns/firearms.py          needs bpy (pip install bpy) and numpy
 Metres. They point along +Z, Y up, +X is the left side; the origin is the middle of the grip, where the fist closes.
 Colour is on the corners (COLOR_0): the paint, worn brighter on the edges, darker in the corners. No pictures, no marks, no maker's name."""
-import json, math, pathlib, struct
+import math, pathlib, sys
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[2])); from base import glb
 import bpy
 import bmesh, numpy as np      # bmesh only exists once bpy is there
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'styles/modern/realistic/weapons'
+OUT = pathlib.Path(__file__).resolve().parents[3] / 'styles/modern/realistic/weapons'
 #          paint (linear), worn edge
 PAINT = {'steel': ((.050, .052, .056), (.17, .17, .175)), 'frame': ((.030, .031, .033), (.075, .075, .078)), 'polymer': ((.022, .022, .022), (.045, .045, .044)),
          'rubber': ((.012, .012, .012), (.022, .022, .022)), 'bright': ((.26, .255, .24), (.42, .42, .40)), 'hole': ((.003, .003, .003), (.003, .003, .003)),
@@ -60,10 +61,9 @@ class Gun:
             d = dict(bufferView=len(views) - 1, componentType=ctype, count=a.size if kind == 'SCALAR' else len(a), type=kind); normalized and d.update(normalized=True); box and d.update(min=a.min(0).tolist(), max=a.max(0).tolist()); acc.append(d); return len(acc) - 1
         at = dict(POSITION=put(rows[:, :3], 'VEC3', 5126, 34962, True), NORMAL=put(rows[:, 3:6], 'VEC3', 5126, 34962), COLOR_0=put(rows[:, 6:9], 'VEC3', 5126, 34962)); big = len(rows) > 65535
         ix = put(index.astype('<u4' if big else '<u2'), 'SCALAR', 5125 if big else 5123, 34963); blob += b'\0' * (-len(blob) % 4)
-        j = dict(asset=dict(version='2.0', generator='meshmoor tools/firearms.py'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)], meshes=[dict(name=name, primitives=[dict(attributes=at, indices=ix, material=0)])],
+        j = dict(asset=dict(version='2.0', generator='meshmoor tools/weapons/guns/firearms.py'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)], meshes=[dict(name=name, primitives=[dict(attributes=at, indices=ix, material=0)])],
                  materials=[dict(name='gunmetal', pbrMetallicRoughness=dict(baseColorFactor=[1, 1, 1, 1], metallicFactor=.25, roughnessFactor=.45))], accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(blob))])
-        s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4); OUT.mkdir(parents=True, exist_ok=True)
-        (OUT / f'{name}.glb').write_bytes(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(blob)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+        OUT.mkdir(parents=True, exist_ok=True); glb.save(OUT / f'{name}.glb', j, blob)
         print(name, len(index) // 3, 'tris', len(blob) // 1024, 'KB', P.min(0).round(3), P.max(0).round(3))
         for ob in list(bpy.data.objects): bpy.data.objects.remove(ob)
 
