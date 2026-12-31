@@ -1,7 +1,7 @@
 """Dolphin, hawk and tiger deity (虎爺) of taiwan/lowpoly/animals.
 python3 tools/nature/animals/animals.py [output folder] [name]      needs: pip install numba scikit-image bpy
 Metres, front +z. The dolphin has vertex colours; the hawk and the tiger have one node and one flat material per colour (c_<hex>)."""
-import json, math, os, sys
+import math, os, sys
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'temple'))
