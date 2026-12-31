@@ -125,6 +125,123 @@
       0.88
      ],
      "mid": "temple/stone_lion_small_mid.glb"
+    },
+    "hall_plinth": {
+     "zh": "正殿・花崗石台基與三階",
+     "file": "temple/hall_plinth.glb",
+     "tris": 308,
+     "size": [
+      10.109,
+      0.389,
+      8.014
+     ],
+     "mid": "temple/hall_plinth_mid.glb",
+     "far": "temple/hall_plinth_far.glb",
+     "note": "三階居正前，石板地坪；可與牆、柱、門、屋頂拼裝。"
+    },
+    "hall_wall": {
+     "zh": "正殿・紅磚牆模組",
+     "file": "temple/hall_wall.glb",
+     "tris": 268,
+     "size": [
+      3.312,
+      4.68,
+      0.367
+     ],
+     "mid": "temple/hall_wall_mid.glb",
+     "far": "temple/hall_wall_far.glb",
+     "note": "花崗石牆腳、紅磚牆身；可旋轉重複拼接。"
+    },
+    "hall_portal": {
+     "zh": "正殿・紅木門模組",
+     "file": "temple/hall_portal.glb",
+     "tris": 1884,
+     "size": [
+      3.276,
+      4.54,
+      1.124
+     ],
+     "mid": "temple/hall_portal_mid.glb",
+     "far": "temple/hall_portal_far.glb",
+     "note": "對開紅木門固定開啟，門洞保持通行。"
+    },
+    "hall_eave_bracket": {
+     "zh": "正殿・斗栱模組",
+     "file": "temple/hall_eave_bracket.glb",
+     "tris": 688,
+     "size": [
+      1.001,
+      0.803,
+      0.917
+     ],
+     "mid": "temple/hall_eave_bracket_mid.glb",
+     "far": "temple/hall_eave_bracket_far.glb",
+     "note": "簷下重複斗栱。"
+    },
+    "hall_roof": {
+     "zh": "正殿・燕尾筒瓦屋頂",
+     "file": "temple/hall_roof.glb",
+     "tris": 7664,
+     "size": [
+      11.041,
+      3.062,
+      8.582
+     ],
+     "mid": "temple/hall_roof_mid.glb",
+     "far": "temple/hall_roof_far.glb",
+     "note": "橘紅筒瓦、燕尾屋脊、山牆、木桁椽。原點在簷底。"
+    },
+    "hall_round_column": {
+     "zh": "正殿・圓花崗石柱",
+     "file": "temple/hall_round_column.glb",
+     "tris": 356,
+     "size": [
+      0.518,
+      3.809,
+      0.518
+     ],
+     "mid": "temple/hall_round_column_mid.glb",
+     "far": "temple/hall_round_column_far.glb",
+     "note": "獨立石柱，正殿前廊擺放四根。"
+    },
+    "guanyin_statue": {
+     "zh": "觀音菩薩・貼金木雕",
+     "file": "temple/guanyin_statue.glb",
+     "tris": 6372,
+     "size": [
+      1.226,
+      1.6,
+      0.932
+     ],
+     "mid": "temple/guanyin_statue_mid.glb",
+     "far": "temple/guanyin_statue_far.glb",
+     "note": "坐姿 1.6 m；右手施無畏印、左手托瓶。底面不含蓮座；遊戲端可縮放既有 lotus_throne。"
+    },
+    "fortune_stick_cup": {
+     "zh": "木質籤筒",
+     "file": "temple/fortune_stick_cup.glb",
+     "tris": 3032,
+     "size": [
+      0.169,
+      0.397,
+      0.168
+     ],
+     "mid": "temple/fortune_stick_cup_mid.glb",
+     "far": "temple/fortune_stick_cup_far.glb",
+     "note": "含木籤總高約 0.4 m，三道纖維束帶。"
+    },
+    "moon_blocks": {
+     "zh": "紅木筊杯一對",
+     "file": "temple/moon_blocks.glb",
+     "tris": 648,
+     "size": [
+      0.133,
+      0.02,
+      0.061
+     ],
+     "mid": "temple/moon_blocks_mid.glb",
+     "far": "temple/moon_blocks_far.glb",
+     "note": "個別筊杯長 0.09 m，一正一反，合成一個展示資產。"
     }
    }
   },
