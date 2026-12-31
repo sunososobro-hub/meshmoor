@@ -57,7 +57,7 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms/realistic/nature`.
 - Water, spray, drops on the glass and mist belong to the game.
 
-CC0 1.0, original work, all made by code: `tools/vehicles/trucks/` (`vehicles.py`, `pickup.py`) and `tools/props/cargo/gear.py`, then `tools/kits/offroad/pack.py`; the river stones are `tools/nature/stones/river.py`, the valley plants `tools/nature/plants/valley/plants.py`). Body, wheel and roof rack now come from `tools/vehicles/trucks/truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
+CC0 1.0, original work, all made by code: `tools/vehicles/trucks/` (`vehicles.py`, `pickup.py`) and `tools/props/cargo/gear.py`, then `tools/kits/offroad/pack.py`; the river stones are `tools/nature/stones/river.py`, the valley plants `tools/nature/plants/valley/plants.py`. Body, wheel and roof rack now come from `tools/vehicles/trucks/truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
 
 ## Everyday cars (`vehicles/cars/`): saloon, hatchback, city car, coupe, nineties saloon
 
