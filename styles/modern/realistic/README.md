@@ -57,7 +57,7 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms/realistic/nature`.
 - Water, spray, drops on the glass and mist belong to the game.
 
-CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`). Body, wheel and roof rack now come from `truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
+CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, then `pack.py`; the river stones are `tools/nature/stones/river.py`, the valley plants `tools/nature/plants/valley/plants.py`). Body, wheel and roof rack now come from `truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
 
 ## Everyday cars (`vehicles/cars/`): saloon, hatchback, city car, coupe, nineties saloon
 
@@ -101,9 +101,9 @@ What covers a slope beside a road: knee-high grass, low grass that lies over the
 | `bank_shard` | 298 | 138 | 22 |
 | `earth_bank` | 1,110 | 350 | 90 |
 
-Grass by `tools/nature/bank.py`, stones and slope by `tools/nature/bank_pbr.py` (colour and relief from ambientCG Rock023, Rock051, Ground103, all CC0); the grass and stones are laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
+Grass by `tools/nature/plants/bank.py`, stones and slope by `tools/nature/stones/bank_pbr.py` (colour and relief from ambientCG Rock023, Rock051, Ground103, all CC0); the grass and stones are laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
 
-`bank_face_a` and `_b` (its mirror) are bare rock for land too steep for grass: patches 14 m wide and 8 m deep, stored without the slope they lie on (y = height over the slope, -z uphill). Add the slope when drawing (`lean` in partmoor): they never float, and look like a cliff on slopes of 0.9 to 2.2 metres per metre. Overlap them. 2,300 triangles, 760 `_mid`, 140 `_far`, one picture `tex/bank_face_c.webp`. Made by `tools/nature/bank_face.py` from `slate_cliff`.
+`bank_face_a` and `_b` (its mirror) are bare rock for land too steep for grass: patches 14 m wide and 8 m deep, stored without the slope they lie on (y = height over the slope, -z uphill). Add the slope when drawing (`lean` in partmoor): they never float, and look like a cliff on slopes of 0.9 to 2.2 metres per metre. Overlap them. 2,300 triangles, 760 `_mid`, 140 `_far`, one picture `tex/bank_face_c.webp`. Made by `tools/nature/stones/bank_face.py` from `slate_cliff`.
 
 ## Hill wood (13): `nature/forest/`
 

@@ -1,12 +1,14 @@
 """The three field stones (#226): rock_boulder, rock_slab, rock_chunk, each near / _mid / _far, and their shared textures tex/rocks_{c,n,orm}.jpg.
-  python3 tools/nature/rocks.py <out folder>      about 3 minutes; needs bpy, numpy, scipy, scikit-image, opencv
+  python3 tools/nature/stones/rocks.py <out folder>      about 3 minutes; needs bpy, numpy, scipy, scikit-image, opencv
 Each stone is a solid field (distance to a set of split faces, minus chips and cracks) turned into a fine mesh; the game mesh is a reduction of it and everything finer is baked.
 Colour is painted per texel from the baked position, normal and curvature, so the beds run one way through the whole stone. Grain: base/textures/ground/cliff_rock_1024 (ambientCG Rock023, CC0)."""
-import bpy, bmesh, cv2, json, math, os, struct, sys
+import bpy, bmesh, cv2, math, os, sys
 import numpy as np
 from scipy import ndimage as nd
 from skimage import measure
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = sys.argv[1]; os.makedirs(OUT + '/tex', exist_ok=True); S = 1024
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import save as save_glb
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); OUT = sys.argv[1]; os.makedirs(OUT + '/tex', exist_ok=True); S = 1024
 KEEP = sys.argv[2] if len(sys.argv) > 2 else None                                                       # a .npz: the bakes are kept there, and a second run only repaints
 # box: x0 x1 height z0 z1 of the file (three.js axes), fixed: the game places and sinks the stones by it. tris: near, mid, far
 KIND = {'rock_boulder': dict(box=(-.5908, .6172, .6975, -.4959, .4971), tris=(900, 198, 48), step=.0062),
@@ -109,7 +111,7 @@ def write(path, name, me, box):
     j = dict(asset=dict(version='2.0', generator='meshmoor rocks'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)], meshes=[dict(name=name, primitives=[dict(attributes=dict(POSITION=0, NORMAL=1, TEXCOORD_0=2), indices=3, material=0)])],
              materials=[dict(name='Rock', pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicRoughnessTexture=dict(index=2)), normalTexture=dict(index=1), occlusionTexture=dict(index=2))],
              textures=[dict(source=i, sampler=0) for i in range(3)], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], images=[dict(uri=f'tex/rocks_{q}.jpg') for q in ('c', 'n', 'orm')], accessors=ac, bufferViews=vw, buffers=[dict(byteLength=len(b))])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(b)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(b), 0x004E4942) + b); print(name, len(I) // 3, 'triangles', len(P), 'vertices')
+    save_glb(path, j, b); print(name, len(I) // 3, 'triangles', len(P), 'vertices')
 
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'

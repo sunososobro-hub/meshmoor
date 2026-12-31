@@ -1,13 +1,15 @@
 """Bare rock for land that is too steep for grass: a patch about 14 m wide and 6 m deep that is laid on the slope like a cloth, so it never floats.
-  python3 tools/nature/bank_face.py && python3 tools/bake.py styles/modern/realistic/nature/bank/bank_face_*.glb          needs numpy, Pillow, meshoptimizer
-It is the face of ../slate_cliff (tools/offroad/valley_field.py), leaned back to a slope of LEAN and stored without that slope: y = height over the slope.
+  python3 tools/nature/stones/bank_face.py && python3 tools/bake.py styles/modern/realistic/nature/bank/bank_face_*.glb          needs numpy, Pillow, meshoptimizer
+It is the face of ../slate_cliff (tools/nature/stones/valley_field.py), leaned back to a slope of LEAN and stored without that slope: y = height over the slope.
 Whoever draws it adds the slope of the ground again (y += rise * way), as `createForestAround` of partmoor does with `lean`; at LEAN it is the cliff again,
 between 0.9 and 2.2 it still looks like one. -z is uphill. The rim lies under the ground on all sides: overlap the patches.
 `_b` is the same rock seen in a mirror. Three levels, one picture. NORMAL has 0.8 x the lean taken off along z, because that is what partmoor's shader adds"""
-import ctypes, io, os, struct, json
+import ctypes, io, os, struct, sys, json
 import numpy as np, meshoptimizer as mo
 from PIL import Image
-HERE = os.path.dirname(os.path.abspath(__file__)); NAT = os.path.join(HERE, '../../styles/modern/realistic/nature'); OUT = os.path.join(NAT, 'bank')
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import save as save_glb
+HERE = os.path.dirname(os.path.abspath(__file__)); NAT = os.path.join(HERE, '../../../styles/modern/realistic/nature'); OUT = os.path.join(NAT, 'bank')
 LEAN, ZERO, MIDDLE = 1.4, .75, 4.0          # rise per metre; the part of the relief that lies on the ground; the height of the cliff that comes to 0, 0
 LEVELS = {'': 2300, '_mid': 760, '_far': 140}
 T = {5126: '<f4', 5123: '<u2', 5125: '<u4', 5121: 'u1', 5122: '<i2', 5120: 'i1'}
@@ -34,7 +36,7 @@ Q = np.stack([x, LEAN * r, r - (y - MIDDLE) / LEAN], 1);
 W = np.stack([x, y, Q[:, 2]], 1); f = np.cross(W[I[:, 1]] - W[I[:, 0]], W[I[:, 2]] - W[I[:, 0]]); key = np.unique(np.round(P, 4), axis=0, return_inverse=True)[1].ravel(); n = np.zeros((key.max() + 1, 3)); [np.add.at(n, key[I[:, k]], f) for k in range(3)]; n = unit(n[key])
 M = (n - (0, 0, .8 * LEAN)).clip(-1, 1); hollow = .80 + .20 * step(r, -1.2, 1.0)
 
-src = open(HERE + '/bank.py').read(); ns = dict(json=json, os=os, struct=struct, np=np); exec(src[src.index('def write('):src.index('# ---------- grass')], ns)       # the same file layout as the others of this folder
+src = open(HERE + '/../plants/bank.py').read(); ns = dict(json=json, os=os, np=np, save_glb=save_glb); exec(src[src.index('def write('):src.index('# ---------- grass')], ns)       # the same file layout as the others of this folder
 def pair(F):
     """the same triangles, but two that share an edge follow each other: partmoor draws such a pair as one four-cornered face, a lonely one costs as much as two"""
     edge = {}; [edge.setdefault(tuple(sorted((int(t[k]), int(t[(k + 1) % 3])))), []).append(i) for i, t in enumerate(F) for k in range(3)]; near = [set() for _ in F]
