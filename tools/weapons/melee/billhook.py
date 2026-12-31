@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Taiwanese hill billhook (柴刀): styles/taiwan/realistic/weapons/billhook.glb, one painted picture inside.
 Stands along +Y like the cleaver, held end at y = 0, edge and hook towards +Z, metres. Needs numpy, Pillow."""
-import io, json, math, pathlib, struct
+import io, math, pathlib, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[2])); from base import glb
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'styles/taiwan/realistic/weapons/billhook.glb'
+OUT = pathlib.Path(__file__).resolve().parents[3] / 'styles/taiwan/realistic/weapons/billhook.glb'
 rng = np.random.default_rng(7)
 FOOT, TOP = .180, .488
 # the blade, seen from -X: (z towards the edge, y). From the tang up the spine, over the nose, down the edge
@@ -222,12 +223,10 @@ for key, data, kind in (('POSITION', pos, 'VEC3'), ('NORMAL', nor, 'VEC3'), ('TE
     accessors.append({'bufferView': view(a.tobytes(), target=34962), 'componentType': 5126, 'count': len(a), 'type': kind,
                       'min': a.min(0).tolist(), 'max': a.max(0).tolist()})
 image = view(jpg.getvalue())
-doc = json.dumps({'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': 'billhook', 'mesh': 0}],
+doc = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': 'billhook', 'mesh': 0}],
                   'meshes': [{'name': 'billhook', 'primitives': [{'attributes': attrs, 'material': 0}]}],
                   'materials': [{'name': 'billhook', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': .25, 'roughnessFactor': .55}}],
                   'textures': [{'source': 0}], 'images': [{'bufferView': image, 'mimeType': 'image/jpeg'}],
-                  'accessors': accessors, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}, separators=(',', ':')).encode()
-doc += b' ' * (-len(doc) % 4)
-OUT.write_bytes(struct.pack('<3I', 0x46546C67, 2, 28 + len(doc) + len(blob)) + struct.pack('<2I', len(doc), 0x4E4F534A) + doc +
-                struct.pack('<2I', len(blob), 0x004E4942) + blob)
+                  'accessors': accessors, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+glb.save(OUT, doc, blob)
 print(OUT.name, len(pos) // 3, 'triangles', OUT.stat().st_size, 'bytes')

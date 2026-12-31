@@ -1,7 +1,7 @@
 """Painted textures for the shield and ring-pommel sword. One 2048 sheet per side (wei, shu): base colour, normal, occlusion/roughness/metal."""
 import math, os, sys, numpy as np, cv2, cairocffi as cairo
 from scipy.ndimage import gaussian_filter as gf
-sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base import paint; from base.paint import step
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))); from base import paint; from base.paint import step
 S = 2048; W, H = .46, .74                       # metres covered by the front / back panels
 FW, FH = 960, 1544                              # panel size in pixels
 R = dict(front=(0, 0, FW, FH), back=(FW + 16, 0, FW, FH), boss=(0, 1560, 480, 480), leather=(496, 1560, 760, 120), blade=(496, 1696, 1536, 160), grip=(496, 1872, 512, 160), ring=(1024, 1872, 256, 160), wood=(1296, 1872, 736, 160), iron=(1272, 1560, 760, 120))

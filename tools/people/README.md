@@ -72,4 +72,4 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 
 ## 魏軍甲兵共用件（#447）
 `lamellar.py`（甲片列、盔、腰帶、肩帶、寫回 GLB）和 `lamellar_paint.py`（鐵、繩、鎏金銅、皮、織邊、布）給 `tools/people/soldiers/army_kit.py`、`spearman.py`、`armor.py`、`crossbowman.py` 用。函式第一個參數是呼叫它的腳本，種子、尺寸、顏色都從那裡讀；某一個兵畫法不同的部分，寫在他自己的腳本裡。舊輸入取自 git 歷史，commit 寫在各腳本開頭。
-士兵和平民腳本在 `soldiers/`，第一人稱手臂在 `hands/arms.py`；`siege/arms/` 是盾和刀，屬武器。
+士兵和平民腳本在 `soldiers/`，第一人稱手臂在 `hands/arms.py`；`tools/weapons/melee/shield_sword/` 是盾和刀，屬武器。

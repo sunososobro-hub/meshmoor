@@ -1,13 +1,13 @@
 """Put the new shield and sword into army_armor.glb (Shu) and wei_sword.glb (Wei). Names, bones, clips and grip points stay. Writes into meshmoor."""
-import json, struct, numpy as np, cv2, os, sys
+import json, numpy as np, cv2, os
 from fit import *
-D = np.load('shape.npz'); OUT = '/home/claude/meshmoor/styles/three-kingdoms/realistic/characters/'; TEX = 1024
+D = np.load('shape.npz'); OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../../styles/three-kingdoms/realistic/characters/'); TEX = 1024
 def frames(V, Sw):
     e, R, t, mx = icp(SH, V, starts); assert mx < 1e-3, ('shield', e, mx)
     a, s = sword_frame(Sw); a = -a if abs(s.min()) > abs(s.max()) else a; c = Sw.mean(0); s = (Sw - c) @ a; top = s.max(); o = top - .875; per = Sw - c - np.outer(s, a); gm = per[(s > o - .11) & (s < o + .073)].mean(0); sp = per[s > top - 1e-3].mean(0) - gm
     z = -(sp - a * (sp @ a)); z /= np.linalg.norm(z); return (R, t), (np.stack([np.cross(a, z), a, z], 1), c + a * o + gm)
 class Glb:
-    def __init__(s, p): s.j, b = load(p); s.b = bytearray(b[:s.j['buffers'][0]['byteLength']])
+    def __init__(s, p): s.j, b = glb.load(p); s.b = bytearray(b[:s.j['buffers'][0]['byteLength']])
     def add(s, A, ct, ty, target, norm=False, mm=False):
         A = np.ascontiguousarray(A); s.b += b'\0' * (-len(s.b) % 4); s.j['bufferViews'].append({'buffer': 0, 'byteOffset': len(s.b), 'byteLength': A.nbytes, 'target': target}); s.b += A.tobytes(); a = {'bufferView': len(s.j['bufferViews']) - 1, 'componentType': ct, 'count': len(A) if A.ndim > 1 else A.size, 'type': ty}
         if norm: a['normalized'] = True
@@ -47,8 +47,8 @@ class Glb:
         for k in ('meshes', 'skins', 'animations'): fix(s.j.get(k, []))
         s.j['accessors'], s.j['bufferViews'], s.b = acs, nv, nb
     def save(s, p):
-        s.gc(); s.b += b'\0' * (-len(s.b) % 4); s.j['buffers'] = [{'byteLength': len(s.b)}]; js = json.dumps(s.j, separators=(',', ':'), ensure_ascii=False).encode(); js += b' ' * (-len(js) % 4)
-        open(p, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(s.b)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(s.b), b'BIN\0') + bytes(s.b)); print(os.path.basename(p), os.path.getsize(p) // 1024, 'KB')
+        s.gc(); s.b += b'\0' * (-len(s.b) % 4); s.j['buffers'] = [{'byteLength': len(s.b)}]
+        glb.save(p, s.j, bytes(s.b)); print(os.path.basename(p), os.path.getsize(p) // 1024, 'KB')
     def material(s, name, uris):
         s.j['images'] = s.j.get('images', []); ix = []
         for u in uris: s.j['images'].append({'uri': u}); s.j['textures'].append({'source': len(s.j['images']) - 1, 'sampler': 0} if s.j.get('samplers') else {'source': len(s.j['images']) - 1}); ix.append(len(s.j['textures']) - 1)

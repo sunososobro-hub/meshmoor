@@ -2,7 +2,7 @@
   python3 tools/people/soldiers/soldiers.py <out folder>        (numpy only; reads the earlier files from git commit SRC)
 Keeps the MakeHuman body, pose and weapons of the earlier files, and replaces what gives the silhouette: ribbed helmet with rim and neck guard,
 lapped rows of lamellar, shoulder guards, split tassets, pleated skirt; every vertex is recoloured and darkened where little sky reaches it.
-Shield and sword follow the near ones of tools/siege/arms (issue #33).
+Shield and sword follow the near ones of tools/weapons/melee/shield_sword (issue #33).
 _ATAG = (part, arm part, joint) moves the men in the game: kept on old vertices, copied from the upper arm for the shoulder guards.
 Look follows army_armor.glb / hero_xbow.glb of the same shelf. Details of the armour are conjecture (推測)."""
 import json, os, struct, subprocess, sys
@@ -171,7 +171,7 @@ def soldier(team, w):
     if w == 1: out += quiver()
     R = join([B] + marks + out + rest); use, F = np.unique(R['F'], return_inverse=True); R = {**{k: R[k][use] for k in 'VNCT'}, 'F': F.reshape(-1, 3)}
     return name, j, R, len(M['F'])
-# the near shield and sword (tools/siege/arms/shape.py `surf`, art.py `SIDE` and `SIDES`) in few triangles: same outline, bow, colours and painting, so nothing jumps when the near model takes over
+# the near shield and sword (tools/weapons/melee/shield_sword/shape.py `surf`, art.py `SIDE` and `SIDES`) in few triangles: same outline, bow, colours and painting, so nothing jumps when the near model takes over
 EDGE = np.array([(.188, -.300), (.213, -.268), (.222, .232), (.147, .277), (.136, .325), (.089, .397)])      # right half, bottom to top; (0, -.302) and (0, .422) close it
 LACQ = {0: dict(field='#1d3a5c', band='#241310', line='#d9b878', ring='#a8321f'), 1: dict(field='#8c2415', band='#241a12', line='#e0bd7c', ring='#17100d')}
 WOOD, HIDE, STEEL, GILT = hexc('#6d5034'), hexc('#5d3b24'), hexc('#a4a9ad'), hexc('#b48a45')
