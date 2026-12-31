@@ -79,8 +79,8 @@ def garment(m, x, y, z, mat, kind, seed, L):
 # stage_flat is made by parlour.py
 
 # ---------- ship fittings
-# cabin_door is made by doors.py
-# balcony_door is made by doors.py
+# cabin_door is made by tools/buildings/deck_interiors/doors.py
+# balcony_door is made by tools/buildings/deck_interiors/doors.py
 # emergency_phone is made by alarms.py
 @shape('fittings', '黃銅舷窗', '掛牆用，背面在 z=0，原點在圓心，外徑 0.9 m', floor=False)
 def porthole(m):
@@ -91,8 +91,8 @@ def porthole(m):
     for y in (-.05, .05): m.box('Brass', -.41, y, .045, .07, .04, .035, .008)
     m.cyl('Brass', -.425, 0, .055, .013, .2, 12)
 # ceiling_lamp is made by freight.py
-# balcony_railing is made by doors.py
-# balcony_divider is made by doors.py
+# balcony_railing is made by tools/buildings/deck_interiors/doors.py
+# balcony_divider is made by tools/buildings/deck_interiors/doors.py
 @shape('props', '老式滅火器', '壓把是獨立零件 lever')
 def fire_extinguisher(m):
     r = .078; p = [(0, 0), (r + .003, 0), (r + .003, .015), (r, .02)]; [p.extend([(r, y), (r + .004, y + .006), (r, y + .012)]) for y in (.045, .065, .085)]; p += [(r, .34)]; [p.extend([(r, y), (r + .004, y + .006), (r, y + .012)]) for y in (.35, .37, .39)]; p += [(r, .42), (r * .96, .445), (r * .8, .468), (r * .5, .485), (.028, .49), (0, .49)]

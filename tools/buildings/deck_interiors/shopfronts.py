@@ -1,10 +1,10 @@
-"""The four lit shop windows of the liner's street and the cream wall panels (#155). python3 tools/cruise/shopfronts.py [tex] [name ...]
+"""The four lit shop windows of the liner's street and the cream wall panels (#155). python3 tools/buildings/deck_interiors/shopfronts.py [tex] [name ...]
 A window is a real cabinet: painted back, shelves, and every bottle, bust, bag and suit is a rounded shell wearing its own piece of the reference photo
 docs/refs/cruise/shop_windows.jpg. `tex` redraws shop_front_<k>_c.jpg first (shop_window_<k>_c.jpg is the flat photo, the ad board still wears it): photo left, painted back (shelves and goods gone) right, gilt sign below.
 Item rows are read off the photo in its own pixels, 0..308 across and 0..716 down (see CROPS)."""
 import os, sys, json, numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *; import kit
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../styles/modern/realistic'); sn, cs, pi, lin = np.sin, np.cos, np.pi, np.linspace
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from kit import *; import kit
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../../styles/modern/realistic'); sn, cs, pi, lin = np.sin, np.cos, np.pi, np.linspace
 MATS['CreamPanel'] = dict(c='cream_panel_c', r=.55, m=1.6); MATS['GreenMarble'] = dict(c='green_marble_c', r=.25, m=1.2)
 # the game shares materials by name, and Window<k> belongs to the ad board and the bar shelf, so these need a name of their own
 for i in range(4): MATS[f'ShopFront{i}'] = dict(c=f'shop_front_{i}_c', r=.35, em=(.55, .55, .55), et=f'shop_front_{i}_c')
@@ -17,7 +17,7 @@ B0 = 30                                                # the painted back: 0..30
 def draw_textures():
     import cv2
     from PIL import Image, ImageDraw, ImageFont
-    ref = cv2.imread(os.path.join(HERE, '../../docs/refs/cruise/shop_windows.jpg'))[..., ::-1].astype(np.float32); ss = lambda a, b, v: np.clip((v - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((v - a) / (b - a), 0, 1))
+    ref = cv2.imread(os.path.join(HERE, '../../../docs/refs/cruise/shop_windows.jpg'))[..., ::-1].astype(np.float32); ss = lambda a, b, v: np.clip((v - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((v - a) / (b - a), 0, 1))
     def noise(seed, fx, fy, w=240, h=716, o=4):
         r = np.random.default_rng(seed); a = np.zeros((h, w), np.float32); k = 1.
         for i in range(o): a += k * cv2.resize(r.standard_normal((int(fy * 2 ** i) + 2, int(fx * 2 ** i) + 2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); k *= .55

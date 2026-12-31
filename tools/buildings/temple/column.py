@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Red column (near, _mid, _far), second round (#394), low-poly. python3 tools/temple/column.py
+"""Red column (near, _mid, _far), second round (#394), low-poly. python3 tools/buildings/temple/column.py
 Same two nodes, materials and box as before (tools/siege/temple_more.py made the first round and still does the writing): Mesh_0 is the stone, Mesh_1 the red paint. The files are baked at the end."""
 import os, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '../siege'))
+sys.path.insert(0, os.path.join(HERE, '../../siege'))
 import temple_more
 from festival import Kit, V, cos, pi, sin
 from lighting import polar
@@ -62,4 +62,4 @@ def column(q):
 
 if __name__ == '__main__':
     for q, name in enumerate(('column', 'column_mid', 'column_far')):
-        temple_more.save(column(q), name); subprocess.run([sys.executable, os.path.join(HERE, '../bake.py'), os.path.join(temple_more.DIR, name + '.glb')], check=True, stdout=subprocess.DEVNULL)
+        temple_more.save(column(q), name); subprocess.run([sys.executable, os.path.join(HERE, '../../bake.py'), os.path.join(temple_more.DIR, name + '.glb')], check=True, stdout=subprocess.DEVNULL)
