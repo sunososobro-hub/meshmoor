@@ -1,0 +1,1671 @@
+{
+  "issue": 440,
+  "batch": [
+    2,
+    3
+  ],
+  "units": "metres",
+  "front": "+z",
+  "additional_conservative_cap": [
+    7800,
+    740000,
+    3,
+    3,
+    0,
+    450000
+  ],
+  "models": {
+    "mountain_gate_portal": {
+      "mountain_gate_portal.glb": {
+        "metrics": {
+          "tris": 884,
+          "pixels": 589824,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 189584
+        },
+        "bounds_min": [
+          -2.630000114440918,
+          0.0,
+          -1.0950000286102295
+        ],
+        "bounds_max": [
+          2.630000114440918,
+          4.389999866485596,
+          0.47999998927116394
+        ],
+        "size": [
+          5.26,
+          4.39,
+          1.575
+        ],
+        "slots": [
+          {
+            "name": "stone",
+            "surface_id": "granite_wall",
+            "source": "base/textures/facade/granite_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8199999928474426,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "4c83ca4950132fc31866813df5a0b1aa806c6149a2e2ad2b5c475a0f4f4d5b4d"
+      },
+      "mountain_gate_portal_mid.glb": {
+        "metrics": {
+          "tris": 884,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 72088
+        },
+        "bounds_min": [
+          -2.630000114440918,
+          0.0,
+          -1.0950000286102295
+        ],
+        "bounds_max": [
+          2.630000114440918,
+          4.389999866485596,
+          0.47999998927116394
+        ],
+        "size": [
+          5.26,
+          4.39,
+          1.575
+        ],
+        "slots": [
+          {
+            "name": "stone.001",
+            "surface_id": "granite_wall",
+            "source": "base/textures/facade/granite_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8199999928474426,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick.001",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "4fca6082c10c5aab88068359d22becbe30b5991034d576744473cdca2dce4264"
+      },
+      "mountain_gate_portal_far.glb": {
+        "metrics": {
+          "tris": 884,
+          "pixels": 24576,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 61100
+        },
+        "bounds_min": [
+          -2.630000114440918,
+          0.0,
+          -1.0950000286102295
+        ],
+        "bounds_max": [
+          2.630000114440918,
+          4.389999866485596,
+          0.47999998927116394
+        ],
+        "size": [
+          5.26,
+          4.39,
+          1.575
+        ],
+        "slots": [
+          {
+            "name": "stone.002",
+            "surface_id": "granite_wall",
+            "source": "base/textures/facade/granite_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8199999928474426,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick.002",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "c04890d121951d410f7e630c7ab9da2fccdc9c6b53b683ccc5361d36a63d8b89"
+      }
+    },
+    "mountain_gate_roof": {
+      "mountain_gate_roof.glb": {
+        "metrics": {
+          "tris": 7664,
+          "pixels": 589824,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 299908
+        },
+        "bounds_min": [
+          -2.9135801792144775,
+          -7.450580596923828e-09,
+          -1.7283999919891357
+        ],
+        "bounds_max": [
+          2.9135801792144775,
+          1.8288956880569458,
+          1.7283999919891357
+        ],
+        "size": [
+          5.8272,
+          1.8289,
+          3.4568
+        ],
+        "slots": [
+          {
+            "name": "tile",
+            "surface_id": "clay",
+            "source": "base/textures/surface/clay_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "e8ea7529174488f91e28ccf87f0d502c05c1d9682376aa3da1832c091415bd4e"
+      },
+      "mountain_gate_roof_mid.glb": {
+        "metrics": {
+          "tris": 6046,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 154392
+        },
+        "bounds_min": [
+          -2.9135801792144775,
+          -7.450580596923828e-09,
+          -1.7283999919891357
+        ],
+        "bounds_max": [
+          2.9135801792144775,
+          1.8278034925460815,
+          1.7283999919891357
+        ],
+        "size": [
+          5.8272,
+          1.8278,
+          3.4568
+        ],
+        "slots": [
+          {
+            "name": "tile.001",
+            "surface_id": "clay",
+            "source": "base/textures/surface/clay_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick.001",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "24b697616852761a39561c842df865d6eff43928e0193d37baf67ae3bc9f5cda"
+      },
+      "mountain_gate_roof_far.glb": {
+        "metrics": {
+          "tris": 3068,
+          "pixels": 24576,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 82692
+        },
+        "bounds_min": [
+          -2.9132325649261475,
+          -7.450580596923828e-09,
+          -1.7283999919891357
+        ],
+        "bounds_max": [
+          2.9132325649261475,
+          1.8278034925460815,
+          1.7283999919891357
+        ],
+        "size": [
+          5.8265,
+          1.8278,
+          3.4568
+        ],
+        "slots": [
+          {
+            "name": "tile.002",
+            "surface_id": "clay",
+            "source": "base/textures/surface/clay_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick.002",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "13cdcea89b0275fb3869e33dc8c081f2c3a48000e5a76451ddaa9c8b32783d23"
+      }
+    },
+    "wing_window_wall": {
+      "wing_window_wall.glb": {
+        "metrics": {
+          "tris": 496,
+          "pixels": 589824,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 167392
+        },
+        "bounds_min": [
+          -1.600000023841858,
+          0.0,
+          -0.1850000023841858
+        ],
+        "bounds_max": [
+          1.600000023841858,
+          3.4200000762939453,
+          0.1899999976158142
+        ],
+        "size": [
+          3.2,
+          3.42,
+          0.375
+        ],
+        "slots": [
+          {
+            "name": "stone",
+            "surface_id": "granite_wall",
+            "source": "base/textures/facade/granite_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8199999928474426,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "6d7187e94144e9e3d9e8f10711b43e6ef292f44319d725421ab3298473b077b7"
+      },
+      "wing_window_wall_mid.glb": {
+        "metrics": {
+          "tris": 460,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 48028
+        },
+        "bounds_min": [
+          -1.600000023841858,
+          0.0,
+          -0.1850000023841858
+        ],
+        "bounds_max": [
+          1.600000023841858,
+          3.4200000762939453,
+          0.1899999976158142
+        ],
+        "size": [
+          3.2,
+          3.42,
+          0.375
+        ],
+        "slots": [
+          {
+            "name": "stone.001",
+            "surface_id": "granite_wall",
+            "source": "base/textures/facade/granite_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8199999928474426,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick.001",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "0af570dbfeaf1f7007f7d2629f6ff90c17722beb7e554b01ef9675ea50faec31"
+      },
+      "wing_window_wall_far.glb": {
+        "metrics": {
+          "tris": 424,
+          "pixels": 24576,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 35164
+        },
+        "bounds_min": [
+          -1.600000023841858,
+          0.0,
+          -0.1850000023841858
+        ],
+        "bounds_max": [
+          1.600000023841858,
+          3.4200000762939453,
+          0.1899999976158142
+        ],
+        "size": [
+          3.2,
+          3.42,
+          0.375
+        ],
+        "slots": [
+          {
+            "name": "stone.002",
+            "surface_id": "granite_wall",
+            "source": "base/textures/facade/granite_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8199999928474426,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "brick.002",
+            "surface_id": "brick_tile_wall",
+            "source": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8600000143051147,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "9c7100f3bd394b88a298974ec42bf0719d0d2b513a5eded93f49a07f3616abc2"
+      }
+    },
+    "ksitigarbha_statue": {
+      "ksitigarbha_statue.glb": {
+        "metrics": {
+          "tris": 5602,
+          "pixels": 262144,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 145780
+        },
+        "bounds_min": [
+          -0.6092049479484558,
+          -0.00025673964410088956,
+          -0.47200608253479004
+        ],
+        "bounds_max": [
+          0.6351743340492249,
+          1.5999999046325684,
+          0.4736620783805847
+        ],
+        "size": [
+          1.2444,
+          1.6003,
+          0.9457
+        ],
+        "slots": [
+          {
+            "name": "robe",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "29984fbf91928303b9030b6f595708524f1c712af55cad40a01cd3e16c95a3e8"
+      },
+      "ksitigarbha_statue_mid.glb": {
+        "metrics": {
+          "tris": 3181,
+          "pixels": 65536,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 81932
+        },
+        "bounds_min": [
+          -0.6092049479484558,
+          -0.0007097437046468258,
+          -0.4652480483055115
+        ],
+        "bounds_max": [
+          0.6022539734840393,
+          1.5999999046325684,
+          0.4637141823768616
+        ],
+        "size": [
+          1.2115,
+          1.6007,
+          0.929
+        ],
+        "slots": [
+          {
+            "name": "robe.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt.001",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "b30212daaee1feddd7adad09be7b5565ee5c721e728d9f998ff5ce32e7355dee"
+      },
+      "ksitigarbha_statue_far.glb": {
+        "metrics": {
+          "tris": 1252,
+          "pixels": 16384,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 37864
+        },
+        "bounds_min": [
+          -0.6149196624755859,
+          -0.000910720496904105,
+          -0.4715578556060791
+        ],
+        "bounds_max": [
+          0.5857764482498169,
+          1.6025524139404297,
+          0.45297670364379883
+        ],
+        "size": [
+          1.2007,
+          1.6035,
+          0.9245
+        ],
+        "slots": [
+          {
+            "name": "robe.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt.002",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "6c6869c979a62453ce741c4c39ea8946f40db67d9d0f2edd616b58c86f5b4ba8"
+      }
+    },
+    "manjusri_statue": {
+      "manjusri_statue.glb": {
+        "metrics": {
+          "tris": 6364,
+          "pixels": 393216,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 170368
+        },
+        "bounds_min": [
+          -0.6002690196037292,
+          -0.00025297290994785726,
+          -0.4650826156139374
+        ],
+        "bounds_max": [
+          0.6258574724197388,
+          1.5999999046325684,
+          0.4667143225669861
+        ],
+        "size": [
+          1.2261,
+          1.6003,
+          0.9318
+        ],
+        "slots": [
+          {
+            "name": "robe",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "darkwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6600000262260437,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "800811bbc56b9d38c8313a05ab32a944fb289f55757e14929d40d107bee217f0"
+      },
+      "manjusri_statue_mid.glb": {
+        "metrics": {
+          "tris": 3531,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 94268
+        },
+        "bounds_min": [
+          -0.6002690196037292,
+          -0.0006993337883614004,
+          -0.4584237039089203
+        ],
+        "bounds_max": [
+          0.5934199690818787,
+          1.5999999046325684,
+          0.4569123387336731
+        ],
+        "size": [
+          1.1937,
+          1.6007,
+          0.9153
+        ],
+        "slots": [
+          {
+            "name": "robe.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt.001",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "darkwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6600000262260437,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "bdbddb253e32a6a602497d1103ae18cb659792e4cc599fd1f7be5d711427f9a9"
+      },
+      "manjusri_statue_far.glb": {
+        "metrics": {
+          "tris": 1424,
+          "pixels": 24576,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 45036
+        },
+        "bounds_min": [
+          -0.6058998703956604,
+          -0.000897364632692188,
+          -0.46464094519615173
+        ],
+        "bounds_max": [
+          0.5771841406822205,
+          1.5997332334518433,
+          0.4463323652744293
+        ],
+        "size": [
+          1.1831,
+          1.6006,
+          0.911
+        ],
+        "slots": [
+          {
+            "name": "robe.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt.002",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "darkwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6600000262260437,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "6d497d98207a60e8bb9882077c79f9a9e7f9aa2e68e28e8af229f020639c8466"
+      }
+    },
+    "samantabhadra_statue": {
+      "samantabhadra_statue.glb": {
+        "metrics": {
+          "tris": 6827,
+          "pixels": 393216,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 178164
+        },
+        "bounds_min": [
+          -0.6002690196037292,
+          -0.00025297290994785726,
+          -0.4650826156139374
+        ],
+        "bounds_max": [
+          0.6258574724197388,
+          1.5999999046325684,
+          0.4667143225669861
+        ],
+        "size": [
+          1.2261,
+          1.6003,
+          0.9318
+        ],
+        "slots": [
+          {
+            "name": "robe",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "darkwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6600000262260437,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "ff97a0a4ee5b17e82b65906b938800956bb89c019afb2eaa2d073532cab1710b"
+      },
+      "samantabhadra_statue_mid.glb": {
+        "metrics": {
+          "tris": 4055,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 104616
+        },
+        "bounds_min": [
+          -0.6002690196037292,
+          -0.0006993337883614004,
+          -0.4584237039089203
+        ],
+        "bounds_max": [
+          0.5934199690818787,
+          1.5999999046325684,
+          0.4569123387336731
+        ],
+        "size": [
+          1.1937,
+          1.6007,
+          0.9153
+        ],
+        "slots": [
+          {
+            "name": "robe.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt.001",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "darkwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6600000262260437,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "b9e02bc1a9cc3f239b41666fe1e49466ad8b7fef1ad5c80c03d2ec115e1087bd"
+      },
+      "samantabhadra_statue_far.glb": {
+        "metrics": {
+          "tris": 1750,
+          "pixels": 24576,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 52568
+        },
+        "bounds_min": [
+          -0.6058998703956604,
+          -0.000897364632692188,
+          -0.46464094519615173
+        ],
+        "bounds_max": [
+          0.5771841406822205,
+          1.5997332334518433,
+          0.4463323652744293
+        ],
+        "size": [
+          1.1831,
+          1.6006,
+          0.911
+        ],
+        "slots": [
+          {
+            "name": "robe.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6800000071525574,
+            "metallic": 0.23000000417232513,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gilt.002",
+            "surface_id": "gilded_wood",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.5699999928474426,
+            "metallic": 0.4300000071525574,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "darkwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6600000262260437,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "edbaeff2368e647532d92ff77e3cadcfdaa71acf4428df507d5cb36d784835e7"
+      }
+    },
+    "devotional_lamp_cell": {
+      "devotional_lamp_cell.glb": {
+        "metrics": {
+          "tris": 176,
+          "pixels": 262144,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 27224
+        },
+        "bounds_min": [
+          -0.11699999868869781,
+          0.0,
+          -0.08000000566244125
+        ],
+        "bounds_max": [
+          0.11699999868869781,
+          0.30000001192092896,
+          0.07999999821186066
+        ],
+        "size": [
+          0.234,
+          0.3,
+          0.16
+        ],
+        "slots": [
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gold",
+            "surface_id": "metal_smooth",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.46000000834465027,
+            "metallic": 0.800000011920929,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "amber_lamp_lens",
+            "surface_id": "emissive_lamp_diffuser",
+            "source": "original solid amber diffuser, emissive surface",
+            "mode": "EXEMPT_REVIEW",
+            "roughness": 0.4000000059604645,
+            "metallic": 0,
+            "status": "REVIEW"
+          }
+        ],
+        "sha256": "4c0d4b7a5b2cd8311c91079b0d5b76f2ea8f63ffef1b70f3660e8bdc269a9a9f"
+      },
+      "devotional_lamp_cell_mid.glb": {
+        "metrics": {
+          "tris": 152,
+          "pixels": 65536,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 16436
+        },
+        "bounds_min": [
+          -0.11699999868869781,
+          0.0,
+          -0.08000000566244125
+        ],
+        "bounds_max": [
+          0.11699999868869781,
+          0.30000001192092896,
+          0.07999999821186066
+        ],
+        "size": [
+          0.234,
+          0.3,
+          0.16
+        ],
+        "slots": [
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gold.001",
+            "surface_id": "metal_smooth",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.46000000834465027,
+            "metallic": 0.800000011920929,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "amber_lamp_lens.001",
+            "surface_id": "emissive_lamp_diffuser",
+            "source": "original solid amber diffuser, emissive surface",
+            "mode": "EXEMPT_REVIEW",
+            "roughness": 0.4000000059604645,
+            "metallic": 0,
+            "status": "REVIEW"
+          }
+        ],
+        "sha256": "7369f934984f3aa8103ce3e8fb3dbe03beb64ce49f284d693a2ef3a469be2175"
+      },
+      "devotional_lamp_cell_far.glb": {
+        "metrics": {
+          "tris": 152,
+          "pixels": 16384,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 13420
+        },
+        "bounds_min": [
+          -0.11699999868869781,
+          0.0,
+          -0.08000000566244125
+        ],
+        "bounds_max": [
+          0.11699999868869781,
+          0.30000001192092896,
+          0.07999999821186066
+        ],
+        "size": [
+          0.234,
+          0.3,
+          0.16
+        ],
+        "slots": [
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "gold.002",
+            "surface_id": "metal_smooth",
+            "source": "base/textures/surface/metal_smooth_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.46000000834465027,
+            "metallic": 0.800000011920929,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "amber_lamp_lens.002",
+            "surface_id": "emissive_lamp_diffuser",
+            "source": "original solid amber diffuser, emissive surface",
+            "mode": "EXEMPT_REVIEW",
+            "roughness": 0.4000000059604645,
+            "metallic": 0,
+            "status": "REVIEW"
+          }
+        ],
+        "sha256": "8bedc774ef5e8768214f67d3d26b46bcac39276b0ac4613120f3d7bad937bcad"
+      }
+    },
+    "incense_bundle": {
+      "incense_bundle.glb": {
+        "metrics": {
+          "tris": 896,
+          "pixels": 262144,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 48996
+        },
+        "bounds_min": [
+          -0.011677157133817673,
+          0.0,
+          -0.012207075953483582
+        ],
+        "bounds_max": [
+          0.013265509158372879,
+          0.30000001192092896,
+          0.01421300321817398
+        ],
+        "size": [
+          0.0249,
+          0.3,
+          0.0264
+        ],
+        "slots": [
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "cupwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.7599999904632568,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "95303cf3c6c1633ae8bca9a2458c9f7b39500aa5052285d4b043b024eb1aaf02"
+      },
+      "incense_bundle_mid.glb": {
+        "metrics": {
+          "tris": 320,
+          "pixels": 65536,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 20708
+        },
+        "bounds_min": [
+          -0.013188798911869526,
+          0.0,
+          -0.01136560458689928
+        ],
+        "bounds_max": [
+          0.012769876979291439,
+          0.30000001192092896,
+          0.011722525581717491
+        ],
+        "size": [
+          0.026,
+          0.3,
+          0.0231
+        ],
+        "slots": [
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "cupwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.7599999904632568,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "1b907fd0678e6eeb59080eafbbeba285cb5de8aef255aa92773a54939cfaa8d1"
+      },
+      "incense_bundle_far.glb": {
+        "metrics": {
+          "tris": 192,
+          "pixels": 16384,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 13076
+        },
+        "bounds_min": [
+          -0.012611107900738716,
+          0.0,
+          -0.009295959956943989
+        ],
+        "bounds_max": [
+          0.012071551755070686,
+          0.30000001192092896,
+          0.010216312482953072
+        ],
+        "size": [
+          0.0247,
+          0.3,
+          0.0195
+        ],
+        "slots": [
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "cupwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.7599999904632568,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "73cb00b75377b9a094935bf0730e2245f879621bf9d4121395a5fe24c162f14b"
+      }
+    },
+    "incense_stick": {
+      "incense_stick.glb": {
+        "metrics": {
+          "tris": 56,
+          "pixels": 262144,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 24572
+        },
+        "bounds_min": [
+          -0.0024999999441206455,
+          0.0,
+          -0.0024999999441206455
+        ],
+        "bounds_max": [
+          0.0024999999441206455,
+          0.30000001192092896,
+          0.0024999999441206455
+        ],
+        "size": [
+          0.005,
+          0.3,
+          0.005
+        ],
+        "slots": [
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "cupwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.7599999904632568,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "fdfad277796fc8eb0d4ae50184c139003663bebb5a07923a917b176f972b1382"
+      },
+      "incense_stick_mid.glb": {
+        "metrics": {
+          "tris": 32,
+          "pixels": 65536,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 11444
+        },
+        "bounds_min": [
+          -0.0023776411544531584,
+          0.0,
+          -0.0020225427579134703
+        ],
+        "bounds_max": [
+          0.0023776416201144457,
+          0.30000001192092896,
+          0.0024999999441206455
+        ],
+        "size": [
+          0.0048,
+          0.3,
+          0.0045
+        ],
+        "slots": [
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "cupwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.7599999904632568,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "e58dd0649a5a70ff4d5741933eb51918b2be7d1ac0bee9af2e3ef3131a521aa3"
+      },
+      "incense_stick_far.glb": {
+        "metrics": {
+          "tris": 32,
+          "pixels": 16384,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 7928
+        },
+        "bounds_min": [
+          -0.0023776411544531584,
+          0.0,
+          -0.0020225427579134703
+        ],
+        "bounds_max": [
+          0.0023776416201144457,
+          0.30000001192092896,
+          0.0024999999441206455
+        ],
+        "size": [
+          0.0048,
+          0.3,
+          0.0045
+        ],
+        "slots": [
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          },
+          {
+            "name": "cupwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.7599999904632568,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "6b71380b7f98138d121154a76efbc72b65f0419bf9b53efadc32f4ce145d4aaa"
+      }
+    },
+    "kneeling_cushion": {
+      "kneeling_cushion.glb": {
+        "metrics": {
+          "tris": 216,
+          "pixels": 131072,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 31668
+        },
+        "bounds_min": [
+          -0.27000001072883606,
+          0.0010000020265579224,
+          -0.20999999344348907
+        ],
+        "bounds_max": [
+          0.27000001072883606,
+          0.14100000262260437,
+          0.20999999344348907
+        ],
+        "size": [
+          0.54,
+          0.14,
+          0.42
+        ],
+        "slots": [
+          {
+            "name": "cushion_red",
+            "surface_id": "fabric_plain",
+            "source": "base/textures/surface/fabric_plain_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8799999952316284,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "ce1cae31aa22cad2088232b5693ce34dbcc482a60d5e643b4fecf940f81afba2"
+      },
+      "kneeling_cushion_mid.glb": {
+        "metrics": {
+          "tris": 216,
+          "pixels": 32768,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 13272
+        },
+        "bounds_min": [
+          -0.27000001072883606,
+          0.0010000020265579224,
+          -0.20999999344348907
+        ],
+        "bounds_max": [
+          0.27000001072883606,
+          0.14100000262260437,
+          0.20999999344348907
+        ],
+        "size": [
+          0.54,
+          0.14,
+          0.42
+        ],
+        "slots": [
+          {
+            "name": "cushion_red.001",
+            "surface_id": "fabric_plain",
+            "source": "base/textures/surface/fabric_plain_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8799999952316284,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "4e3d6bc2512609677227ec1f14f607703296136f680028fa62471718d6801d3b"
+      },
+      "kneeling_cushion_far.glb": {
+        "metrics": {
+          "tris": 216,
+          "pixels": 8192,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 9312
+        },
+        "bounds_min": [
+          -0.27000001072883606,
+          0.0010000020265579224,
+          -0.20999999344348907
+        ],
+        "bounds_max": [
+          0.27000001072883606,
+          0.14100000262260437,
+          0.20999999344348907
+        ],
+        "size": [
+          0.54,
+          0.14,
+          0.42
+        ],
+        "slots": [
+          {
+            "name": "cushion_red.002",
+            "surface_id": "fabric_plain",
+            "source": "base/textures/surface/fabric_plain_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.8799999952316284,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "e6dd5cf7a004edad314d127672e5c7864558df6b90c48ca83db785921d89a94d"
+      }
+    },
+    "offering_table": {
+      "offering_table.glb": {
+        "metrics": {
+          "tris": 420,
+          "pixels": 131072,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 38184
+        },
+        "bounds_min": [
+          -0.875,
+          0.0,
+          -0.36500000953674316
+        ],
+        "bounds_max": [
+          0.875,
+          1.0024999380111694,
+          0.36500000953674316
+        ],
+        "size": [
+          1.75,
+          1.0025,
+          0.73
+        ],
+        "slots": [
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "bcce14f544a79d8247a38a616a6e1f9cd78524c92284ffa2f9b449485016b096"
+      },
+      "offering_table_mid.glb": {
+        "metrics": {
+          "tris": 420,
+          "pixels": 32768,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 29812
+        },
+        "bounds_min": [
+          -0.875,
+          0.0,
+          -0.36500000953674316
+        ],
+        "bounds_max": [
+          0.875,
+          1.0024999380111694,
+          0.36500000953674316
+        ],
+        "size": [
+          1.75,
+          1.0025,
+          0.73
+        ],
+        "slots": [
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "1fc5bfaa22df51e3053e4e39e1c4f085defc84354b4b0bd1abddf477260e468e"
+      },
+      "offering_table_far.glb": {
+        "metrics": {
+          "tris": 420,
+          "pixels": 8192,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 27340
+        },
+        "bounds_min": [
+          -0.875,
+          0.0,
+          -0.36500000953674316
+        ],
+        "bounds_max": [
+          0.875,
+          1.0024999380111694,
+          0.36500000953674316
+        ],
+        "size": [
+          1.75,
+          1.0025,
+          0.73
+        ],
+        "slots": [
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source": "base/textures/surface/wood_raw_1024_c.webp",
+            "mode": "PBR",
+            "roughness": 0.6700000166893005,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL"
+          }
+        ],
+        "sha256": "3c1f83eb5dea3e71fdf38f2cc4378062d1a9fe09c5a45f88cb05fcd1fcb4dab0"
+      }
+    }
+  },
+  "notes": [
+    "Structural local validation only; no runtime or registry enforcement.",
+    "Amber glowing lamp diffuser is a constant emissive surface, exemption requires art review. Incense coating uses wood-derived color and normal as approximation to powdered plant material. Other material mappings are inherited from batch1."
+  ]
+}

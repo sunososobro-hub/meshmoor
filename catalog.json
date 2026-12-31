@@ -7,7 +7,7 @@
    "name_zh": "通用貼圖",
    "look": "textures for any style",
    "path": "base",
-   "ref": "90190a20656ce360d989a7fe03c02fe71d27c891",
+   "ref": "b342513fa206ac975b736dbf43a99414674e767d",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
@@ -18,50 +18,50 @@
    "name_zh": "三國低模",
    "look": "stylised low-poly, 3rd century China",
    "path": "styles/three-kingdoms/lowpoly",
-   "ref": "ea36d3ca6ed6ad916377cfba0592288e1285d23c",
+   "ref": "b342513fa206ac975b736dbf43a99414674e767d",
    "license": "CC0 1.0",
    "credit": "",
    "list": "manifest.json",
-   "size_mb": 27.5,
-   "models": 114
+   "size_mb": 30.8,
+   "models": 210
   },
   "three-kingdoms-realistic": {
    "name_zh": "三國寫實",
    "look": "realistic, textured, 3rd century China",
    "path": "styles/three-kingdoms/realistic",
-   "ref": "b341c4ffa468e49555a2587663c057873975dae7",
+   "ref": "b342513fa206ac975b736dbf43a99414674e767d",
    "license": "CC0 1.0",
    "credit": "",
-   "size_mb": 25.8,
-   "models": 54
+   "size_mb": 26.1,
+   "models": 80
   },
   "taiwan-lowpoly": {
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "5a8dde5652ce85d5ca7b86d2390d4f274414126c",
+   "ref": "b342513fa206ac975b736dbf43a99414674e767d",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 29.9,
-   "models": 318
+   "size_mb": 40.8,
+   "models": 557
   },
   "taiwan-realistic": {
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "d146c9a1df4165b01b6f0eea7adeebf2d0476f3b",
+   "ref": "b342513fa206ac975b736dbf43a99414674e767d",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 66.1,
-   "models": 53
+   "size_mb": 124.8,
+   "models": 107
   },
   "modern-lowpoly": {
    "name_zh": "現代低模",
    "look": "low-poly, baseball gear and ballpark",
    "path": "styles/modern/lowpoly",
-   "ref": "7a0d86d230aa4e91d2db2b92f34ba1ca30d29412",
+   "ref": "b342513fa206ac975b736dbf43a99414674e767d",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "fe06eb047c0e833453f5d7817a8b2fb8559029ad",
+   "ref": "58c6b9f9ed248538d8c930c1f17b45aa2a9cc0bb",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 206.0,
-   "models": 470
+   "size_mb": 221.5,
+   "models": 601
   }
  }
 }
