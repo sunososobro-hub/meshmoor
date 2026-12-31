@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Grilled-sausage stall and pavilion (main + mid) of taiwan/lowpoly.  python3 tools/siege/stall.py <folder with the first versions> [output folder]
+"""Grilled-sausage stall and pavilion (main + mid) of taiwan/lowpoly.  python3 tools/buildings/old_street/stall.py <folder with the first versions> [output folder]
 Low-poly on purpose, no new textures. The vendor, the sign picture and the stripe picture are taken over from the first version; everything around them is drawn here.
 Many-coloured small things go into one extra node, m13_vcolor, which uses the vendor's own vertex-colour material, so a game that shows her shows them.
 The pavilion keeps its old roof skin: tile rows and eave discs are added on top, and the hip ridges are made new. Its mid file gets a new roof, because the old one had holes."""
 import json, math, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from houses import Part, load, DIR
+from houses import Part, load, DIR, CT, NC, mul
 
-CT = {5126: np.float32, 5123: np.uint16, 5125: np.uint32, 5121: np.uint8}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 def raw(j, B, i):
     a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; t = np.dtype(CT[a['componentType']]); n = NC[a['type']]
     return np.ndarray((a['count'], n), t, B, v.get('byteOffset', 0) + a.get('byteOffset', 0), (v.get('byteStride', t.itemsize * n), t.itemsize)).copy()
@@ -47,7 +46,6 @@ def save(src, dst, parts, add=(), extra=None, keep=None):
     with open(dst, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(out)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(out), b'BIN\0') + out)
     print(os.path.basename(dst), tris, 'triangles', os.path.getsize(dst), 'bytes, box', np.min(lo, 0).round(3), np.max(hi, 0).round(3))
 
-mul = lambda c, k: tuple(min(1, v * k) for v in c)
 def lin(h): return tuple(((v / 255 + .055) / 1.055) ** 2.4 if v > 10 else v / 3294 for v in bytes.fromhex(h))
 
 def tube(m, pts, rads, cols, n=6, ends=(False, False), turn=0):

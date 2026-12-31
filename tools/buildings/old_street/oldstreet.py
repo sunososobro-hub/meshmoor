@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Flower shops, noodle shops (one and two floors each) and the joss-paper shop of taiwan/lowpoly.  python3 tools/siege/oldstreet.py <folder with the first versions> [output folder]
+"""Flower shops, noodle shops (one and two floors each) and the joss-paper shop of taiwan/lowpoly.  python3 tools/buildings/old_street/oldstreet.py <folder with the first versions> [output folder]
 Low-poly on purpose, no new pictures. Walls, roof, posts, sign, lanterns and cloth awnings are taken over; the flat brown board becomes a real room and the coloured cubes become goods.
 Everything is drawn with the middle of the front wall on the ground as origin (z towards the street) and moved into place by shift().
 Colours sit on one node per shop (PAINT). In the brick shops that is the palette node: it gets a COLOR_0 (old corners white) and new corners point at the palette's off-white cell."""

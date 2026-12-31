@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pastry shop (shop_sweet) and bubble-tea shops (shop_tea, shop_tea_2f) of taiwan/lowpoly.  python3 tools/siege/teashop.py <folder with the first versions> [output folder]
+"""Pastry shop (shop_sweet) and bubble-tea shops (shop_tea, shop_tea_2f) of taiwan/lowpoly.  python3 tools/buildings/old_street/teashop.py <folder with the first versions> [output folder]
 Low-poly on purpose, no new pictures. Walls, roof, posts, sign, door boards, trays and flower pots are taken over; the flat brown board becomes a real room and the coloured cubes become goods.
 Same conventions as oldstreet.py: origin in the middle of the front wall on the ground, z towards the street, moved into place by shift()."""
 import math, os, sys

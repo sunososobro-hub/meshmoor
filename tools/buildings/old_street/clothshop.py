@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cloth shop (shop_generic, its sign says 布莊) and brush-and-ink shop (shop_bimo) of taiwan/lowpoly.  python3 tools/siege/clothshop.py <folder with the first versions> [output folder]
+"""Cloth shop (shop_generic, its sign says 布莊) and brush-and-ink shop (shop_bimo) of taiwan/lowpoly.  python3 tools/buildings/old_street/clothshop.py <folder with the first versions> [output folder]
 Low-poly on purpose, no new pictures. Walls, roof, posts, sign and lanterns are taken over; the flat brown board behind the counter becomes a real room and the coloured cubes become the goods the sign promises.
 New things go into body_1: its material is a near-white plaster picture times vertex colour, so one clean spot of the picture gives plain colour and no node is added."""
 import json, math, os, struct, sys

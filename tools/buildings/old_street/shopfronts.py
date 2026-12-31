@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The houses around the goods: noodle shops (one and two floors) and the joss-paper shop of taiwan/lowpoly.  python3 tools/siege/shopfronts.py <folder with the files oldstreet.py made> [output folder]
+"""The houses around the goods: noodle shops (one and two floors) and the joss-paper shop of taiwan/lowpoly.  python3 tools/buildings/old_street/shopfronts.py <folder with the files oldstreet.py made> [output folder]
 Tile rows and round eave tiles in relief, a ridge with raised ends, a back wall with door, window and pipes, gable vents; the big noodle bowl gets a stand; on the two-floor shop the sign moves up in front of the porch roof, where nothing covers it.
 No new pictures. The tile rows lie exactly on every second row of the old tile picture, so their texture still fits."""
 import json, math, os, struct, sys

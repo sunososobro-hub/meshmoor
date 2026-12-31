@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Side walls of the pastry, tea, cloth and brush shops of taiwan/lowpoly, second round (#332).  python3 tools/siege/shopwalls.py <folder with the versions of #261 and later> [output folder]
+"""Side walls of the pastry, tea, cloth and brush shops of taiwan/lowpoly, second round (#332).  python3 tools/buildings/old_street/shopwalls.py <folder with the versions of #261 and later> [output folder]
 Runs on the finished files, after oldhouses.py: takes the star-shaped plaster patches out of body_1 and puts in plaster that comes off the way it does (damp from the foot up, at the corners), cracks,
 and one thing of its own on each wall. Needs shapely and mapbox_earcut. Drawn flat like in oldhouses.py: x to the right, y up, z out of the wall; on() turns it into place."""
 import math, os, sys

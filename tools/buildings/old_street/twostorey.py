@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The house itself (roof, upstairs front, side walls, back wall) of the two-floor tea shop and both flower shops of taiwan/lowpoly.  python3 tools/siege/twostorey.py <folder with the versions before #264> [output folder]
+"""The house itself (roof, upstairs front, side walls, back wall) of the two-floor tea shop and both flower shops of taiwan/lowpoly.  python3 tools/buildings/old_street/twostorey.py <folder with the versions before #264> [output folder]
 The goods in front come from teashop.py and oldstreet.py and stay as they are; run this after those two and oldhouse.py.
 Low-poly on purpose, no new pictures. Tile rows use the old tile picture; everything else is vertex colour (body_3 in the brick tea shop, body_1 in the plastered flower shops).
 Walls are drawn flat like in oldhouses.py (x to the right, y up, z out of the wall) and turned into place by on()."""

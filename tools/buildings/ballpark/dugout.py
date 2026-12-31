@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """The two simple ballpark dugouts (styles/modern/lowpoly/ballpark/simple). The road one is the home one mirrored in x.
-  python3 tools/siege/dugout.py
+  python3 tools/buildings/ballpark/dugout.py
 Open side is -z. Heights the game's people use stay as they were: floor .08, steps .15 and .30, bench .49, front wall .95, roof 2.25-2.45.
 Colours are linear vertex colours, darker under the roof and in the corners; no texture. `_TINT` is kept (0 everywhere, as before)."""
 import json, math, os, struct
 import numpy as np
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/modern/lowpoly/ballpark/simple')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/modern/lowpoly/ballpark/simple')
 FLOOR, WALL, OUTER = (.115, .105, .092), (.27, .262, .235), (.075, .073, .067)
 STEEL, ROOF, TRIM = (.102, .117, .15), (.072, .089, .122), (.42, .43, .43)
 CONC, STEP, EDGE = (.323, .314, .279), (.479, .456, .392), (.62, .42, .05)
@@ -55,7 +55,7 @@ class Paint:
         for i, b in enumerate(parts):
             views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), **({'byteStride': [12, 4, 8, 4][i]} if i < 4 else {}), 'target': 34962 if i < 4 else 34963}); parts[i] = b + b'\0' * (-len(b) % 4); off += len(parts[i])
         A = lambda v, c, n, t, **k: {'bufferView': v, 'componentType': c, 'count': n, 'type': t, **k}
-        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege/dugout.py', 'copyright': 'cloudball (https://github.com/sunososobro-hub/cloudball), CC BY 4.0'}, 'extensionsUsed': ['KHR_mesh_quantization'], 'extensionsRequired': ['KHR_mesh_quantization'],
+        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/buildings/ballpark/dugout.py', 'copyright': 'cloudball (https://github.com/sunososobro-hub/cloudball), CC BY 4.0'}, 'extensionsUsed': ['KHR_mesh_quantization'], 'extensionsRequired': ['KHR_mesh_quantization'],
              'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': 'shell', 'mesh': 0}], 'meshes': [{'name': 'shell', 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2, '_TINT': 3}, 'indices': 4, 'material': 0}]}],
              'materials': [{'name': 'm0', 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .8}}],
              'accessors': [A(0, 5126, n, 'VEC3', min=P.min(0).tolist(), max=P.max(0).tolist()), A(1, 5120, n, 'VEC3', normalized=True), A(2, 5123, n, 'VEC4', normalized=True), A(3, 5126, n, 'SCALAR'), A(4, 5123, len(I), 'SCALAR')],
