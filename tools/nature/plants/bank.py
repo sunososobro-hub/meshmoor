@@ -1,12 +1,14 @@
 """What covers a bank beside a road: long grass that lies over the kerb, and stones half in the earth. Made to be drawn by the thousand.
-  python3 tools/nature/bank.py          writes styles/modern/realistic/nature/bank/
+  python3 tools/nature/plants/bank.py          writes styles/modern/realistic/nature/bank/
 grass   bent blades without a picture, coloured by their corners: dark at the root, here and there a dry one. Near 2 faces a blade, `_mid` fewer and
         wider ones, `_far` fewer still. NORMAL points mostly up, so a slope of grass takes the light of the slope. TEXCOORD_0.y = TEXCOORD_1.x = how much it
         moves in the wind, TEXCOORD_1.y = a number per blade
 stones and the earth_bank are made by bank_pbr.py"""
-import json, math, os, struct
+import math, os, sys
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); NAT = os.path.join(HERE, '../../styles/modern/realistic/nature'); OUT = os.path.join(NAT, 'bank'); os.makedirs(OUT + '/tex', exist_ok=True)
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import save as save_glb
+HERE = os.path.dirname(os.path.abspath(__file__)); NAT = os.path.join(HERE, '../../../styles/modern/realistic/nature'); OUT = os.path.join(NAT, 'bank'); os.makedirs(OUT + '/tex', exist_ok=True)
 V = lambda *a: np.array(a, float)
 
 def write(path, at, I, picture=None):
@@ -21,7 +23,7 @@ def write(path, at, I, picture=None):
     name = os.path.basename(path)[:-4]; mat = dict(name='Bank', doubleSided=picture is None, pbrMetallicRoughness=dict(metallicFactor=0, roughnessFactor=.9)); j = dict(asset=dict(version='2.0', generator='meshmoor bank'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)])
     if picture: mat['pbrMetallicRoughness']['baseColorTexture'] = dict(index=0); j.update(images=[dict(uri=picture)], textures=[dict(sampler=0, extensions=dict(EXT_texture_webp=dict(source=0)))], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)], extensionsUsed=['EXT_texture_webp'], extensionsRequired=['EXT_texture_webp'])
     j.update(meshes=[dict(name=name, primitives=[dict(attributes=A, indices=put(np.asarray(I).ravel().astype('<u2'), 5123, 'SCALAR', 34963), material=0)])], materials=[mat], accessors=ac, bufferViews=vw, buffers=[dict(byteLength=len(b))])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(b)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(b), 0x004E4942) + b); print(name, len(np.asarray(I).ravel()) // 3, 'triangles,', len(b) // 1024, 'KB')
+    save_glb(path, j, b); print(name, len(np.asarray(I).ravel()) // 3, 'triangles,', len(b) // 1024, 'KB')
 
 # ---------- grass ----------
 ROOT, LEAF, DRY = V(.030, .040, .012), V(.150, .205, .048), V(.330, .270, .110)

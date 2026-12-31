@@ -1,5 +1,5 @@
 """The stones of nature/bank/ and the earth_bank, on one set of PBR maps (ticket 343).
-  python3 tools/nature/bank_pbr.py     writes bank_{boulder,slab,shard}{,_mid,_far}.glb, earth_bank{,_mid,_far}.glb, tex/bank_stone_{c,n,orm}.webp
+  python3 tools/nature/stones/bank_pbr.py     writes bank_{boulder,slab,shard}{,_mid,_far}.glb, earth_bank{,_mid,_far}.glb, tex/bank_stone_{c,n,orm}.webp
 Needs bpy. The stones keep the shape of ../slate_*.glb; the earth mound is grown here. Colour and fine relief come from
 base/textures/ground (cliff_rock = ambientCG Rock023, dirt = Ground103, gravel = gravel_* of textures.py; all CC0).
 Base colour has no light or shade in it; occlusion is in the R of the orm map, roughness in G."""
@@ -8,7 +8,9 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ND
 from mathutils import noise as MN, Vector
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); NAT = ROOT + '/styles/modern/realistic/nature'; OUT = NAT + '/bank'; GROUND = ROOT + '/base/textures/ground'
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import save as save_glb
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../..'); NAT = ROOT + '/styles/modern/realistic/nature'; OUT = NAT + '/bank'; GROUND = ROOT + '/base/textures/ground'
 # where each mesh sits in the 1024 atlas: x, y, side
 CELLS = {('earth_bank', ''): (0, 0, 512), ('bank_boulder', ''): (512, 0, 512), ('bank_slab', ''): (0, 512, 512), ('bank_shard', ''): (512, 512, 256),
          ('earth_bank', '_mid'): (768, 512, 256), ('bank_boulder', '_mid'): (512, 768, 256), ('bank_slab', '_mid'): (768, 768, 128), ('bank_shard', '_mid'): (896, 768, 128),
@@ -186,8 +188,7 @@ def write(path, name, o, cell, kind):
              materials=[dict(name='Bank', doubleSided=False, pbrMetallicRoughness=dict(metallicFactor=0, roughnessFactor=1, baseColorTexture=dict(index=0), metallicRoughnessTexture=dict(index=2)), normalTexture=dict(index=1), occlusionTexture=dict(index=2))],
              images=[dict(uri=f'tex/bank_stone_{q}.webp') for q in ('c', 'n', 'orm')], textures=[dict(sampler=0, extensions=dict(EXT_texture_webp=dict(source=i))) for i in range(3)],
              samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)], extensionsUsed=['EXT_texture_webp'], extensionsRequired=['EXT_texture_webp'], accessors=ac, bufferViews=vw, buffers=[dict(byteLength=len(b))])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4)
-    open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(b)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(b), 0x004E4942) + b)
+    save_glb(path, j, b)
     print(name, len(I) // 3, 'triangles,', np.round(np.ptp(P, axis=0), 3).tolist(), flush=True)
 
 def main():

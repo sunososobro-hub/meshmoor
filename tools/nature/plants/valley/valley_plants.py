@@ -1,5 +1,5 @@
 """The valley plants, second make (#102): two broadleaf trees in tiers with real limbs, a shrub, silvergrass whose plumes sit on their stems.
-Replaces what plants.py makes for these names (its glb writer and buffers are reused).  python3 tools/offroad/valley_plants.py <out folder> [notex]
+Replaces what plants.py makes for these names (its glb writer and buffers are reused).  python3 tools/nature/plants/valley/valley_plants.py <out folder> [notex]
 Every size of one plant grows from the same skeleton, so changing from _mid to _far does not move the crown."""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from plants import *

@@ -1,8 +1,10 @@
-"""Subtropical valley plants: two broadleaf trees, a shrub, silvergrass.  python3 tools/offroad/plants.py <out folder>
+"""Subtropical valley plants: two broadleaf trees, a shrub, silvergrass.  python3 tools/nature/plants/valley/plants.py <out folder>
 Leaves are cards cut from one picture (nature/tex/leaves_c.webp) that this file draws itself; silvergrass is real blades, no picture."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'offroad'))
 from kit import *
 import cv2
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+from base.glb import save as save_glb
 OUT = sys.argv[1] + '/nature'; os.makedirs(OUT + '/tex', exist_ok=True)
 
 def leaves():
@@ -62,7 +64,7 @@ def glb(path, name, bufs, tex, uv2=False):
     j = dict(asset=dict(version='2.0', generator='meshmoor offroad plants'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)], meshes=[dict(name=name, primitives=pr)], materials=mats, accessors=ac, bufferViews=vw, buffers=[dict(byteLength=len(b))])
     if imgs: [i.pop('mimeType') for i in imgs]; j.update(images=imgs, textures=[dict(sampler=0, extensions=dict(EXT_texture_webp=dict(source=i))) for i in range(len(imgs))], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], extensionsRequired=['EXT_texture_webp'])
     j['extensionsUsed'] = ['KHR_materials_specular'] + ['EXT_texture_webp'] * bool(imgs)
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(b)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(b), 0x004E4942) + b); sz = [round(float(v), 2) for v in np.ptp(allP, 0)]; print(os.path.basename(path), 'tris', tr, 'size', sz, 'min y', round(float(allP[:, 1].min()), 3)); return tr, sz
+    save_glb(path, j, b); sz = [round(float(v), 2) for v in np.ptp(allP, 0)]; print(os.path.basename(path), 'tris', tr, 'size', sz, 'min y', round(float(allP[:, 1].min()), 3)); return tr, sz
 UP = np.array([0, 1., 0]); nz = lambda v: v / max(np.linalg.norm(v), 1e-9)
 def limb(B, P, r0, r1, seg, col=1.):
     V, N, U, C, I = [], [], [], [], []; L = 0; f = None

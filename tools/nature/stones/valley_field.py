@@ -1,11 +1,11 @@
 """The valley's three big background pieces, second version (#103): slate cliff, stony bank, wooded hillside.
 Cliff and bank: a fine height field made with numpy (shape, colour, roughness), cut down to three sizes, each baked on one seamless chart. Hillside: single crowns on a slope.
-  python3 tools/offroad/valley_field.py <out folder> [slate_cliff|slate_bank|forest_slope]      needs bpy, opencv-python-headless, scipy
+  python3 tools/nature/stones/valley_field.py <out folder> [slate_cliff|slate_bank|forest_slope]      needs bpy, opencv-python-headless, scipy
 Space: glTF (x right, y up, front +z). The outer boxes are those of the first version, the games place them by hand."""
 import bpy, cv2, json, math, os, sys
 import numpy as np
 from scipy.ndimage import gaussian_filter as blur, map_coordinates
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from base.baking import bgr8, pixels
 from base.glb import save as save_glb
 from base.paint import to_srgb
