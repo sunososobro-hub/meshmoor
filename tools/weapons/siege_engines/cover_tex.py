@@ -1,21 +1,21 @@
-"""Textures for the ditch bridge and the two arrow covers.  python3 tools/siege/cover_tex.py   writes into styles/three-kingdoms/lowpoly/tex/
+"""Textures for the ditch bridge and the two arrow covers.  python3 tools/weapons/siege_engines/cover_tex.py   writes into styles/three-kingdoms/lowpoly/tex/
 bridge_kit.webp  1024 x 1024, read through TEXCOORD_1 of bridge_deck_23, bridge_rail_23 and screen, multiplied by the vertex colours: 7 whole planks (3.6 m each), rope, iron, end grain, mud, two hides
 mantlet.webp     1024 x 1024, read through TEXCOORD_0 of mantlet, final colour (no vertex colours): front | back of the board wall, below them pole wood, rope, iron
 v runs DOWN in both (flipY = false). The rectangles are in cover.py (KIT, SHIELD). Wood grain comes from base/textures/surface/wood_planks_c.jpg (the owner's, CC0); everything else is painted here."""
 import os, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter as blur, map_coordinates
+from scipy.ndimage import gaussian_filter as blur
 from cover import KIT, SHIELD, BOARDS, BOARD_HOLES, HIDE_HOLES
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import step
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = where.TEX
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.paint import step
+import blobs
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../..'); OUT = where.TEX
 rng = np.random.default_rng(37); N = 1024
 lerp = lambda a, b, t: a + (np.asarray(b) - a) * t[..., None]
-def field(h, w, fy, fx):
-    """smooth noise 0..1, about fy x fx blobs"""
-    g = rng.random((int(fy) + 4, int(fx) + 4)); y, x = np.mgrid[0:h, 0:w]; return np.clip(map_coordinates(g, [y / h * fy + 1, x / w * fx + 1], order=3, mode='nearest'), 0, 1)
-def fbm(h, w, fy, fx, n=4): return sum(field(h, w, fy * 2 ** i, fx * 2 ** i) * .5 ** i for i in range(n)) / sum(.5 ** i for i in range(n))
+field = lambda h, w, fy, fx: blobs.field(rng, h, w, fy, fx)
+fbm = lambda h, w, fy, fx, n=4: blobs.fbm(rng, h, w, fy, fx, n)
 def stroke(h, w, pts, r):
     """0..1 mask of a line that tapers at both ends; pts in (x, y) pixels"""
     y, x = np.mgrid[0:h, 0:w]; m = np.zeros((h, w)); n = len(pts) - 1

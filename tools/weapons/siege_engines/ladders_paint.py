@@ -1,11 +1,12 @@
-"""Trim sheet for the scaling ladder and its cart (ladders.py lays TEXCOORD_1 on it).  python3 tools/siege/ladders_paint.py
+"""Trim sheet for the scaling ladder and its cart (ladders.py lays TEXCOORD_1 on it).  python3 tools/weapons/siege_engines/ladders_paint.py
 Writes lowpoly/tex/ladder.webp (colour) and ladder_n.webp (normals), 1024 x 1024, all made here. Colours are drawn to be multiplied by the vertex colours and the game's brown tint,
 so everything is pale with an average close to the game's own picture. Rows run along u and repeat in u (wrapS = repeat); flipY off. ROWS is the layout, in pixels from the top."""
 import os, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np
 from scipy.ndimage import gaussian_filter, map_coordinates
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import step
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.paint import step
 N, G = 1024, 3                                             # G: guard pixels above and below every row
 ROWS = {}; _y = 0
 for n, h in [*((f'wood{i}', 77) for i in range(6)), ('rung0', 92), ('rung1', 92), ('rope', 66), ('iron', 50), ('hook', 66), ('end', 122)]: ROWS[n] = (_y + G, h); _y += h + 2 * G
