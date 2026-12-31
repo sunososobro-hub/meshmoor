@@ -1,6 +1,6 @@
 """An off-road truck of our own design (no real make, no plate, no badge) and the inside of it seen by the driver.
-  python3 tools/offroad/vehicles.py <out folder> [body|wheel|rack|cockpit] [--look]"""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+  python3 tools/vehicles/trucks/vehicles.py <out folder> [body|wheel|rack|cockpit] [--look]"""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../offroad')
 from kit import *
 OUT = sys.argv[1]; ONLY = next((a for a in sys.argv[2:] if not a.startswith('-')), None); LOOK = '--look' in sys.argv
 

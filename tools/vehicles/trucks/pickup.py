@@ -1,6 +1,6 @@
 """A double-cab pickup of our own design (no real make, no plate, no badge), made to be flooded: four doors that open and a full cabin.
-  python3 tools/offroad/pickup.py <out folder> [--look | --again]      wheels: offroad_wheel at x +-0.85, y 0.44, z 1.62 / -1.68"""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+  python3 tools/vehicles/trucks/pickup.py <out folder> [--look | --again]      wheels: offroad_wheel at x +-0.85, y 0.44, z 1.62 / -1.68"""
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../offroad')
 from kit import *
 OUT = sys.argv[1]; LOOK = '--look' in sys.argv; YF, YR = -1.62, 1.68; GREY = [.34, .355, .37]      # tint of `Paint`; the picture holds grey / tint, so that dried mud can be lighter than the paint
 import kit
