@@ -39,6 +39,8 @@
 
 ## 驗收：一定要自己看圖
 
+有參考圖的單，先過 [reference-match.md](reference-match.md)（同鏡頭比對、最多三輪、六項評分），再走下面。
+
 1. 單獨看：正面、斜上方、側面各一張。找破洞、翻面（看得到裡面）、浮在空中的零件。
 2. 在遊戲裡看（攻城的 `mods/`）：先 commit 在自己的分支，再到 `army-at-the-walls` 的 `dev` 跑
    `node tools/lib/libtest.mjs <meshmoor 路徑> <輸出資料夾> <你的 commit sha>`（要拍的名字在它的 `SHAPES`，本機改就好，不要推）。改前改後同一個鏡頭並排看。`warn` 要是空的。
