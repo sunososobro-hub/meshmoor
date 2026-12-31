@@ -1,5 +1,5 @@
 """Mid and far soldiers (issue #15): rework of styles/three-kingdoms/realistic/crowd/soldier_* and far_*.
-  python3 tools/siege/soldiers.py <out folder>        (numpy only; reads the earlier files from git commit SRC)
+  python3 tools/people/soldiers/soldiers.py <out folder>        (numpy only; reads the earlier files from git commit SRC)
 Keeps the MakeHuman body, pose and weapons of the earlier files, and replaces what gives the silhouette: ribbed helmet with rim and neck guard,
 lapped rows of lamellar, shoulder guards, split tassets, pleated skirt; every vertex is recoloured and darkened where little sky reaches it.
 Shield and sword follow the near ones of tools/siege/arms (issue #33).
@@ -7,9 +7,9 @@ _ATAG = (part, arm part, joint) moves the men in the game: kept on old vertices,
 Look follows army_armor.glb / hero_xbow.glb of the same shelf. Details of the armour are conjecture (推測)."""
 import json, os, struct, subprocess, sys
 import numpy as np
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import to_linear as lin, to_srgb as disp
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.paint import to_linear as lin, to_srgb as disp
 SRC, DIR = 'f1e517cf7e4a305e2c5e69d0f05f7718f4823e68', 'styles/three-kingdoms-realistic/lod/'
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..')
 hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255
 unit = lambda v: np.asarray(v, float) / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-12)
 # colours as shown on screen
@@ -41,7 +41,7 @@ def save(path, j, M):
     for i, a in enumerate(L + [F]):
         b = a.tobytes(); views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if a is F else 34962}); b += b'\0' * (-len(b) % 4); raw += b; off += len(b)
     ac = [{'bufferView': i, 'componentType': 5126, 'count': len(V), 'type': 'VEC3'} for i in range(len(L))] + [{'bufferView': len(L), 'componentType': 5123, 'count': F.size, 'type': 'SCALAR'}]; ac[0].update(min=V.min(0).tolist(), max=V.max(0).tolist())
-    j = dict(j, bufferViews=views, accessors=ac, buffers=[{'byteLength': len(raw)}]); j['asset'] = dict(j['asset'], generator='meshmoor tools/siege/soldiers.py'); p = j['meshes'][0]['primitives'][0]; p['attributes'] = {k: i for i, k in enumerate(K)}; p['indices'] = len(L)
+    j = dict(j, bufferViews=views, accessors=ac, buffers=[{'byteLength': len(raw)}]); j['asset'] = dict(j['asset'], generator='meshmoor tools/people/soldiers/soldiers.py'); p = j['meshes'][0]['primitives'][0]; p['attributes'] = {k: i for i, k in enumerate(K)}; p['indices'] = len(L)
     js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
     open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(raw)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(raw), b'BIN\0') + raw)
 

@@ -1,5 +1,5 @@
 """Townsfolk (issue #34): four different faces, patched homespun in three colours, one-piece jackets, wrapped headcloths for civ_farmer, civ_elder, civ_woman, civ_grandmother.
-  AW_PEOPLE=<army-at-the-walls>/tools/people/mh MH_DATA=<makehuman>/makehuman/data python3 tools/siege/civs.py <gear.npz> <out folder> [--tex] [--only name,name]
+  AW_PEOPLE=<army-at-the-walls>/tools/people/mh MH_DATA=<makehuman>/makehuman/data python3 tools/people/soldiers/civs.py <gear.npz> <out folder> [--tex] [--only name,name]
 gear.npz comes from AW_PEOPLE/gear.py; needs numpy scipy numba opencv scikit-image trimesh bpy. Skin painting and beards are shared with faces.py.
 Heads and bodies: MakeHuman CC0 base mesh and targets (same commit as SOURCES.json). Clothes and pictures are made here. Cut of the clothes, headcloths and patches are guesses (推測)."""
 import os, sys
@@ -293,7 +293,7 @@ def write(name, meshes, J, rig, shapes, beards):
         if dl: pr['targets'] = [{'POSITION': g.sparse(d)} for d in dl]
         gm.append({'name': nm, 'primitives': [pr]}); nodes.append({'name': nm, 'mesh': len(gm) - 1, 'skin': 0}); st[nm] = len(M['F'])
     n0 = len(nodes); bn, ibm = g.bones(J, n0); nodes += bn; ex = {'faces': [t for _, t in shapes], 'beards': beards, 'weapons': []}; ex.update(dict(beard='long', grey=True) if name == 'civ_elder' else {}); img = [*CLOTH_IMG, *SKIN_IMG, OLD_BEARD if name == 'civ_elder' else 'tex/army_beard.png']
-    js = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege/civs.py', 'copyright': K.split.NOTE_MODEL}, 'scene': 0, 'scenes': [{'nodes': list(range(n0 + 1)), 'extras': ex}], 'nodes': nodes, 'meshes': gm, 'skins': [{'joints': list(range(n0, n0 + 15)), 'skeleton': n0, 'inverseBindMatrices': g.acc(ibm, 5126, 'MAT4')}],
+    js = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/people/soldiers/civs.py', 'copyright': K.split.NOTE_MODEL}, 'scene': 0, 'scenes': [{'nodes': list(range(n0 + 1)), 'extras': ex}], 'nodes': nodes, 'meshes': gm, 'skins': [{'joints': list(range(n0, n0 + 15)), 'skeleton': n0, 'inverseBindMatrices': g.acc(ibm, 5126, 'MAT4')}],
         'animations': g.anims(rig, K.PUBLIC, n0), 'images': [{'uri': u} for u in img], 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 33071, 'wrapT': 33071}, {'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 33071}], 'textures': [{'source': i, 'sampler': 1 if i == 5 else 0, 'name': u} for i, u in enumerate(img)], 'materials': K.materials()}
     g.save(f'{OUT}/{name}.glb', js); print(name, 'tris', sum(v for k, v in st.items() if not k.startswith('beard')), st, 'bytes', os.path.getsize(f'{OUT}/{name}.glb'), 'was', len(F.blob(F.DIR + name + '.glb')), flush=True)
 

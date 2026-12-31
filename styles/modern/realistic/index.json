@@ -2140,7 +2140,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_grip": {
      "zh": "第一人稱的手套（握拳）",
@@ -2152,7 +2152,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_trigger": {
      "zh": "第一人稱的手套（扣扳機）",
@@ -2164,7 +2164,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_support": {
      "zh": "第一人稱的手套（托槍管）",
@@ -2176,7 +2176,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_human": {
      "zh": "第一人稱的手（活人，右手）",
@@ -2200,7 +2200,7 @@
       0.47
      ],
      "parts": [],
-     "note": "同 hands_human，只彎手指；握著的東西沿 x 軸穿過 (0, -0.038, -0.088)，拇指在 -x 端；tools/cruise/hand_grips.py"
+     "note": "同 hands_human，只彎手指；握著的東西沿 x 軸穿過 (0, -0.038, -0.088)，拇指在 -x 端；tools/people/hands/hand_grips.py"
     },
     "hands_human_trigger": {
      "zh": "第一人稱的手（食指扣扳機）",
@@ -2260,7 +2260,7 @@
       0
      ],
      "parts": [],
-     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）、ShowArmL、ShowArmR（把那隻前臂舉到胸前給人看，照骨頭名字；L 是人物自己的右手）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/moves/moves.py"
+     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）、ShowArmL、ShowArmR（把那隻前臂舉到胸前給人看，照骨頭名字；L 是人物自己的右手）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/people/moves.py"
     },
     "driver_man": {
      "zh": "坐著開車的男人",

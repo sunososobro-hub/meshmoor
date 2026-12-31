@@ -1,4 +1,4 @@
-"""Paint of the lamellar soldiers (siege/army_kit.py, spearman.py, armor.py): iron plates, cords, gilt bronze, leather, silk edging, hand-spun cloth.
+"""Paint of the lamellar soldiers (soldiers/army_kit.py, spearman.py, armor.py): iron plates, cords, gilt bronze, leather, silk edging, hand-spun cloth.
 Every function takes the script that paints as `kit` and reads its generator, colours and plate size there, so the order of the random draws stays the script's own.
 A script takes them with `lend`; one it paints differently it simply writes itself."""
 from functools import partial

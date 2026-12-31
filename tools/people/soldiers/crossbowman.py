@@ -1,5 +1,5 @@
 """Near Wei crossbowman (issue #146): new lamellar armour, shoulder guards, helmet, belt and cloth for `Soldier` and `Cloth` of hero_xbow.glb, in the look of army_armor.glb (issue #57).
-  python3 tools/siege/crossbowman.py <folder with the OLD hero_xbow.glb and tex/hero_*.jpg> <folder with the OLD army_armor.glb and tex/gear_*.jpg> <output folder>
+  python3 tools/people/soldiers/crossbowman.py <folder with the OLD hero_xbow.glb and tex/hero_*.jpg> <folder with the OLD army_armor.glb and tex/gear_*.jpg> <output folder>
 Old files: git show f3177ba:styles/three-kingdoms/realistic/characters/hero_xbow.glb (and tex/), git show 5c946e3:.../army_armor.glb (and tex/).
 Both men have the same body, so the strips of the old army_armor give the rows; army_kit.py does the painting and the pieces. Only here: rounder plates with more faces, shoulder guards (rows taken from the crossbowman's own old plates), the finer cloth of the old file.
 The look is painted in tex/army_kit_*.jpg, which the game already loads for army_armor. tex/hero_{base,normal,orm}.jpg now holds only the crossbow's corner of the old sheet.

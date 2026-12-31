@@ -186,7 +186,7 @@
       1.75,
       0.48
      ],
-     "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/hero/hero.py 用庫裡的零件組成"
+     "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/people/hero.py 用庫裡的零件組成"
     },
     "survivor_young_man": {
      "zh": "寫實主角・年輕男子（工作外套、T 恤、牛仔褲）",

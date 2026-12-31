@@ -5,7 +5,7 @@ import os, sys
 import numpy as np
 from scipy.ndimage import gaussian_filter, distance_transform_edt
 from scipy.spatial import cKDTree
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import to_linear as lin1, to_srgb as srgb
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.paint import to_linear as lin1, to_srgb as srgb
 
 SIZE = 1024
 col = lambda h: lin1(np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]))
