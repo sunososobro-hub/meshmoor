@@ -1,8 +1,8 @@
-"""Second round of the cable car cabin, the bicycle and the parachute (#315), low-poly. python3 tools/siege/rides_carry.py [name ...]
+"""Second round of the cable car cabin, the bicycle and the parachute (#315), low-poly. python3 tools/vehicles/rides/rides_carry.py [name ...]
 Same nodes, materials, origin and outside size as flyers.py / rides.py, which still write the older versions: run this one last, then tools/bake.py on the three files. Front is +z."""
 import sys, os
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../siege', HERE + '/../..']
 from festival import V, cos, mix, pi, rad, sin, step, unit
 from flyers import Craft, RAW
 from rides import Ride, COL

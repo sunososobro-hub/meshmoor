@@ -2,7 +2,7 @@
 Colour per vertex (linear), same nodes and materials as the file on the shelf. A node that is not rebuilt here (the boat's `light_1`, which the temple draws itself) is copied byte for byte. Front is +z."""
 import json, os, struct, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../vehicles/rides']
 from festival import V, cos, mix, pi, rad, sin, step, unit
 from rides import Ride
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/vehicles')

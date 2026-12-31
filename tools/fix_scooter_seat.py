@@ -12,7 +12,7 @@ Usage: python3 tools/fix_scooter_seat.py [path/to/scooter.glb]
 import json, struct, sys
 
 PATH = sys.argv[1] if len(sys.argv) > 1 else "styles/taiwan/lowpoly/vehicles/scooter.glb"
-# seat box from tools/siege/rides_more.py scooter(): z .06..-.62, top y~.67-.81
+# seat box from tools/vehicles/rides/rides_more.py scooter(): z .06..-.62, top y~.67-.81
 BOX = dict(x=0.17, y0=0.62, y1=0.82, z0=-0.65, z1=0.08)
 DARK = 0.05  # normalised vertex colour ceiling for the black seat (ivory piping excluded)
 
