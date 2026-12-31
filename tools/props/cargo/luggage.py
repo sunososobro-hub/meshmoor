@@ -3,6 +3,7 @@ Same origin, outer size, node name and materials (Trunk, Dark, Brass) as the fir
 About 34 stand on the ship at once, so everything stays under 804 triangles. Colours are vertex colours over the shared pictures."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'buildings', 'deck_interiors')); from doors import *
+from base import glb
 # material#name = the same material with its own colour (linear, times the picture)
 TINT = {'Trunk#tan': (1, .86, .72), 'Trunk#cap': (.40, .30, .25), 'Trunk#ox': (.62, .36, .30), 'Trunk#edge': (.34, .22, .18), 'Dark#strap': (1, .85, .75), 'Dark#grip': (.9, .7, .6),
         'Linen#lining': (.72, .55, .36), 'Linen#pocket': (.60, .43, .27), 'Linen#shirt': (.86, .84, .80), 'Linen#green': (.06, .11, .08), 'Linen#wine': (.30, .03, .04), 'Linen#cuff': (.19, .015, .02)}
@@ -20,10 +21,10 @@ class Tinted(Model):
                 else: q[b] = (U, i, ao); s.col[b] = c
         return res
     def save(s, path, **kw):
-        out = super().save(path, **kw); b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; J = json.loads(b[20:20 + n]); B = bytearray(b[28 + n:])
+        out = super().save(path, **kw); J, data = glb.load(path); B = bytearray(data)
         for p in J['meshes'][0]['primitives']:
             a = J['accessors'][p['attributes']['COLOR_0']]; o = J['bufferViews'][a['bufferView']]['byteOffset']; c = np.frombuffer(bytes(B), np.uint8, a['count'] * 4, o).reshape(-1, 4).copy(); c[:, :3] = np.round(c[:, :3] * s.col[J['materials'][p['material']]['name']]); B[o:o + c.size] = c.tobytes()
-        open(path, 'wb').write(b[:28 + n] + bytes(B)); return out
+        glb.save(path, J, bytes(B)); return out
 
 def skin(m, mat, G, out=None, ang=40, k=None, flip=False):
     """open sheet of points G[row][col], turned towards `out`"""
