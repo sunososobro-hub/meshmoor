@@ -1,5 +1,5 @@
 """Taiwan acacia (相思樹), third round. Replaces `acacia` in tropics.py.
-  python3 tools/nature/acacia.py <folder with the old files>      needs numpy
+  python3 tools/nature/plants/acacia.py <folder with the old files>      needs numpy
 Vertex colours only. One plan of clumps for all three levels, so the crown does not jump; every file is stretched to the outer box of its old one.
 Every clump is a dome of drooping leaf skirts, closed below; sickle leaves grow out of the points of the skirts, yellow flower balls sit on top."""
 import json, math, os, random, sys
@@ -9,6 +9,8 @@ from coast import A, OUT, Part, UP, around, unit
 from countryside import box, fit
 from crowns import frame, hides
 from tropics import C, save, stem
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import save as save_glb
 
 DARK, LEAF, TIP, GOLD = C(.012, .042, .014), C(.038, .125, .028), C(.105, .235, .042), C(.80, .50, .035)
 WOOD = [C(.075, .055, .04), C(.13, .10, .075), C(.10, .075, .055)]
@@ -98,7 +100,7 @@ def small(path):
     import struct
     b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); blob = b[28 + n:]; a = j['accessors'][3]; v = j['bufferViews'][3]; o = v['byteOffset']
     c = np.frombuffer(blob[o:o + v['byteLength']], '<u2'); raw = np.round(c / 257).astype('u1').tobytes(); blob = blob[:o] + raw; v['byteLength'] = len(raw); a['componentType'] = 5121; j['buffers'][0]['byteLength'] = len(blob)
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    save_glb(path, j, blob)
 
 if __name__ == '__main__':
     path = os.path.join(OUT, '../index.json'); text = open(path).read(); index = json.loads(text)

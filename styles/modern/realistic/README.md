@@ -31,7 +31,7 @@ CC0 1.0, original work: designed with the owner's own AI-generated reference ima
 
 - Wall pieces (`interiors/walls/`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
 - `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/cruise/lod.mjs`.
-- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`. The lifeboat (node `cover` is the lid, hinge on the +x side): `python3 tools/cruise/lifeboat.py`. The bar (`bar_counter`, `bar_shelf`): `python3 tools/cruise/bar.py`. The dining set (`round_table`, `buffet_table`, both with `_mid`, `kitchen_counter`, `kitchen_cupboard`): `python3 tools/cruise/dining.py`. Its own materials `SteelSheet`, `Napery`, `Jacquard`, `GoldSatin`, `Gilt` and `Crystal` get their pictures from `python3 tools/cruise/dining_tex.py styles/modern/realistic/tex`. The generator set and the washing machine (`engine_block`, `washing_machine`): `python3 tools/cruise/machines.py`. The two planters (`planter_tree`, `round_planter`): `python3 tools/cruise/planters.py`. The chandelier, `tube_lamp` and `lamp_post`: `python3 tools/cruise/lamps.py`. `cargo_crates`, `luggage_pile` and `ceiling_lamp` (with its `_mid`): `python3 tools/cruise/freight.py`; their boards, stitched hide and sheet of stencils and labels (all names invented) come from `python3 tools/cruise/freight_tex.py styles/modern/realistic/tex`.
+- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`. The lifeboat (node `cover` is the lid, hinge on the +x side): `python3 tools/cruise/lifeboat.py`. The bar (`bar_counter`, `bar_shelf`): `python3 tools/cruise/bar.py`. The dining set (`round_table`, `buffet_table`, both with `_mid`, `kitchen_counter`, `kitchen_cupboard`): `python3 tools/cruise/dining.py`. Its own materials `SteelSheet`, `Napery`, `Jacquard`, `GoldSatin`, `Gilt` and `Crystal` get their pictures from `python3 tools/cruise/dining_tex.py styles/modern/realistic/tex`. The generator set and the washing machine (`engine_block`, `washing_machine`): `python3 tools/cruise/machines.py`. The two planters (`planter_tree`, `round_planter`): `python3 tools/nature/plants/planters.py`. The chandelier, `tube_lamp` and `lamp_post`: `python3 tools/cruise/lamps.py`. `cargo_crates`, `luggage_pile` and `ceiling_lamp` (with its `_mid`): `python3 tools/cruise/freight.py`; their boards, stitched hide and sheet of stencils and labels (all names invented) come from `python3 tools/cruise/freight_tex.py styles/modern/realistic/tex`.
 
 All original, CC0. Layout follows how large liners are arranged in general; no real ship, name or logo is copied.
 
@@ -120,7 +120,7 @@ Trees and undergrowth of a warm, wet hill wood, made to be drawn by the thousand
 - `COLOR_0` is how much light gets in there. `TEXCOORD_1`: x = how much it moves in the wind (0 is wood, above 0.05 is leaf), y = a number per branch.
 - Small copies of a cut-out picture lose their leaves: lower the alpha cut-off with distance.
 - Metres, foot at y = 0 (trunks go 0.35 m into the ground), +y up. Scale 0.75 to 1.25 for more sizes.
-- Remake: `python3 tools/forest/atlas.py`, `python3 tools/forest/trees.py`, `node tools/forest/bake.mjs`, `python3 tools/forest/trees.py far`.
+- Remake: `python3 tools/nature/plants/forest/atlas.py`, `python3 tools/nature/plants/forest/trees.py`, `node tools/nature/plants/forest/bake.mjs`, `python3 tools/nature/plants/forest/trees.py far`.
 
 CC0 1.0, original work, all drawn by code; no photograph and nobody else's model.
 
@@ -129,7 +129,7 @@ CC0 1.0, original work, all drawn by code; no photograph and nobody else's model
 A clay pot, a brown plastic pot and a polystyrene box grown full, as they stand along Taiwanese house fronts. `<name>` 140 to 240 triangles (up to about 20 m), `<name>_mid` 74 to 120.
 
 - One mesh, one material, one shared picture `tex/pots_c.webp` (its leaves are cut from the hill wood's). Draw them like the hill wood: cut-out, both sides, do not turn the normal round; `COLOR_0` is how much light gets in.
-- Metres, foot at y = 0. CC0 1.0, made by `tools/nature/pots_real.py`.
+- Metres, foot at y = 0. CC0 1.0, made by `tools/nature/plants/pots_real.py`.
 
 ## Street cars: SUVs, vans, taxi
 

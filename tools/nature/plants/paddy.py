@@ -1,5 +1,5 @@
 """Rice for the middle and far distance (the near file stays as countryside.py makes it):
-  python3 tools/nature/paddy.py <folder with the old files>      needs numpy
+  python3 tools/nature/plants/paddy.py <folder with the old files>      needs numpy
 Sixteen clumps per 2 x 2 m patch, on the same spots in both files. Every clump is closed, so its faces need no second side and the count goes into leaves.
 Vertex colours only; stretched to the outer box of the old files. Normals lean to the sky, so a field is lit evenly from every side."""
 import math, os, random, sys

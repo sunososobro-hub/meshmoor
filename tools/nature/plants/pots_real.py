@@ -1,11 +1,13 @@
 """Three street pots as they stand before Taiwanese houses: clay, brown plastic, and a polystyrene box grown full. Each with _mid.
-  python3 tools/nature/pots_real.py
-One mesh, one material (`Pots`) and one shared picture, tex/pots_c.webp: leaves cut from the hill wood's picture (run tools/forest/atlas.py first
+  python3 tools/nature/plants/pots_real.py
+One mesh, one material (`Pots`) and one shared picture, tex/pots_c.webp: leaves cut from the hill wood's picture (run tools/nature/plants/forest/atlas.py first
 if it changed) and drawn-here strips of clay, plastic, foam and soil. Same vertex fields as the hill wood: COLOR_0 = how much light gets in."""
-import json, math, os, struct
+import json, math, os, sys
 import cv2, numpy as np
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import save as save_glb
 
-HERE = os.path.dirname(os.path.abspath(__file__)); NATURE = os.path.join(HERE, '../../styles/modern/realistic/nature'); OUT = os.path.join(NATURE, 'pots')
+HERE = os.path.dirname(os.path.abspath(__file__)); NATURE = os.path.join(HERE, '../../../styles/modern/realistic/nature'); OUT = os.path.join(NATURE, 'pots')
 S = 1024; UP = np.array([0, 1., 0]); V = lambda *a: np.array(a, float); nz = lambda v: v / max(np.linalg.norm(v), 1e-9)
 # the leaves: cells of the forest picture (column, row of 512), put at half size in the top half
 LEAVES = {'broad': (1, 0), 'fern': (3, 2), 'weed': (2, 2), 'shrub': (2, 3)}
@@ -84,7 +86,7 @@ def save(m, name):
     j = dict(asset=dict(version='2.0', generator='meshmoor pots'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)], meshes=[dict(name=name, primitives=[dict(attributes=at, indices=put(I.ravel().astype('<u2'), 5123, 'SCALAR', 34963), material=0)])],
              materials=[dict(name='Pots', doubleSided=True, alphaMode='MASK', alphaCutoff=.4, pbrMetallicRoughness=dict(metallicFactor=0, roughnessFactor=.8, baseColorTexture=dict(index=0)))], accessors=ac, bufferViews=vw, buffers=[dict(byteLength=len(b))],
              images=[dict(uri='tex/pots_c.webp')], textures=[dict(sampler=0, extensions=dict(EXT_texture_webp=dict(source=0)))], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], extensionsUsed=['EXT_texture_webp'], extensionsRequired=['EXT_texture_webp'])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(f'{OUT}/{name}.glb', 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(b)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(b), 0x004E4942) + b)
+    save_glb(f'{OUT}/{name}.glb', j, b)
     return len(I), np.ptp(P, 0)
 
 KINDS = {'pot_clay': ('陶盆闊葉', clay), 'pot_plastic': ('塑膠盆蕨', plastic), 'foam_box': ('保麗龍箱盆栽', foam)}

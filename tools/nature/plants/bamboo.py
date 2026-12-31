@@ -1,9 +1,9 @@
-"""Bamboo for the Taiwan low-poly shelf (#274), near / mid / far: python3 tools/nature/bamboo.py <folder with the old files> [bamboo|bamboo_mid|bamboo_far]
+"""Bamboo for the Taiwan low-poly shelf (#274), near / mid / far: python3 tools/nature/plants/bamboo.py <folder with the old files> [bamboo|bamboo_mid|bamboo_far]
 One file = one planted culm: the game sets hundreds of them side by side, 2 to 3.6 times this size, so a thinner second culm shares the root and the foot is a low heap, not a boulder.
 Node `base` is earth coloured (soil, stones, a young shoot), node `culm` is green (stems, twigs, leaves). All three files come from the same numbers: same stems, same twigs."""
 import math, os, random, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from trees import Part, save, unit
 
 TOP, HALF = 4.1473, (.51, .6)                      # the old outer box: height, half width x / z

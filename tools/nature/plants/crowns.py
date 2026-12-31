@@ -1,9 +1,11 @@
-"""Round tree and cherry tree of the Taiwan low-poly shelf: python3 tools/nature/crowns.py <folder with the old files> [name]
+"""Round tree and cherry tree of the Taiwan low-poly shelf: python3 tools/nature/plants/crowns.py <folder with the old files> [name]
 Nodes, materials and vertex fields are read from the old file and kept; only the shapes are new. _mid and _far use the same clumps as the near file, so the crown does not jump."""
 import json, math, os, random, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coast import A, OUT, Part, UP, around, unit
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import pack as pack_glb
 
 def frame(d):
     d = unit(d); u = unit(np.cross(d, A(0, 0, 1) if abs(d[2]) < .9 else A(1, 0, 0))); return u, d, np.cross(u, d)
@@ -106,9 +108,8 @@ def save(name, P, lo, hi):
         V, I = M[node['name']]; k = np.where(V[:, :3] > 0, up, dn); p = (V[:, :3] * k).astype('<f4'); p[:, 1] = p[:, 1].clip(0); N = V[:, 3:6] / k; N /= np.linalg.norm(N, axis=1)[:, None]; tris += len(I) // 3
         pr = j['meshes'][node['mesh']]['primitives'][0]; assert set(pr['attributes']) == {'POSITION', 'NORMAL'}
         pr['indices'] = add(np.array(I, '<u2'), 'SCALAR', 5123, 34963); pr['attributes'] = {'POSITION': add(p, 'VEC3', 5126, 34962, min=p.min(0).tolist(), max=p.max(0).tolist()), 'NORMAL': add(N.astype('<f4'), 'VEC3', 5126, 34962)}
-    j.update(accessors=acc, bufferViews=views, buffers=[{'byteLength': len(blob)}]); j['asset']['generator'] = 'meshmoor tools/nature/crowns.py'
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    d = struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob
+    j.update(accessors=acc, bufferViews=views, buffers=[{'byteLength': len(blob)}]); j['asset']['generator'] = 'meshmoor tools/nature/plants/crowns.py'
+    d = pack_glb(j, blob)
     open(f'{OUT}/{name}.glb', 'wb').write(d); print(f'{tris} triangles, {len(d)} bytes (was {len(b)})')
 
 BOX = {'tree_round': ((-1.62, 0, -1.9), (1.62, 4.22, 1.9)), 'cherry_tree': ((-2.75, 0, -2.53), (2.75, 5.76, 2.53))}

@@ -1,5 +1,5 @@
 """Banana clump (香蕉), second round. Replaces `banana` in tropics.py.
-  python3 tools/nature/banana.py <folder with the old files>      needs numpy
+  python3 tools/nature/plants/banana.py <folder with the old files>      needs numpy
 Vertex colours only. One plan of plants and leaves for all three levels; each side is stretched to the outer box of the old file, the origin stays."""
 import json, math, os, random, sys
 import numpy as np

@@ -1,9 +1,11 @@
-"""Coconut palm, fern, pine, courtyard tree and shore rock of the Taiwan low-poly shelf: python3 tools/nature/coast.py <folder with the old files> [name]
+"""Coconut palm, fern, pine, courtyard tree and shore rock of the Taiwan low-poly shelf: python3 tools/nature/plants/coast.py <folder with the old files> [name]
 Nodes, materials and vertex fields are read from the old file and kept; only the shapes are new. _mid and _far are drawn from the same random numbers as the near file, so they are whole and do not jump."""
 import json, math, os, random, struct, sys
 import numpy as np
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import pack as pack_glb
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/lowpoly/nature')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/lowpoly/nature')
 A = lambda *v: np.array(v, float)
 unit = lambda v: v / (np.linalg.norm(v) or 1)
 around = lambda a: A(math.sin(a), 0, math.cos(a))
@@ -198,9 +200,8 @@ def save(name, src, parts, lim):
         pr['indices'] = add(np.array(I, '<u2'), 'SCALAR', 5123, 34963); at = {'POSITION': add(X, 'VEC3', 5126, 34962, min=X.min(0).tolist(), max=X.max(0).tolist()), 'NORMAL': add(V[:, 3:6].astype('<f4'), 'VEC3', 5126, 34962)}
         if 'COLOR_0' in keys: at['COLOR_0'] = add((np.c_[V[:, 6:9], np.ones(len(V))].clip(0, 1) * 65535).round().astype('<u2'), 'VEC4', 5123, 34962, normalized=True)
         pr['attributes'] = at
-    j.update(accessors=acc, bufferViews=views, buffers=[{'byteLength': len(blob)}]); j['asset']['generator'] = 'meshmoor tools/nature/coast.py'
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    d = struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob
+    j.update(accessors=acc, bufferViews=views, buffers=[{'byteLength': len(blob)}]); j['asset']['generator'] = 'meshmoor tools/nature/plants/coast.py'
+    d = pack_glb(j, blob)
     open(f'{OUT}/{name}.glb', 'wb').write(d); most = lim or old * 1.5; big = 2.2 if lim else 1.5
     print(f"{name}: {old} -> {tris} triangles (most {most:.0f}), {was} -> {len(d)} bytes ({len(d) / was:.2f}x)", 'OVER' if tris > most or (len(d) > was * big and not lim) else '')
 

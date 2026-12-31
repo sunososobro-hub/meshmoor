@@ -1,15 +1,17 @@
 """Trees and undergrowth of a subtropical hill wood, made to be drawn by the thousand.
-  python3 tools/forest/atlas.py && python3 tools/forest/trees.py && THREE_DIR=<three package> node tools/forest/bake.mjs && python3 tools/forest/trees.py far
+  python3 tools/nature/plants/forest/atlas.py && python3 tools/nature/plants/forest/trees.py && THREE_DIR=<three package> node tools/nature/plants/forest/bake.mjs && python3 tools/nature/plants/forest/trees.py far
 Every plant is one mesh with one material (`Forest`, one shared picture), so a kind costs one draw call however many there are.
   near  the trunk, its limbs, and a folded card per branch end        mid  the same limbs and a part of the same cards, larger
   far   three upright pictures of the near one and one from above, 48 triangles (undergrowth: 6), material `ForestFar`
 NORMAL    points away from the middle of the crown (and of its clump), so a tree is lit as one round thing and not leaf by leaf
 COLOR_0   how much light gets in there: dark inside the crown and under it
 TEXCOORD_1  x = how much it flutters in the wind (0 = wood, more than .05 = leaf), y = a number per branch, to tell them apart"""
-import json, math, os, struct, sys
+import json, math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atlas import BARK, CELL, OUT, S, uv
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+from base.glb import save as save_glb
 UP = np.array([0, 1., 0]); nz = lambda v: v / max(np.linalg.norm(v), 1e-9)
 V = lambda *a: np.array(a, float)
 FAR = 256; FAR_S = 2048                               # one far picture, all of them together
@@ -32,7 +34,7 @@ def save(m, name, path, far=False):
     if not far: mat['normalTexture'] = dict(index=1, scale=.6)
     j = dict(asset=dict(version='2.0', generator='meshmoor forest'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)], meshes=[dict(name=name, primitives=[dict(attributes=at, indices=put(I.astype('<u2'), 5123, 'SCALAR', 34963), material=0)])], materials=[mat], accessors=ac, bufferViews=vw, buffers=[dict(byteLength=len(b))],
              images=[dict(uri='tex/' + t) for t in tex], textures=[dict(sampler=0, extensions=dict(EXT_texture_webp=dict(source=i))) for i in range(len(tex))], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], extensionsUsed=['EXT_texture_webp'], extensionsRequired=['EXT_texture_webp'])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(b)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(b), 0x004E4942) + b); return P
+    save_glb(path, j, b); return P
 
 # ---------- wood ----------
 def limb(m, P, R, sides, bark, dark=1., v0=0.):
