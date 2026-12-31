@@ -1,5 +1,5 @@
 """Low-poly parts made by code (#447): vector helpers, `Kit` (one base.mesh.Mesh per part and colour) and the shapes more than one script needs.
-Came out of siege/festival.py, handheld.py, lighting.py, lighting_more.py and temple_more.py, word for word. Each script keeps its own save()."""
+Came out of festival.py, handheld.py, lighting.py, lighting_more.py and temple_more.py, word for word. Each script keeps its own save()."""
 import math
 import numpy as np
 from . import glb

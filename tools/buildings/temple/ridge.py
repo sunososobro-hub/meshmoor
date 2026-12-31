@@ -4,7 +4,7 @@ python3 tools/buildings/temple/ridge.py [output folder]      needs: pip install 
 Written for the dragon on the right (x > 0, looking to -x); the left one is its mirror image and shares the pictures. body_1 = everything with scales, body_2 = head, fins, horns, claws."""
 import math, os, sys
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'temple'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'props', 'temple'))
 from throne import DIR, Mesh, write, blur, noise, jpg, normal, sm
 
 V = lambda *a: np.array(a, float)

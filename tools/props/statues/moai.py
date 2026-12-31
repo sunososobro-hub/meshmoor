@@ -1,5 +1,5 @@
 """Moai, near / mid / far: heavy brow, long nose, pouting lips, long ears, arms along the sides with long fingers meeting under the belly, belt at the back, hewn surface, on a darker platform of fitted stones.
-python3 tools/temple/moai.py      Two plain materials and no vertex colours, as before; the darker one is used for the deep places and the platform."""
+python3 tools/props/statues/moai.py      Two plain materials and no vertex colours, as before; the darker one is used for the deep places and the platform."""
 from carve import *
 
 JOINTS = [k * 45 + d for k, d in enumerate((22, 18, 25, 22, 26, 20, 24, 21))]

@@ -1,5 +1,5 @@
 """Maitreya as the laughing monk Budai: bare belly, open robe, one knee up, prayer beads over the knee, the other hand on the cloth bag.
-python3 tools/temple/maitreya.py      Five plain materials and no vertex colours (the game expects them), so every detail is a shape."""
+python3 tools/props/statues/maitreya.py      Five plain materials and no vertex colours (the game expects them), so every detail is a shape."""
 from carve import *
 STONE, GLD, FLESH, BLK, RED = [np.full(3, i / 10) for i in range(5)]      # stand-ins: the number of the material
 DX = -.105                                                               # the old outline is not centred: the bag sticks out on one side

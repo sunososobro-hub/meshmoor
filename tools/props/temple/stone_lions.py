@@ -1,12 +1,14 @@
-"""The two temple stone lions (#312), low-poly, each near, _mid and _far (level q = 0, 1, 2). python3 tools/siege/stone_lions.py
+"""The two temple stone lions (#312), low-poly, each near, _mid and _far (level q = 0, 1, 2). python3 tools/props/temple/stone_lions.py
 The lion is carved as a distance field (round shapes melted together), turned into a mesh and thinned out; curls, teeth, bell and plinth are built by hand.
 Vertex colours are the old greys, darker where the field says a spot is hollow. Units are those of the large lion, y = 0 is the top of the plinth.
 Needs numpy, scikit-image, fast-simplification."""
-import json, math, os, struct, sys
+import math, os, sys
 import numpy as np
 from skimage.measure import marching_cubes
 from fast_simplification import simplify
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/lowpoly/temple')
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/lowpoly/temple')
 A = lambda *v: np.array(v, float)
 LIGHT, MID, DARK, INK, RED = A(30301, 27527, 23245), A(20876, 19378, 16577), A(13428, 12275, 10150), A(2833, 2833, 2379), A(8600, 3700, 2700)
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
@@ -207,14 +209,13 @@ def save(M, old, path, name, scale, ink=True):
             L = ix.setdefault((key[i][a], tuple(col)), []); k = next((o for o in L if V[o][1] @ n > .90), None)
             if k is None: k = len(V); V.append((T[i][a], n, C[i][a])); L.append(k)
             I.append(k)
-    b = open(old, 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); P, N, Q = (np.array([v[k] for v in V]) for k in range(3))
+    j = glb.load(old)[0]; P, N, Q = (np.array([v[k] for v in V]) for k in range(3))
     P, N = P.astype(np.float32), N.astype(np.float32); Q = np.c_[np.clip(Q, 0, 65535), np.full(len(Q), 65535)].astype(np.uint16); I = np.array(I, np.uint16); blob = b''; views = []
     for a, t in ((I, 34963), (P, 34962), (N, 34962), (Q, 34962)): d = a.tobytes(); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), 'target': t}); blob += d + b'\0' * (-len(d) % 4)
     f = [float(x) for x in P.min(0)], [float(x) for x in P.max(0)]
-    j['asset']['generator'] = 'meshmoor tools/siege/stone_lions.py'; j['bufferViews'] = views; j['buffers'] = [{'byteLength': len(blob)}]
+    j['asset']['generator'] = 'meshmoor tools/props/temple/stone_lions.py'; j['bufferViews'] = views; j['buffers'] = [{'byteLength': len(blob)}]
     j['accessors'] = [{'bufferView': 0, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}, {'bufferView': 1, 'componentType': 5126, 'count': len(P), 'type': 'VEC3', 'min': f[0], 'max': f[1]}, {'bufferView': 2, 'componentType': 5126, 'count': len(P), 'type': 'VEC3'}, {'bufferView': 3, 'componentType': 5123, 'normalized': True, 'count': len(P), 'type': 'VEC4'}]
-    js = json.dumps(j, separators=(',', ':'), ensure_ascii=False).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as o: o.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    glb.save(path, j, blob)
     print(f'{name}: {len(I) // 3} tris, {len(P)} verts, {os.path.getsize(path)} B, {P.min(0).round(3)} {P.max(0).round(3)}')
 
 L, D_ = LIGHT, DARK

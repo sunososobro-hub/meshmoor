@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Carved slab, incense burner and joss-paper furnace of taiwan/realistic (near and mid).  python3 tools/siege/temple.py <folder with the first versions> [output folder]
+"""Carved slab, incense burner and joss-paper furnace of taiwan/realistic (near and mid).  python3 tools/props/temple/temple.py <folder with the first versions> [output folder]
 Slab: the relief of temple_relief.py becomes the shape (its big forms) and the pictures (everything). Burner: the bronze pot is taken over; stone foot and ash are new.
 Furnace: walls, roofs and gourd are taken over; the front gets a real opening with a fire in it, the stone panels get carvings. Nodes, materials and vertex attributes stay as they were."""
-import io, json, math, os, struct, sys
+import io, math, os, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'buildings', 'old_street'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'buildings', 'old_street'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 from houses import Part, load
 from stall import raw, CT
 from clothshop import pieces
 import temple_relief as TR
 
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/realistic/temple')
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/realistic/temple')
 mul = lambda c, k: tuple(min(1, max(0, v * k)) for v in c)
 
 def save(src, dst, drop={}, add={}, pics={}, warp=None):
@@ -43,8 +45,8 @@ def save(src, dst, drop={}, add={}, pics={}, warp=None):
         for k, (A, a) in old.items(): at[k] = arr(A, a['componentType'], a['type'], 34962, **({'normalized': True} if a.get('normalized') else {}), **({'min': A.min(0).tolist(), 'max': A.max(0).tolist()} if k == 'POSITION' else {}))
         X = old['POSITION'][0]; lo.append(X.min(0)); hi.append(X.max(0)); assert len(X) < 65536; p['indices'] = arr(F.astype(np.uint16), 5123, 'SCALAR', 34963); tris += len(F) // 3
     for i, im in enumerate(j['images']): v = j['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0); im['bufferView'] = put(pics.get(i) or B[o:o + v['byteLength']])
-    j['accessors'], j['bufferViews'], j['buffers'] = acc, views, [{'byteLength': len(out)}]; s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4)
-    with open(dst, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(out)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(out), b'BIN\0') + out)
+    j['accessors'], j['bufferViews'], j['buffers'] = acc, views, [{'byteLength': len(out)}]
+    glb.save(dst, j, out)
     print(os.path.basename(dst), tris, 'triangles', os.path.getsize(dst), 'bytes, box', np.min(lo, 0).round(3), np.max(hi, 0).round(3))
 
 # ---------------------------------------------------------------- slab
@@ -240,8 +242,7 @@ def save_furnace(src, dst, parts, mid):
     j, B = load(src); p = j['meshes'][next(x for x in j['nodes'] if x['name'] == 'body_1')['mesh']]['primitives'][0]; tmp = dst + '.tmp'
     # cut the front face out of the index list first
     X = raw(j, B, p['attributes']['POSITION']); F = raw(j, B, p['indices']).reshape(-1, 3); keep = [not is_front(X[t]) for t in F.astype(int)]; F2 = F[keep]; a = j['accessors'][p['indices']]; v = j['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); B = bytearray(B); d = F2.tobytes(); B[o:o + len(d)] = d; a['count'] = F2.size
-    s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4)
-    with open(tmp, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(B)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(B), b'BIN\0') + B)
+    glb.save(tmp, j, B)
     save(tmp, dst, {'body_2': dia, 'body_3': lambda l, h: h[1] < 3}, parts); os.remove(tmp)
 
 if __name__ == '__main__': main()
