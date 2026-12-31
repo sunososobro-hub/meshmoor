@@ -1,8 +1,12 @@
 """Shared kit for tools/offroad: shapes in Blender, procedural surfaces baked to one atlas per file, one glb out.
 Needs `pip install bpy opencv-python-headless`. Build space: metres, z up, front = -y (glTF: +y up, front +z), left side = +x."""
-import bpy, bmesh, math, json, struct, os, sys
+import bpy, bmesh, math, json, struct, os, sys          # scripts that say `from kit import *` count on all of these
 import numpy as np
 from mathutils import Vector, Matrix
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from base.baking import bgr8, pixels
+from base.glb import save as save_glb
+from base.paint import to_srgb
 W = os.environ.get('WORK', '/tmp/offroad'); os.makedirs(W, exist_ok=True)
 
 def reset():
@@ -152,11 +156,11 @@ def bake(objs, stem, size, ao_dist=.35, margin=6, uv=True, samples=28, quality=8
     for k, src, kind, sp in (('c', 'c', 'EMIT', 3), ('r', 'r', 'EMIT', 2), ('n', 'full', 'NORMAL', 4), ('ao', 'full', 'AO', samples)):
         I = bpy.data.images.new(k, size, size, float_buffer=True); I.colorspace_settings.name = 'Non-Color'; s.cycles.samples = sp
         for b in B: b['g'].L.new(b[src], b['out']); b['img'].image = I
-        bpy.ops.object.bake(type=kind, margin=margin, use_clear=True); A = np.empty(size * size * 4, np.float32); I.pixels.foreach_get(A); res[k] = A.reshape(size, size, 4)[::-1, :, :3].copy(); bpy.data.images.remove(I)
+        bpy.ops.object.bake(type=kind, margin=margin, use_clear=True); res[k] = pixels(I)[..., :3]; bpy.data.images.remove(I)
     for n in used:
         if not MATS[n]['slot']: t = MATS[n]['m'].node_tree.nodes; t.remove(t['dummy'])
-    ao = res['ao'].mean(2); c = np.clip(res['c'], 0, 1) * (.72 + .28 * ao[..., None]); c = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055); orm = np.dstack([ao, np.clip(res['r'][..., 1], .04, 1), np.clip(res['r'][..., 2], 0, 1)])
-    for t, a, q in (('c', c, quality), ('n', res['n'], quality + 2), ('orm', orm, quality - 4)): cv2.imwrite(f'{W}/{stem}_{t}.jpg', np.clip(a[..., ::-1] * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, q])
+    ao = res['ao'].mean(2); c = np.clip(res['c'], 0, 1) * (.72 + .28 * ao[..., None]); c = to_srgb(c); orm = np.dstack([ao, np.clip(res['r'][..., 1], .04, 1), np.clip(res['r'][..., 2], 0, 1)])
+    for t, a, q in (('c', c, quality), ('n', res['n'], quality + 2), ('orm', orm, quality - 4)): cv2.imwrite(f'{W}/{stem}_{t}.jpg', bgr8(a), [cv2.IMWRITE_JPEG_QUALITY, q])
     J['names'] = json.dumps(names); return J
 
 def tri(me):
@@ -210,8 +214,7 @@ def write(path, J, stem=None, pivots={}, parents={}, tints={}, decimate=1., tex=
                 f = f'{W}/{stem}_{t}.jpg'; d = open(f, 'rb').read()
                 if decimate < 1: im = cv2.imread(f); d = cv2.imencode('.jpg', cv2.resize(im, None, fx=.25 if decimate < .12 else .5, fy=.25 if decimate < .12 else .5, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 84])[1].tobytes()
                 views.append(dict(buffer=0, byteOffset=len(blob), byteLength=len(d))); blob += d + b'\0' * (-len(d) % 4); j['images'].append(dict(bufferView=len(views) - 1, mimeType='image/jpeg'))
-    j.update(bufferViews=views, buffers=[dict(byteLength=len(blob))]); t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(blob)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(blob), 0x004E4942) + blob)
+    j.update(bufferViews=views, buffers=[dict(byteLength=len(blob))]); os.makedirs(os.path.dirname(path), exist_ok=True); save_glb(path, j, blob)
     a = yup(co); size = np.ptp(a, 0); print(os.path.basename(path), 'tris', tris, 'size', size.round(2).tolist(), 'min y', round(float(a[:, 1].min()), 3), f'{os.path.getsize(path) / 1e6:.2f} MB', flush=True)
     return dict(tris=int(tris), size=[round(float(v), 2) for v in size])
 

@@ -152,10 +152,10 @@ def bake_from(H, J, hm, stem, size, cage, ao, q, uvang=55, dull=1.):
     H.select_set(True); s.world = s.world or bpy.data.worlds.new('w'); s.world.light_settings.distance = ao; low = MATS['low']; res = {}
     for k, src, kind, sp in (('c', 'c', 'EMIT', 8), ('r', 'r', 'EMIT', 4), ('n', 'full', 'NORMAL', 8), ('ao', 'full', 'AO', 48)):
         I = bpy.data.images.new(k, size, size, alpha=True, float_buffer=True); I.colorspace_settings.name = 'Non-Color'; s.cycles.samples = sp; hm['g'].L.new(hm[src], hm['out']); low['img'].image = I
-        bpy.ops.object.bake(type=kind, margin=8 if size > 200 else 4, use_clear=True, use_selected_to_active=True, use_cage=True, cage_extrusion=cage, max_ray_distance=0.); A = np.empty(size * size * 4, np.float32); I.pixels.foreach_get(A); res[k] = A.reshape(size, size, 4)[::-1, :, :3].copy(); bpy.data.images.remove(I)
+        bpy.ops.object.bake(type=kind, margin=8 if size > 200 else 4, use_clear=True, use_selected_to_active=True, use_cage=True, cage_extrusion=cage, max_ray_distance=0.); res[k] = pixels(I)[..., :3]; bpy.data.images.remove(I)
     N = res['n']; hole = N.sum(2) < .05; print('  empty texels', round(float(hole.mean()), 3)); N[hole] = (.5, .5, 1)
-    a = res['ao'].mean(2); c = np.clip(res['c'], 0, 1) * (.55 + .45 * a[..., None]) * dull; fill = c[~hole].mean(0); c[hole] = fill; c = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055); orm = np.dstack([a, np.clip(res['r'][..., 1], .04, 1), 0 * a]); orm[hole] = (1, .6, 0)
-    for t, x, qq in (('c', c, q), ('n', N, q + 1), ('orm', orm, q - 6)): cv2.imwrite(f'{W}/{stem}_{t}.jpg', np.clip(x[..., ::-1] * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, qq])
+    a = res['ao'].mean(2); c = np.clip(res['c'], 0, 1) * (.55 + .45 * a[..., None]) * dull; fill = c[~hole].mean(0); c[hole] = fill; c = to_srgb(c); orm = np.dstack([a, np.clip(res['r'][..., 1], .04, 1), 0 * a]); orm[hole] = (1, .6, 0)
+    for t, x, qq in (('c', c, q), ('n', N, q + 1), ('orm', orm, q - 6)): cv2.imwrite(f'{W}/{stem}_{t}.jpg', bgr8(x), [cv2.IMWRITE_JPEG_QUALITY, qq])
     low['img'].image = None; H.select_set(False)
 
 ROCKS = dict(  # box in build space (y = - glTF z), measured from the first round so nothing moves in the game
