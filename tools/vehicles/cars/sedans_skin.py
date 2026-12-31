@@ -1,11 +1,12 @@
 """Car skins for sedans.py. A car is one smooth solid f(x, y, z) < 0; every panel is an outline laid on that solid, so highlights run on
 from panel to panel and shut lines meet. Build space as in tools/offroad/kit.py: metres, z up, front = -y, left side = +x."""
-import sys, os, math; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'offroad'))
+import sys, os, math; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'offroad'))
 import numpy as np, bpy, bmesh
 from scipy.interpolate import Akima1DInterpolator
 from mathutils import Vector, geometry
 import kit
 from kit import PARTS, MATS
+from base import glb
 
 COARSE = [False]        # True while the far copy is built: few points, no folded edges
 
@@ -162,7 +163,7 @@ def rail(sk, L, off=0.): L = np.asarray(L); return L + sk.grad(L) * off
 
 # ---------- quick look: colours only, no baking ----------
 def draft(path, colours):
-    import json, struct; blob = b''; views, acc, mats, meshes, nodes = [], [], [], [], []; G = {}
+    blob = b''; views, acc, mats, meshes, nodes = [], [], [], [], []; G = {}
     def put(a, ct, ty, mm=False):
         nonlocal blob; d = a.tobytes(); views.append(dict(buffer=0, byteOffset=len(blob), byteLength=len(d))); blob += d + b'\0' * (-len(d) % 4); x = dict(bufferView=len(views) - 1, componentType=ct, count=len(a), type=ty)
         if mm: x['min'], x['max'] = a.min(0).tolist(), a.max(0).tolist()
@@ -179,5 +180,5 @@ def draft(path, colours):
                 a = q['Alpha'].default_value; mats.append(dict(name=mn, doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[*q['Base Color'].default_value[:3], a], roughnessFactor=q['Roughness'].default_value, metallicFactor=q['Metallic'].default_value)))
                 if a < 1: mats[-1]['alphaMode'] = 'BLEND'
         P = np.concatenate([l[0] for l in L]); N = np.concatenate([l[1] for l in L]); y = lambda a: np.stack([a[:, 0], a[:, 2], -a[:, 1]], 1).astype('<f4'); meshes.append(dict(primitives=[dict(attributes=dict(POSITION=put(y(P), 5126, 'VEC3', True), NORMAL=put(y(N), 5126, 'VEC3')), material=idx[mn])])); nodes.append(dict(name=nd, mesh=len(meshes) - 1))
-    j = dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=list(range(len(nodes))))], nodes=nodes, meshes=meshes, materials=mats, accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(blob))]); t = json.dumps(j).encode(); t += b' ' * (-len(t) % 4)
-    open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(blob)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(blob), 0x004E4942) + blob)
+    j = dict(asset=dict(version='2.0'), scene=0, scenes=[dict(nodes=list(range(len(nodes))))], nodes=nodes, meshes=meshes, materials=mats, accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(blob))])
+    glb.save(path, j, blob)

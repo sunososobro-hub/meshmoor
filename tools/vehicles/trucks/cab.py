@@ -1,9 +1,10 @@
 """The driver's place, second version (#99): cockpit in leather-grain plastic, rubber and painted steel, and the two-way radio.
-  python3 tools/offroad/cab.py <shelf folder, styles/modern/realistic> [cockpit|radio]
+  python3 tools/vehicles/trucks/cab.py <shelf folder, styles/modern/realistic> [cockpit|radio]
 Nodes, pivots, material names and the glass are those of vehicles.py / gear.py; the first version stays there for the record."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../offroad')
 import kit
 from kit import *
+from base import glb
 import cv2
 OUT = sys.argv[1]; ONLY = sys.argv[2] if len(sys.argv) > 2 else None
 WHEEL_M = Matrix.Translation((.36, -.075, 1.115)) @ rot('X', 62); EYE = Vector((.36, .21, 1.50)); V3 = Vector
@@ -229,9 +230,9 @@ def rear_view():
     for x0, x1 in ((98, 420), (420, 98)): d = np.abs((x - x0) * (128 - 26) / (x1 - x0) + 26 - y); s = (np.clip((3.2 - d) / 1.5, 0, 1)[..., None]) * win; I = I * (1 - s) + .05 * s           # roll cage cross
     I = I * (1 - .10 * np.clip(f, 0, 2)[..., None] * .5); I = np.clip(I, 0, 1); return cv2.imencode('.jpg', (np.clip(I, 0, 1) ** (1 / 1.35) * 255).astype(np.uint8)[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 86])[1].tobytes()
 def add_mirror(path, glow=.0):
-    b = open(path, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = b[28 + n:]; d = rear_view(); j['bufferViews'].append(dict(buffer=0, byteOffset=len(B), byteLength=len(d))); B += d + b'\0' * (-len(d) % 4); j['images'].append(dict(bufferView=len(j['bufferViews']) - 1, mimeType='image/jpeg')); j['textures'].append(dict(source=len(j['images']) - 1, sampler=0)); m = next(m for m in j['materials'] if m['name'] == 'Mirror'); t = dict(index=len(j['textures']) - 1); m['pbrMetallicRoughness'].update(baseColorTexture=t, baseColorFactor=[1, 1, 1, 1])
+    j, B = glb.load(path); d = rear_view(); j['bufferViews'].append(dict(buffer=0, byteOffset=len(B), byteLength=len(d))); B += d + b'\0' * (-len(d) % 4); j['images'].append(dict(bufferView=len(j['bufferViews']) - 1, mimeType='image/jpeg')); j['textures'].append(dict(source=len(j['images']) - 1, sampler=0)); m = next(m for m in j['materials'] if m['name'] == 'Mirror'); t = dict(index=len(j['textures']) - 1); m['pbrMetallicRoughness'].update(baseColorTexture=t, baseColorFactor=[1, 1, 1, 1])
     if glow: m.update(emissiveTexture=t, emissiveFactor=[glow] * 3)
-    j['buffers'][0]['byteLength'] = len(B); t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(B)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(B), 0x004E4942) + B)
+    j['buffers'][0]['byteLength'] = len(B); glb.save(path, j, B)
 def note(cat, nm, **k):
     f = OUT + '/index.json'; J = json.load(open(f, encoding='utf8')); J['categories'][cat]['items'][nm].update(k); open(f, 'w', encoding='utf8').write(json.dumps(J, ensure_ascii=False, indent=1) + '\n')
 if __name__ == '__main__':

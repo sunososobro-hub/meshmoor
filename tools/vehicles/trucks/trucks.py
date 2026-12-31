@@ -1,12 +1,13 @@
 """Taiwanese street work trucks of our own design (#339; no real make, badge or plate): shared cab-over shell, chassis and wheels, one function per truck.
-  WORK=<scratch> python3 tools/cars/trucks.py <shelf folder> <name> [--look | --again]      names: see TRUCKS and WHEELS at the end
-  WORK=<scratch> python3 tools/cars/trucks.py <shelf folder> --index       adds the finished ones to index.json
+  WORK=<scratch> python3 tools/vehicles/trucks/trucks.py <shelf folder> <name> [--look | --again]      names: see TRUCKS and WHEELS at the end
+  WORK=<scratch> python3 tools/vehicles/trucks/trucks.py <shelf folder> --index       adds the finished ones to index.json
 --look only builds and takes quick pictures, --again writes the files from the saved bake. Wheels are files of their own; each body has empty nodes `wheel_*` that carry place, turn and scale."""
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'offroad'))
+import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../offroad']
 import pickup as PK
 from kit import *
 from functools import lru_cache
 import kit
+from base import glb
 def box(*a, seg=1, **k): return kit.box(*a, seg=seg, **k)
 soft, rr, dense, inset, pad, arc = PK.soft, PK.rr, PK.dense, PK.inset, PK.pad, PK.arc
 OUT = sys.argv[1]; V3 = Vector; V = 'vehicles/cars'
@@ -619,7 +620,7 @@ def lighter(J, lvl, target):
     act(o); [x.select_set(True) for x in out]; len(out) > 1 and bpy.ops.object.join(); o = bpy.context.object; bpy.ops.mesh.customdata_custom_splitnormals_clear(); bpy.ops.object.shade_smooth_by_angle(angle=math.radians(38)); o['names'] = J['names']; print('level', lvl, t, '->', tri(o.data), flush=True); return o
 def finish(f, spin={}, orm=.5, parent={}):
     """last touches on a written file: unit normals, turned axes (spin: node -> matrix), empty wheel nodes, smaller roughness picture"""
-    import cv2; b = open(f, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = bytearray(b[28 + n:])
+    import cv2; j, B = glb.load(f); B = bytearray(B)
     def arr(k): a = j['accessors'][k]; return np.frombuffer(B, {5126: '<f4', 5123: '<u2', 5125: '<u4'}[a['componentType']], a['count'] * {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3}[a['type']], j['bufferViews'][a['bufferView']]['byteOffset']).reshape(a['count'], -1)
     j['nodes'] = [x for x in j['nodes'] if j['meshes'][x['mesh']]['primitives']]
     for x in j['nodes']:
@@ -637,7 +638,7 @@ def finish(f, spin={}, orm=.5, parent={}):
         x = bytes(B[d['byteOffset']:d['byteOffset'] + d['byteLength']])
         if im.get(v) == 2: x = cv2.imencode('.jpg', cv2.resize(cv2.imdecode(np.frombuffer(x, np.uint8), 1), None, fx=orm, fy=orm, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 82])[1].tobytes()
         d['byteOffset'], d['byteLength'] = len(out), len(x); out += x + b'\0' * (-len(x) % 4)
-    j['buffers'][0]['byteLength'] = len(out); t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); open(f, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(out)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(out), 0x004E4942) + out); print('  ', os.path.basename(f), f'{os.path.getsize(f) / 1e6:.2f} MB', len(j['nodes']), 'nodes')
+    j['buffers'][0]['byteLength'] = len(out); glb.save(f, j, out); print('  ', os.path.basename(f), f'{os.path.getsize(f) / 1e6:.2f} MB', len(j['nodes']), 'nodes')
 
 TRUCKS = dict(truck_flatbed=(flatbed, '平斗小貨車', 'truck_wheel_small', 12500, 3400),
     truck_canvas=(canvas, '帆布篷小貨車', 'truck_wheel_small', 14000, 4000),

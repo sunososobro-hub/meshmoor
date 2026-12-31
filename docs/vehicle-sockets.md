@@ -8,7 +8,7 @@
 - `wheel_fl/fr/rl/rr`：按車身原有輪子節點命名；三軸車用 `wheel_r1l/r1r/r2l/r2r`。每個兩點為輪心及其名義接地點，兩點距離即名義半徑。左右輪座標保留正負 X。
 - `*_in` 表示獨立掛載的內輪；`*_embedded_in` 僅為一體式雙胎組合的內胎輪心（**不可再掛一個 mesh**）。`service_wheel_dual` 的內胎中心距外胎 .335 m，來自 service.py。
 - 獨立輪組的 `wheel_radius` 兩點為原點與近景量測的 +Y 胎面半徑；`wheel_embedded_in` 供一體式雙胎組合識別。輪子旋轉／縮放由既有 node transform 或資產 index、消費端設定處理，未改動。
-- 10 款具輪節點的車使用實際 GLB 的中心座標（近中遠逐檔比對），其餘依既有資產 index、生成器 `tools/cars/vans.py`、`tools/cars/service.py`、`tools/offroad/pickup.py` 與既有消費端對照。五款休旅／廂車沒有獨立 wheel nodes，X 使用既有裝配值，Y/Z 對照生成器輪拱與輪組半徑。未自行猜新座標。
+- 10 款具輪節點的車使用實際 GLB 的中心座標（近中遠逐檔比對），其餘依既有資產 index、生成器 `tools/vehicles/cars/vans.py`、`tools/vehicles/cars/service.py`、`tools/vehicles/trucks/pickup.py` 與既有消費端對照。五款休旅／廂車沒有獨立 wheel nodes，X 使用既有裝配值，Y/Z 對照生成器輪拱與輪組半徑。未自行猜新座標。
 - Hatchback 的素材 index 預設鋁圈、現有消費端使用鐵圈；兩組同半徑，保留選擇差異。不移動材質或配件。
 - `tools/vehicle_sockets.json` 為可重跑的資料，`python3 tools/sockets.py --vehicles` 寫入，`python3 tools/sockets.py --check-vehicles` 驗證三個 LOD 及既有輪節點。若生成器更改尺寸或輪子，須重新量測及更新資料，不能無條件沿用舊座標。
 
