@@ -1,5 +1,5 @@
 """Wardrobe and bed skirt (+ light copy) of the cabins (#227).
-python3 tools/cruise/armoire.py [name ...]
+python3 tools/props/furniture/armoire.py [name ...]
 Same origin, outer size, node names, pivots and material names as the first set in shapes.py; `Name|r,g,b` paints with vertex colour, see service.py.
 The game turns door_L / door_R by 1.95 rad, hangs wardrobe_clothes on the rail (y 1.95) and seats a person in the middle: |x| < .28, z > -.22, y < 1.3 stay free.
 It folds cloth_L / cloth_R upwards from y = .35, so every row of the skirt has one height."""

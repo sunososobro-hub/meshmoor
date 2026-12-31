@@ -1,8 +1,8 @@
 """Trash cart of the crew deck and the cabinet of the towel cart (#200): two things a player hides behind or inside.
-python3 tools/cruise/carts.py [name ...]
+python3 tools/props/furniture/carts.py [name ...]
 Same origin, outer size, node names, pivots and material names as the first set in ship.py / hides.py; `Name|r,g,b` paints with vertex colour, see service.py."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *
 S.clear(); MATS['Bin'] = dict(col=(.05, .13, .085), r=.45)
 
 class Cart(Svc):

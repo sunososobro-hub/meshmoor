@@ -1,9 +1,10 @@
-"""Cargo crates, luggage pile and round ceiling lamp (+ light copy) of the liner (#283). python3 tools/cruise/freight.py [name ...]
+"""Cargo crates, luggage pile and round ceiling lamp (+ light copy) of the liner (#283). python3 tools/props/cargo/freight.py [name ...]
 Same origin, outer size, node names, pivots and material names as the set before (service.py, shapes.py); `Name|r,g,b` paints with vertex colour, see service.py.
 Pictures: freight_tex.py; places on them: freight_uv.py. The game draws ceiling_lamp_mid; it lights `Lamp` until it is flat white, so the lamp is told by its metal and by the darker `Amber` panes."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')]; from service import *
 from freight_uv import MARKS, SKIN, M as SHEET
+from base import glb
 S.clear()
 MATS['Plank'] = dict(c='crate_pine_c', n='crate_pine_n', r=.88, m=1); MATS['Marks'] = dict(c='freight_marks_c', r=.8); MATS['Straw'] = dict(c='canvas_c', r=.95, m=.3, col=(1, .78, .40), two=1)
 MATS['CaseSkin'] = dict(c='case_skin_c', n='case_skin_n', r=.56); MATS['Amber'] = dict(col=(.42, .20, .05), r=.3, em=(.66, .27, .05))
@@ -18,13 +19,13 @@ class Freight(Svc):
             for b in mats: f = s.LIFT.get(b, .3 if b == 'Brass' and s.name == 'ceiling_lamp' else 0); c = s.rgb[q]; s.rgb[q] = c + f * (c / np.maximum(c.max(1, keepdims=True), 1e-6) - c) if b != 'CaseSkin' else hide(c); q += 1
         return out
     def save(s, path, **kw):
-        r = super().save(path, **kw); b = open(path, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; J = json.loads(b[20:20 + n]); rest = b[20 + n:]
+        r = super().save(path, **kw); J, data = glb.load(path)
         for i in J.get('images', []): i['uri'] = i['uri'].replace('freight_marks_c.jpg', 'freight_marks_c.png')
         if DIRS.get(s.name) == 'lighting':
             for i in J.get('images', []): i['uri'] = i['uri'].replace('../../tex', '../tex')
         for q in J['materials']:
             if q['name'] == 'Marks': q.update(alphaMode='MASK', alphaCutoff=.45)
-        j = json.dumps(J, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(j) + len(rest)) + struct.pack('<I4s', len(j), b'JSON') + j + rest); return r
+        glb.save(path, J, data); return r
 DIRS = {}
 def hide(c):
     """a big stitched panel has four corners only: half of its baked shadow is lifted, or one dark corner smears over the whole side"""

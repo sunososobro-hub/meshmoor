@@ -1,10 +1,11 @@
 """Swimming pool, hot tub, water slide, helipad and funnel of the top deck (#230).
-python3 tools/cruise/topdeck.py [name ...]      python3 tools/cruise/topdeck.py textures   (repaints pool_c, water_n and helipad_paint)
+python3 tools/props/fittings/topdeck.py [name ...]      python3 tools/props/fittings/topdeck.py textures   (repaints pool_c, water_n and helipad_paint)
 Same origin, outer size, node name and old material names as the first set in ship.py; `Name|r,g,b` paints with vertex colour, see service.py.
 The basins are really hollow now: a tiled floor that glows (Pool), and a clear, rippled sheet of water above it (PoolWater)."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *
 import service, zlib
+from base import glb
 S.clear(); DIR = 'interiors/deck'; TEX = os.path.join(ROOT, 'tex')
 MATS['Pool'] = dict(c='pool_c', et='pool_c', r=.35, m=2.4, col=(.30, .75, .80), em=(.10, .42, .47))
 MATS['PoolWater'] = dict(n='water_n', col=(.10, .42, .46), a=.26, r=.04, m=2.2)
@@ -19,11 +20,10 @@ class Deck(Svc):
         s.rgb = [np.clip(c, 0, 1) for c in L]; return out
     def save(s, path, **kw):
         """the paint of the helipad is a png with holes"""
-        r = super().save(path, **kw); b = open(path, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n])
+        r = super().save(path, **kw); j, data = glb.load(path)
         if not any('helipad_paint' in i['uri'] for i in j.get('images', [])): return r
         for i in j['images']: i['uri'] = i['uri'].replace('helipad_paint.jpg', 'helipad_paint.png')
-        js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); rest = b[20 + n:]
-        open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(js) + len(rest)) + struct.pack('<I4s', len(js), b'JSON') + js + rest); return r
+        glb.save(path, j, data); return r
 
 def band(m, mat, rows, close=True, out=(0, 1, 0), ang=40, u=None, k=None):
     """skin over loops of equal length with the uv running along the loop; `u` = one uv value per row across it"""

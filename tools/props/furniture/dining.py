@@ -1,9 +1,10 @@
 """Round dining table, buffet table (each with its light copy), kitchen counter and tall dish cupboard (#213, #279).
-python3 tools/cruise/dining.py [name ...]
+python3 tools/props/furniture/dining.py [name ...]
 Same origin, outer size, node names and material names as the first set in shapes.py; `Name|r,g,b` paints with vertex colour, see service.py. The `_mid` copies are what the game draws all the time, so they are built here, never thinned by a machine.
 The game bends the node `cloth` (game.js `fold`), so cloth has more rows near the table edge, where it bends."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *
+from base import glb
 S.clear(); DIR = 'furniture/dining'; L, D, G, B, P, F, V, W, T = 'Linen', 'Damask', 'Gold', 'Brass', 'Porcelain', 'Food', 'Greens', 'Water', 'Steel'
 c = lambda mat, *rgb: mat + '|' + ','.join(f'{v:.2f}' for v in rgb)
 # The dining set has its own look for these: satin sheet steel, ironed linen, jacquard, clean gilt (pictures: dining_tex.py). The game shares materials by name, so they get names of their own in the file.
@@ -42,9 +43,9 @@ class Din(Svc):
         return out
 
     def save(s, path, **kw):
-        r = super().save(path, **kw); b = open(path, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n])
+        r = super().save(path, **kw); j, data = glb.load(path)
         for q in j['materials']: q['name'] = NAMES.get(q['name'], q['name'])
-        t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); rest = b[20 + n:]; open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(t) + len(rest)) + struct.pack('<I4s', len(t), b'JSON') + t + rest); return r
+        glb.save(path, j, data); return r
 
 # ---------- round table
 def goblet(m, x, z, h, r, ink, lite):

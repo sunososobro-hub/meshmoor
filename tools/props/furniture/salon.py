@@ -1,5 +1,5 @@
 """Folding screen, theatre seat, grand piano, prop trunk (#281); all but the piano with the light copy (`_mid`) the game draws all the time, built here and never thinned by a machine.
-python3 tools/cruise/salon.py [name ...]      (pictures: salon_tex.py)
+python3 tools/props/furniture/salon.py [name ...]      (pictures: salon_tex.py)
 Same origin, outer size and node names as before. The game shares materials by name, so this set has names of its own. It turns `lid` of the trunk about its back edge and folds the node `cloth` of the piano upwards from y = .64."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from dining import *; import struct

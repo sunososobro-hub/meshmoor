@@ -1,8 +1,9 @@
-"""Generator set and industrial washing machine of the crew deck (#251).  python3 tools/cruise/machines.py [name ...]
+"""Generator set and industrial washing machine of the crew deck (#251).  python3 tools/props/machines/machines.py [name ...]
 Same origin, outer size, node name and material names as the first set in ship.py (the washer also holds some Linen). `Name|r,g,b` paints a material with vertex colour, see service.py.
 The generator is a V12 marine diesel in general terms, no real make: engine from x = -1.55 to 0.8, alternator from there to 1.63, exhaust in the valley between the two banks."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *; import json
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *; import json
+from base import glb
 S = {}; DIR = 'machines'
 def shape(**kw):
     def d(f): S[f.__name__] = (f, kw); return f
@@ -24,8 +25,9 @@ def pin(m, mat, x, y, z, r, h, seg=6, R=None):
 UP, ALONG = rot('x', -90), rot('y', 90)
 class Mach(Svc):
     def save(s, path, **kw):
-        q = super().save(path, **kw); b = open(path, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = b[20:20 + n].replace(b'../../tex/', b'../tex/').rstrip(); j += b' ' * (-len(j) % 4)   # one folder less deep than furniture/service
-        rest = b[20 + n:]; open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 20 + len(j) + len(rest)) + struct.pack('<I4s', len(j), b'JSON') + j + rest); return q
+        q = super().save(path, **kw); j, data = glb.load(path)
+        for i in j.get('images', []): i['uri'] = i['uri'].replace('../../tex/', '../tex/')                              # one folder less deep than furniture/service
+        glb.save(path, j, data); return q
 
 # ---------- generator set
 BLUE, BLUE2, DEEP = 'CrewWhite|.12,.20,.28', 'CrewWhite|.17,.275,.36', 'CrewWhite|.07,.11,.15'      # block, covers, seams

@@ -1,8 +1,8 @@
 """Pictures for the freight and the luggage (#283), drawn by code (CC0): weathered pine boards, stitched case panels, and one sheet of stencils and paper labels.
-python3 tools/cruise/freight_tex.py styles/modern/realistic/tex      (needs the fonts Anton, Archivo Black and Gillius ADF, only to paint letters)"""
+python3 tools/props/cargo/freight_tex.py styles/modern/realistic/tex      (needs the fonts Anton, Archivo Black and Gillius ADF, only to paint letters)"""
 import sys, os, tempfile, subprocess
 OUT = sys.argv[1]; sys.argv[1] = tempfile.mkdtemp()                                              # textures.py draws all its own pictures on import: let it do that elsewhere
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import numpy as np, cv2, textures as t
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); import numpy as np, cv2, textures as t
 from PIL import Image, ImageDraw, ImageFont
 from freight_uv import MARKS, SKIN, M
 H, fbm, ramp, mix, ss = t.H, t.fbm, t.ramp, t.mix, t.ss; pi = np.pi

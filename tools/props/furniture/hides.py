@@ -1,7 +1,7 @@
-"""Places to hide in, for the cruise ship: each one opens. python3 tools/cruise/hides.py [name ...]
+"""Places to hide in, for the cruise ship: each one opens. python3 tools/props/furniture/hides.py [name ...]
 +z faces whoever searches it; the parts a game moves are separate nodes, named in the note."""
 import sys, os
-sys.path.insert(0, os.path.dirname(__file__)); from kit import *; import ship
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from kit import *; import ship
 import json, time; from ship import ROOT, ZH, shape, S, pic, sn, cs, pi, lin; from shapes import drape, sheet, rect
 S.clear(); MATS['Bin'] = dict(col=(.05, .13, .085), r=.45)
 def around(m, mat, hem, w, d, y, z=0, sides=1, n=12, amp=.018, fl=.02, x=0):
