@@ -659,6 +659,7 @@
 		"sealed_shopfront": {"zh": "封死店面", "group": "街道與車輛", "sub": "街道殘骸"},
 		"military_backpack": {"zh": "軍用後背包", "group": "武器與手持", "sub": "穿戴與隨身物"},
 		"arm_bandage": {"zh": "手臂包紮帶", "group": "武器與手持", "sub": "穿戴與隨身物"},
+		"greenTurtle": {"zh": "綠蠵龜", "group": "自然", "sub": "動物"},
 		"templeCenser": {"zh": "廟埕香爐", "group": "建物", "sub": "廟宇"},
 		"templeColumnLeft": {"zh": "龍柱（左）", "group": "建物", "sub": "廟宇"},
 		"templeColumnRight": {"zh": "龍柱（右）", "group": "建物", "sub": "廟宇"},
