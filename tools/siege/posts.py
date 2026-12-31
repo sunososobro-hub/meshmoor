@@ -3,6 +3,7 @@ These replace the three functions of the same names in lighting.py (#160): run t
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../props/lighting'))
 import lighting
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from base.lowpoly import Kit, V, cos, flutes, hook, leaf, mix, pi, polar, sin, tassel, unit

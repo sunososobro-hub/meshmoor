@@ -1,4 +1,4 @@
-"""The three hanging lanterns on a rod: festival, riverside and temple, second round (#302), low-poly: near, _mid, _far (level q = 0, 1, 2). python3 tools/temple/lanterns_hung.py [name ...]
+"""The three hanging lanterns on a rod: festival, riverside and temple, second round (#302), low-poly: near, _mid, _far (level q = 0, 1, 2). python3 tools/props/lighting/lanterns_hung.py [name ...]
 Same nodes, materials and outer box as the files on the shelf; the bright gold is body_2 / c_<hex>. The brush and the small patterns come from lanterns.py (#298)."""
 import json, os, struct, sys
 import numpy as np
@@ -140,7 +140,7 @@ def lantern_temple(q):
 def store(K, name):
     """save() writes c_ colours anew; one that was already on the shelf keeps its exact material"""
     path = f'{DIR}/{name}.glb'; load = lambda b: json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]]); old = {m['name']: m for m in load(open(path, 'rb').read())['materials']}; save(K, name)
-    b = open(path, 'rb').read(); j = load(b); j['materials'] = [old.get(m['name'], m) for m in j['materials']]; j['asset']['generator'] = 'meshmoor tools/temple/lanterns_hung.py'
+    b = open(path, 'rb').read(); j = load(b); j['materials'] = [old.get(m['name'], m) for m in j['materials']]; j['asset']['generator'] = 'meshmoor tools/props/lighting/lanterns_hung.py'
     rest = b[20 + struct.unpack('<I', b[12:16])[0]:]; js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
     with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 20 + len(js) + len(rest)) + struct.pack('<I4s', len(js), b'JSON') + js + rest)
 

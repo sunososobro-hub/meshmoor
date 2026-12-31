@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Lighthouse, second round (#389), low-poly. python3 tools/buildings/lighthouse/lighthouse.py
-Same nodes, material and box as before (tools/siege/temple_more.py made the first round and still does the writing); all colours are vertex colours. The file is baked at the end."""
+Same nodes, material and box as before (tools/props/temple/temple_more.py made the first round and still does the writing); all colours are vertex colours. The file is baked at the end."""
 import os, subprocess, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, '../../siege'))
+sys.path.insert(0, os.path.join(HERE, '../../props/temple'))
 import temple_more
 sys.path.append(os.path.join(HERE, '../..'))
 from base.lowpoly import Kit, V, cos, pi, polar, sin

@@ -1,9 +1,9 @@
-"""Dance dragon: cloth body with gold-edged scales, belly plates, tail and pole cuffs (#267).  python3 tools/siege/dragon.py
+"""Dance dragon: cloth body with gold-edged scales, belly plates, tail and pole cuffs (#267).  python3 tools/props/festival/dragon.py
 Head and pearl come from festival.py (#107). Run this one, not festival.py, to rebuild dragon_dance: festival.py still makes the older body.
 Every segment is two shingles that lie over the front of the next segment, so segA and segB can be repeated at any bend."""
 import json, os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__)); sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 import festival as F
 from festival import GREEN, GOLD, RED, WOOD, WHITE
 from base.lowpoly import V, unit, sin, cos, rad

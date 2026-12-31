@@ -1,7 +1,7 @@
-"""Lion dance, second pass: the head of festival.py on a tiered body, a bushy tail and trimmed legs. Run it after festival.py, which still writes the old lions. python3 tools/siege/lion.py [name ...]"""
+"""Lion dance, second pass: the head of festival.py on a tiered body, a bushy tail and trimmed legs. Run it after festival.py, which still writes the old lions. python3 tools/props/festival/lion.py [name ...]"""
 import os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__)); sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 import festival as F
 from base.lowpoly import V, unit, mix, step, spow, sin, cos, pi
 

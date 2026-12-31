@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tea shop sign board (shop_sign_tea, near / mid / far) of taiwan/lowpoly (#332).  python3 tools/siege/teasign.py <folder with the first versions> [output folder]
+"""Tea shop sign board (shop_sign_tea, near / mid / far) of taiwan/lowpoly (#332).  python3 tools/props/signs/teasign.py <folder with the first versions> [output folder]
 The character is traced from the first version's own picture, so the handwriting stays; near and mid carry it as raised wood, far has it painted on.
 Two meshes as before: face (one picture: planks above, gold and iron swatches in the strip below) and frame (one flat colour). Needs opencv, shapely, mapbox_earcut, pillow."""
 import io, json, math, os, struct, sys
@@ -7,7 +7,7 @@ import cv2, numpy as np, mapbox_earcut
 from PIL import Image, ImageDraw
 from shapely.geometry import Polygon
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'buildings', 'old_street'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'buildings', 'old_street'))
 from houses import DIR
 W, H, HB = 256, 240, 208                                     # picture; the planks fill its upper HB rows
 FRAME = [.034, .0125, .0055, 1]

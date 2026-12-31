@@ -1,11 +1,12 @@
-"""Gold ingot, three-legged bronze burner and lotus lamp, second round (#304), low-poly. python3 tools/temple/altar.py [name ...]
-Same nodes, materials and box as before (tools/siege/temple_more.py made the first round and still does the writing); no new materials, so no extra draws.
+"""Gold ingot, three-legged bronze burner and lotus lamp, second round (#304), low-poly. python3 tools/props/temple/altar.py [name ...]
+Same nodes, materials and box as before (tools/props/temple/temple_more.py made the first round and still does the writing); no new materials, so no extra draws.
 Afterwards: python3 tools/bake.py styles/taiwan/lowpoly/temple/{gold_ingot,incense_burner_bronze,lotus_lamp}.glb (#371)."""
 import os, sys
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../siege'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../lighting'))
 import temple_more
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 from base.lowpoly import Kit, V, cos, mix, pi, polar, sin, unit
 from lighting_more import CHAR, write
 

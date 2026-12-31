@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Carved slab, incense burner and joss-paper furnace of taiwan/realistic (near and mid).  python3 tools/siege/temple.py <folder with the first versions> [output folder]
+"""Carved slab, incense burner and joss-paper furnace of taiwan/realistic (near and mid).  python3 tools/props/temple/temple.py <folder with the first versions> [output folder]
 Slab: the relief of temple_relief.py becomes the shape (its big forms) and the pictures (everything). Burner: the bronze pot is taken over; stone foot and ash are new.
 Furnace: walls, roofs and gourd are taken over; the front gets a real opening with a fire in it, the stone panels get carvings. Nodes, materials and vertex attributes stay as they were."""
 import io, json, math, os, struct, sys
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'buildings', 'old_street'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'buildings', 'old_street'))
 from houses import Part, load
 from stall import raw, CT
 from clothshop import pieces
 import temple_relief as TR
 
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/realistic/temple')
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/realistic/temple')
 mul = lambda c, k: tuple(min(1, max(0, v * k)) for v in c)
 
 def save(src, dst, drop={}, add={}, pics={}, warp=None):

@@ -1,9 +1,9 @@
-"""Round, shop and old street lanterns, second round (#298), low-poly: near, _mid, _far (level q = 0, 1, 2; lantern_round_far is still the one from lighting_more.py). python3 tools/temple/lanterns.py [name ...]
-Same nodes, materials and outer box as the files on the shelf; colours that were not there are body_2 / c_<hex>. Kit comes from tools/base; save and the folded paper from tools/siege/lighting_more.py."""
+"""Round, shop and old street lanterns, second round (#298), low-poly: near, _mid, _far (level q = 0, 1, 2; lantern_round_far is still the one from lighting_more.py). python3 tools/props/lighting/lanterns.py [name ...]
+Same nodes, materials and outer box as the files on the shelf; colours that were not there are body_2 / c_<hex>. Kit comes from tools/base; save and the folded paper from tools/props/lighting/lighting_more.py."""
 import os, sys
 import numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../siege'))
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 from base.lowpoly import Kit, V, cos, mix, pi, polar, sin, unit
 from lighting_more import bellows, egg, fit, save
 

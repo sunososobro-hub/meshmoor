@@ -1,5 +1,5 @@
 """Kaizhang Shengwang (Chen Yuanguang), enthroned: king's hat, long beard, red robe with a gold dragon, jade belt, tablet in the left hand.
-python3 tools/temple/king.py      Five plain materials and no vertex colours (the game expects them), so every detail is a shape. The dress follows Taiwanese temple statues, not Tang finds (推測)."""
+python3 tools/props/statues/king.py      Five plain materials and no vertex colours (the game expects them), so every detail is a shape. The dress follows Taiwanese temple statues, not Tang finds (推測)."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from arhats import *

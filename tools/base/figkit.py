@@ -1,5 +1,5 @@
 """Low-poly statue and animal builder (temple statues, nature/animals): soft shapes are measured with rays (signed distances), then drawn as clean grids with vertex colours and baked shade.
-Units are metres, front is +z, the figure's right hand is -x. Used by temple/arhats.py and nature/animals/animals.py."""
+Units are metres, front is +z, the figure's right hand is -x. Used by props/statues/arhats.py and nature/animals/animals.py."""
 import json, math, struct
 import numpy as np
 from numba import njit, prange                                   # pip install numba
@@ -134,6 +134,6 @@ def save(path, name, meshes, mats):
         if c is not None: at['COLOR_0'] = put(np.round(np.clip(np.c_[c, np.ones(len(c))], 0, 1) * 65535).astype(np.uint16), 'VEC4', 5123, 34962, normalized=True)
         i = put(I.astype(np.uint16), 'SCALAR', 5123, 34963); ms.append({'primitives': [{'attributes': at, 'indices': i, 'material': m}]}); nodes.append({'mesh': len(ms) - 1, 'name': node}); n += len(I) // 3
     nodes.append({'name': name, 'children': list(range(len(nodes)))}); b = b''.join(B)
-    js = json.dumps({'asset': {'version': '2.0', 'generator': 'meshmoor tools/temple', 'copyright': 'CC0 1.0, sunososobro-hub'}, 'scene': 0, 'scenes': [{'nodes': [len(nodes) - 1]}], 'nodes': nodes, 'materials': mats, 'meshes': ms, 'accessors': ac, 'bufferViews': V, 'buffers': [{'byteLength': len(b)}]}, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
+    js = json.dumps({'asset': {'version': '2.0', 'generator': 'meshmoor tools/base/figkit.py', 'copyright': 'CC0 1.0, sunososobro-hub'}, 'scene': 0, 'scenes': [{'nodes': [len(nodes) - 1]}], 'nodes': nodes, 'materials': mats, 'meshes': ms, 'accessors': ac, 'bufferViews': V, 'buffers': [{'byteLength': len(b)}]}, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
     raw = struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(b)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(b), b'BIN\0') + b
     open(path, 'wb').write(raw); return n, len(raw)

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Lotus throne of taiwan/realistic (near and mid), made from scratch: eight-sided foot with mouldings, a ring of turned-down petals, three rows of rising petals, seed-pod top.
-python3 tools/temple/throne.py [output folder].  The top (y 1.40, radius .93) carries the statue and stays where it was. write() is also used by ridge.py."""
+python3 tools/props/temple/throne.py [output folder].  The top (y 1.40, radius .93) carries the statue and stays where it was. write() is also used by ridge.py."""
 import io, json, math, os, struct, sys
 import numpy as np
 from PIL import Image
 
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/realistic/temple')
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/realistic/temple')
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 
 class Mesh:

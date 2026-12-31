@@ -1,11 +1,11 @@
-"""Lion dance, dragon dance and glove puppets (#107), low-poly. python3 tools/siege/festival.py [name ...]
+"""Lion dance, dragon dance and glove puppets (#107), low-poly. python3 tools/props/festival/festival.py [name ...]
 Node and material names come from the glb that is already on the shelf; colours that were not there get a new node (head_7) and, if needed, a new material."""
 import json, math, os, struct, sys
 import numpy as np
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 from base.lowpoly import Kit, V, cos, mix, pi, rad, read, sin, spow, step, unit
 
-DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/festival')
+DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/festival')
 
 
 
@@ -30,7 +30,7 @@ def save(kit, name, new={}):
     for nn, k, m in order:
         v, i = m.build(); p = v[:, :3]; lo, hi = np.minimum(lo, p.min(0)), np.maximum(hi, p.max(0)); tris += len(i) // 3
         meshes.append({'primitives': [{'attributes': {'POSITION': put(p, 'VEC3', 34962, min=p.min(0).tolist(), max=p.max(0).tolist()), 'NORMAL': put(v[:, 3:6], 'VEC3', 34962)}, 'indices': put(i, 'SCALAR', 34963), 'material': k[1]}]}); nodes.append({'name': nn, 'mesh': len(nodes)})
-    j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/siege/festival.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(nodes)]}], 'nodes': nodes + [{'name': name, 'children': list(range(len(nodes)))}], 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/festival/festival.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(nodes)]}], 'nodes': nodes + [{'name': name, 'children': list(range(len(nodes)))}], 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
     js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
     with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) // 1024} KB, size {(hi - lo).round(3)} from {lo.round(3)} to {hi.round(3)}'); return {k: len(m.tris) for k, m in kit.m.items()}
