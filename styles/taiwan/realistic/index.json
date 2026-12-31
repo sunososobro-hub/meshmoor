@@ -360,6 +360,24 @@
      "note": "長案桌加八仙桌、神明燈、香爐、公媽牌位、牆上掛圖；背面 z=-0.41 貼牆"
     }
    }
+  },
+  "nature": {
+   "zh": "植物石頭與動物",
+   "items": {
+    "green_turtle": {
+     "zh": "綠蠵龜",
+     "file": "nature/green_turtle.glb",
+     "tris": 5000,
+     "size": [
+      1.37,
+      0.39,
+      1.32
+     ],
+     "parts": [],
+     "far": "nature/green_turtle_far.glb",
+     "note": "佔位版：頭朝 +z、背朝 +y，原點在身體中間（游泳用，不是底部）。一個面、一張 512 底色圖，沒有骨架"
+    }
+   }
   }
  }
 }

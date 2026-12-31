@@ -30,3 +30,9 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 ## Family altar (`furniture/altar_table.glb`)
 
 長案桌、八仙桌、神明燈、香爐、公媽牌位、牆上掛圖。1.69 × 2.18 × 0.84 m, base at y = 0, front +z; the back of the hanging (z = -0.41) goes on the wall. Uses the textures in `../../modern/realistic/tex/` (the painting is `altar_scroll_c.jpg`, drawn by code). CC0 1.0: `python3 tools/house/furniture.py altar_table`.
+
+## 綠蠵龜（`nature/green_turtle.glb`，佔位版）
+
+背甲約 1 公尺的成龜，含鰭寬 1.37 m、頭尾長 1.32 m。頭朝 +z、背朝 +y，原點在身體中間（和上面「底部在 y = 0」不同：游泳的東西）。一個網格、一個材質 `turtle_skin`、一張 512 底色圖，沒有骨架和動畫。近 5,000 三角形，遠 `_far` 1,500。
+
+來源：https://mint.gg/free-3d-models/green-sea-turtle （CC0 1.0，來源頁註明由 AI 產生），經 https://github.com/sabertoothlyon/aquarium-mint commit a0fc86c。這裡做的：減面、底色圖縮到 512、拿掉法線和 ORM 圖、縮到成龜大小。材質還沒做美術審查（`docs/pbr-gate.md`）。
