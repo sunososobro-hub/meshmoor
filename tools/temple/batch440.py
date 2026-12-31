@@ -531,9 +531,11 @@ def render():
     area('back',(0,10,16),2200,8,(0,0,4))
     bpy.ops.object.camera_add();cam=bpy.context.object;scene.camera=cam
     dst=ROOT/'docs/shots/refine';dst.mkdir(parents=True,exist_ok=True)
-    for name,pos,target,lens in [('440-front',(0,-22,7.3),(0,0,3.8),47),('440-side',(18,-8,7.3),(0,0,3.8),47),('440-interior',(0,-1.60,1.64),(0,2.0,2.35),20)]:
+    for name,pos,target,lens in [('440-front',(0,-22,7.3),(0,0,3.8),47),('440-side',(18,-8,7.3),(0,0,3.8),47),('440-interior',(0,-2.05,1.47),(0,2.0,2.10),14)]:
+        if '--interior-only' in sys.argv and name!='440-interior':continue
         cam.location=pos;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=lens
         scene.render.filepath=str(dst/(name+'.jpg'));bpy.ops.render.render(write_still=True)
+    if '--interior-only' in sys.argv:return
     # Isolated statue, exact-size review front and side.
     clear();add('guanyin_statue')
     box('display_plane',(0,0,-.025),(8,8,.05),mat('cream'))
