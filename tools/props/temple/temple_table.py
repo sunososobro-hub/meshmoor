@@ -1,10 +1,11 @@
 """Red offering table and roof pagoda (#181), low-poly. python3 tools/props/temple/temple_table.py [name ...]
 One node per colour, as in the glb already on the shelf: its nodes, materials and root are kept. Materials are single-sided, so whatever is seen from both sides is built twice."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../lighting'))
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, mix, pi, polar, read, short, sin, step, unit, weld
 from lighting_more import CHAR
 DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/temple')
@@ -21,8 +22,7 @@ def save(K, name):
         meshes.append({'primitives': [{'attributes': at, 'indices': put(i.astype(np.uint16), 'SCALAR', 34963), 'material': old['meshes'][n['mesh']]['primitives'][0]['material']}]}); nodes.append({'name': n['name'], 'mesh': len(nodes)})
     nodes.append({'name': root['name'], 'children': list(range(len(nodes)))})
     j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/temple/temple_table.py'}, 'scene': 0, 'scenes': [{'name': root['name'], 'nodes': [len(nodes) - 1]}], 'nodes': nodes, 'materials': old['materials'], 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path)} B, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}'); print({k[0]: len(m.tris) for k, m in K.m.items()})
 
 def quad(K, key, P, o, crease=20): K.face(key, [V(*p) for p in P], o, crease)

@@ -1,9 +1,10 @@
 """The slim stone lantern (#277), near and _mid: python3 tools/props/lighting/stone_lantern.py
 Eight-sided, flats to the front. The game gives it one stone colour and one light, so recesses are darkened by turning their normals down (`shade`).
 Nodes, materials and vertex fields are read from the file on the shelf and kept."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, mix, pi, read, sin, unit
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/lowpoly/lighting')
@@ -19,8 +20,7 @@ def save(K, name):
         m = old['meshes'][n['mesh']]['primitives'][0]['material']; v, i = K.m[(n['name'], m)].build(); p = v[:, :3]; P.append(p)
         meshes.append({'primitives': [{'attributes': {'POSITION': put(p, 'VEC3', 34962, min=p.min(0).tolist(), max=p.max(0).tolist()), 'NORMAL': put(v[:, 3:6], 'VEC3', 34962)}, 'indices': put(i, 'SCALAR', 34963), 'material': m}]})
     j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/lighting/stone_lantern.py'}, 'scene': 0, 'scenes': old['scenes'], 'nodes': old['nodes'], 'materials': old['materials'], 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    glb.save(path, j, blob)
     P = np.concatenate(P); print(f'{name}: {sum(a["count"] for a in acc if a["type"] == "SCALAR") // 3} tris, {os.path.getsize(path) / 1024:.1f} KB, {P.min(0).round(3)} {P.max(0).round(3)}')
 
 def lantern(q):

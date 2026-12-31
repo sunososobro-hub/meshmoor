@@ -1,9 +1,10 @@
 """Big and small Christmas tree (#191), low-poly, each near, _mid, _far (level q = 0, 1, 2). python3 tools/props/festival/xmas.py [name ...]
 Node and material names come from the glb already on the shelf. Colours are per corner: the first uv number is the place in PAL, so a bough can fade from dark at the trunk to light at the tip.
 The outline follows the old trees, because the game hangs its own light bulbs on it."""
-import json, os, struct, sys
+import json, os, sys
 import numpy as np
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 from base.lowpoly import V, cos, lin, mix, pi, read, short, sin, unit
 from base.mesh import Mesh
 DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/festival')
@@ -51,9 +52,8 @@ def save(T, name):
         if painted: A['COLOR_0'] = put(np.array([[*(round(x * 65535) for x in lin(PAL[int(c)])), 65535] for c in v[:, 6]], np.uint16), 'VEC4', 34962, normalized=True)
         meshes.append({'name': part, 'primitives': [{'attributes': A, 'indices': put(i, 'SCALAR', 34963), 'material': mat}]}); nodes.append({'name': part, 'mesh': len(nodes)})
     j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/festival/xmas.py'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
-    if '-v' in sys.argv: print({m['name']: (acc[m['primitives'][0]['attributes']['POSITION']]['count'], acc[m['primitives'][0]['indices']]['count'] // 3) for m in meshes}, 'json', len(js))
+    glb.save(path, j, blob)
+    if '-v' in sys.argv: print({m['name']: (acc[m['primitives'][0]['attributes']['POSITION']]['count'], acc[m['primitives'][0]['indices']]['count'] // 3) for m in meshes}, 'json', len(json.dumps(j, separators=(',', ':'))))
     print(f'{name}: {tris} tris, {os.path.getsize(path)} B, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 SIZE = {True: (5.594, 5.32), False: (1.498, 1.425)}
 

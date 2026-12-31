@@ -1,8 +1,9 @@
 """Hanging lanterns and lamp posts (#160), low-poly, each in three sizes: near, _mid, _far (level q = 0, 1, 2). python3 tools/props/lighting/lighting.py [name ...]
 Node and material names come from the glb already on the shelf. The lamp posts carry vertex colours in one mesh; lantern colours are material numbers of the old file."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, flutes, hook, leaf, lin, mix, pi, polar, read, sin, tassel, unit
 DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/lighting')
 
@@ -27,8 +28,7 @@ def save(K, name):
         if painted: at['COLOR_0'] = put(np.concatenate(cs), 'VEC4', 34962, normalized=True)
         meshes.append({'name': part, 'primitives': [{'attributes': at, 'indices': put(i, 'SCALAR', 34963), 'material': mat}]}); nodes.append({'name': part, 'mesh': len(nodes)})
     j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/lighting/lighting.py'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) / 1024:.1f} KB, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
 

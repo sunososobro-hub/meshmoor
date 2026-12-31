@@ -1,9 +1,10 @@
 """Round, shop, street and temple lanterns and the large stone lantern (#165), low-poly: near, _mid, _far (level q = 0, 1, 2; the stone one has no _far). python3 tools/props/lighting/lighting_more.py [name ...]
 Node and material names come from the glb already on the shelf; a colour that was not there gets a new node (body_2) and a new material (c_<hex>). The stone of the stone lantern is one mesh with vertex colours."""
-import json, os, struct, sys
+import json, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, hook, lin, mix, pi, polar, read, short, sin, tassel, unit, weld
 DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/lighting')
 
@@ -28,8 +29,7 @@ def save(K, name):
         if painted: at['COLOR_0'] = put(np.concatenate(cs), 'VEC4', 34962, normalized=True)
         meshes.append({'name': part, 'primitives': [{'attributes': at, 'indices': put(i, 'SCALAR', 34963), 'material': mat}]}); nodes.append({'name': part, 'mesh': len(nodes)})
     j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/lighting/lighting_more.py'}, 'scene': 0, 'scenes': [{'nodes': list(range(len(nodes)))}], 'nodes': nodes, 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path)} B, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
 

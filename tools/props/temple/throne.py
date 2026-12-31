@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Lotus throne of taiwan/realistic (near and mid), made from scratch: eight-sided foot with mouldings, a ring of turned-down petals, three rows of rising petals, seed-pod top.
 python3 tools/props/temple/throne.py [output folder].  The top (y 1.40, radius .93) carries the statue and stays where it was. write() is also used by ridge.py."""
-import io, json, math, os, struct, sys
+import io, json, math, os, sys
 import numpy as np
 from PIL import Image
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/realistic/temple')
 sm = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
@@ -31,7 +33,7 @@ class Mesh:
 
 def write(src, dst, meshes, pics):
     """same nodes, materials, samplers and vertex attributes as src; meshes {node: Mesh}; pics {image number: jpeg}. A material whose colour picture is new loses its old repeat"""
-    d = open(src, 'rb').read(); n = struct.unpack('<I', d[12:16])[0]; j = json.loads(d[20:20 + n]); B = d[28 + n:]; out, views, acc, tris, lo, hi = b'', [], [], 0, [], []
+    j, B = glb.load(src); out, views, acc, tris, lo, hi = b'', [], [], 0, [], []
     def put(b, tgt=None):
         nonlocal out; views.append({'buffer': 0, 'byteOffset': len(out), 'byteLength': len(b), **({'target': tgt} if tgt else {})}); out += b + b'\0' * (-len(b) % 4); return len(views) - 1
     def arr(A, ct, ty, tgt=34962, **k): acc.append({'type': ty, 'componentType': ct, 'count': len(A), 'bufferView': put(A.tobytes(), tgt), **k}); return len(acc) - 1
@@ -46,8 +48,8 @@ def write(src, dst, meshes, pics):
             if j['textures'][t['index']]['source'] in pics: t.pop('extensions', None)
     if 'KHR_texture_transform' not in json.dumps(j['materials']): [j.pop(k, None) for k in ('extensionsUsed', 'extensionsRequired')]
     for i, im in enumerate(j['images']): v = j['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0); im['bufferView'] = put(pics.get(i) or B[o:o + v['byteLength']])
-    j['accessors'], j['bufferViews'], j['buffers'] = acc, views, [{'byteLength': len(out)}]; s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4)
-    with open(dst, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(out)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(out), b'BIN\0') + out)
+    j['accessors'], j['bufferViews'], j['buffers'] = acc, views, [{'byteLength': len(out)}]
+    glb.save(dst, j, out)
     print(os.path.basename(dst), tris, 'triangles', os.path.getsize(dst), 'bytes, box', np.min(lo, 0).round(3), np.max(hi, 0).round(3))
 
 # ---- pictures ----

@@ -2,19 +2,21 @@
 """Tea shop sign board (shop_sign_tea, near / mid / far) of taiwan/lowpoly (#332).  python3 tools/props/signs/teasign.py <folder with the first versions> [output folder]
 The character is traced from the first version's own picture, so the handwriting stays; near and mid carry it as raised wood, far has it painted on.
 Two meshes as before: face (one picture: planks above, gold and iron swatches in the strip below) and frame (one flat colour). Needs opencv, shapely, mapbox_earcut, pillow."""
-import io, json, math, os, struct, sys
+import io, os, sys
 import cv2, numpy as np, mapbox_earcut
 from PIL import Image, ImageDraw
 from shapely.geometry import Polygon
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'buildings', 'old_street'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 from houses import DIR
 W, H, HB = 256, 240, 208                                     # picture; the planks fill its upper HB rows
 FRAME = [.034, .0125, .0055, 1]
 SW = {'gold': (4, 60), 'side': (68, 124), 'brass': (132, 188), 'dark': (196, 252)}   # swatches in the strip, x range
 
 def read(path):
-    b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; return json.loads(b[20:20 + n]), b[28 + n:]
+    return glb.load(path)
 
 def glyph(path, eps):
     """the character's outlines in sign units, from the first picture (stored upside down)"""
@@ -141,8 +143,8 @@ def save(first, dst, face, fr, png):
         if 'TEXCOORD_0' in at: at['TEXCOORD_0'] = acc_(V[:, 6:], 'VEC2', 5126, 34962)
         p['indices'] = acc_(np.array(m.I, np.uint16), 'SCALAR', 5123, 34963)
     j['images'][0]['bufferView'] = put(png); j['materials'][1]['pbrMetallicRoughness'].update(baseColorFactor=FRAME, roughnessFactor=.6)
-    j['accessors'], j['bufferViews'], j['buffers'] = acc, views, [{'byteLength': len(out)}]; s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4)
-    open(dst, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(out)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(out), b'BIN\0') + out)
+    j['accessors'], j['bufferViews'], j['buffers'] = acc, views, [{'byteLength': len(out)}]
+    glb.save(dst, j, out)
     print(os.path.basename(dst), 'face', len(face.I) // 3, 'frame', len(fr.I) // 3, 'triangles', os.path.getsize(dst), 'bytes, picture', len(png), np.min(B, 0).round(3), np.max(B, 0).round(3))
 
 if __name__ == '__main__':

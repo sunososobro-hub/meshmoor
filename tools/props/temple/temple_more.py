@@ -1,10 +1,11 @@
 """Red column (near, _mid, _far), gold ingot, three-legged bronze burner, lighthouse and lotus lamp (#175), low-poly. python3 tools/props/temple/temple_more.py [name ...]
 Node and material names, and the root node, come from the glb already on the shelf. Keys of a Kit are (node, 0), (node, hex) for a node with vertex colours, or (new node, hex) for a colour the old file did not have."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../lighting'))
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
 from base.lowpoly import Kit, V, bar, cos, frustum, lin, mix, pi, polar, read, short, sin, unit, weld
 from lighting_more import write
 DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/temple')
@@ -33,8 +34,7 @@ def save(K, name):
     top = list(range(len(nodes)))
     if root: nodes.append({'name': root, 'children': top}); top = [len(nodes) - 1]
     j = {'asset': {**old['asset'], 'generator': 'meshmoor tools/props/temple/temple_more.py'}, 'scene': 0, 'scenes': [{**({'name': root} if root else {}), 'nodes': top}], 'nodes': nodes, 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path)} B, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 NEW = {'incense_burner_bronze': ('body_5',)}
 
