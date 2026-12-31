@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Small hand weapons: cleaver, stick, pistol. Writes styles/modern/lowpoly/weapons/*.glb
 Cleaver and stick stand along +Y like the bat, held end at the bottom. The pistol points along +Z, Y up."""
-import json, math, pathlib, struct
+import math, pathlib, struct, sys
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[2])); from base import glb
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'styles/modern/lowpoly/weapons'
+OUT = pathlib.Path(__file__).resolve().parents[3] / 'styles/modern/lowpoly/weapons'
 COLORS = {'steel': (.42, .44, .46, .75, .35), 'wood': (.23, .11, .045, 0, .6), 'dark': (.035, .037, .042, .6, .45), 'grip': (.02, .017, .015, 0, .7), 'pale': (.33, .2, .09, 0, .65)}
 
 
@@ -52,12 +53,10 @@ def write(name, parts):
         r, g, b, metal, rough = COLORS[color]
         prims.append({'attributes': attrs, 'material': len(mats)})
         mats.append({'name': color, 'pbrMetallicRoughness': {'baseColorFactor': [r, g, b, 1], 'metallicFactor': metal, 'roughnessFactor': rough}})
-    doc = json.dumps({'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
+    doc = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
                       'meshes': [{'name': name, 'primitives': prims}], 'materials': mats, 'accessors': accessors,
-                      'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}, separators=(',', ':')).encode()
-    doc += b' ' * (-len(doc) % 4)
-    (OUT / f'{name}.glb').write_bytes(struct.pack('<3I', 0x46546C67, 2, 28 + len(doc) + len(blob)) + struct.pack('<2I', len(doc), 0x4E4F534A) + doc +
-                                      struct.pack('<2I', len(blob), 0x004E4942) + blob)
+                      'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    glb.save(OUT / f'{name}.glb', doc, blob)
 
 
 # a Chinese kitchen cleaver: round wooden handle, tall square blade, edge towards +Z

@@ -170,7 +170,7 @@
       0.48,
       0.08
      ],
-     "note": "舊柴刀，刀尖下勾，握把底在原點，刃口朝 +Z；貼圖在檔案裡。由 tools/billhook.py 產生"
+     "note": "舊柴刀，刀尖下勾，握把底在原點，刃口朝 +Z；貼圖在檔案裡。由 tools/weapons/melee/billhook.py 產生"
     }
    }
   },
