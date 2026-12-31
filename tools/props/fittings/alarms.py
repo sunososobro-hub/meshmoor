@@ -1,9 +1,9 @@
 """Watertight door, fire hose cabinet and emergency telephone (+ its light copy) of the crew deck (#182).
-python3 tools/cruise/alarms.py [name ...]
+python3 tools/props/fittings/alarms.py [name ...]
 Same origin, outer size, node names, pivots and materials as the first set in shapes.py / ship.py (only the cabinet has one more: its pane, `Glass`).
 The door leaf opens towards +z, so its stop lip is on the -z side."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'buildings', 'deck_interiors')); from doors import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'buildings', 'deck_interiors')); from doors import *
 CLEAN['RedEnamel'] = (.12, .68, .38, .82); CLEAN['Steel'] = (.1, .9, .1, .9)
 S = {}
 def shape(mid=False, **kw):

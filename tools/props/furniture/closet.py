@@ -1,5 +1,5 @@
 """Shower stall (+ light copy) and the clothes in the wardrobe (#210).
-python3 tools/cruise/closet.py [name ...]
+python3 tools/props/furniture/closet.py [name ...]
 Same origin, outer size, node names, pivots and material names as the first set in shapes.py; `Name|r,g,b` paints with vertex colour, see service.py.
 The game squeezes the node `curtain` towards x = .56 when somebody searches the shower, and seats a person in the middle of the wardrobe (|x| < .28): keep both free."""
 import sys, os

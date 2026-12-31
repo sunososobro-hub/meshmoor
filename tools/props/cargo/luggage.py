@@ -1,8 +1,8 @@
-"""Dropped luggage: a leather suitcase left standing and one that burst open (#187). python3 tools/cruise/luggage.py [output.glb]
+"""Dropped luggage: a leather suitcase left standing and one that burst open (#187). python3 tools/props/cargo/luggage.py [output.glb]
 Same origin, outer size, node name and materials (Trunk, Dark, Brass) as the first set in ship.py; the clothes add the ready-made `Linen`.
 About 34 stand on the ship at once, so everything stays under 804 triangles. Colours are vertex colours over the shared pictures."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'buildings', 'deck_interiors')); from doors import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'buildings', 'deck_interiors')); from doors import *
 # material#name = the same material with its own colour (linear, times the picture)
 TINT = {'Trunk#tan': (1, .86, .72), 'Trunk#cap': (.40, .30, .25), 'Trunk#ox': (.62, .36, .30), 'Trunk#edge': (.34, .22, .18), 'Dark#strap': (1, .85, .75), 'Dark#grip': (.9, .7, .6),
         'Linen#lining': (.72, .55, .36), 'Linen#pocket': (.60, .43, .27), 'Linen#shirt': (.86, .84, .80), 'Linen#green': (.06, .11, .08), 'Linen#wine': (.30, .03, .04), 'Linen#cuff': (.19, .015, .02)}

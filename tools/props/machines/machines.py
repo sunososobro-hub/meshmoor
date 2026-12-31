@@ -1,8 +1,8 @@
-"""Generator set and industrial washing machine of the crew deck (#251).  python3 tools/cruise/machines.py [name ...]
+"""Generator set and industrial washing machine of the crew deck (#251).  python3 tools/props/machines/machines.py [name ...]
 Same origin, outer size, node name and material names as the first set in ship.py (the washer also holds some Linen). `Name|r,g,b` paints a material with vertex colour, see service.py.
 The generator is a V12 marine diesel in general terms, no real make: engine from x = -1.55 to 0.8, alternator from there to 1.63, exhaust in the valley between the two banks."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *; import json
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *; import json
 S = {}; DIR = 'machines'
 def shape(**kw):
     def d(f): S[f.__name__] = (f, kw); return f

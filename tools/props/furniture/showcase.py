@@ -1,5 +1,5 @@
 """Glass display case of the jewel shop and the costume rack (+ light copy) behind the stage (#280).
-python3 tools/cruise/showcase.py [name ...]
+python3 tools/props/furniture/showcase.py [name ...]
 Same origin, outer size, node names, pivots and material names as the first set in leisure.py; `Name|r,g,b` paints with vertex colour, see service.py.
 The game draws costume_rack_mid all the time and squeezes the node `costumes` of the near one sideways when somebody searches it, so the clothes stay one node."""
 import sys, os

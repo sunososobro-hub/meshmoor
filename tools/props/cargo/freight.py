@@ -1,8 +1,8 @@
-"""Cargo crates, luggage pile and round ceiling lamp (+ light copy) of the liner (#283). python3 tools/cruise/freight.py [name ...]
+"""Cargo crates, luggage pile and round ceiling lamp (+ light copy) of the liner (#283). python3 tools/props/cargo/freight.py [name ...]
 Same origin, outer size, node names, pivots and material names as the set before (service.py, shapes.py); `Name|r,g,b` paints with vertex colour, see service.py.
 Pictures: freight_tex.py; places on them: freight_uv.py. The game draws ceiling_lamp_mid; it lights `Lamp` until it is flat white, so the lamp is told by its metal and by the darker `Amber` panes."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')]; from service import *
 from freight_uv import MARKS, SKIN, M as SHEET
 S.clear()
 MATS['Plank'] = dict(c='crate_pine_c', n='crate_pine_n', r=.88, m=1); MATS['Marks'] = dict(c='freight_marks_c', r=.8); MATS['Straw'] = dict(c='canvas_c', r=.95, m=.3, col=(1, .78, .40), two=1)

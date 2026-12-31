@@ -1,9 +1,9 @@
 """Swimming pool, hot tub, water slide, helipad and funnel of the top deck (#230).
-python3 tools/cruise/topdeck.py [name ...]      python3 tools/cruise/topdeck.py textures   (repaints pool_c, water_n and helipad_paint)
+python3 tools/props/fittings/topdeck.py [name ...]      python3 tools/props/fittings/topdeck.py textures   (repaints pool_c, water_n and helipad_paint)
 Same origin, outer size, node name and old material names as the first set in ship.py; `Name|r,g,b` paints with vertex colour, see service.py.
 The basins are really hollow now: a tiled floor that glows (Pool), and a clear, rippled sheet of water above it (PoolWater)."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *
 import service, zlib
 S.clear(); DIR = 'interiors/deck'; TEX = os.path.join(ROOT, 'tex')
 MATS['Pool'] = dict(c='pool_c', et='pool_c', r=.35, m=2.4, col=(.30, .75, .80), em=(.10, .42, .47))

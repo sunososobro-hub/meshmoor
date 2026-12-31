@@ -1,5 +1,5 @@
 """Staff locker, laundry cart (+ light copy), towel cart and roll cage (+ light copy) of the crew deck (#282).
-python3 tools/cruise/backstage.py [name ...]
+python3 tools/props/furniture/backstage.py [name ...]
 Same origin, outer size, node names, pivots and material names as the sets before (shapes.py, carts.py, service.py); `Name|r,g,b` paints with vertex colour, see service.py.
 The game shows laundry_cart_mid and roll_cage_mid all the time; somebody sits in the cart (y > .24), on the boxes in the cage (y > .6) and stands behind door_1 of the locker (x near 0, up to y = 1.8): keep those free."""
 import sys, os

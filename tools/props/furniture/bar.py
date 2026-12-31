@@ -1,5 +1,5 @@
 """Bar counter and bottle cabinet of the lounge and the sun deck (#209).
-python3 tools/cruise/bar.py [name ...]
+python3 tools/props/furniture/bar.py [name ...]
 Same origin, outer size, node name and material names as the first set in ship.py; `Name|r,g,b` paints with vertex colour, see service.py; `cabin.finish` takes the stains out (#280). Bottles, labels and stoppers all share `Porcelain`."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from cabin import *

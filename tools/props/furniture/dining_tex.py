@@ -1,8 +1,8 @@
 """Pictures for the dining set (#279), drawn by code (CC0): satin sheet steel, table linen with ironing creases, red and gold jacquard.
-python3 tools/cruise/dining_tex.py styles/modern/realistic/tex"""
+python3 tools/props/furniture/dining_tex.py styles/modern/realistic/tex"""
 import sys, os, tempfile
 OUT = sys.argv[1]; sys.argv[1] = tempfile.mkdtemp()                                              # textures.py draws all its own pictures on import: let it do that elsewhere
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import numpy as np, cv2, textures as t; t.OUT = OUT
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); import numpy as np, cv2, textures as t; t.OUT = OUT
 H, fbm, ramp, mix, ss = t.H, t.fbm, t.ramp, t.mix, t.ss; pi = np.pi
 def save(name, im, q=84): cv2.imwrite(f'{OUT}/{name}.jpg', np.clip(im, 0, 255).astype(np.uint8)[..., ::-1], [1, q])
 def orm(name, r, m): save(name, np.dstack([np.full_like(r, 255), r * 255, m * 255]), 82)
