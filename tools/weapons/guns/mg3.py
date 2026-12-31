@@ -1,6 +1,6 @@
 """A belt-fed general purpose machine gun in the MG3 pattern: styles/modern/realistic/weapons/belt_mg.glb
-  python3 tools/mg3.py && python3 tools/bake.py styles/modern/realistic/weapons/belt_mg.glb
-Same frame as tools/firearms.py (metres, +Z forward, Y up, +X left, origin in the fist). No marks, no maker's name.
+  python3 tools/weapons/guns/mg3.py && python3 tools/bake.py styles/modern/realistic/weapons/belt_mg.glb
+Same frame as tools/weapons/guns/firearms.py (metres, +Z forward, Y up, +X left, origin in the fist). No marks, no maker's name.
 The belt box and the belt hang on the left and lie wholly inside x .0128....11, y -.12....12, z .02....17, and nothing else does:
 a game can cut them out by that box."""
 import math

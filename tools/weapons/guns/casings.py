@@ -1,10 +1,12 @@
 """A spent 9x19 pistol case, for the air beside a gun: styles/modern/realistic/weapons/pistol_casing.glb
-  python3 tools/casings.py && python3 tools/bake.py styles/modern/realistic/weapons/pistol_casing.glb
+  python3 tools/weapons/guns/casings.py && python3 tools/bake.py styles/modern/realistic/weapons/pistol_casing.glb
 Metres. It lies along +X with the mouth at +X; the origin is the middle. Colour is on the corners (COLOR_0, linear). No pictures, no marks."""
-import json, math, pathlib, struct
+import math, pathlib, sys
 import numpy as np
+sys.path.append(str(pathlib.Path(__file__).resolve().parents[2])); from base import glb
+from weapons.colored import buffers
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'styles/modern/realistic/weapons/pistol_casing.glb'
+OUT = pathlib.Path(__file__).resolve().parents[3] / 'styles/modern/realistic/weapons/pistol_casing.glb'
 SIDES = 10
 BRASS, WORN, SOOT = (.57, .32, .062), (.72, .47, .13), (.035, .025, .012)
 # (x, radius, colour) from the middle of the base, round the outside, over the lip and down into the case
@@ -41,22 +43,12 @@ def build():
 
 def save():
     arrays = build()
-    blob, views, accessors = b'', [], []
-    for i, a in enumerate(arrays):
-        data = a.tobytes()
-        views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(data), 'target': 34963 if i == 3 else 34962})
-        acc = {'bufferView': i, 'componentType': 5123 if i == 3 else 5126, 'count': len(a), 'type': 'SCALAR' if i == 3 else 'VEC3'}
-        if i == 0:
-            acc.update(min=a.min(0).tolist(), max=a.max(0).tolist())
-        accessors.append(acc)
-        blob += data + b'\0' * (-len(data) % 4)
+    blob, views, accessors = buffers(arrays)
     doc = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': 'pistol_casing'}],
            'meshes': [{'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2}, 'indices': 3, 'material': 0}]}],
            'materials': [{'pbrMetallicRoughness': {'metallicFactor': .6, 'roughnessFactor': .35}}],
            'buffers': [{'byteLength': len(blob)}], 'bufferViews': views, 'accessors': accessors}
-    j = json.dumps(doc, separators=(',', ':')).encode()
-    j += b' ' * (-len(j) % 4)
-    OUT.write_bytes(struct.pack('<4sII', b'glTF', 2, 28 + len(j) + len(blob)) + struct.pack('<I4s', len(j), b'JSON') + j + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    glb.save(OUT, doc, blob)
     print(OUT, OUT.stat().st_size, 'bytes', len(arrays[3]) // 3, 'triangles')
 
 

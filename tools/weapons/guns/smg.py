@@ -1,6 +1,6 @@
 """A short worn submachine gun of no particular make: styles/modern/realistic/weapons/compact_smg.glb
-  python3 tools/smg.py && python3 tools/bake.py styles/modern/realistic/weapons/compact_smg.glb
-Same frame as tools/firearms.py (metres, +Z forward, Y up, origin in the fist). No marks, no maker's name.
+  python3 tools/weapons/guns/smg.py && python3 tools/bake.py styles/modern/realistic/weapons/compact_smg.glb
+Same frame as tools/weapons/guns/firearms.py (metres, +Z forward, Y up, origin in the fist). No marks, no maker's name.
 The straight magazine lies wholly inside x ±.0135, y -.14...012, z .06...12, and nothing else does: a game can cut it out by that box."""
 import math, random
 import bpy

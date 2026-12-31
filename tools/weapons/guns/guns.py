@@ -1,10 +1,11 @@
-"""1895 guns, realistic (#198): mountain_gun and fort_gun_12cm. python3 tools/siege/guns.py [name ...]
+"""1895 guns, realistic (#198): mountain_gun and fort_gun_12cm. python3 tools/weapons/guns/guns.py [name ...]
 Shapes are a guess from pictures of the period (推測), not one exact model. Everything here is in the files' own axes: muzzle to -Z (the `root` node turns it round).
 Bagua Hill moves `turn` (left and right), `slide` (recoil) and `tube` (up and down): nodes, pivots, materials and textures are taken over from the file being replaced."""
-import json, math, os, struct, sys
+import math, os, sys
 import numpy as np
-from glbkit import Mesh
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/realistic/weapons'); pi = math.pi
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base import glb
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege')); from glbkit import Mesh
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/realistic/weapons'); pi = math.pi
 
 def ears(P):
     """triangles of a simple polygon given counter-clockwise"""
@@ -176,25 +177,31 @@ def fort_gun_12cm():
     return {'tube_mat0': tm0, 'tube_mat1': tm1, 'slide_mat0': sm0, 'slide_mat1': sm1, 'turn_mat1': um1, 'turn_mat0': um0, 'root_mat0': rm0, 'root_mat1': rm1}
 
 # ---------------------------------------------------------------- file: scene, materials and pictures come from the one being replaced
+class Buffers:
+    """the binary part of the new file with its views and accessors"""
+    def __init__(self): self.blob, self.views, self.acc = b'', [], []
+    def put(self, d, **k):
+        self.views.append({'buffer': 0, 'byteOffset': len(self.blob), 'byteLength': len(d), **k}); self.blob += d + b'\0' * (-len(d) % 4); return len(self.views) - 1
+    def mesh(self, m, V, I):
+        """points, normals, uvs (one row each) and indices become the first primitive of the mesh `m`"""
+        at = {}
+        for k, a, b0, w in (('POSITION', 0, 3, 'VEC3'), ('NORMAL', 3, 6, 'VEC3'), ('TEXCOORD_0', 6, 8, 'VEC2')):
+            q = V[:, a:b0]; at[k] = len(self.acc); self.acc.append({'bufferView': self.put(q.tobytes(), target=34962), 'componentType': 5126, 'count': len(q), 'type': w, **({'min': q.min(0).tolist(), 'max': q.max(0).tolist()} if a == 0 else {})})
+        self.acc.append({'bufferView': self.put(I.tobytes(), target=34963), 'componentType': 5123 if I.dtype == np.uint16 else 5125, 'count': len(I), 'type': 'SCALAR'}); m['primitives'][0].update(attributes=at, indices=len(self.acc) - 1, mode=4)
+
 def write(name, parts):
-    path = f'{DIR}/{name}.glb'; b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); old = b[28 + n:]
+    path = f'{DIR}/{name}.glb'; j, old = glb.load(path)
     if name == 'mountain_gun' and len(j['materials']) == 2:
         j['materials'].append({'name': 'mat2', 'pbrMetallicRoughness': {'baseColorFactor': [.052, .050, .050, 1], 'metallicFactor': .6, 'roughnessFactor': .6}})
         j['nodes'].append({'name': 'root_mat2', 'mesh': 2}); j['meshes'].append({'primitives': [{'material': 2}]}); next(o for o in j['nodes'] if o['name'] == 'root')['children'].append(len(j['nodes']) - 1)
-    blob, views, acc, tris = b'', [], [], 0
-    def put(d, **k):
-        nonlocal blob; views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), **k}); blob += d + b'\0' * (-len(d) % 4); return len(views) - 1
+    out, tris = Buffers(), 0
     node = lambda o: next(p for p in j['nodes'] if p.get('mesh') == o)['name']
     for i, m in enumerate(j['meshes']):
-        V, I = parts[node(i)].build(); tris += len(I) // 3; at = {}
-        for k, a, b0, w in (('POSITION', 0, 3, 'VEC3'), ('NORMAL', 3, 6, 'VEC3'), ('TEXCOORD_0', 6, 8, 'VEC2')):
-            q = V[:, a:b0]; at[k] = len(acc); acc.append({'bufferView': put(q.tobytes(), target=34962), 'componentType': 5126, 'count': len(q), 'type': w, **({'min': q.min(0).tolist(), 'max': q.max(0).tolist()} if a == 0 else {})})
-        acc.append({'bufferView': put(I.tobytes(), target=34963), 'componentType': 5123 if I.dtype == np.uint16 else 5125, 'count': len(I), 'type': 'SCALAR'}); m['primitives'][0].update(attributes=at, indices=len(acc) - 1, mode=4)
+        V, I = parts[node(i)].build(); tris += len(I) // 3; out.mesh(m, V, I)
         print('  ', node(i), len(I) // 3, V[:, :3].min(0).round(3), V[:, :3].max(0).round(3))
-    for im in j.get('images', []): v = j['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0); im['bufferView'] = put(old[o:o + v['byteLength']])
-    j.update(accessors=acc, bufferViews=views, buffers=[{'byteLength': len(blob)}]); j['asset']['generator'] = 'meshmoor tools/siege/guns.py'
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    for im in j.get('images', []): v = j['bufferViews'][im['bufferView']]; o = v.get('byteOffset', 0); im['bufferView'] = out.put(old[o:o + v['byteLength']])
+    j.update(accessors=out.acc, bufferViews=out.views, buffers=[{'byteLength': len(out.blob)}]); j['asset']['generator'] = 'meshmoor tools/weapons/guns/guns.py'
+    glb.save(path, j, out.blob)
     print(f'{name}: {tris} triangles, {os.path.getsize(path) / 1024:.0f} KB')
 
 if __name__ == '__main__':
