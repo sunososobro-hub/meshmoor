@@ -3,7 +3,7 @@ One mesh, one material, colour per vertex, same nodes and material as the file o
 The whole board is one skin, so the shading runs on under the painted lines: the colour travels in the uv slot and is split off only when saving."""
 import os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../vehicles/rides']
 import rides
 from festival import V, cos, pi, sin
 from glbkit import Mesh

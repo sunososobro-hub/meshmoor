@@ -170,7 +170,7 @@
       0.48,
       0.08
      ],
-     "note": "舊柴刀，刀尖下勾，握把底在原點，刃口朝 +Z；貼圖在檔案裡。由 tools/billhook.py 產生"
+     "note": "舊柴刀，刀尖下勾，握把底在原點，刃口朝 +Z；貼圖在檔案裡。由 tools/weapons/melee/billhook.py 產生"
     }
    }
   },
@@ -186,7 +186,7 @@
       1.75,
       0.48
      ],
-     "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/hero/hero.py 用庫裡的零件組成"
+     "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/people/hero.py 用庫裡的零件組成"
     },
     "survivor_young_man": {
      "zh": "寫實主角・年輕男子（工作外套、T 恤、牛仔褲）",
@@ -358,6 +358,24 @@
      ],
      "parts": [],
      "note": "長案桌加八仙桌、神明燈、香爐、公媽牌位、牆上掛圖；背面 z=-0.41 貼牆"
+    }
+   }
+  },
+  "nature": {
+   "zh": "植物石頭與動物",
+   "items": {
+    "green_turtle": {
+     "zh": "綠蠵龜",
+     "file": "nature/green_turtle.glb",
+     "tris": 5000,
+     "size": [
+      1.37,
+      0.39,
+      1.32
+     ],
+     "parts": [],
+     "far": "nature/green_turtle_far.glb",
+     "note": "佔位版：頭朝 +z、背朝 +y，原點在身體中間（游泳用，不是底部）。一個面、一張 512 底色圖，沒有骨架"
     }
    }
   }

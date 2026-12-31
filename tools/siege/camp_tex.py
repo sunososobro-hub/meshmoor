@@ -7,10 +7,10 @@ import where
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import step
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = where.TEX
 N = 1024
 hexc = lambda c: np.array([int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)])
-step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 def field(rng, h, w, fy, fx, wrap=False):
     """smooth noise 0..1 with about fy x fx blobs; wrap: the left edge meets the right (and top the bottom when wrap is 2)"""
     fy, fx = max(1, int(round(fy))), max(1, int(round(fx))); g = rng.random((fy + 1, fx + 1))
