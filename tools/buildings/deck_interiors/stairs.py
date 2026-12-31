@@ -1,8 +1,8 @@
 """Grand stair, crew stair, gallery railing, ceiling pipes and glass roof of the liner (#228).
-python3 tools/cruise/stairs.py [name ...]
+python3 tools/buildings/deck_interiors/stairs.py [name ...]
 Same origin, outer size, node name and material names as the first set in ship.py; `Name|r,g,b` paints with vertex colour, see service.py."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *
 S.clear(); DIR = 'interiors/structure'; M = 'Mahogany'; W = 1.6
 
 class Fit(Svc):

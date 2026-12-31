@@ -20,15 +20,15 @@ def pic(m, mat, x0, y0, x1, y1, z): m.quads(mat, [[(x0, y0, z), (x1, y0, z), (x1
 def slab(m, mat, x0, y0, x1, y1, z): k = MATS[mat].get('m', 1); m.quads(mat, [[(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z)]], [[(x0 / k, y0 / k), (x1 / k, y0 / k), (x1 / k, y1 / k), (x0 / k, y1 / k)]])
 
 # ---------- walls
-# wall_cream, wall_cream_rail and the four shop windows: tools/cruise/shopfronts.py; the other four walls: tools/cruise/bulkheads.py
-# gallery_edge, skylight, pipe_rack, grand_stair and service_stair are made by stairs.py
+# wall_cream, wall_cream_rail and the four shop windows: tools/buildings/deck_interiors/shopfronts.py; the other four walls: tools/buildings/deck_interiors/bulkheads.py
+# gallery_edge, skylight, pipe_rack, grand_stair and service_stair are made by tools/buildings/deck_interiors/stairs.py
 @shape('interiors', '大理石圓柱', '高 3.4 m')
 def column(m): m.box('GreenMarble', 0, .12, 0, .56, .24, .56, .02); m.lathe('Marble', [(.25, .24), (.25, .3), (.2, .36), (.19, 1.8), (.175, 3.0)], 20); m.lathe('Brass', [(.175, 3.0), (.2, 3.03), (.19, 3.08), (.27, 3.25), (.27, 3.3)], 20); m.box('Brass', 0, 3.35, 0, .58, .1, .58, .015)
 
 # ---------- fittings, machines, lamps
 # watertight_door is made by alarms.py
 # fire_box is made by alarms.py
-# elevator_door is made by doors.py
+# elevator_door is made by tools/buildings/deck_interiors/doors.py
 # tube_lamp is made by lamps.py
 # chandelier is made by lamps.py
 @shape('lighting', '壁燈', '背面在 z=0', floor=False)
