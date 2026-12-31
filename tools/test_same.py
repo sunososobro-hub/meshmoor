@@ -1,16 +1,15 @@
-import json, os, struct, subprocess, sys, tempfile, unittest
+import os, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import same
+from base import glb
 
-def glb(j, b=b'\1\2\3\4'):
-    t = json.dumps(j).encode(); t += b' ' * (-len(t) % 4)
-    return struct.pack('<III', same.GLB, 2, 28 + len(t) + len(b)) + struct.pack('<II', len(t), same.JSON) + t + struct.pack('<II', len(b), same.BIN) + b
+def pack(j, b=b'\1\2\3\4'): return glb.pack(j, b)
 
 class Differs(unittest.TestCase):
-    def test_generator_only(self): self.assertIsNone(same.differs(glb({'asset': {'generator': 'a'}}), glb({'asset': {'generator': 'b'}}), 'x.glb'))
-    def test_json(self): self.assertEqual(same.differs(glb({'nodes': [1]}), glb({'nodes': [2]}), 'x.glb'), 'nodes')
-    def test_binary(self): self.assertIn('binary', same.differs(glb({}), glb({}, b'\1\2\3\5'), 'x.glb'))
-    def test_cut_short(self): self.assertIn('unreadable', same.differs(glb({}), glb({})[:-2], 'x.glb'))
+    def test_generator_only(self): self.assertIsNone(same.differs(pack({'asset': {'generator': 'a'}}), pack({'asset': {'generator': 'b'}}), 'x.glb'))
+    def test_json(self): self.assertEqual(same.differs(pack({'nodes': [1]}), pack({'nodes': [2]}), 'x.glb'), 'nodes')
+    def test_binary(self): self.assertIn('binary', same.differs(pack({}), pack({}, b'\1\2\3\5'), 'x.glb'))
+    def test_cut_short(self): self.assertIn('unreadable', same.differs(pack({}), pack({})[:-2], 'x.glb'))
     def test_files(self): self.assertEqual(set(same.compare({'a': b'1', 'b': b'1', 'c': b'1'}, {'a': b'1', 'b': b'2', 'd': b'1'})), {'b', 'c', 'd'})
 
 class WholeRun(unittest.TestCase):

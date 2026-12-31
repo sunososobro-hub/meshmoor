@@ -1,6 +1,7 @@
 """Small mesh builder for shapes made by code: polygons in, one smooth-shaded glb out (separate buffers, as three r128 needs)."""
-import json, math, struct
+import math, os, sys
 import numpy as np
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base import glb
 
 class Mesh:
     def __init__(self): self.tris = []                       # (3 points, 3 uvs, crease degrees, forced normals or None)
@@ -59,6 +60,5 @@ class Mesh:
              'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}, 'indices': 3, 'material': 0}]}],
              'accessors': [A(0, len(V), 'VEC3', min=V[:, :3].min(0).tolist(), max=V[:, :3].max(0).tolist()), A(1, len(V), 'VEC3'), A(2, len(V), 'VEC2'), {'bufferView': 3, 'componentType': 5123 if I.dtype == np.uint16 else 5125, 'count': len(I), 'type': 'SCALAR'}],
              'bufferViews': views, 'buffers': [{'byteLength': off}]}
-        js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-        with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + off) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', off, b'BIN\0') + b''.join(parts))
+        glb.save(path, j, b''.join(parts))
         print(f'{name}: {len(I) // 3} triangles, {len(V)} vertices, box {V[:, :3].min(0).round(3)} {V[:, :3].max(0).round(3)}')
