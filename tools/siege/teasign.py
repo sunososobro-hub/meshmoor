@@ -7,6 +7,7 @@ import cv2, numpy as np, mapbox_earcut
 from PIL import Image, ImageDraw
 from shapely.geometry import Polygon
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'buildings', 'old_street'))
 from houses import DIR
 W, H, HB = 256, 240, 208                                     # picture; the planks fill its upper HB rows
 FRAME = [.034, .0125, .0055, 1]

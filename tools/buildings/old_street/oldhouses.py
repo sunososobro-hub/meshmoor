@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The house itself (roof, side walls, back wall) of the pastry, tea, cloth and brush shops of taiwan/lowpoly.  python3 tools/siege/oldhouses.py <folder with the versions before #261> [output folder]
+"""The house itself (roof, side walls, back wall) of the pastry, tea, cloth and brush shops of taiwan/lowpoly.  python3 tools/buildings/old_street/oldhouses.py <folder with the versions before #261> [output folder]
 The goods in front come from teashop.py and clothshop.py and stay as they are: everything here is added to the finished files, so run it after those two.
 Low-poly on purpose, no new pictures. Tile rows go into body_3 (they use its tile picture), everything else into body_1 (vertex colour on a clean spot of the plaster picture).
 A wall is drawn flat, x to the right, y up, z out of the wall, and turned into place by on()."""

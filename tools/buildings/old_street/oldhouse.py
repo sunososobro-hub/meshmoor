@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Old tea house of the old street (near, mid, far) and the flower shops' awnings, taiwan/lowpoly.  python3 tools/siege/oldhouse.py <folder with the first versions> [output folder]
+"""Old tea house of the old street (near, mid, far) and the flower shops' awnings, taiwan/lowpoly.  python3 tools/buildings/old_street/oldhouse.py <folder with the first versions> [output folder]
 No new pictures. Walls, timber, windows, crates, pots and lanterns are taken over. New: half-round tile rows with end discs, bricks that lie flat, tea goods behind the glass,
 hanging cloth with folds, leafy pots, a back door and a back window. Every coloured cube of the first version is now a thing of the same colour in the same node.
 What the shop sells is a guess (推測): the first version only had plain cubes. Small many-coloured things sit in the white node MIX, which gets a COLOR_0; so do the leaves, for shade."""

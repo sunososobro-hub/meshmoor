@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Snow cabin, tin-roof house and small hut of taiwan/lowpoly.  python3 tools/siege/houses.py [folder]
+"""Snow cabin, tin-roof house and small hut of taiwan/lowpoly.  python3 tools/buildings/old_street/houses.py [folder]
 Low-poly on purpose, form and colour only, no textures. Second round (#334): at most 1.5x the first round (639, 654), the hut at most 400.
 Nodes, materials and vertex attributes are taken over from the file that is being replaced; cabin_snowy's light_1 (window glow, light string) is copied untouched because the game drives it."""
 import json, os, struct, sys
 import numpy as np
 
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/lowpoly/buildings')
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/lowpoly/buildings')
 CT = {5126: np.float32, 5123: np.uint16, 5125: np.uint32, 5121: np.uint8}; NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
 class Part:
@@ -49,7 +49,7 @@ def save(src, dst, parts):
         at['POSITION'] = put(P, 5126, 'VEC3', 34962, min=P.min(0).tolist(), max=P.max(0).tolist()); at['NORMAL'] = put(N, 5126, 'VEC3', 34962)
         if C is not None: at['COLOR_0'] = put(C, 5123, 'VEC4', 34962, normalized=True)
         p['indices'] = put(I, 5123, 'SCALAR', 34963); tris += len(I) // 3; lo.append(P.min(0)); hi.append(P.max(0))
-    j['accessors'], j['bufferViews'], j['buffers'] = acc, views, [{'byteLength': len(out)}]; j['asset']['generator'] = 'meshmoor tools/siege/houses.py'
+    j['accessors'], j['bufferViews'], j['buffers'] = acc, views, [{'byteLength': len(out)}]; j['asset']['generator'] = 'meshmoor tools/buildings/old_street/houses.py'
     js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
     with open(dst, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(out)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(out), b'BIN\0') + out)
     print(f'{os.path.basename(dst)}: {tris} triangles, {os.path.getsize(dst)} bytes, box {np.min(lo, 0).round(3)} {np.max(hi, 0).round(3)}')
