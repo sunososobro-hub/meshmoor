@@ -1,11 +1,12 @@
-"""Scooter, bicycle, small ferry, tetrapod (#108), low-poly. python3 tools/siege/rides.py [name ...]
+"""Scooter, bicycle, small ferry, tetrapod (#108), low-poly. python3 tools/vehicles/rides/rides.py [name ...]
 One mesh, one material, colour per vertex (linear), same nodes and material as the file on the shelf. Front is +z."""
-import json, math, os, struct, sys
+import math, os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../siege', HERE + '/../..']
+from base import glb
 from festival import Kit, V, cos, mix, pi, rad, read, sin, unit
 
-DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly')
+DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly')
 
 class Ride(Kit):
     def __call__(self, col, _=None): return super().__call__('body', col)
@@ -40,8 +41,8 @@ class Ride(Kit):
         a0 = old['accessors']; box0 = np.array([a0[1]['min'], a0[1]['max']]); box = np.array([P.min(0), P.max(0)])
         acc = lambda v, t, n, ty, **k: {'bufferView': v, 'componentType': t, 'count': n, 'type': ty, **k}
         old.update(accessors=[acc(0, 5123, len(I), 'SCALAR'), acc(1, 5126, len(P), 'VEC3', min=box[0].tolist(), max=box[1].tolist()), acc(2, 5126, len(P), 'VEC3'), acc(3, 5123, len(P), 'VEC4', normalized=True)], bufferViews=views, buffers=[{'byteLength': o}])
-        old['asset']['generator'] = 'meshmoor tools/siege/rides.py'; js = json.dumps(old, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-        with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + o) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', o, b'BIN\0') + b''.join(bufs))
+        old['asset']['generator'] = 'meshmoor tools/vehicles/rides/rides.py'
+        glb.save(path, old, b''.join(bufs))
         size, size0 = box[1] - box[0], box0[1] - box0[0]
         print(f'{os.path.basename(path)}: {len(I) // 3} tris, {os.path.getsize(path) / 1024:.1f} KB, box {box.round(2).tolist()}, size off by {((size / size0 - 1) * 100).round(1)} %, edges moved {(np.abs(box - box0) / size0 * 100).max():.1f} %', {k[1]: len(m.tris) for k, m in self.m.items()})
 

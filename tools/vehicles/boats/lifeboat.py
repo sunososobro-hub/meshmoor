@@ -1,8 +1,9 @@
-"""The lifeboat on its davits (#202). python3 tools/cruise/lifeboat.py
+"""The lifeboat on its davits (#202). python3 tools/vehicles/boats/lifeboat.py
 A double-ended glass-fibre boat: fixed canopies fore and aft, and between the davits a lid (node `cover`, hinge on the +x side) that swings clear of them.
 Same origin, outer size, nodes, pivot and material names as the first one in ship.py. No real boat is copied; how the davits are built is a guess."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from service import *; import service
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../../cruise', HERE + '/../..']; from service import *; import service
+from base import glb
 DIR = 'vehicles'; L = 2.3; LID = .625; WALL = .63; FLOOR = 1.2
 class Boat(Svc):
     def tris(s, mat, P, UV, ang=40):                                              # plain colours need no uv: corners can be shared
@@ -22,10 +23,10 @@ class Boat(Svc):
                 at = np.cumsum([0] + [len(U) for U, _, _ in Q]); col = np.concatenate([c for _, _, c in Q]); rgb.append(np.clip(col, 0, 1)); out[n][b] = (np.concatenate([U for U, _, _ in Q]), np.concatenate([i + a for (_, i, _), a in zip(Q, at)]), col.mean(1))
         s.parts, s.rgb = P, rgb; return out
     def save(s, path, **kw):                                                      # Svc.save writes for a folder one level deeper
-        r = Model.save(s, path, '../tex/', **kw); b = bytearray(open(path, 'rb').read()); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); q = iter(s.rgb)
+        r = Model.save(s, path, '../tex/', **kw); j, b = glb.load(path); b = bytearray(b); q = iter(s.rgb)
         for h in j['meshes']:
-            for p in h['primitives']: a = j['accessors'][p['attributes']['COLOR_0']]; c = next(q); assert a['count'] == len(c); o = 28 + n + j['bufferViews'][a['bufferView']]['byteOffset']; b[o:o + 4 * len(c)] = np.c_[(c * 255).astype(np.uint8), np.full(len(c), 255, np.uint8)].tobytes()
-        open(path, 'wb').write(b); return r
+            for p in h['primitives']: a = j['accessors'][p['attributes']['COLOR_0']]; c = next(q); assert a['count'] == len(c); o = j['bufferViews'][a['bufferView']]['byteOffset']; b[o:o + 4 * len(c)] = np.c_[(c * 255).astype(np.uint8), np.full(len(c), 255, np.uint8)].tobytes()
+        glb.save(path, j, bytes(b)); return r
 
 beam = lambda t: .72 * max(1 - abs(t) ** 2.7, 0) ** .62 + .02
 sheer = lambda t: 1.85 + .22 * t * t

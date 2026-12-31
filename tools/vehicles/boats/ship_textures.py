@@ -1,8 +1,8 @@
-"""Textures for the liner and its four decks: crops of the reference sheets plus code-drawn tiles (CC0). python3 tools/cruise/ship_textures.py <tex dir>"""
+"""Textures for the liner and its four decks: crops of the reference sheets plus code-drawn tiles (CC0). python3 tools/vehicles/boats/ship_textures.py <tex dir>"""
 import sys, os, cv2, numpy as np
-OUT = sys.argv[1]; sys.argv = [sys.argv[0], '/tmp/_cruise_tex']; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+OUT = sys.argv[1]; sys.argv = [sys.argv[0], '/tmp/_cruise_tex']; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../cruise')
 import textures as T; T.OUT = OUT; from textures import fbm, ramp, mix, ss, H, save, normal, orm, X, Y, N
-REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../docs/refs/cruise/'); rd = lambda n: cv2.imread(REF + n + '.jpg')[..., ::-1].astype(np.float32)
+REF = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../docs/refs/cruise/'); rd = lambda n: cv2.imread(REF + n + '.jpg')[..., ::-1].astype(np.float32)
 rs = lambda a, w, h: cv2.resize(a, (w, h), interpolation=cv2.INTER_AREA if a.shape[1] > w else cv2.INTER_CUBIC)
 w = rd('shop_windows')
 for i, (a, b) in enumerate([(16, 324), (362, 648), (690, 1000), (1022, 1330)]): save(f'shop_window_{i}_c', rs(w[22:738, a:b], 256, 512))

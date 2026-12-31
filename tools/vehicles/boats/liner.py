@@ -1,8 +1,9 @@
-"""The whole liner seen from outside (#207). python3 tools/cruise/liner.py
+"""The whole liner seen from outside (#207). python3 tools/vehicles/boats/liner.py
 Balconies are real recesses: the upper half of each cabin sits 1.7 m back, the lower half (glass and chairs) is on the front plane, both cut from balcony_wall_c.
 Same origin, outer size, node and material names as the first one in ship.py. After docs/refs/cruise/liner_exterior.jpg; no real ship is copied, how the davits and masts are built is a guess."""
-import os, sys, json, struct, numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from ship import *; import kit
+import os, sys, json, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../../cruise', HERE + '/../..']; from ship import *; import kit
+from base import glb
 from kit import Model, MATS
 A = np.array; NAME = 'ocean_liner'; BAND = (.42, .34, .24); FACADE = (.8, .8, .8)                    # emission: the game multiplies it by 9, full strength burnt the bow white
 def tint(mat, *c):
@@ -37,12 +38,12 @@ class Ship(Model):
                 at = np.cumsum([0] + [len(U) for U, _, _ in Q]); col = np.concatenate([c for _, _, c in Q]); rgb.append(np.clip(col, 0, 1)); out[nn][b] = (np.concatenate([U for U, _, _ in Q]), np.concatenate([i + a for (_, i, _), a in zip(Q, at)]), col.mean(1))
         s.rgb = rgb; return out
     def save(s, path, tex, **kw):
-        r = super().save(path, tex, **kw); b = open(path, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = bytearray(b[28 + n:]); q = iter(s.rgb)
+        r = super().save(path, tex, **kw); j, B = glb.load(path); B = bytearray(B); q = iter(s.rgb)
         for p in j['meshes'][0]['primitives']: a = j['accessors'][p['attributes']['COLOR_0']]; c = next(q); assert a['count'] == len(c); o = j['bufferViews'][a['bufferView']]['byteOffset']; B[o:o + 4 * len(c)] = np.c_[(c * 255).astype(np.uint8), np.full(len(c), 255, np.uint8)].tobytes()
         for m in j['materials']:
             if m['name'] in ('Band', 'Facade'): m['emissiveFactor'] = list(BAND if m['name'] == 'Band' else FACADE)
-        B = pack(j, B); t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4)
-        open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(B)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(B), b'BIN\0') + bytes(B)); return r
+        B = pack(j, B)
+        glb.save(path, j, bytes(B)); return r
 
 def pack(j, B):
     """texture coordinates inside 0..1 fit in two bytes each (plain glTF, no extension)"""

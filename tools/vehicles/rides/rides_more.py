@@ -1,8 +1,8 @@
-"""Scooter, Christmas boat, small ferry, second round (#317), low-poly. python3 tools/siege/rides_more.py [name ...]
+"""Scooter, Christmas boat, small ferry, second round (#317), low-poly. python3 tools/vehicles/rides/rides_more.py [name ...]
 Same nodes, materials and box as the files on the shelf. The boat's `light_1` (bulbs and star, lit by the game) is copied byte for byte; bulbs sit at x +-.9, y 1.10, every .55 along z. Front is +z."""
 import os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../siege', HERE + '/../..']
 import flyers, rides
 from festival import V, cos, mix, pi, rad, sin, step, unit
 from rides import Ride
