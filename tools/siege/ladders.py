@@ -9,6 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from glbkit import Mesh
 from ladders_paint import ROWS, ENDS
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.baking import hemisphere
 OUT = None
 WOOD, HIDE, PLAIN = (0, .5), (.5, .5), (.5, 0)
 OAK, OAK2, END, ROPE, IRON, HOOK = (.82, .94, 1.13), (.69, .79, .95), (.92, .96, .98), (1.34, 1.68, 2.05), (.60, .75, 1.10), (.80, 1.00, 1.44)
@@ -84,7 +85,7 @@ class Painted(Mesh):
     def ao(self, reach=.5, rays=48, k=.75):
         """darken corners that other parts close in on: rays from every corner, brute force"""
         self.normals(); T = A([t[0] for t in self.tris], float); N = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12; e1, e2, o0 = T[:, 1] - T[:, 0], T[:, 2] - T[:, 0], T[:, 0]
-        g = np.arange(rays) + .5; ph = math.pi * (1 + 5 ** .5) * g; z = 1 - g / rays; S = np.stack([np.sqrt(1 - z * z) * np.cos(ph), np.sqrt(1 - z * z) * np.sin(ph), z], 1); memo = {}; ctr = T.mean(1); rad = np.linalg.norm(T - ctr[:, None], axis=2).max(1)
+        S = hemisphere(rays); memo = {}; ctr = T.mean(1); rad = np.linalg.norm(T - ctr[:, None], axis=2).max(1)
         for i, t in enumerate(self.tris):
             n = N[i]; u = np.cross(n, [0, 1, 0] if abs(n[1]) < .9 else [1, 0, 0]); u /= np.linalg.norm(u); D = S[:, :1] * u + S[:, 1:2] * np.cross(n, u) + S[:, 2:] * n; new = []
             for p, c in zip(t[0], self.cols[i]):

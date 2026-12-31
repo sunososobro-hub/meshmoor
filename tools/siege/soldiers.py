@@ -7,11 +7,10 @@ _ATAG = (part, arm part, joint) moves the men in the game: kept on old vertices,
 Look follows army_armor.glb / hero_xbow.glb of the same shelf. Details of the armour are conjecture (推測)."""
 import json, os, struct, subprocess, sys
 import numpy as np
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import to_linear as lin, to_srgb as disp
 SRC, DIR = 'f1e517cf7e4a305e2c5e69d0f05f7718f4823e68', 'styles/three-kingdoms-realistic/lod/'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..')
 hexc = lambda h: np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255
-lin = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
-disp = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
 unit = lambda v: np.asarray(v, float) / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-12)
 # colours as shown on screen
 ROBE = {0: '#445674', 1: '#7a342b', 2: '#a8987a'}; CIV, CIV_D = hexc('#a8987a'), hexc('#6e604a')   # the game dyes civilians only where a vertex has exactly one of these two

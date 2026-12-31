@@ -1,14 +1,14 @@
 """Full texture for the battering ram and the small cart wheel: timber, raw hide, iron, end grain, rope. Same cells as ram.py uses.
   python3 tools/siege/ram_tex.py      writes styles/three-kingdoms/lowpoly/tex/siege_kit.webp (colour) and siege_kit_n.webp (relief), 1024 x 1024
 It is multiplied by the vertex colours, so it is pale and nearly neutral. Timber starts from base/textures/surface/wood_planks_c.jpg (the owner's, CC0); the rest is painted here."""
-import os
+import os, sys
 import where
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter as blur, map_coordinates, zoom
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import step
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); OUT = where.TEX
 N = 1024; rng = np.random.default_rng(35)                    # one cell, painted at twice the final size
-step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 def field(h, w, fy, fx):
     """smooth noise 0..1 with about fy x fx blobs"""
     g = rng.random((int(fy) + 4, int(fx) + 4)); y, x = np.mgrid[0:h, 0:w]; r = map_coordinates(g, [y / h * fy + 1, x / w * fx + 1], order=3, mode='nearest'); return np.clip(r, 0, 1)
