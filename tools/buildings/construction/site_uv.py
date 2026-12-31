@@ -3,24 +3,13 @@ Run as: python site_uv.py INPUT.glb OUTPUT.glb
 No vertices, normals, colours, indices, materials, nodes or images are replaced.
 UVs have one unit per metre and may be outside 0..1 (REPEAT sampling).
 """
-import json, struct, sys
+import os, sys
 from pathlib import Path
 import numpy as np
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 
-def parse(p):
-    b=Path(p).read_bytes()
-    magic,version,length=struct.unpack_from('<III',b)
-    assert magic==0x46546c67 and version==2 and length==len(b)
-    n,typ=struct.unpack_from('<II',b,12)
-    assert typ==0x4e4f534a
-    g=json.loads(b[20:20+n])
-    m,typ=struct.unpack_from('<II',b,20+n)
-    assert typ==0x004e4942 and 28+n+m==len(b)
-    return g,b[28+n:]
-def write(p,g,b):
-    j=json.dumps(g,separators=(',',':')).encode(); j+=b' '*(-len(j)%4)
-    b+=b'\0'*(-len(b)%4)
-    Path(p).write_bytes(struct.pack('<IIIII',0x46546c67,2,28+len(j)+len(b),len(j),0x4e4f534a)+j+struct.pack('<II',len(b),0x004e4942)+b)
+parse=glb.load
 def acc(g,b,i):
     a=g['accessors'][i]; v=g['bufferViews'][a['bufferView']]
     dt={5120:'i1',5121:'u1',5123:'<u2',5126:'<f4'}[a['componentType']]
@@ -47,7 +36,7 @@ def make(src,dst):
     g['bufferViews'].append(dict(buffer=0,byteOffset=len(b),byteLength=len(raw),target=34962))
     g['accessors'].append(dict(bufferView=bv,componentType=5126,count=len(uv),type='VEC2'))
     a['TEXCOORD_0']=ai; b+=raw;g['buffers'][0]['byteLength']=len(b)
-    write(dst,g,b)
+    glb.save(dst,g,b)
 def validate(src,dst):
     og,ob=parse(src);g,b=parse(dst)
     p=g['meshes'][0]['primitives'][0];oa=og['meshes'][0]['primitives'][0]['attributes']

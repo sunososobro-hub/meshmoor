@@ -3,8 +3,10 @@
 One primitive, vertex paint, no external textures or marks. CC0.
 Usage: python mailbox_pair_geometry.py output.glb, then tools/bake.py.
 """
-import math, json, struct, sys
+import math, os, sys
 import numpy as np
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 
 T=[]
 def lin(h):
@@ -114,7 +116,5 @@ def add(a,typ,ct,mm=False):
 attrs={k:add(a,ty,ct,mm) for k,a,ty,ct,mm in [('POSITION',P,'VEC3',5126,True),('NORMAL',N,'VEC3',5126,False),('COLOR_0',C,'VEC4',5126,False)]}
 idx=add(I,'SCALAR',5123)
 g=dict(asset=dict(version='2.0',generator='meshmoor mailbox_pair_geometry'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0,name='mailbox_pair')],materials=[dict(name='paint',pbrMetallicRoughness=dict(metallicFactor=0,roughnessFactor=.85))],meshes=[dict(name='mailbox_pair',primitives=[dict(attributes=attrs,indices=idx,material=0)])],accessors=acc,bufferViews=views,buffers=[dict(byteLength=len(bb))])
-j=json.dumps(g,separators=(',',':')).encode();j+=b' '*(-len(j)%4);bb+=b'\x00'*(-len(bb)%4)
-out=struct.pack('<4sII',b'glTF',2,12+8+len(j)+8+len(bb))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(bb),b'BIN\0')+bb
-open(sys.argv[1],'wb').write(out)
-print(len(T),'triangles',len(out),'bytes',P.min(0),P.max(0))
+glb.save(sys.argv[1],g,bytes(bb))
+print(len(T),'triangles',os.path.getsize(sys.argv[1]),'bytes',P.min(0),P.max(0))

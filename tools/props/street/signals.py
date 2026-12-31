@@ -1,9 +1,9 @@
 """Taiwanese traffic light: a galvanised pole at the roadside with an arm over the lane, a lying three-lamp head at its end (red on the driver's left) and two heads for walkers on the pole. No power: the lamps are dark glass.
-  python3 tools/street/signals.py        needs numpy; writes the file and its line in index.json. Then python3 tools/catalog.py --update and a photo (tools/shots.mjs)
+  python3 tools/props/street/signals.py        needs numpy; writes the file and its line in index.json. Then python3 tools/catalog.py --update and a photo (tools/shots.mjs)
 Same frame as build.py: metres, ground at y = 0, one mesh, one primitive, one material `paint`. The pole stands at the origin, the arm reaches to -x, the lamps face +z (towards the traffic coming); the second walkers' head faces -x, across the road."""
 import json, math, os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'street')]     # build.py stays in tools/street
 import build
 from build import CONCRETE, YELLOW, lin
 from furniture import Kit, V, ring2, sin, cos, pi

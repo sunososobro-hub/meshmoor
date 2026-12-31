@@ -1,9 +1,11 @@
 """Tower crane, crawler crane and wind turbine: styles/taiwan/lowpoly/machines/. All shapes are written here, nothing is imported.
-  python3 tools/street/machines.py     needs numpy; writes the three files and their lines in index.json
+  python3 tools/props/outdoor_machines/machines.py     needs numpy; writes the three files and their lines in index.json
 Same rules as build.py: one mesh, one primitive, vertex colours, no texture, ground at y = 0, front +z. The wind turbine is 1 m tall, the game scales it.
 Thin steel is three-sided with round normals and no end caps; that is what pays for the detail."""
 import json, math, os
 import numpy as np
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'street'))
 from build import Mesh, OUT, CONCRETE, STEEL, DARK, WHITE, YELLOW, BLACK, RED
 GLASS, SKY, AMBER, RUBBER, IRON, PLATE, ROPE = '#2c4a5a', '#7fa9ba', '#c9961f', '#33363a', '#55595c', '#8b9296', '#2b2e31'
 A = lambda *v: np.array(v, float)

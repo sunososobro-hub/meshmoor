@@ -1,9 +1,9 @@
 """A full plastic shopping bag as people carry it home: bulging, pink and white stripes, two loop handles in the hand. Low-poly, vertex colours, no text.
-  python3 tools/street/bag.py        needs numpy; writes the file and its line in index.json
+  python3 tools/props/handheld/bag.py        needs numpy; writes the file and its line in index.json
 Same frame as build.py: metres, lowest point at y = 0, the wide side along z (the walking direction). The hand is at the top, y = .46."""
 import json, math, os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'street'), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'street')]     # build.py stays in tools/street
 import build
 from furniture import Kit, V, ramp
 

@@ -1,5 +1,5 @@
 """Harbour edge pieces: a cast-iron mooring bollard and a tyre fender, in the builder and the picture of kitbash.py.
-  python3 tools/street/harbour.py          needs numpy, scipy, pillow; then tools/bake.py on the two files
+  python3 tools/props/street/harbour.py          needs numpy, scipy, pillow; then tools/bake.py on the two files
 Metres, +y up, lowest point y = 0. The bollard stands on the quay; the fender hangs on a wall with its back at z = 0."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

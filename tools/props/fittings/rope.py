@@ -1,17 +1,19 @@
 """The rescue rope of 路燈 as a real tow strap: flat 6 cm webbing, sewn splice, the eye pressed shut around an orange bow shackle.
 It must never read as a hanging noose (#113): no open eye, no plumb line, and a steel fitting at the end that is plain even as a black shape.
-  python3 tools/drowned/rope.py        writes styles/modern/realistic/props/rescue_rope.glb (needs numpy, scipy, pillow)
+  python3 tools/props/fittings/rope.py        writes styles/modern/realistic/props/rescue_rope.glb (needs numpy, scipy, pillow)
 build.mjs still holds the first, round rope: after running that script, run this one again.
 The game looks along +z and puts the model 0.8 to 1.25 m away, so the strap is turned EYE_TURN from that: you see the flat of the webbing and the U of the shackle, with a little depth.
 Everything is built hanging straight, then swept() leans it: the current carries the tail towards +x (the left of the picture)."""
-import io, json, math, struct
+import io, math, sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy.interpolate import CubicSpline
 from scipy.ndimage import gaussian_filter
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+from base import glb
 
-OUT = Path(__file__).resolve().parents[2] / 'styles/modern/realistic/props/rescue_rope.glb'
+OUT = Path(__file__).resolve().parents[3] / 'styles/modern/realistic/props/rescue_rope.glb'
 WIDE, THICK, EYE_TURN = .060, .0052, math.radians(66)
 TOP, CROTCH, SPLICE = 5.461, .026, .191                       # rope end, top of the eye, end of the sewn part (all heights)
 W, H, MM = 512, 1024, 256 / 60                                # picture size, pixels per millimetre; left half = webbing (repeats every 24 cm), right half = splice and sleeve
@@ -217,12 +219,11 @@ def save(parts, pics):
         meshes.append({'name': name, 'primitives': [{'attributes': att, 'indices': add(np.array(p.I, np.uint16), 5123, 'SCALAR', target=34963), 'material': int(k == 2), 'mode': 4}]})
         print(f'{name}: {len(p.I) // 3} triangles, box {P.min(0).round(3)} {P.max(0).round(3)}')
     im = [{'bufferView': view(b), 'mimeType': 'image/webp', 'name': n} for n, b in zip(('strap_c', 'strap_n', 'shackle_c'), pics)]
-    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/drowned/rope.py'}, 'scene': 0, 'scenes': [{'name': 'rescue_rope', 'nodes': [0, 1]}], 'nodes': [{'name': n, 'mesh': i, **({'children': [2]} if n == 'loop' else {})} for i, (n, _) in enumerate(parts)], 'meshes': meshes,
+    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/props/fittings/rope.py'}, 'scene': 0, 'scenes': [{'name': 'rescue_rope', 'nodes': [0, 1]}], 'nodes': [{'name': n, 'mesh': i, **({'children': [2]} if n == 'loop' else {})} for i, (n, _) in enumerate(parts)], 'meshes': meshes,
          'materials': [{'name': 'Rope', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': .72}, 'normalTexture': {'index': 1, 'scale': 1}, 'emissiveTexture': {'index': 0}, 'emissiveFactor': [.55, .49, .28]},
                        {'name': 'Shackle', 'pbrMetallicRoughness': {'baseColorTexture': {'index': 2}, 'metallicFactor': .1, 'roughnessFactor': .46}, 'emissiveTexture': {'index': 2}, 'emissiveFactor': [.62, .5, .4]}],
          'images': im, 'samplers': [{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 10497}], 'textures': [{'sampler': 0, 'extensions': {'EXT_texture_webp': {'source': i}}} for i in range(3)], 'extensionsUsed': ['EXT_texture_webp'], 'extensionsRequired': ['EXT_texture_webp'], 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    OUT.write_bytes(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    glb.save(OUT, j, blob)
     print('pictures', [len(b) // 1024 for b in pics], 'KB, file', OUT.stat().st_size // 1024, 'KB')
 
 if __name__ == '__main__':

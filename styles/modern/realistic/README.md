@@ -57,7 +57,7 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms/realistic/nature`.
 - Water, spray, drops on the glass and mist belong to the game.
 
-CC0 1.0, original work, all made by code: `tools/vehicles/trucks/` (`vehicles.py`, `pickup.py`) and `tools/offroad/` (`gear.py`, then `pack.py`; the river stones are `tools/nature/stones/river.py`, the valley plants `tools/nature/plants/valley/plants.py`). Body, wheel and roof rack now come from `tools/vehicles/trucks/truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
+CC0 1.0, original work, all made by code: `tools/vehicles/trucks/` (`vehicles.py`, `pickup.py`) and `tools/props/cargo/gear.py`, then `tools/offroad/pack.py`; the river stones are `tools/nature/stones/river.py`, the valley plants `tools/nature/plants/valley/plants.py`). Body, wheel and roof rack now come from `tools/vehicles/trucks/truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
 
 ## Everyday cars (`vehicles/cars/`): saloon, hatchback, city car, coupe, nineties saloon
 
@@ -85,7 +85,7 @@ Lorries as they are seen in Taiwanese streets. Our own designs: no real make, ba
 
 - `apparitions/drowned_1` to `drowned_9`: nine different people, men and women, standing still, faces turned into a spiral. Turn the picture of material `SpiralFace` (centre 0.5, 0.5) to make the face move; share it with the emissive map. Meant for murky water, 3.5 m or more away. Feet at y = 0.
 - `characters/driver_man`: a man seated with his hands out to a wheel, same 24 bones as `athletes/`. Turn bone `head`. In `vehicles/pickup_body` he sits at (0.40, 0.02, 0.13).
-- `props/rescue_rope`: hangs down, origin at the top of its `loop`. Flat tow strap with a sewn eye; made by `tools/drowned/rope.py` (run it again after `build.mjs`, which still writes the old round one).
+- `props/rescue_rope`: hangs down, origin at the top of its `loop`. Flat tow strap with a sewn eye; made by `tools/props/fittings/rope.py` (run it again after `build.mjs`, which still writes the old round one).
 - All made by `tools/people/drowned/build.mjs`: change a line in `PEOPLE` and run it again. The driver's clothes, boots, cap and hair come from `tools/people/drowned/driver.py`: run it after, on the file `build.mjs` made.
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
@@ -157,8 +157,8 @@ CC0 1.0, original work, all made by code.
 
 ## Townhouse furniture (`furniture/home/`)
 
-`sofa`, `coffee_table`, `tv_cabinet`, `fridge`: a living room and kitchen of today. Metres, base at y = 0, front +z, centred (put the -z side against the wall), shared textures in `tex/`, soft shadows in `COLOR_0`. The family altar is `../../taiwan/realistic/furniture/altar_table.glb`. CC0 1.0, all made by code: `python3 tools/house/furniture.py`.
+`sofa`, `coffee_table`, `tv_cabinet`, `fridge`: a living room and kitchen of today. Metres, base at y = 0, front +z, centred (put the -z side against the wall), shared textures in `tex/`, soft shadows in `COLOR_0`. The family altar is `../../taiwan/realistic/furniture/altar_table.glb`. CC0 1.0, all made by code: `python3 tools/props/furniture/furniture.py`.
 
 ## Ruined-city street pieces
 
-`street/`, `vehicles/wrecks/` and two things in `props/` (military backpack, arm bandage). Metres, front +z; `fire_escape` has its back at z = 0, its drop ladder ends 0.9 m above y = 0; `pole_fallen` starts at its stump (origin) and runs towards +x; `litter_*` are patches meant to be repeated and turned. One shared picture, `tex/debris_c.jpg` (16 tiles), with tint and soft shadow in `COLOR_0`. All made by code: `python3 tools/street/apocalypse.py [name ...]` (needs numpy, scipy, pillow); `vehicles/wrecks/sedan_wrecked.glb` is our `sedan_body_mid` crumpled and rusted by `python3 tools/vehicles/wrecks/wreck.py`. No text, no logo.
+`street/`, `vehicles/wrecks/` and two things in `props/` (military backpack, arm bandage). Metres, front +z; `fire_escape` has its back at z = 0, its drop ladder ends 0.9 m above y = 0; `pole_fallen` starts at its stump (origin) and runs towards +x; `litter_*` are patches meant to be repeated and turned. One shared picture, `tex/debris_c.jpg` (16 tiles), with tint and soft shadow in `COLOR_0`. All made by code: `python3 tools/props/street/apocalypse.py [name ...]` (needs numpy, scipy, pillow); `vehicles/wrecks/sedan_wrecked.glb` is our `sedan_body_mid` crumpled and rusted by `python3 tools/vehicles/wrecks/wreck.py`. No text, no logo.

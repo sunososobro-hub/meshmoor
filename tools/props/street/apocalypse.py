@@ -1,11 +1,11 @@
 """Ruined-city street pieces, natural colours, no text, no logo: styles/modern/realistic/street|vehicles/wrecks|props/.
-  python3 tools/street/apocalypse.py [name ...] [--tex]      needs numpy, scipy, pillow
+  python3 tools/props/street/apocalypse.py [name ...] [--tex]      needs numpy, scipy, pillow
 Metres, +y up, front +z, lowest point y = 0; pieces that hang on a wall have their back at z = 0.
 Writes the models, the shared picture (with --tex or when missing) and their lines in styles/modern/realistic/index.json."""
-import json, math, os, struct, sys
+import json, math, os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from kitbash import *
+from kitbash import *     # also glb, from base
 
 V = lambda *a: np.array(a, float)
 TEX = os.path.join(REAL, 'tex/debris_c.jpg')
@@ -529,7 +529,7 @@ def arm_bandage():
 
 def glb_tris(path):
     """positions of another piece of ours, mesh by mesh"""
-    b = open(path, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + n]); bin_ = b[28 + n:]
+    j, bin_ = glb.load(path)
     def acc(i):
         a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; t = {5121: 'u1', 5123: '<u2', 5125: '<u4', 5126: '<f4'}[a['componentType']]; w = {'SCALAR': 1, 'VEC3': 3}[a['type']]; off = v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride', 0) or w * np.dtype(t).itemsize
         return np.array([np.frombuffer(bin_, t, w, off + k * st) for k in range(a['count'])])

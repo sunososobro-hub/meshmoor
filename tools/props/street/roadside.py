@@ -1,10 +1,10 @@
 """What stands on a Taiwanese sidewalk: a street lamp, a transformer cabinet, a pair of post boxes, a traffic cone. Low-poly, vertex colours, no text and no brand.
-  python3 tools/street/roadside.py        needs numpy; writes the files and their lines in index.json. Then python3 tools/catalog.py --update and photos (tools/shots.mjs)
+  python3 tools/props/street/roadside.py        needs numpy; writes the files and their lines in index.json. Then python3 tools/catalog.py --update and photos (tools/shots.mjs)
 Same frame as build.py: metres, ground at y = 0, one mesh, one primitive, one material `paint`. Fronts face +z; the lamp stands at the origin and its arm reaches to +z, over the road. No power: its glass is dark.
 Colours stay flat inside a triangle: one game looks them up in a palette by vertex."""
 import json, os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'street')]     # build.py stays in tools/street
 import build
 from build import CONCRETE
 from furniture import Kit, V, sin, cos, pi

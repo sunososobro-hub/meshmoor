@@ -1,15 +1,15 @@
 """Living-room and kitchen furniture of a Taiwanese townhouse: sofa, coffee table, TV cabinet, fridge
 (styles/modern/realistic/furniture/home/) and the family altar (styles/taiwan/realistic/furniture/).
-  python3 tools/house/furniture.py [name ...]       needs numpy, Pillow, bpy (ray caster for the baked shade)
+  python3 tools/props/furniture/furniture.py [name ...]       needs numpy, Pillow, bpy (ray caster for the baked shade)
 Metres, base at y = 0, front +z, centred: put the back (-z) against the wall. Textures are the shared ones in
 styles/modern/realistic/tex/; altar_scroll_c.jpg (our own painting of the hanging) is made here."""
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'cruise'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise'))
 from kit import Model, MATS, V, rot
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 TEX = os.path.join(ROOT, 'styles/modern/realistic/tex')
 # new looks get names of their own: the game shares materials by name between models
 MATS.update({

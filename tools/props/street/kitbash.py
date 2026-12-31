@@ -1,13 +1,15 @@
 """Builder for the textured, weathered street pieces (apocalypse.py): shapes in, glb out with one shared picture
 (styles/modern/realistic/tex/debris_c.jpg, 16 tiles) and tint + soft shadow + grime in vertex colours.
   needs numpy, scipy, pillow"""
-import json, math, os, struct
+import math, os, sys
 import numpy as np
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 from scipy.spatial import cKDTree
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); REAL = os.path.join(ROOT, 'styles/modern/realistic')
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); REAL = os.path.join(ROOT, 'styles/modern/realistic')
 TILES = ['concrete', 'rust', 'paint', 'wood', 'cardboard', 'burlap', 'canvas', 'plastic', 'asphalt', 'brick', 'steel', 'paper', 'ribbed', 'tile', 'rubber', 'flat']
 T, PAD, SPAN = 512, 8, 1.2            # tile pixels, margin, metres one tile covers
 
@@ -179,10 +181,10 @@ def write(rel, name, P, N, UV, C, gl, tex):
               'COLOR_0': put(np.ascontiguousarray(rows[:, 8:11]), 'VEC3', 5126, 34962)}
         prims.append({'attributes': at, 'indices': put(ix, 'SCALAR', 5123 if ix.itemsize == 2 else 5125, 34963), 'material': len(mats)})
         mats.append({'name': mn, 'doubleSided': True, 'pbrMetallicRoughness': {'baseColorTexture': {'index': 0}, 'metallicFactor': 0, 'roughnessFactor': rough}})
-    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/street/kitbash.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'meshes': [{'name': name, 'primitives': prims}],
+    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/props/street/kitbash.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'meshes': [{'name': name, 'primitives': prims}],
          'materials': mats, 'textures': [{'source': 0, 'sampler': 0}], 'samplers': [{'magFilter': 9729, 'minFilter': 9987}], 'images': [{'uri': tex}], 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); path = os.path.join(REAL, rel, name + '.glb'); os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(blob)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    path = os.path.join(REAL, rel, name + '.glb'); os.makedirs(os.path.dirname(path), exist_ok=True)
+    glb.save(path, j, blob)
     size = [round(float(v), 2) for v in P.max(0) - P.min(0)]
     print(name, tris, 'tris', size, 'low', round(float(P[:, 1].min()), 3), os.path.getsize(path) // 1024, 'KB')
     return {'file': f'{rel}/{name}.glb', 'tris': tris, 'size': size}

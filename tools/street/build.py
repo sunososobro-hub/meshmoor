@@ -1,5 +1,5 @@
-"""Street furniture seen from the air and up close: styles/taiwan/lowpoly/street/ (cranes and wind turbine: machines.py). All shapes are written here, nothing is imported.
-  python3 tools/street/build.py [name ...]        needs numpy; pole, tower, stele and shrubs are in poles.py
+"""Street furniture seen from the air and up close: styles/taiwan/lowpoly/street/ (cranes and wind turbine: ../props/outdoor_machines/machines.py). All shapes are written here, nothing is imported.
+  python3 tools/street/build.py [name ...]        needs numpy; pole, tower, stele and shrubs are in ../props/street/poles.py
 One mesh, one primitive, vertex colours, no texture. Metres, ground at y = 0, front +z.
 Wires hang from fixed points, so do not move them: utility_pole x = +-0.5, +-1 at y 9.01; transmission_tower see SOCKETS; wire is 50 m along x, ends at y 0."""
 import json, math, os, sys
@@ -59,6 +59,7 @@ def wire():
     return m
 
 if __name__ == '__main__':
+    sys.path.append(os.path.join(ROOT, 'tools', 'props', 'street'))
     import furniture, poles             # second rounds (#307, #309), both import this file
     PARTS = {'street': ('路邊設施', [(poles.utility_pole, '電線杆'), (poles.transmission_tower, '電塔'), (wire, '電線'), (furniture.hydrant, '消防栓'), (furniture.bus_stop, '公車亭'), (furniture.ad_pillar, '廣告柱'), (furniture.bench_park, '公園長椅'), (poles.stone_stele, '石碑'), (furniture.ring_sculpture, '鋼環雕塑'), (poles.shrub_cluster, '矮樹叢')])}
     F = os.path.join(OUT, 'index.json'); raw = open(F, encoding='utf8').read(); ix = json.loads(raw); only = sys.argv[1:]

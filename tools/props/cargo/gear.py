@@ -1,5 +1,5 @@
-"""Things carried in the truck.  python3 tools/offroad/gear.py <out folder> [name] [--look]"""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+"""Things carried in the truck.  python3 tools/props/cargo/gear.py <out folder> [name] [--look]"""
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'offroad'))
 from kit import *
 OUT = sys.argv[1]; ONLY = next((a for a in sys.argv[2:] if not a.startswith('-')), None); LOOK = '--look' in sys.argv
 
