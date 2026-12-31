@@ -2,7 +2,7 @@
 The game paints `tint` (chair) and `body` / `ribbon` (gift box) itself, so nothing may depend on those colours. Faces are single-sided except on the picnic table."""
 import os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path[:0] = [os.path.dirname(__file__), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'handheld')]
 import snacks
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from base import glb

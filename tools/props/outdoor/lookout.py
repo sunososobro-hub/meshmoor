@@ -4,7 +4,7 @@ Node and material names, and the table's wood picture, are taken from the file o
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-import outdoor, snacks
+import outdoor, snacks     # outdoor adds ../handheld, where snacks is
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from base import glb
 from base.lowpoly import Kit, V, cos, mix, pi, read, sin, unit
