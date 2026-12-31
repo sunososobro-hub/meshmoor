@@ -650,6 +650,8 @@
 		"sign_fallen": {"zh": "倒下的路牌", "group": "街道與車輛", "sub": "街道殘骸"},
 		"pole_fallen": {"zh": "倒下的電線桿", "group": "街道與車輛", "sub": "街道殘骸"},
 		"bollard": {"zh": "港邊繫船柱", "group": "街道與車輛", "sub": "路邊設施"},
+		"suspension_tower": {"zh": "吊橋橋塔", "group": "街道與車輛", "sub": "路邊設施"},
+		"steel_cable": {"zh": "鋼纜（一段）", "group": "街道與車輛", "sub": "路邊設施"},
 		"tyreFender": {"zh": "輪胎護舷", "group": "街道與車輛", "sub": "路邊設施"},
 		"footbridge": {"zh": "天橋", "group": "街道與車輛", "sub": "路邊設施"},
 		"fire_escape": {"zh": "鐵製防火梯", "group": "街道與車輛", "sub": "路邊設施"},
