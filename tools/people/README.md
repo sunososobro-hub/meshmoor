@@ -10,6 +10,14 @@
 - **檔案**：三個網格 `near`（約 5 萬面）、`middle`（1.4 萬）、`far`（4 千），共用一張底色（有洞，給頭髮）、一張法線、一張 ORM（WebP）。15 根骨頭，名字跟 `people_clips.glb`、`people_moves.glb` 一樣，沒有預轉，動作直接套。
 - **換色**：網格的 `extras.parts` 記每件衣服是哪一段頂點，檔案的 `extras.dyes` 是建議的顏色（乘在頂點色上，線性）。
 
+## 其他人物腳本（#447）
+| 在哪 | 做什麼 |
+|---|---|
+| `passengers/` | 郵輪乘客和船員（`people.py`），以及換裝和死後膚色（`crew.py` 是共用件） |
+| `hands/` | 第一人稱的手：裸手、握把、手套 |
+| `drowned/` | 水下的九個人和坐著的司機（救援繩是道具，在 `tools/drowned/rope.py`） |
+| `hero.py`、`moves.py`、`thick.py` | 主角、15 根骨頭的日常動作、身體加寬 |
+
 ## 重做或加人
 ```
 pip install --break-system-packages bpy numpy scipy opencv-python-headless numba trimesh embreex pillow
@@ -61,11 +69,3 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 - 面數只從手、褲子、頭髮、鞋底省（`KEEP`），留下的點都是舊的，骨架、換色、分件照舊。頂點色存 8 位元。
 - 頭髮四周要留寬（`APART`）：不然遠看時縮圖會把旁邊衣服的血色混進頭髮。
 - 套到別人身上要拍圖看過（阿伯和其他七人做過）。沒有死亡圖的人（路人）只出 GLB。
-
-## 其他人物腳本（#447）
-| 在哪 | 做什麼 |
-|---|---|
-| `passengers/` | 郵輪乘客和船員（`people.py`），以及換裝和死後膚色（`crew.py` 是共用件） |
-| `hands/` | 第一人稱的手：裸手、握把、手套 |
-| `drowned/` | 水下的九個人和坐著的司機（救援繩是道具，在 `tools/drowned/rope.py`） |
-| `hero.py`、`moves.py`、`thick.py` | 主角、15 根骨頭的日常動作、身體加寬 |
