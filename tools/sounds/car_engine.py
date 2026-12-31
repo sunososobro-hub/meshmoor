@@ -1,5 +1,5 @@
 """Original procedural four-cylinder petrol engine assets (CC0).
-Run: python tools/car_engine.py <output-directory>
+Run: python tools/sounds/car_engine.py <output-directory>
 Requires numpy, scipy. 24 kHz mono PCM; looping signals are periodic.
 """
 from pathlib import Path

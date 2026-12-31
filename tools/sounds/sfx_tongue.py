@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """The tongue of the dead, shooting out, sticking and coming back, cut from the library's own wet sounds (gurgle, chew):
 base/sfx/zombie/tongue_{out,stick,back}.wav. Stand-ins until recorded ones take their names.
-Run from repo root:  python3 tools/sfx_tongue.py"""
+Run from repo root:  python3 tools/sounds/sfx_tongue.py"""
 import os, wave
 import numpy as np
 
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'base', 'sfx', 'zombie')
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'base', 'sfx', 'zombie')
 rng = np.random.default_rng(788)
 
 

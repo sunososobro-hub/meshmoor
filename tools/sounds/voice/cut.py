@@ -1,11 +1,11 @@
 """Cut lines out of clips into base/voice/<speaker>/<line>.mp3 and add them to base/voice/index.json.
-usage: python3 tools/voice/cut.py spec.json
+usage: python3 tools/sounds/voice/cut.py spec.json
 spec: {"<speaker>": {"clip": "x.mp4", "name": "年輕弩手", "lines": {"<file>": ["放箭", [[0.51, 0.98]]]}}}
 Times come from listen.py. Several [start, end] pairs are joined and a long pause between them is shortened."""
 import json, os, subprocess, sys
 import numpy as np
 from listen import RATE, load, words
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../base/voice')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../base/voice')
 LEAD, TAIL, FADE_IN, FADE_OUT, GAP = .05, .14, .015, .08, .12  # seconds
 PEAK_DB, KBPS = -2.5, '96k'
 

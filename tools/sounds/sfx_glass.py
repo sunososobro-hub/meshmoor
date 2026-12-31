@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A window pane broken in, synthesized (no samples, public domain): base/sfx/doors/glass_break.wav
-Run from repo root:  python3 tools/sfx_glass.py"""
+Run from repo root:  python3 tools/sounds/sfx_glass.py"""
 import math, os, random, struct, wave
 
 SR = 44100
@@ -32,7 +32,7 @@ for _ in range(45):
     ring(at, rng.uniform(3000, 8500), rng.uniform(0.006, 0.035), rng.uniform(0.04, 0.2) * (1.1 - at))
 
 peak = max(abs(s) for s in out)
-path = os.path.join(os.path.dirname(__file__), "..", "base", "sfx", "doors", "glass_break.wav")
+path = os.path.join(os.path.dirname(__file__), "..", "..", "base", "sfx", "doors", "glass_break.wav")
 with wave.open(path, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes(b"".join(struct.pack("<h", int(s / peak * 0.89 * 32767)) for s in out))

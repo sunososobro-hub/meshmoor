@@ -1,5 +1,5 @@
 """Find each spoken line in a clip and write down what is heard, to check the words before cutting.
-usage: python3 tools/voice/listen.py clip.mp4 ...    prints: start end text
+usage: python3 tools/sounds/voice/listen.py clip.mp4 ...    prints: start end text
 needs: ffmpeg, pip install sherpa-onnx numpy, and the model folder in $VOICE_MODEL:
   https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2"""
 import os, subprocess, sys
