@@ -1,8 +1,9 @@
-"""The envoys' horse, front and back legs apart: horse_leg_front.glb and horse_leg_back.glb. Run: python3 tools/siege/horse_legs.py [out folder]
+"""The envoys' horse, front and back legs apart: horse_leg_front.glb and horse_leg_back.glb. Run: python3 tools/nature/animals/horse_legs.py [out folder]
 Same rules as horse_leg.glb (horse.py): origin = the pivot the game swings (y .82, x +-.17, z +-.58), +z forward, sole at y -.80, one file for left and right.
 Front: straight column, flat square knee, bone behind it. Back: gaskin runs backwards, hock with its point and the big tendon, upright cannon under the buttock.
 Needs what horse.py needs."""
-import os
+import os, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'siege'))
 import where
 import numpy as np
 from horse import *
