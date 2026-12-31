@@ -1,5 +1,5 @@
 // Run by lod_compare.py. All resources are fulfilled locally.
-async ({ models, rounds, frames }) => {
+async ({ models, rounds, frames, audit }) => {
   const T = await import('three');
   const { GLTFLoader } = await import('/examples/jsm/loaders/GLTFLoader.js');
   const loader = new GLTFLoader();
@@ -26,7 +26,7 @@ async ({ models, rounds, frames }) => {
   }
   fill('#f8fafb', 0, 0, 1200, sheet.height);
   fill('#123442', 0, 0, 1200, 126);
-  label('MESHMOOR    /    A3     近中遠景模型比較', 26, 45, 28, '#fff');
+  label('MESHMOOR    /    A' + (audit ? 4 : 3) + '     近中遠景模型比較', 26, 45, 28, '#fff');
   label('同角度、同光源、等比例放大檢視    •    數字為三角形數', 620, 44, 18, '#c3dce4');
   label('模型', 26, 100, 20, '#b6ced7');
   ['近景   /   原版', '中景   /   MID', '遠景   /   FAR'].forEach((name, j) =>
