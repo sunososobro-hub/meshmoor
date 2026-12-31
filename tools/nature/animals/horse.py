@@ -1,11 +1,13 @@
-"""The envoys' horse: horse_body.glb and horse_leg.glb. Run: python3 tools/siege/horse.py [out folder]
+"""The envoys' horse: horse_body.glb and horse_leg.glb. Run: python3 tools/nature/animals/horse.py [out folder]
 Needs numpy, scipy, scikit-image, fast-simplification.
 Body and leg are carved as a distance field (muscles = blended cones), cut down to a triangle budget, and take their normals from the full-detail field.
 The game puts ONE leg file under all four corners (pivot y .82, x +-.17, z +-.58, swings +-.45 rad), so shoulder/forearm and thigh/gaskin belong to the body and
 the leg only holds what looks alike front and back: one main joint (knee in front, hock behind), cannon, fetlock with feather, pastern, hoof.
 Tack is a guess for 228 AD (推測): low padded saddle on a felt blanket, breast strap, crupper, bit with cheek bars. No stirrups: no evidence for them yet."""
-import json, math, os, struct, sys
+import math, os, sys
+sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), *up) for up in (('..', '..'), ('..', '..', 'siege'))]
 import where
+from base.glb import save as save_glb
 import numpy as np
 import fast_simplification
 from skimage.measure import marching_cubes
@@ -115,10 +117,9 @@ class Parts:
         for i, a in enumerate(arr): bv.append({'buffer': 0, 'byteOffset': off, 'byteLength': a.nbytes, 'target': 34963 if i == 4 else 34962}); off += (a.nbytes + 3) // 4 * 4
         A = [{'bufferView': i, 'componentType': 5126, 'count': len(V), 'type': t} for i, t in enumerate(['VEC3', 'VEC3', 'VEC2', 'VEC3'])] + [{'bufferView': 4, 'componentType': 5123, 'count': T.size, 'type': 'SCALAR'}]
         A[0]['min'], A[0]['max'] = arr[0].min(0).tolist(), arr[0].max(0).tolist()
-        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege/horse.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [{'name': 'Paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}],
+        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/nature/animals/horse.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [{'name': 'Paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}],
              'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2, 'COLOR_0': 3}, 'material': 0, 'indices': 4}]}], 'accessors': A, 'bufferViews': bv, 'buffers': [{'byteLength': off}]}
-        js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4); B = b''.join(a.tobytes() + b'\0' * (-a.nbytes % 4) for a in arr)
-        with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + off) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', off, b'BIN\0') + B)
+        save_glb(path, j, b''.join(a.tobytes() + b'\0' * (-a.nbytes % 4) for a in arr))
 # the hide square of the game's texture sheet, between its two stitched seams
 UVB = lambda V: np.stack([.545 + (V[:, 2] + 1.14) / 2.87 * .405, .68 + (V[:, 1] - .59) / 1.49 * .118], -1)
 UVL = lambda V: np.stack([.58 + (V[:, 2] + .07) * .75, .675 + (V[:, 1] + .8) / .9 * .125], -1)

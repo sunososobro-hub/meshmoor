@@ -1,11 +1,13 @@
 """Dolphin, hawk and tiger deity (虎爺) of taiwan/lowpoly/animals.
-python3 tools/nature/animals.py [output folder] [name]      needs: pip install numba scikit-image bpy
+python3 tools/nature/animals/animals.py [output folder] [name]      needs: pip install numba scikit-image bpy
 Metres, front +z. The dolphin has vertex colours; the hawk and the tiger have one node and one flat material per colour (c_<hex>)."""
-import json, math, os, struct, sys
+import json, math, os, sys
 import numpy as np
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools', 'temple'))
 from figkit import A, Fig, cap, cast, ell, join, lin, rot, unit
+sys.path.append(os.path.join(ROOT, 'tools'))
+from base.glb import save as save_glb
 
 def write(path, name, nodes, mats, colours=False):
     """nodes: [(node name, material index, P, N, C)] with loose triangle corners"""
@@ -20,9 +22,8 @@ def write(path, name, nodes, mats, colours=False):
         p = P[ix].astype(np.float32); at = {'POSITION': put(p, 'VEC3', 34962, min=p.min(0).tolist(), max=p.max(0).tolist()), 'NORMAL': put(N[ix].astype(np.float32), 'VEC3', 34962)}
         if colours: at['COLOR_0'] = put(np.round(np.c_[np.clip(C[ix], 0, 1), np.ones(len(ix))] * 65535).astype(np.uint16), 'VEC4', 34962, normalized=True)
         meshes.append({'primitives': [{'attributes': at, 'mode': 4, 'material': mat, 'indices': put(inv.ravel().astype(np.uint16), 'SCALAR', 34963)}]}); out.append({'name': nm, 'mesh': len(meshes) - 1}); lo, hi, total = np.minimum(lo, p.min(0)), np.maximum(hi, p.max(0)), total + len(P) // 3
-    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/nature/animals.py', 'copyright': 'CC0 1.0, sunososobro-hub'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(out)]}], 'nodes': out + [{'name': name, 'children': list(range(len(out)))}], 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/nature/animals/animals.py', 'copyright': 'CC0 1.0, sunososobro-hub'}, 'scene': 0, 'scenes': [{'name': name, 'nodes': [len(out)]}], 'nodes': out + [{'name': name, 'children': list(range(len(out)))}], 'materials': mats, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    save_glb(path, j, blob)
     print(f'{name}: {total} triangles, {os.path.getsize(path)} bytes, box {lo.round(3)} {hi.round(3)}, size {(hi - lo).round(3)}')
 
 def flat(h, rough, both=False): return {'name': 'c_' + h, **({'doubleSided': True} if both else {}), 'pbrMetallicRoughness': {'baseColorFactor': [*map(float, lin('#' + h)), 1], 'roughnessFactor': rough, 'metallicFactor': 0}}
