@@ -1,6 +1,6 @@
 """Car skins for sedans.py. A car is one smooth solid f(x, y, z) < 0; every panel is an outline laid on that solid, so highlights run on
-from panel to panel and shut lines meet. Build space as in tools/offroad/kit.py: metres, z up, front = -y, left side = +x."""
-import sys, os, math; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'offroad'))
+from panel to panel and shut lines meet. Build space as in tools/kits/offroad/kit.py: metres, z up, front = -y, left side = +x."""
+import sys, os, math; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'offroad'))
 import numpy as np, bpy, bmesh
 from scipy.interpolate import Akima1DInterpolator
 from mathutils import Vector, geometry

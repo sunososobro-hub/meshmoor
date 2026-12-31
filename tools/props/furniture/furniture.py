@@ -6,7 +6,7 @@ styles/modern/realistic/tex/; altar_scroll_c.jpg (our own painting of the hangin
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms'))
 from kit import Model, MATS, V, rot
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))

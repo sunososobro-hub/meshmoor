@@ -3,7 +3,7 @@ from the owner's styles/three-kingdoms/realistic/characters/tex/roof_tile_base.j
   python3 tools/props/outdoor/camp_tex.py [tent war_drum millstone roof_tile]      writes styles/three-kingdoms/lowpoly/tex/<name>.webp, 1024 x 1024
 v = 0 is the top row (glTF, flipY = false). tools/props/outdoor/camp.py holds the matching layouts."""
 import math, os, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'siege'))
 import where
 import numpy as np
 from PIL import Image

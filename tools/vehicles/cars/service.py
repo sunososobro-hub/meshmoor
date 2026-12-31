@@ -3,7 +3,7 @@ Every distance is its own build (LOD 0 full, 1 mid, 2 far), as in tools/vehicles
   python3 tools/vehicles/cars/service.py <out folder> <name> [0|1|2] [--draft | --count]   (--draft: flat colours, no bake)      names: bus coach ambulance police fire wheel_heavy wheel_dual wheel_light
   python3 tools/vehicles/cars/service.py <out folder> [names] --index <shelf>                      tidy, copy to the shelf, write index.json; WORK as when they were made
 Build space as in kit.py: metres, z up, front = -y, left (driver) = +x."""
-import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../trucks', HERE + '/../../offroad']
+import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../trucks', HERE + '/../../kits/offroad']
 import kit, truck as T
 from kit import *
 from base import glb
@@ -801,7 +801,7 @@ def hang(f):
         q, p = j['nodes'][N[k]], j['nodes'][N[k[8:]]]; p.setdefault('children', []).append(N[k]); q.pop('translation', None); j['scenes'][0]['nodes'].remove(N[k])
     glb.save(f, j, B)
 def finish(f):
-    """thin triangles can lose their normal: give them the face's; and save the big pictures smaller (as tools/offroad/pack.py)"""
+    """thin triangles can lose their normal: give them the face's; and save the big pictures smaller (as tools/kits/offroad/pack.py)"""
     import cv2
     j, B = glb.load(f); B = bytearray(B); bad = 0
     def arr(k): a = j['accessors'][k]; w = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3}[a['type']]; return np.frombuffer(B, {5126: '<f4', 5123: '<u2', 5125: '<u4'}[a['componentType']], a['count'] * w, j['bufferViews'][a['bufferView']]['byteOffset']).reshape(-1, w)

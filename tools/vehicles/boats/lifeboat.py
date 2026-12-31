@@ -2,7 +2,7 @@
 A double-ended glass-fibre boat: fixed canopies fore and aft, and between the davits a lid (node `cover`, hinge on the +x side) that swings clear of them.
 Same origin, outer size, nodes, pivot and material names as the first one in ship.py. No real boat is copied; how the davits are built is a guess."""
 import sys, os
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../../cruise', HERE + '/../..']; from service import *; import service
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../../kits/rooms', HERE + '/../..']; from service import *; import service
 from base import glb
 DIR = 'vehicles'; L = 2.3; LID = .625; WALL = .63; FLOOR = 1.2
 class Boat(Svc):

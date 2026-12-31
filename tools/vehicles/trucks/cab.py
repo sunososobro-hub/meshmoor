@@ -1,7 +1,7 @@
 """The driver's place, second version (#99): cockpit in leather-grain plastic, rubber and painted steel, and the two-way radio.
   python3 tools/vehicles/trucks/cab.py <shelf folder, styles/modern/realistic> [cockpit|radio]
 Nodes, pivots, material names and the glass are those of vehicles.py / gear.py; the first version stays there for the record."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../offroad')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../kits/offroad')
 import kit
 from kit import *
 from base import glb

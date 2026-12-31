@@ -2,7 +2,7 @@
 Every distance has its own build (LOD 0 full, 1 mid, 2 far) instead of a decimated copy, so the light files have no holes.
   python3 tools/vehicles/trucks/truck.py <out folder> [wheel|body|rack] [0|1|2]      then tools/vehicles/trucks/truck.py <out folder> --index <shelf>
 No pack.py for these: normals and pictures are finished here."""
-import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../offroad')
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)) + '/../../kits/offroad')
 import kit
 from kit import *
 from mathutils import noise as NZ

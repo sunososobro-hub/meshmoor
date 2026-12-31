@@ -1,9 +1,10 @@
 """Air duct and the bare roll cage of the crew deck (#184).
-python3 tools/cruise/service.py [name ...]
-Same origin, outer size, node names, pivots and material names as the first set in hides.py / ship.py.
+python3 tools/kits/rooms/service.py [name ...]
+Same origin, outer size, node names, pivots and material names as the first set in hides.py (since removed) / ship.py.
 A material may be written `Name|r,g,b`: the same material, painted with vertex colour (planks of different age, stencils, stickers), so it costs no extra draw call."""
 import sys, os
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from parlour import *; import struct
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from parlour import *
+from base import glb     # kit puts tools/ on the path
 import kit, parlour
 class Mats(dict):
     def __missing__(s, k): return s[k.split('|')[0]]
@@ -33,10 +34,10 @@ class Svc(Model):
                 out[n][b] = (np.concatenate([U for U, _, _ in L]), np.concatenate([i + a for (_, i, _), a in zip(L, at)]), col.mean(1))
         return out
     def save(s, path, **kw):
-        r = super().save(path, '../../tex/', **kw); b = bytearray(open(path, 'rb').read()); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); q = iter(s.rgb)
+        r = super().save(path, '../../tex/', **kw); j, data = glb.load(path); b = bytearray(data); q = iter(s.rgb)
         for m in j['meshes']:
-            for p in m['primitives']: a = j['accessors'][p['attributes']['COLOR_0']]; c = next(q); assert a['count'] == len(c); o = 28 + n + j['bufferViews'][a['bufferView']]['byteOffset']; b[o:o + 4 * len(c)] = np.c_[(c * 255).astype(np.uint8), np.full(len(c), 255, np.uint8)].tobytes()
-        open(path, 'wb').write(b); return r
+            for p in m['primitives']: a = j['accessors'][p['attributes']['COLOR_0']]; c = next(q); assert a['count'] == len(c); o = j['bufferViews'][a['bufferView']]['byteOffset']; b[o:o + 4 * len(c)] = np.c_[(c * 255).astype(np.uint8), np.full(len(c), 255, np.uint8)].tobytes()
+        glb.save(path, j, b); return r
 
 def turn(m, x, y, z, a): return m.at(x, y, z, rot('y', a))
 def flat(m, mat, pts, z=0, k=None, grain='y'):

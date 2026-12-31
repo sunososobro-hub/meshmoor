@@ -2,7 +2,7 @@
 Same origin, outer size, node name and material names as the first set in ship.py. The game lights `Lamp` and `Tube` so strongly that they are flat white:
 only their outline shows, so the shape is told by the outline and by the metal that holds them."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from parlour import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')); from parlour import *
 S = {}; DIR = 'lighting'
 def shape(**kw):
     def d(f): S[f.__name__] = (f, kw); return f

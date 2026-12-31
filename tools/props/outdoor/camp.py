@@ -6,7 +6,7 @@ TEXCOORD_0: tent, war_drum, millstone point into their own picture (v = 0 top ro
 import math, os, random, sys
 import numpy as np
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'siege'))
 import where
 from base import glb
 from base.mesh import Mesh

@@ -6,7 +6,7 @@ Shape: Han arrows from the Juyan forts had a three-edged head, a bamboo shaft la
 The game paints both in ONE flat colour today; the picture inside arrow_near.glb shows once the game uses it.
   python3 tools/weapons/bows/arrows.py      rebuilds both glb files in styles/three-kingdoms/lowpoly/weapons"""
 import math, os, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege'))
 import where
 import numpy as np, cv2
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))

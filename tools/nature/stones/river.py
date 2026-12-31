@@ -1,5 +1,5 @@
 """Grey slate river: loose stones, a stony bank, a cliff and a far wooded hillside.  python3 tools/nature/stones/river.py <out folder> [name] [--look]"""
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'offroad'))
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'offroad'))
 from kit import *
 from mathutils import noise as MN
 OUT = sys.argv[1]; ONLY = next((a for a in sys.argv[2:] if not a.startswith('-')), None); LOOK = '--look' in sys.argv

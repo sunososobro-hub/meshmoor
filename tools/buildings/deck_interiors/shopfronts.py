@@ -3,7 +3,7 @@ A window is a real cabinet: painted back, shelves, and every bottle, bust, bag a
 docs/refs/cruise/shop_windows.jpg. `tex` redraws shop_front_<k>_c.jpg first (shop_window_<k>_c.jpg is the flat photo, the ad board still wears it): photo left, painted back (shelves and goods gone) right, gilt sign below.
 Item rows are read off the photo in its own pixels, 0..308 across and 0..716 down (see CROPS)."""
 import os, sys, json, numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from kit import *; import kit
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')); from kit import *; import kit
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../../styles/modern/realistic'); sn, cs, pi, lin = np.sin, np.cos, np.pi, np.linspace
 MATS['CreamPanel'] = dict(c='cream_panel_c', r=.55, m=1.6); MATS['GreenMarble'] = dict(c='green_marble_c', r=.25, m=1.2)
 # the game shares materials by name, and Window<k> belongs to the ad board and the bar shelf, so these need a name of their own

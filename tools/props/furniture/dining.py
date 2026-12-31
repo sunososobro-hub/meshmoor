@@ -3,7 +3,7 @@ python3 tools/props/furniture/dining.py [name ...]
 Same origin, outer size, node names and material names as the first set in shapes.py; `Name|r,g,b` paints with vertex colour, see service.py. The `_mid` copies are what the game draws all the time, so they are built here, never thinned by a machine.
 The game bends the node `cloth` (game.js `fold`), so cloth has more rows near the table edge, where it bends."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')); from service import *
 from base import glb
 S.clear(); DIR = 'furniture/dining'; L, D, G, B, P, F, V, W, T = 'Linen', 'Damask', 'Gold', 'Brass', 'Porcelain', 'Food', 'Greens', 'Water', 'Steel'
 c = lambda mat, *rgb: mat + '|' + ','.join(f'{v:.2f}' for v in rgb)

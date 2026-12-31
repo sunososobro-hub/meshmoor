@@ -5,7 +5,7 @@ from contextlib import contextmanager
 import bpy
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.glb import save as save_glb
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.glb import save as save_glb
 V = lambda *a: np.array(a, np.float64)
 def rot(axis, deg):
     a = np.radians(deg); c, s = np.cos(a), np.sin(a); return {'x': np.array([[1, 0, 0], [0, c, -s], [0, s, c]]), 'y': np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]), 'z': np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])}[axis]
@@ -119,7 +119,7 @@ class Model:
                 out.setdefault(nn, {})[mat] = (U, idx.ravel(), np.clip(ao, .12, 1) ** 1.25)
         return out
     def save(s, path, tex='../tex/', **kw):
-        B = bytearray(); J = dict(asset=dict(version='2.0', generator='meshmoor tools/cruise'), scene=0, scenes=[dict(name=s.name, nodes=[])], nodes=[], meshes=[], materials=[], accessors=[], bufferViews=[], buffers=[]); ti, mi = {}, {}
+        B = bytearray(); J = dict(asset=dict(version='2.0', generator='meshmoor tools/kits/rooms'), scene=0, scenes=[dict(name=s.name, nodes=[])], nodes=[], meshes=[], materials=[], accessors=[], bufferViews=[], buffers=[]); ti, mi = {}, {}
         def acc(a, ct, ty, target, norm=False, mm=False):
             while len(B) % 4: B.append(0)
             J['bufferViews'].append(dict(buffer=0, byteOffset=len(B), byteLength=a.nbytes, target=target)); B.extend(a.tobytes()); q = dict(bufferView=len(J['bufferViews']) - 1, componentType=ct, count=len(a), type=ty)

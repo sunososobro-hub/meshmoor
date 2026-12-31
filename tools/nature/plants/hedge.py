@@ -1,8 +1,8 @@
 """The liner's clipped hedge in a teak box (people hide behind it) and the light copy of the big potted palm that stands everywhere.
-python3 tools/nature/plants/hedge.py [hedge_box] [potted_palm_mid]   (needs numpy and bpy, see tools/cruise/kit.py). Same leaves and same joinery as planters.py.
+python3 tools/nature/plants/hedge.py [hedge_box] [potted_palm_mid]   (needs numpy and bpy, see tools/kits/rooms/kit.py). Same leaves and same joinery as planters.py.
 potted_palm_mid is built here, not cut down by lod.mjs: thinning the full palm tore the brass bowl and ate the leaflets."""
 import json, os, sys, numpy as np
-sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise'), os.path.dirname(os.path.abspath(__file__))]; from kit import *; import planters
+sys.path[:0] = [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms'), os.path.dirname(os.path.abspath(__file__))]; from kit import *; import planters
 from planters import ROOT, JOINT, sn, cs, pi, lin, unit, key, ivory
 ZC = .12                                                         # the box stands 12 cm in front of the origin
 SLAB = V(.745, .575, .28); MID = V(0, 1.19, ZC); RND = .12         # half sizes, middle and rounding of the clipped foliage

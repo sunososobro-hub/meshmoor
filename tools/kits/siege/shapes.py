@@ -1,11 +1,11 @@
 """The siege game's tree. (tent, war drum, millstone and the two roofs moved to camp.py.) The game stretches it, so sizes and origin must stay as
 games/army-at-the-walls/README.md says.
-  python3 tools/siege/shapes.py      rebuilds styles/three-kingdoms/lowpoly/nature/tree.glb"""
+  python3 tools/kits/siege/shapes.py      rebuilds styles/three-kingdoms/lowpoly/nature/tree.glb"""
 import math, os, random, sys
 import where
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from base.mesh import Mesh
 OUT = None
 

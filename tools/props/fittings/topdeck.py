@@ -3,7 +3,7 @@ python3 tools/props/fittings/topdeck.py [name ...]      python3 tools/props/fitt
 Same origin, outer size, node name and old material names as the first set in ship.py; `Name|r,g,b` paints with vertex colour, see service.py.
 The basins are really hollow now: a tiled floor that glows (Pool), and a clear, rippled sheet of water above it (PoolWater)."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')); from service import *
 import service, zlib
 from base import glb
 S.clear(); DIR = 'interiors/deck'; TEX = os.path.join(ROOT, 'tex')

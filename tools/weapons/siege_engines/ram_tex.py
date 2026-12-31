@@ -2,7 +2,7 @@
   python3 tools/weapons/siege_engines/ram_tex.py      writes styles/three-kingdoms/lowpoly/tex/siege_kit.webp (colour) and siege_kit_n.webp (relief), 1024 x 1024
 It is multiplied by the vertex colours, so it is pale and nearly neutral. Timber starts from base/textures/surface/wood_planks_c.jpg (the owner's, CC0); the rest is painted here."""
 import os, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege'))
 import where
 import numpy as np
 from PIL import Image

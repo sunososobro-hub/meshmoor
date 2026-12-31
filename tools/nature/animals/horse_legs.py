@@ -3,7 +3,7 @@ Same rules as horse_leg.glb (horse.py): origin = the pivot the game swings (y .8
 Front: straight column, flat square knee, bone behind it. Back: gaskin runs backwards, hock with its point and the big tendon, upright cannon under the buttock.
 Needs what horse.py needs."""
 import os, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'siege'))
 import where
 import numpy as np
 from horse import *

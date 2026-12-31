@@ -2,7 +2,7 @@
 python3 tools/props/furniture/cabin.py [name ...]
 Same origin, outer size, node name and material names as the first set in shapes.py / ship.py; `Name|r,g,b` paints with vertex colour, see service.py."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from service import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')); from service import *
 S.clear(); DIR = 'furniture/cabin'; M = 'Mahogany'
 
 # parts of the shared pictures without stains (u0, v0, size); cloth and paint stay inside them, the weave keeps its scale (#278)

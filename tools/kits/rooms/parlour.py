@@ -1,5 +1,5 @@
 """Slot machine, stage curtain, painted flat, sun lounger (#151): the near model and its light copy (`_mid`) are both built here, never thinned by a machine.
-python3 tools/cruise/parlour.py [name ...]      python3 tools/cruise/parlour.py textures   (repaints seascape_c and reels_c)
+python3 tools/kits/rooms/parlour.py [name ...]      python3 tools/kits/rooms/parlour.py textures   (repaints seascape_c and reels_c)
 Same origin, outer size, node names and materials as the first set in shapes.py / ship.py. The lounger has no light copy, so it is a light model itself."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *; import ship

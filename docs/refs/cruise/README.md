@@ -4,7 +4,7 @@
 
 | 圖 | 內容 | 模型 |
 |---|---|---|
-| `cabin` `dining` `theatre` `ship` | 26 個家具和船上物件 | 完成，`tools/cruise/shapes.py` |
+| `cabin` `dining` `theatre` `ship` | 26 個家具和船上物件 | 完成，`tools/kits/rooms/shapes.py` |
 | `guests` | 6 個乘客，上排正面、下排背面 | 完成，`tools/people/passengers/people.py` |
 | `guests_zombie` | 同樣 6 人的殭屍版，位置跟 `guests` 完全一樣 | 完成，同一支程式 |
 | `heads` `heads_zombie` | 8 個人的頭部特寫，兩張位置一樣（乘客 1–6、男船員、女船員） | 貼在臉上用 |
