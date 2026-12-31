@@ -8,6 +8,7 @@ TEXCOORD f32->u16（值在 [0,1] 時）。POSITION、檔名、原點、尺寸、
 
 用法：
   python3 tools/bake.py <model.glb> [...]          # 原地烘焙
+  python3 tools/bake.py --a2-safe <model.glb> [...] # A2 入庫，只量化並對齊法線與顏色，UV 不變
   python3 tools/bake.py --config games/tiecuo/config.json
       # 烘焙該遊戲指向表裡實際用到的 GLB（跳過 notWired 與 .bin）
 """
@@ -16,7 +17,8 @@ CT={5120:'b',5121:'B',5122:'h',5123:'H',5125:'I',5126:'f'}
 NC={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}
 
 def parse(path):
-    d=open(path,'rb').read(); c=struct.unpack('<I',d[12:16])[0]
+    with open(path,'rb') as f: d=f.read()
+    c=struct.unpack('<I',d[12:16])[0]
     g=json.loads(d[20:20+c]); o=20+c
     bl=struct.unpack('<I',d[o:o+4])[0] if o+8<=len(d) else 0
     return g, d[o+8:o+8+bl]
@@ -27,6 +29,30 @@ def read_acc(g,bb,ai):
     stride=bv.get('byteStride',sz*n); start=bv.get('byteOffset',0)+a.get('byteOffset',0)
     vals=[struct.unpack_from('<'+fmt*n,bb,start+i*stride) for i in range(a['count'])]
     return vals,a
+
+def weld(attrs):
+    """Share a vertex only when every attribute matches, in first-use order."""
+    names = list(attrs)
+    seen, remap = {}, []
+    uniq = {name: [] for name in names}
+    if len({len(v) for v in attrs.values()}) != 1:
+        raise ValueError('attribute length mismatch')
+    for key in zip(*attrs.values()):
+        if key not in seen:
+            seen[key] = len(seen)
+            for name, value in zip(names, key):
+                uniq[name].append(value)
+        remap.append(seen[key])
+    return uniq, remap
+
+def encode(g,new_bin):
+    js=json.dumps(g,separators=(',',':')).encode()
+    while len(js)%4: js+=b' '
+    new_bin=bytes(new_bin)+b'\0'*(-len(new_bin)%4)
+    blob=struct.pack('<III',0x46546C67,2,12+8+len(js)+8+len(new_bin))
+    blob+=struct.pack('<II',len(js),0x4E4F534A)+js
+    blob+=struct.pack('<II',len(new_bin),0x004E4942)+bytes(new_bin)
+    return blob
 
 def bake(src,out):
     g,bb=parse(src)
@@ -57,13 +83,7 @@ def bake(src,out):
             names=list(attrs); n=len(attrs[names[0]]); v_before+=n
             idx=[v[0] for v in read_acc(g,bb,p['indices'])[0]] if 'indices' in p else list(range(n))
             tris+=len(idx)//3
-            seen={}; remap=[]; uniq={name:[] for name in names}
-            for i in range(n):
-                key=tuple(attrs[name][i] for name in names); j=seen.get(key)
-                if j is None:
-                    j=len(uniq[names[0]]); seen[key]=j
-                    for name in names: uniq[name].append(attrs[name][i])
-                remap.append(j)
+            uniq,remap=weld(attrs)
             v_after+=len(uniq[names[0]])
             new_attrs={}
             for name in names:
@@ -104,13 +124,9 @@ def bake(src,out):
         if 'inverseBindMatrices' in skin:
             skin['inverseBindMatrices']=copy_acc(skin['inverseBindMatrices'])
     g['accessors']=new_accs; g['bufferViews']=new_bvs; g['buffers']=[{'byteLength':len(new_bin)}]
-    js=json.dumps(g,separators=(',',':')).encode()
-    while len(js)%4: js+=b' '
-    while len(new_bin)%4: new_bin.append(0)
-    blob=struct.pack('<III',0x46546C67,2,12+8+len(js)+8+len(new_bin))
-    blob+=struct.pack('<II',len(js),0x4E4F534A)+js
-    blob+=struct.pack('<II',len(new_bin),0x004E4942)+bytes(new_bin)
-    os.makedirs(os.path.dirname(out),exist_ok=True); open(out,'wb').write(blob)
+    blob=encode(g,new_bin)
+    os.makedirs(os.path.dirname(out),exist_ok=True)
+    with open(out,'wb') as f: f.write(blob)
     return v_before,v_after,tris
 
 def tri_positions(path):
@@ -134,6 +150,15 @@ def bake_in_place(src):
 
 if __name__=='__main__':
     args=sys.argv[1:]; files=[]
+    if args[:1]==['--a2-safe']:
+        from optimizer.finalize_a2 import bake_aligned, verify
+        for src in args[1:]:
+            tmp=src+'.a2-baked.tmp'
+            n=bake_aligned(src,tmp)
+            verify(src,tmp)
+            os.replace(tmp,src)
+            print(f'{src}: aligned attributes {n} OK')
+        sys.exit(0)
     if args[:1]==['--config']:
         cfg=json.load(open(args[1]))
         skip=set(cfg.get('notWired',[]))
