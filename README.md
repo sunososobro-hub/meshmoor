@@ -27,7 +27,7 @@ flowchart LR
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
 </details>
-<details><summary><b>台灣・寫實</b>　54 個</summary><br>
+<details><summary><b>台灣・寫實</b>　63 個</summary><br>
 
 ![台灣・寫實的模型照片](docs/shots/taiwan-realistic.webp)
 
@@ -37,7 +37,7 @@ flowchart LR
 ![現代・低模的模型照片](docs/shots/modern-lowpoly.webp)
 
 </details>
-<details><summary><b>現代・寫實</b>　234 個</summary><br>
+<details><summary><b>現代・寫實</b>　236 個</summary><br>
 
 ![現代・寫實的模型照片](docs/shots/modern-realistic.webp)
 
