@@ -1,11 +1,11 @@
-"""Surfboard (#215), low-poly. python3 tools/siege/surf.py
+"""Surfboard (#215), low-poly. python3 tools/vehicles/rides/surf.py
 One mesh, one material, colour per vertex, same nodes and material as the file on the shelf. The nose is +z; the deck stays at the old height, a rider stands on it.
 The whole board is one skin, so the shading runs on under the painted lines: the colour travels in the uv slot and is split off only when saving."""
 import os, sys
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../vehicles/rides']
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import rides
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 from base.lowpoly import V, cos, pi, sin
 from base.mesh import Mesh
 

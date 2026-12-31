@@ -1,10 +1,11 @@
-"""Two tents and the stone-legged bench (#162), low-poly. python3 tools/siege/campsite.py [name ...]
+"""Two tents and the stone-legged bench (#162), low-poly. python3 tools/props/outdoor/campsite.py [name ...]
 The game paints `tint` itself, so everything that must keep its colour (door, ropes, poles, floor) is in `body`. The bench keeps its two pictures; uv is worked out from the position."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import outdoor
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 from base.lowpoly import Kit, V, cos, mix, pi, read, sin, unit
 from outdoor import DIR, beam
 T, B = ('tint', 'd9662b'), lambda c: ('body', c)
@@ -141,7 +142,7 @@ def bench_stone(far=False):
 
 def save_grain(K, name):
     """one mesh per old node with its old material and pictures; stone keys (node, ''), wood keys (node, (grain axis, shift))"""
-    path = f'{DIR}/{name}.glb'; old = read(path); raw = open(path, 'rb').read(); body = raw[28 + struct.unpack('<I', raw[12:16])[0]:]; blob, views, acc, meshes, tris, box = b'', [], [], [], 0, []
+    path = f'{DIR}/{name}.glb'; old = read(path); body = glb.load(path)[1]; blob, views, acc, meshes, tris, box = b'', [], [], [], 0, []
     def view(d, **k):
         nonlocal blob; views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), **k}); blob += d + b'\0' * (-len(d) % 4); return len(views) - 1
     def put(a, t, tgt, **k): acc.append({'bufferView': view(a.tobytes(), target=tgt), 'componentType': 5123 if a.dtype == np.uint16 else 5126, 'count': a.size if t == 'SCALAR' else len(a), 'type': t, **k}); return len(acc) - 1
@@ -157,9 +158,8 @@ def save_grain(K, name):
         at = {'POSITION': put(p, 'VEC3', 34962, min=p.min(0).tolist(), max=p.max(0).tolist()), 'NORMAL': put(v[:, 3:6], 'VEC3', 34962), 'TEXCOORD_0': put(u, 'VEC2', 34962)}
         meshes.append({**m, 'primitives': [{'attributes': at, 'indices': put(i, 'SCALAR', 34963), 'material': m['primitives'][0]['material']}]})
     for g in old.get('images', []): w = old['bufferViews'][g['bufferView']]; g['bufferView'] = view(body[w.get('byteOffset', 0):][:w['byteLength']])
-    j = {**old, 'asset': {**old['asset'], 'generator': 'meshmoor tools/siege/campsite.py'}, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j = {**old, 'asset': {**old['asset'], 'generator': 'meshmoor tools/props/outdoor/campsite.py'}, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    glb.save(path, j, blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) / 1024:.1f} KB, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
 if __name__ == '__main__':

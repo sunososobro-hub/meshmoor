@@ -2,12 +2,13 @@
 The game gives tent, drum and millstone ONE colour until it loads lowpoly/tex/<name>.webp (painted by camp_tex.py); so relief is also in shape and normals.
 TEXCOORD_0: tent, war_drum, millstone point into their own picture (v = 0 top row, flipY = false); the roofs lay a tile sheet that repeats 3 x 3
 (the game's own, or lowpoly/tex/roof_tile.webp). COLOR_0 (roofs only): age, moss and dirt, multiplied with the tile sheet; linear, as in all files here.
-  python3 tools/siege/camp.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
-import json, math, os, random, struct, sys
-import where
+  python3 tools/props/outdoor/camp.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
+import math, os, random, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'siege'))
+import where
+from base import glb
 from base.mesh import Mesh
 OUT = None
 DARK = (0, -1, 0)      # a normal that faces the ground gets almost no light: openings and gaps
@@ -113,11 +114,10 @@ class Roof(Mesh):
         A, I = self.build(); blob, views = b'', []
         for i, q in enumerate((A[:, :3], A[:, 3:6], A[:, 6:8], A[:, 8:], I)): b = q.tobytes(); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(b), 'target': 34963 if i == 4 else 34962}); blob += b + b'\0' * (-len(b) % 4)
         ac = lambda v, t, **k: {'bufferView': v, 'componentType': 5126, 'count': len(A), 'type': t, **k}
-        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [{'name': name, 'doubleSided': True, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': .9}}],
+        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/props/outdoor/camp.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [{'name': name, 'doubleSided': True, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': .9}}],
              'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2, 'COLOR_0': 3}, 'indices': 4, 'material': 0}]}],
              'accessors': [ac(0, 'VEC3', min=A[:, :3].min(0).tolist(), max=A[:, :3].max(0).tolist()), ac(1, 'VEC3'), ac(2, 'VEC2'), ac(3, 'VEC3'), {'bufferView': 4, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}], 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-        js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-        with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+        glb.save(path, j, blob)
         print(f'{name}: {len(I) // 3} triangles, {len(A)} vertices, box {A[:, :3].min(0).round(3)} {A[:, :3].max(0).round(3)}')
 def age(p, eave):
     """tile colour at a spot: pale where the sun bleaches it, dark and green where water stays. eave: 0 ridge .. 1 eave"""

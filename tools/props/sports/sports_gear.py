@@ -1,11 +1,13 @@
-"""Baseball gear (#223): fielder's glove, catcher's mask, bat, ball; low-poly. python3 tools/siege/sports_gear.py [name ...]
+"""Baseball gear (#223): fielder's glove, catcher's mask, bat, ball; low-poly. python3 tools/props/sports/sports_gear.py [name ...]
 Needs: pip install numpy scipy scikit-image fast-simplification
 cloudball gives each part one material (glove leather: a leather picture through the UVs; web, bat, mask: the file's colour), so the shapes must read without colour.
 Vertex colours (red stitches, grip tape, worn pocket) are for other games and the photos: cloudball does not read them. All shapes are made here, CC0."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
-DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/modern/lowpoly/sports_gear'); pi = np.pi
-V = lambda *a: np.array(a, float)
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
+from base.lowpoly import V
+DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/modern/lowpoly/sports_gear'); pi = np.pi
 unit = lambda v: np.asarray(v, float) / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
 
 class Part:
@@ -44,7 +46,7 @@ class Part:
 
 def write(name, parts, colour=()):
     """parts: {node: Part}; colour: nodes that carry vertex colours; node, mesh and material names, colours and the rest are taken over from the file being replaced"""
-    path = f'{DIR}/{name}.glb'; b = open(path, 'rb').read(); old = json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]]); blob, views, acc, meshes, tris, box = b'', [], [], [], 0, []
+    path = f'{DIR}/{name}.glb'; old = glb.load(path)[0]; blob, views, acc, meshes, tris, box = b'', [], [], [], 0, []
     def add(a, t, tgt, **k):
         nonlocal blob; d = a.tobytes(); st = {} if t == 'SCALAR' else {'byteStride': a.dtype.itemsize * a.shape[1]}
         views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), 'target': tgt, **st}); blob += d + b'\0' * (-len(d) % 4)
@@ -56,9 +58,8 @@ def write(name, parts, colour=()):
         at['TEXCOORD_0'] = add(np.round(np.clip(A[:, 6:8], 0, 1) * 65535).astype('<u2'), 'VEC2', 34962, normalized=True)
         if m['name'] in colour: at['COLOR_0'] = add(np.c_[np.round(A[:, 8:11] * 255), np.full(len(A), 255)].astype('u1'), 'VEC4', 34962, normalized=True)
         F = np.array(K.f, '<u2').ravel(); meshes.append({'name': m['name'], 'primitives': [{'attributes': at, 'indices': add(F, 'SCALAR', 34963), 'material': m['primitives'][0]['material']}]}); tris += len(F) // 3; box += [P.min(0), P.max(0)]
-    j = {**old, 'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege/sports_gear.py', 'copyright': 'CC0'}, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+    j = {**old, 'asset': {'version': '2.0', 'generator': 'meshmoor tools/props/sports/sports_gear.py', 'copyright': 'CC0'}, 'meshes': meshes, 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
+    glb.save(path, j, blob)
     box = np.array(box); print(f'{name}: {tris} triangles ({", ".join(f"{k} {len(p.f)}" for k, p in parts.items())}), {os.path.getsize(path)} bytes, box {box.min(0).round(4)} {box.max(0).round(4)}')
 
 # ---------------------------------------------------------------- ball

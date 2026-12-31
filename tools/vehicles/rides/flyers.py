@@ -1,12 +1,13 @@
-"""Christmas boat, cable car cabin, hang glider, helicopter on its pad, parachute (#194), low-poly. python3 tools/siege/flyers.py [name ...]
+"""Christmas boat, cable car cabin, hang glider, helicopter on its pad, parachute (#194), low-poly. python3 tools/vehicles/rides/flyers.py [name ...]
 Colour per vertex (linear), same nodes and materials as the file on the shelf. A node that is not rebuilt here (the boat's `light_1`, which the temple draws itself) is copied byte for byte. Front is +z."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../vehicles/rides']
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base import glb
 from base.lowpoly import V, cos, mix, pi, rad, sin, step, unit
 from rides import Ride
-DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/vehicles')
+DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly/vehicles')
 # linear colours of the old files, 0..65535
 RAW = dict(brown=(9635, 4488, 1651), cream=(58737, 56567, 51858), red=(34544, 2681, 1583), cabin=(21177, 9445, 3157), roof=(31412, 2773, 2773), pane=(46423, 52369, 58737), snow=(58737, 60955, 63221), deck=(17500, 9200, 3900), green=(2250, 21000, 6547),
            gold=(50000, 30000, 5200), cred=(45002, 3788, 2773), cdark=(1583, 1863, 2333), post=(56032, 53921, 48850), arm=(1863, 2250, 2773), seat=(6200, 8200, 10800), wine=(28000, 2300, 1700),
@@ -27,7 +28,7 @@ class Craft(Ride):
                 q = [R[i][j], R[i][(j + 1) % n], R[i + 1][(j + 1) % n], R[i + 1][j]]; k = col(i, j)
                 if k: self.face((k,), q, np.cross(q[2] - q[0], q[3] - q[1]) * (1 if np.cross(q[2] - q[0], q[3] - q[1]) @ (sum(q) / 4 - c) > 0 else -1), crease)
     def save(self, name, shade=lambda p, n, c: 1):
-        path = f'{DIR}/{name}.glb'; b = open(path, 'rb').read(); L = struct.unpack('<I', b[12:16])[0]; old = json.loads(b[20:20 + L]); B = b[28 + L:]; blob, views, acc, total, note = b'', [], [], 0, []; b0, b1 = [], []
+        path = f'{DIR}/{name}.glb'; old, B = glb.load(path); blob, views, acc, total, note = b'', [], [], 0, []; b0, b1 = [], []
         def put(a, tgt, ty, **k):
             nonlocal blob; d = a.tobytes(); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(d), 'target': tgt}); blob += d + b'\0' * (-len(d) % 4)
             acc.append({'bufferView': len(views) - 1, 'componentType': 5126 if a.dtype == np.float32 else 5123, 'count': len(a), 'type': ty, **k}); return len(acc) - 1
@@ -45,8 +46,7 @@ class Craft(Ride):
             b1.append((P.min(0), P.max(0))); total += len(I) // 3; note.append(f"{n['name']} {len(I) // 3}{'' if mine else ' (kept)'}"); new = {'POSITION': put(P, 34962, 'VEC3', min=P.min(0).tolist(), max=P.max(0).tolist()), 'NORMAL': put(N, 34962, 'VEC3')}
             if 'COLOR_0' in at: new['COLOR_0'] = put(C, 34962, 'VEC4', normalized=True)
             p['attributes'] = new; p['indices'] = put(I, 34963, 'SCALAR')
-        old.update(accessors=acc, bufferViews=views, buffers=[{'byteLength': len(blob)}]); old['asset']['generator'] = 'meshmoor tools/siege/flyers.py'; js = json.dumps(old, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-        with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
+        old.update(accessors=acc, bufferViews=views, buffers=[{'byteLength': len(blob)}]); old['asset']['generator'] = 'meshmoor tools/vehicles/rides/flyers.py'; glb.save(path, old, blob)
         box = lambda b: np.array([np.min([q[0] for q in b], 0), np.max([q[1] for q in b], 0)]); o, w = box(b0), box(b1); print(f'{name}: {total} tris ({", ".join(note)}), {os.path.getsize(path) / 1024:.1f} KB, box {w.round(2).tolist()}, edges moved {(np.abs(w - o) / (o[1] - o[0]) * 100).max():.1f} %')
 
 def boat_festive():

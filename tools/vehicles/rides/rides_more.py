@@ -2,7 +2,7 @@
 Same nodes, materials and box as the files on the shelf. The boat's `light_1` (bulbs and star, lit by the game) is copied byte for byte; bulbs sit at x +-.9, y 1.10, every .55 along z. Front is +z."""
 import os, sys
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../siege', HERE + '/../..']
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../..']
 import flyers, rides
 from base.lowpoly import V, cos, mix, pi, rad, sin, step, unit
 from rides import Ride
