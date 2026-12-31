@@ -16,6 +16,12 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
 
+      # PBR material gate (#438, docs/pbr-gate.md). Report only for now: delete --dry-run to enforce.
+      - run: python3 -m unittest discover -s tools -p 'test_pbr_gate.py'
+      - run: python3 tools/pbr_gate.py --gate --dry-run
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+
       # Preserving the look is a separate, strict optimization contract.
       - name: Select regression checks
         id: regression
