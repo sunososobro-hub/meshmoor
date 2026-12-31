@@ -15,7 +15,7 @@
 |---|---|
 | `passengers/` | 郵輪乘客和船員（`people.py`），以及換裝和死後膚色（`crew.py` 是共用件） |
 | `hands/` | 第一人稱的手：裸手、握把、手套 |
-| `drowned/` | 水下的九個人和坐著的司機（救援繩是道具，在 `tools/drowned/rope.py`） |
+| `drowned/` | 水下的九個人和坐著的司機（救援繩是道具，在 `tools/props/fittings/rope.py`） |
 | `hero.py`、`moves.py`、`thick.py` | 主角、15 根骨頭的日常動作、身體加寬 |
 
 ## 重做或加人

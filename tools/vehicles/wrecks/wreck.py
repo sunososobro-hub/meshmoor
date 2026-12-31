@@ -3,7 +3,7 @@
 import json, math, os, sys
 import numpy as np
 from scipy.spatial import cKDTree
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../../street', HERE + '/../..']
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../../props/street', HERE + '/../..']
 from base import glb
 from kitbash import REAL, lin
 from apocalypse import register

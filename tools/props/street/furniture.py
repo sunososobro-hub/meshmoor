@@ -1,9 +1,9 @@
 """Street furniture, second round (#307): advertising pillar, park bench, bus stop, hydrant, ring sculpture. Low-poly, vertex colours, no text and no brand.
-  python3 tools/street/furniture.py [name ...]        needs numpy; writes the files and their lines in index.json (build.py takes these shapes too)
+  python3 tools/props/street/furniture.py [name ...]        needs numpy; writes the files and their lines in index.json (build.py takes these shapes too)
 Same frame as build.py: metres, ground at y = 0, front +z, one mesh, one primitive, one material `paint`."""
 import json, math, os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'street')]     # build.py stays in tools/street
 import build
 from build import CONCRETE, STEEL, DARK, WHITE, YELLOW, RED, GREEN, WOOD, lin
 V = lambda *a: np.array(a, float)
