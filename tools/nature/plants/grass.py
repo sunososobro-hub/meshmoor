@@ -1,12 +1,14 @@
 """Dry grass clumps: every blade is real geometry. Y up, base at y=0, metres. Needs numpy.
-  python3 tools/nature/grass.py [output folder]      default: styles/three-kingdoms/realistic/nature
+  python3 tools/nature/plants/grass.py [output folder]      default: styles/three-kingdoms/realistic/nature
 attributes: POSITION, NORMAL, TEXCOORD_0 = (side 0/1, height along the blade 0..1), TEXCOORD_1 = (half width in metres, a random number per blade), COLOR_0 linear.
 The game widens a blade along the line between two neighbouring vertices with u = 0 and u = 1 at the same height, so every pair must stay together, in that order.
 A clump = a few crowns; blades leave a crown together, arch over and bleach towards the tip; old leaves lie flat under them; seed heads are stalks with real side branches.
 Keep the arrays as floats and do NOT run tools/bake.py on these files: the reader in army-at-the-walls (game/grass.js, natureGlb) refuses 8-bit normals and colours, and then no grass is drawn at all."""
-import json, os, struct, sys
+import os, sys
 import numpy as np
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/three-kingdoms/realistic/nature')
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import save as save_glb
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/three-kingdoms/realistic/nature')
 MAT = dict(name='DryGrass', doubleSided=True, pbrMetallicRoughness=dict(baseColorFactor=[1, 1, 1, 1], metallicFactor=0, roughnessFactor=.9))
 STRAW = np.array([[.36, .285, .165], [.30, .235, .13], [.42, .355, .24], [.24, .165, .085], [.20, .20, .095]])
 ROOT, BLEACH, SEED = np.array([.085, .060, .036]), np.array([.56, .475, .325]), np.array([.40, .295, .175])
@@ -134,8 +136,7 @@ def glb(path, name, M):
     at = dict(POSITION=add(f(M.P), 5126, 'VEC3', 34962, True), NORMAL=add(f(M.N), 5126, 'VEC3', 34962), TEXCOORD_0=add(f(M.U), 5126, 'VEC2', 34962), TEXCOORD_1=add(f(M.V), 5126, 'VEC2', 34962), COLOR_0=add(f(M.C), 5126, 'VEC3', 34962))
     i = add(np.asarray(M.I, '<u2').ravel(), 5123, 'SCALAR', 34963)
     j = dict(asset=dict(version='2.0', generator='meshmoor grass'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)], meshes=[dict(name=name, primitives=[dict(attributes=at, indices=i, material=0)])], materials=[MAT], accessors=acc, bufferViews=views, buffers=[dict(byteLength=len(b))])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4)
-    open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(b)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(b), 0x004E4942) + b)
+    save_glb(path, j, b)
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)

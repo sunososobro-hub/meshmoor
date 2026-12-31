@@ -1,10 +1,10 @@
-"""One picture for a whole wood: bark strips and sprays of leaves, drawn here from nothing.  python3 tools/forest/atlas.py [folder]
+"""One picture for a whole wood: bark strips and sprays of leaves, drawn here from nothing.  python3 tools/nature/plants/forest/atlas.py [folder]
 Writes tex/forest_c.webp (colour, clear where there is no leaf) and tex/forest_n.webp (which way every leaf faces).
 One picture means one material, so a game can draw every tree, fern and shrub of a kind in one go. `CELL` and `BARK` say where things are."""
 import math, os, sys
 import cv2, numpy as np
 
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '../../styles/modern/realistic/nature/forest')
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '../../../../styles/modern/realistic/nature/forest')
 S, C, K = 2048, 512, 3                                # picture, cell, how much larger a cell is drawn before it is made smaller
 # strips of bark (x0, x1 in pixels; they repeat up and down), then twelve cells: column 1..3, row 0..3
 BARK = {'broad': (4, 236), 'cedar': (244, 396), 'bamboo': (404, 508)}

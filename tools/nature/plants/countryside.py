@@ -1,5 +1,5 @@
 """Betel palm, giant taro, rice and river stones, second round (ticket 329). Replaces the four shapes of the same name in tropics.py.
-  python3 tools/nature/countryside.py <folder with the old files> [name]      needs numpy
+  python3 tools/nature/plants/countryside.py <folder with the old files> [name]      needs numpy
 Vertex colours only. Every shape is stretched to the outer box of the old file; _mid and _far come from the same plan as the near one."""
 import json, math, os, random, sys
 import numpy as np

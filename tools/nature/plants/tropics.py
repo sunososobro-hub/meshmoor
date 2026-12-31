@@ -1,8 +1,10 @@
-"""Taiwan countryside plants and river stones, vertex colours only: python3 tools/nature/tropics.py
+"""Taiwan countryside plants and river stones, vertex colours only: python3 tools/nature/plants/tropics.py
 betel_palm, banana (newer: banana.py), giant_taro, rice_patch, acacia (newer: acacia.py), river_rocks, each with _mid and _far; also writes their entries in index.json."""
-import json, math, os, random, struct
+import json, math, os, random, sys
 import numpy as np
 from coast import A, OUT, Part, UP, around, unit
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from base.glb import pack as pack_glb
 
 C = lambda r, g, b: A(r, g, b)
 def leaf2(p, a, b, c, col, g=None):
@@ -153,12 +155,11 @@ def save(name, part):
         raw = a.tobytes(); views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(raw), 'target': target}); blob += raw + b'\0' * (-len(raw) % 4)
         acc.append({'bufferView': i, 'componentType': comp, 'count': len(a), 'type': kind})
     acc[1].update(min=X.min(0).tolist(), max=X.max(0).tolist()); acc[3]['normalized'] = True
-    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/nature/tropics.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
+    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/nature/plants/tropics.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
          'meshes': [{'primitives': [{'attributes': {'POSITION': 1, 'NORMAL': 2, 'COLOR_0': 3}, 'indices': 0, 'material': 0}]}],
          'materials': [{'name': 'vertex', 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .9}}],
          'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(blob)}]}
-    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-    d = struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob
+    d = pack_glb(j, blob)
     open(f'{OUT}/{name}.glb', 'wb').write(d)
     size = [round(float(v), 2) for v in X.max(0) - X.min(0)]; print(name, len(I) // 3, 'tris', len(d), 'bytes', size)
     return len(I) // 3, size
