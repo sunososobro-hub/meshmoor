@@ -1,8 +1,8 @@
 """One tuft of green grass for whole meadows: styles/taiwan/lowpoly/nature/grass_tuft.glb. Every blade is real geometry, no texture.
-  python3 tools/nature/grass_tuft.py        needs numpy
+  python3 tools/nature/plants/grass_tuft.py        needs numpy
 White, a little uneven from blade to blade: the game gives it its green or its straw (partmoor `grass` mixes root, tip and dry by height). Metres, base at y = 0, 0.3 m high."""
 import json, math, os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'street'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'street'))
 import numpy as np
 from build import Mesh, OUT
 

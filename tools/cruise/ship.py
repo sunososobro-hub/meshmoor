@@ -50,7 +50,7 @@ def washing_machine(m): m.box('Steel', 0, 1.0, 0, 1.3, 1.9, .95, .03); m.box('Ir
 # bookcase is made by cabin.py
 # towel_cart is made by backstage.py
 # dropped_luggage is made by luggage.py
-# planter_tree and round_planter are made by planters.py
+# planter_tree and round_planter are made by tools/nature/plants/planters.py
 # ---------- top deck
 # lifeboat is made by lifeboat.py; swimming_pool, hot_tub, water_slide, helipad and funnel by topdeck.py
 
