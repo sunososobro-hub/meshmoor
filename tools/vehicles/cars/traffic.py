@@ -1,11 +1,10 @@
 """Bake the five street vehicles. Run from repo root with full history.
 python3 -m pip install numpy scipy pillow embreex meshoptimizer==0.2.30a0
-python3 tools/cars/traffic.py [sedan_body sedan_wrecked scooter_commuter scooter_fallen scooter_burnt]
+python3 tools/vehicles/cars/traffic.py [sedan_body sedan_wrecked scooter_commuter scooter_fallen scooter_burnt]
 Sources are the unmodified CC0 assets, so reruns never re-bake baked lighting.
 """
 import io
 import json
-import struct
 import subprocess
 import tempfile
 import sys
@@ -18,7 +17,9 @@ from embreex.rtcore_scene import EmbreeScene
 from PIL import Image
 from scipy.ndimage import gaussian_filter
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(ROOT/'tools'), str(ROOT/'tools/vehicles/bikes')]       # base/ and commuter.py
+from base import glb                  # noqa: E402
 SHELF = ROOT / 'styles/modern/realistic'
 SOURCE = '44b606b71bfafd950b9e2861e55c512dc73ea4a7'
 LEVELS = ('', '_mid', '_far')
@@ -83,7 +84,7 @@ def simplify(p, faces, ratio):
 
 class Model:
     def __init__(self, name, nodes, materials):
-        self.data = dict(asset=dict(version='2.0', generator='meshmoor tools/cars/traffic.py'),
+        self.data = dict(asset=dict(version='2.0', generator='meshmoor tools/vehicles/cars/traffic.py'),
                          scene=0, scenes=[dict(nodes=list(range(len(nodes))))], nodes=nodes,
                          materials=materials, meshes=[], accessors=[], bufferViews=[],
                          images=[], textures=[], samplers=[dict(magFilter=9729, minFilter=9987)])
@@ -138,11 +139,9 @@ class Model:
 
     def save(self, file):
         self.data['buffers'] = [dict(byteLength=len(self.blob))]
-        j = json.dumps(self.data, separators=(',', ':'), allow_nan=False).encode()
-        j += b' ' * (-len(j) % 4)
+        json.dumps(self.data, allow_nan=False)                 # refuses a NaN before anything is written
         file.parent.mkdir(parents=True, exist_ok=True)
-        file.write_bytes(struct.pack('<4sIII4s', b'glTF', 2, 28+len(j)+len(self.blob), len(j), b'JSON')
-                         + j + struct.pack('<I4s', len(self.blob), b'BIN\0') + self.blob)
+        glb.save(file, self.data, self.blob)
         pos = np.vstack(self.positions)
         size = np.ptp(pos, axis=0).round(2).tolist()
         print(file.name, self.tris, file.stat().st_size, size, 'base', round(pos[:,1].min(), 4))
@@ -162,17 +161,16 @@ def wreck_bytes(level):
         for part in ('sedan_body','car_wheel_cap'):
             lod = '_mid' if level==1 and part=='sedan_body' else '_far'
             (Path(tmp)/(part+'_mid.glb')).write_bytes(original_bytes('cars/'+part+lod))
-        subprocess.run([sys.executable, str(ROOT/'tools/street/wreck.py'), '--stage', tmp], check=True)
+        subprocess.run([sys.executable, str(ROOT/'tools/vehicles/wrecks/wreck.py'), '--stage', tmp], check=True)
         return (Path(tmp)/'sedan_wrecked.glb').read_bytes()
 
 
 def unpack(b):
-    n, = struct.unpack_from('<I', b, 12)
-    j = json.loads(b[20:20+n])
+    j, data = glb.unpack(b)
     def view(i):
         v = j['bufferViews'][i]
-        start = 28+n+v.get('byteOffset', 0)
-        return b[start:start+v['byteLength']]
+        start = v.get('byteOffset', 0)
+        return data[start:start+v['byteLength']]
     def read(i):
         a = j['accessors'][i]
         t = {5126:'<f4',5125:'<u4',5123:'<u2',5121:'u1'}[a['componentType']]

@@ -1,5 +1,5 @@
 """The 125 cc commuter scooter and its two wrecks, no brand, no text. Run through traffic.py:
-  python3 tools/cars/traffic.py scooter_commuter scooter_fallen scooter_burnt
+  python3 tools/vehicles/cars/traffic.py scooter_commuter scooter_fallen scooter_burnt
 Same design and frame as tools/street/apocalypse.py scooter_upright() (nose +z, wheels at z .63 / -.6), drawn
 with more detail; its own 512 px PBR sheet (paint, grain, brushed metal, rust) with no sun direction in it.
 The sizes of the fallen and burnt ones, their node and material names stay as before."""
@@ -10,9 +10,8 @@ from pathlib import Path
 import numpy as np
 from scipy.ndimage import gaussian_filter
 
+sys.path[:0] = [str(Path(__file__).resolve().parents[1] / 'cars'), str(Path(__file__).resolve().parents[2] / 'street')]
 import traffic as T
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'street'))
 from apocalypse import shard          # noqa: E402
 from kitbash import Kit, lin, rot     # noqa: E402
 

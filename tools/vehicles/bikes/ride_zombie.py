@@ -1,10 +1,11 @@
 """The undead hands on the grips of a motorcycle: styles/modern/realistic/characters/hands_zombie_ride.glb
-  python3 tools/cars/ride_zombie.py && python3 tools/bake.py styles/modern/realistic/characters/hands_zombie_ride.glb          needs numpy
+  python3 tools/vehicles/bikes/ride_zombie.py && python3 tools/bake.py styles/modern/realistic/characters/hands_zombie_ride.glb          needs numpy
 hands_zombie closed around a handle (hands_human_grip of tools/people/hands/hand_grips.py) and hung where hands_glove_ride has its hands: nodes hand_l and hand_r,
 origins on the steering axis, the frame of moto_cockpit.glb. The skin is the picture of hands_zombie, so the two always look alike."""
-import json, os, struct, sys, numpy as np
+import os, sys, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from moto_fp import GRIP, PIVOT, hg
+from base import glb
 
 NAME = 'hands_zombie_ride'
 
@@ -48,11 +49,10 @@ def save():
         W, D, I = hang(P, M, F, side)
         meshes.append(dict(name=name, primitives=[dict(attributes=dict(POSITION=put(W, 5126, 'VEC3', 34962, min=W.min(0).tolist(), max=W.max(0).tolist()), NORMAL=put(D, 5126, 'VEC3', 34962), TEXCOORD_0=uv), indices=put(I, 5123, 'SCALAR', 34963), material=0)]))
         nodes.append(dict(name=name, mesh=len(meshes) - 1, translation=PIVOT.tolist()))
-    j = dict(asset=dict(version='2.0', generator='meshmoor tools/cars/ride_zombie.py'), scene=0, scenes=[dict(nodes=[0, 1])], nodes=nodes, meshes=meshes, materials=src['materials'],
+    j = dict(asset=dict(version='2.0', generator='meshmoor tools/vehicles/bikes/ride_zombie.py'), scene=0, scenes=[dict(nodes=[0, 1])], nodes=nodes, meshes=meshes, materials=src['materials'],
              textures=src['textures'], images=src['images'], accessors=accs, bufferViews=views, buffers=[dict(byteLength=len(blob))])
     if 'samplers' in src: j['samplers'] = src['samplers']
-    s = json.dumps(j, separators=(',', ':')).encode(); s += b' ' * (-len(s) % 4)
-    open(f'{hg.OUT}{NAME}.glb', 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(s) + len(blob)) + struct.pack('<I4s', len(s), b'JSON') + s + struct.pack('<I4s', len(blob), b'BIN\0') + bytes(blob))
+    glb.save(f'{hg.OUT}{NAME}.glb', j, bytes(blob))
     print(NAME, 2 * len(F), 'triangles', len(blob) // 1024, 'KB')
 
 
