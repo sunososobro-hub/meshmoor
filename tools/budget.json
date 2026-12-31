@@ -92,6 +92,7 @@
  "styles/taiwan/lowpoly/vehicles": [1300, 0, 2, 2, 1, 63000],
  "styles/taiwan/realistic/billboards": [0, 2400000, 0, 0, 1, 560000],
  "styles/taiwan/realistic/characters": [120000, 10400000, 1, 5, 1, 3900000],
+ "styles/taiwan/realistic/footage": [0, 0, 0, 0, 0, 200000],
  "styles/taiwan/realistic/furniture": [7000, 2800000, 1, 1, 0, 540000],
  "styles/taiwan/realistic/temple": [7800, 740000, 3, 3, 0, 450000],
  "styles/taiwan/realistic/weapons": [7100, 1200000, 4, 8, 0, 1900000],
