@@ -13,7 +13,7 @@ owner 要的是聲音像真人，畫質不重要。直接叫 AI 出聲會沒情�
 
 ## 2. 剪
 
-`tools/voice/listen.py` 列出每句的時間和聽到的字，對過再用 `tools/voice/cut.py` 剪進 `base/voice/`。
+`tools/sounds/voice/listen.py` 列出每句的時間和聽到的字，對過再用 `tools/sounds/voice/cut.py` 剪進 `base/voice/`。
 辨識會寫成同音字（梯子→妻子、射中→射沖），那不算錯；整句不一樣才是錯。推上 `main` 後約一分半進 R2。
 
 ## 3. 接進遊戲
