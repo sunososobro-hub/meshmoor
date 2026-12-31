@@ -5,8 +5,9 @@ import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../vehicles/rides']
 import rides
-from festival import V, cos, pi, sin
-from glbkit import Mesh
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import V, cos, pi, sin
+from base.mesh import Mesh
 
 rides.COL.update(foam='f3efe4', blue2='1c93b2', line='175f86', stringer='8a5a2c', pad='34424d', groove='222c35', fin='17506e', cord='e8743b', cuff='2a3038', plug='4b5660')
 NAMES = ['foam', 'blue2', 'line', 'stringer', 'pad', 'groove', 'fin', 'cord', 'cuff', 'plug']

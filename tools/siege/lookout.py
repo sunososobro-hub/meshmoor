@@ -5,7 +5,8 @@ import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import outdoor, snacks
-from festival import Kit, V, cos, mix, pi, read, sin, unit
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, mix, pi, read, sin, unit
 from outdoor import DIR, beam
 
 def save_plain(K, name):

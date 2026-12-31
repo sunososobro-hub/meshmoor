@@ -4,7 +4,7 @@ import os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../siege', HERE + '/../..']
 import flyers, rides
-from festival import V, cos, mix, pi, rad, sin, step, unit
+from base.lowpoly import V, cos, mix, pi, rad, sin, step, unit
 from rides import Ride
 from flyers import Craft
 

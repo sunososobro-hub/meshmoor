@@ -6,7 +6,7 @@ import io, math, os
 import numpy as np
 from PIL import Image
 from guns import Kit, DIR, turn_x, turn_y, glb, Buffers
-S, C = 10, .036                       # built ten times too big (glbkit joins points closer than 0.1 mm); height of the barrel's middle
+S, C = 10, .036                       # built ten times too big (base.mesh joins points closer than 0.1 mm); height of the barrel's middle
 Z0, Z1 = -.88, .41                    # the stretch of the stock that u covers
 
 # z, half width, bottom, top, squareness of the top, squareness of the bottom, height of the widest place

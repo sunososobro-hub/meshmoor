@@ -4,8 +4,8 @@ import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import snacks
-from festival import Kit, V, cos, mix, pi, read, sin, unit
-from handheld import lin
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, lin, mix, pi, read, sin, unit
 DIR = snacks.DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/outdoor')
 
 def save_painted(K, name):

@@ -7,7 +7,9 @@ import math, os, random, sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np
-from glbkit import Mesh, glb
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
+from base.mesh import Mesh
 from ladders_paint import ROWS, ENDS
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.baking import hemisphere
 OUT = None

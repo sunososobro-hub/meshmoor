@@ -4,7 +4,8 @@ import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lanterns import CHAR, Kit, V, bellows, blossom, box, cos, disc, edge, egg, fit, mix, on_body, pi, polar, poly, ring, save, sin, write
-from lighting import DIR, hook, tassel
+from lighting import DIR
+from base.lowpoly import hook, tassel
 
 CHAR.update({
     '國': [(-.86, .95, .18, -.85, 0, .15, -.86, -1.0, .15), (-.86, .86, .13, .86, .9, .15), (.87, .97, .2, .86, 0, .16, .87, -1.0, .17), (-.86, -.86, .13, .86, -.86, .14), (-.6, .5, .11, .64, .57, .14), *box(-.48, -.1, -.1, .22, .11), (-.62, -.6, .15, .02, -.42, .05),

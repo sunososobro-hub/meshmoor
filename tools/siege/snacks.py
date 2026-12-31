@@ -4,8 +4,9 @@ A colour that was not there gets a new node (body_3) and a new material (c_<hex>
 import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from festival import Kit, V, cos, mix, pi, read, sin, unit
-from handheld import DIR, disc, lin, save as save_painted, turn
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, disc, lin, mix, pi, read, sin, turn, unit
+from handheld import DIR, save as save_painted
 
 def save(K, name):
     """keys of K are (part, '<hex>'). The old nodes keep their name, order and material; new colours follow as body_N"""

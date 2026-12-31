@@ -9,7 +9,9 @@ import math, os, random, sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np
-from glbkit import Mesh, glb
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
+from base.mesh import Mesh
 OUT = None
 DOWN = (0, -1, 0)                                           # normal that gets almost no light: gaps and cracks
 WOOD, WOOD_D, WORN, IRON, ROPE = (.170, .108, .062), (.085, .052, .030), (.235, .165, .100), (.060, .055, .052), (.300, .220, .120)

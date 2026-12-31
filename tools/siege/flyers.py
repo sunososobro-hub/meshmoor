@@ -3,7 +3,8 @@ Colour per vertex (linear), same nodes and materials as the file on the shelf. A
 import json, os, struct, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../vehicles/rides']
-from festival import V, cos, mix, pi, rad, sin, step, unit
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import V, cos, mix, pi, rad, sin, step, unit
 from rides import Ride
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/vehicles')
 # linear colours of the old files, 0..65535

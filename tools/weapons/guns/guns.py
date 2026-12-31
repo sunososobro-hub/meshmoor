@@ -4,7 +4,7 @@ Bagua Hill moves `turn` (left and right), `slide` (recoil) and `tube` (up and do
 import math, os, sys
 import numpy as np
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base import glb
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege')); from glbkit import Mesh
+from base.mesh import Mesh
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../../styles/taiwan/realistic/weapons'); pi = math.pi
 
 def ears(P):

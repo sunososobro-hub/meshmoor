@@ -1,5 +1,5 @@
-"""Low-poly statue builder: soft shapes are measured with rays (signed distances), then drawn as clean grids with vertex colours and baked shade.
-Units are metres, front is +z, the figure's right hand is -x. Used by arhats.py and king.py."""
+"""Low-poly statue and animal builder (temple statues, nature/animals): soft shapes are measured with rays (signed distances), then drawn as clean grids with vertex colours and baked shade.
+Units are metres, front is +z, the figure's right hand is -x. Used by temple/arhats.py and nature/animals/animals.py."""
 import json, math, struct
 import numpy as np
 from numba import njit, prange                                   # pip install numba

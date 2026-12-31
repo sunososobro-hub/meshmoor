@@ -4,7 +4,8 @@ import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import outdoor
-from festival import Kit, V, cos, mix, pi, read, sin, unit
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, mix, pi, read, sin, unit
 from outdoor import DIR, beam
 T, B = ('tint', 'd9662b'), lambda c: ('body', c)
 CREAM, CUFF, LINER, FLOOR, POLE, ROPE, MESH, STEEL = 'e6dcc6', 'c9b994', '8f7f68', '4a443c', 'a87a48', 'efe6cc', '2e3338', '8d9499'

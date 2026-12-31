@@ -5,8 +5,8 @@ import os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../siege'))
 import temple_more
-from festival import Kit, V, cos, mix, pi, sin, unit
-from lighting import polar
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, mix, pi, polar, sin, unit
 from lighting_more import CHAR, write
 
 def gold_ingot():

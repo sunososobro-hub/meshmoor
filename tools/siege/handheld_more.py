@@ -3,8 +3,9 @@ The game paints every `tint` node (cakes, sausage) itself, so nothing here may d
 Faces are single-sided: whatever can be seen from both sides (bag, straps, umbrella) is built twice."""
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from festival import Kit, V, cos, mix, pi, sin, unit
-from handheld import disc, save as save_painted, turn
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, disc, mix, pi, sin, turn, unit
+from handheld import save as save_painted
 from snacks import save
 import numpy as np
 

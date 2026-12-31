@@ -5,7 +5,8 @@ import math, os, random, sys
 import where
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from glbkit import Mesh
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.mesh import Mesh
 OUT = None
 
 R0, H0 = 3.5, 9.5                                 # metres of an average tree in the game; the file is squeezed to radius 1, height 1

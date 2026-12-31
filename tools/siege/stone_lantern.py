@@ -3,8 +3,8 @@ Eight-sided, flats to the front. The game gives it one stone colour and one ligh
 Nodes, materials and vertex fields are read from the file on the shelf and kept."""
 import json, os, struct, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from festival import Kit, V, cos, mix, pi, read, sin, unit
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, mix, pi, read, sin, unit
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/lowpoly/lighting')
 S, LIGHT = ('Mesh_0', 0), ('Mesh_1', 1); C8 = cos(pi / 8); DOWN = (0, -1, 0)

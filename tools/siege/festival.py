@@ -2,66 +2,12 @@
 Node and material names come from the glb that is already on the shelf; colours that were not there get a new node (head_7) and, if needed, a new material."""
 import json, math, os, struct, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
-from glbkit import Mesh
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, mix, pi, rad, read, sin, spow, step, unit
 
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/festival')
-sin, cos, pi, rad = math.sin, math.cos, math.pi, math.radians
-V = lambda *a: np.array(a, float)
-unit = lambda v: np.array(v, float) / (np.linalg.norm(v) or 1)
-mix = lambda a, b, t: a + (b - a) * t
-def step(a, b, x): t = min(1, max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
-spow = lambda v, p: math.copysign(abs(v) ** p, v)
 
-class Kit:
-    """meshes by (part, colour)"""
-    def __init__(self): self.m = {}
-    def __call__(self, part, col): return self.m.setdefault((part, col), Mesh())
-    def sheet(self, key, P, ref, crease=50):
-        """grid of points; faces point away from ref (a point, or one point per row)"""
-        P = [[V(*q) for q in r] for r in P]; s = 0
-        for i in range(len(P) - 1):
-            c = V(*(ref[i] if np.ndim(ref) == 2 else ref))
-            for j in range(len(P[0]) - 1):
-                a, b, d, e = P[i][j], P[i][j + 1], P[i + 1][j + 1], P[i + 1][j]; s += np.cross(d - a, e - b) @ ((a + b + d + e) / 4 - c)
-        self(*key).grid([[tuple(q) for q in r] for r in P], None, crease, flip=s > 0)
-    def tube(self, key, pts, rs, n=6, crease=60, cap=True, flat=1, up=(0, 1, 0)):
-        """round bar along points; radius 0 at an end makes a tip; flat squeezes it along `up`"""
-        pts = [V(*p) for p in pts]; rs = [rs] * len(pts) if np.isscalar(rs) else rs; R = []; u = None
-        for i, p in enumerate(pts):
-            d = unit(pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)])
-            if u is None: u = np.cross(d, up); u = u if np.linalg.norm(u) > .3 else np.cross(d, (0, 0, 1) if abs(d[2]) < .8 else (1, 0, 0))
-            u = unit(u - d * (u @ d)); w = np.cross(d, u)                                         # the frame is carried along, so the bar never twists
-            R.append([p + rs[i] * (cos(2 * pi * k / n) * u + flat * sin(2 * pi * k / n) * w) for k in range(n + 1)])
-        self.sheet(key, R, [(pts[i] + pts[i + 1]) / 2 for i in range(len(pts) - 1)] + [pts[-1]], crease)
-        if cap:
-            for i, o in ((0, pts[0] - pts[1]), (-1, pts[-1] - pts[-2])):
-                if rs[i] > 1e-5: self.face(key, R[i][:n], o)
-    def face(self, key, P, out, crease=30):
-        nrm = sum(np.cross(P[i] - P[0], P[i + 1] - P[0]) for i in range(1, len(P) - 1)); P = list(P) if nrm @ V(*out) > 0 else list(P)[::-1]
-        self(*key).poly([tuple(p) for p in P], None, crease)
-    def blob(self, key, c, r, n=8, m=5, z=(0, 0, 1), a0=0, a1=180, crease=60):
-        """ellipsoid; its pole points along z; a0..a1 cuts a cap out of it"""
-        z = unit(z); x = np.cross((0, 1, 0), z); x = unit(x) if np.linalg.norm(x) > 1e-3 else V(1, 0, 0); y = np.cross(z, x); r = [r] * 3 if np.isscalar(r) else r; c = V(*c)
-        P = [[c + x * r[0] * sin(t) * cos(p) + y * r[1] * sin(t) * sin(p) + z * r[2] * cos(t) for p in [2 * pi * k / n for k in range(n + 1)]] for t in [rad(mix(a0, a1, i / m)) for i in range(m + 1)]]
-        self.sheet(key, P, c, crease)
-    def tuft(self, key, a, b, w, thick=.4, side=(1, 0, 0), bend=(0, 0, 0)):
-        """a lock of fur or a flame: widest near the root, pointed at b with a ridge on the side it bends to (9 triangles)"""
-        a, b = V(*a), V(*b); d = unit(b - a); s = unit(V(*side) - d * (V(*side) @ d)); t = np.cross(d, s); o = V(*bend) if np.linalg.norm(bend) > 1e-6 else V(0, .5, 1); t = t if t @ o >= 0 else -t; m = mix(a, b, .34) + V(*bend)
-        q = lambda c, k: [c + s * w * k, c + t * w * thick * 1.5 * k, c - s * w * k, c + s * w * k]
-        self.sheet(key, [q(a, .55), q(m, 1), q(b, 0)], [mix(a, m, .5), mix(m, b, .4), b], 70)
-    def ring(self, key, c, z, R, r, n=12, k=4, ry=None):
-        z = unit(z); x = np.cross((0, 1, 0), z); x = unit(x) if np.linalg.norm(x) > 1e-3 else V(1, 0, 0); y = np.cross(z, x); c = V(*c); ry = ry or R
-        C = [c + x * R * cos(a) + y * ry * sin(a) for a in [2 * pi * i / n for i in range(n + 1)]]
-        P = [[p + r * (cos(b) * unit(p - c) + sin(b) * z) for b in [2 * pi * j / k + pi / 4 for j in range(k + 1)]] for p in C]
-        self.sheet(key, P, [(C[i] + C[(i + 1) % n]) / 2 for i in range(n)] + [C[0]], 60)
-    def tooth(self, key, c, w, tip):
-        """4-triangle pyramid, no base"""
-        c, tip = V(*c), V(*tip); d = unit(tip - c); s = unit(np.cross(d, (0, 0, 1)) if abs(d[2]) < .8 else (1, 0, 0)); t = np.cross(d, s); q = [c + w * v for v in (s, t, -s, -t)]
-        for i in range(4): self.face(key, [q[i], q[(i + 1) % 4], tip], (q[i] + q[(i + 1) % 4]) / 2 - c)
 
-def read(path):
-    b = open(path, 'rb').read(); return json.loads(b[20:20 + struct.unpack('<I', b[12:16])[0]])
 
 def save(kit, name, new={}):
     """colour keys are material numbers of the old file, or names in `new` {key: (hex, glow)}"""

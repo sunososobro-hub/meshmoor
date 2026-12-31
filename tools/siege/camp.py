@@ -7,7 +7,8 @@ import json, math, os, random, struct, sys
 import where
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from glbkit import Mesh
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.mesh import Mesh
 OUT = None
 DARK = (0, -1, 0)      # a normal that faces the ground gets almost no light: openings and gaps
 lerp = lambda a, b, t: tuple(x + (y - x) * t for x, y in zip(a, b))
@@ -95,7 +96,7 @@ class Roof(Mesh):
         n = len(self.tris); super().poly(pts, uvs, crease, nrm); f = c or self.c
         for t in self.tris[n:]: self.cols.append([f(p) for p in t[0]])
     def build(self):
-        """as in glbkit, and a colour for each vertex"""
+        """as in base.mesh, and a colour for each vertex"""
         area = lambda t: np.cross(np.subtract(t[0][1], t[0][0]), np.subtract(t[0][2], t[0][0])); keep = [i for i, t in enumerate(self.tris) if np.linalg.norm(area(t)) > 1e-10]
         T = [self.tris[i] for i in keep]; C = [self.cols[i] for i in keep]; F = [area(t) for t in T]; U = [f / np.linalg.norm(f) for f in F]; near = {}; key = lambda p: tuple(np.round(np.array(p) * 1e4).astype(int))
         for i, t in enumerate(T):

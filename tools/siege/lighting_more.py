@@ -3,12 +3,10 @@ Node and material names come from the glb already on the shelf; a colour that wa
 import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from festival import Kit, V, cos, mix, pi, read, sin, unit
-from handheld import lin
-from lighting import hook, polar, tassel
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, hook, lin, mix, pi, polar, read, short, sin, tassel, unit, weld
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/lighting')
 
-short = lambda a: [float(str(x)) for x in a]                                                                                    # shortest text that is still exactly this float32
 def save(K, name):
     """keys of K are (node, 0), (node_2, hex) for a colour the old file did not have, (node, hex) for a node with vertex colours"""
     path = f'{DIR}/{name}.glb'; old = read(path); mats = [m for m in old['materials'] if not m['name'].startswith('c_')]; mats = json.loads(json.dumps(mats), parse_float=lambda x: round(float(x), 5)); blob, views, acc, meshes, nodes, tris, box = b'', [], [], [], [], 0, []
@@ -34,14 +32,6 @@ def save(K, name):
     with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path)} B, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
-def weld(v, i, near=.955):
-    """corners in the same spot whose normals are nearly the same (cosine > near) become one vertex"""
-    at, new, keep = {}, np.zeros(len(v), int), []
-    for k, x in enumerate(v):
-        L = at.setdefault(tuple(np.round(x[:3] * 1e4).astype(int)), []); m = next((o for o in L if v[keep[o]][3:6] @ x[3:6] > near), None)
-        if m is None: m = len(keep); keep.append(k); L.append(m)
-        new[k] = m
-    return v[keep], new[i]
 
 def fit(K, x, z):
     """scale to the old outer box"""
