@@ -1,7 +1,7 @@
 """The liner's two planters: a clipped tree in a teak box, and the round seat with plants in the shopping street.
-python3 tools/nature/plants/planters.py [name ...]   (needs numpy and bpy, see tools/cruise/kit.py). Every leaf is real geometry, folded along its middle; no cut-out pictures."""
+python3 tools/nature/plants/planters.py [name ...]   (needs numpy and bpy, see tools/kits/rooms/kit.py). Every leaf is real geometry, folded along its middle; no cut-out pictures."""
 import json, os, sys, numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from kit import *; import ship
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')); from kit import *; import ship
 from shapes import ROOT
 sn, cs, pi, lin = np.sin, np.cos, np.pi, np.linspace
 unit = lambda v: v / np.linalg.norm(v)

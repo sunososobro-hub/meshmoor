@@ -1,6 +1,6 @@
 """Subtropical valley plants: two broadleaf trees, a shrub, silvergrass.  python3 tools/nature/plants/valley/plants.py <out folder>
 Leaves are cards cut from one picture (nature/tex/leaves_c.webp) that this file draws itself; silvergrass is real blades, no picture."""
-import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'offroad'))
+import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'kits', 'offroad'))
 from kit import *
 import cv2
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))

@@ -1,9 +1,9 @@
-"""Shared kit for tools/offroad: shapes in Blender, procedural surfaces baked to one atlas per file, one glb out.
+"""Shared kit for tools/kits/offroad: shapes in Blender, procedural surfaces baked to one atlas per file, one glb out.
 Needs `pip install bpy opencv-python-headless`. Build space: metres, z up, front = -y (glTF: +y up, front +z), left side = +x."""
 import bpy, bmesh, math, json, struct, os, sys          # scripts that say `from kit import *` count on all of these
 import numpy as np
 from mathutils import Vector, Matrix
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from base.baking import bgr8, pixels
 from base.glb import save as save_glb
 from base.paint import to_srgb

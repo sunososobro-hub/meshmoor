@@ -5,7 +5,7 @@ The game puts ONE leg file under all four corners (pivot y .82, x +-.17, z +-.58
 the leg only holds what looks alike front and back: one main joint (knee in front, hock behind), cannon, fetlock with feather, pastern, hoof.
 Tack is a guess for 228 AD (推測): low padded saddle on a felt blanket, breast strap, crupper, bit with cheek bars. No stirrups: no evidence for them yet."""
 import math, os, sys
-sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), *up) for up in (('..', '..'), ('..', '..', 'siege'))]
+sys.path += [os.path.join(os.path.dirname(os.path.abspath(__file__)), *up) for up in (('..', '..'), ('..', '..', 'kits', 'siege'))]
 import where
 from base.glb import save as save_glb
 import numpy as np

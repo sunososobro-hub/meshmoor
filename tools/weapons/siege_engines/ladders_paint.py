@@ -2,7 +2,7 @@
 Writes lowpoly/tex/ladder.webp (colour) and ladder_n.webp (normals), 1024 x 1024, all made here. Colours are drawn to be multiplied by the vertex colours and the game's brown tint,
 so everything is pale with an average close to the game's own picture. Rows run along u and repeat in u (wrapS = repeat); flipY off. ROWS is the layout, in pixels from the top."""
 import os, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege'))
 import where
 import numpy as np
 from scipy.ndimage import gaussian_filter, map_coordinates

@@ -2,7 +2,7 @@
 Source: styles/three-kingdoms/realistic/characters/army_armor.glb and army_cloth.glb (MakeHuman CC0 body, own gear). Needs numpy, scipy, opencv, bpy.
 python3 tools/people/soldiers/corpses.py [out folder] [pose ...]     Frame: body along y (feet at 0), ground is the lowest z, as the game expects (A373C)."""
 import json, os, struct, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege')); import where
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege')); import where
 import numpy as np, cv2
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components

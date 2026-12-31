@@ -6,7 +6,7 @@ game loads that picture it draws the shield in ONE colour, so stains and holes a
 Shapes of the covers are a reconstruction (推測).
   python3 tools/weapons/siege_engines/cover.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
 import math, os, random, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege'))
 import where
 import numpy as np
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))

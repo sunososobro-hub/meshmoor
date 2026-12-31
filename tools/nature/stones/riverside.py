@@ -2,9 +2,9 @@
   python3 tools/nature/stones/riverside.py <out folder> [name]
 A dense shape is made first; every distance version (full, _mid, _far) then gets its own closed mesh, its own
 unwrap and its own bake from the dense one. The first round shared one unwrap between them, which tore black holes.
-Needs: pip install bpy scikit-image scipy opencv-python-headless. tools/offroad/kit.py is only read, not changed."""
+Needs: pip install bpy scikit-image scipy opencv-python-headless. tools/kits/offroad/kit.py is only read, not changed."""
 import os, sys
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'offroad'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'offroad'))
 from kit import *
 import cv2
 from scipy import ndimage as ND

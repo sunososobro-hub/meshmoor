@@ -1,7 +1,7 @@
 """Two leisure pieces of the liner: pool changing cabin and swinging ad board (the display case and the costume rack are in showcase.py).
 python3 tools/props/furniture/leisure.py [name ...]   (needs numpy and bpy, see kit.py). Mouldings are mitred profiles and planks are real planks, so the triangles go where the eye does."""
 import json, os, sys, numpy as np
-sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')]; from kit import *; import ship
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')]; from kit import *; import ship
 from shapes import ROOT
 sn, cs, pi, lin = np.sin, np.cos, np.pi, np.linspace; X, Y, Z = np.eye(3)
 JOINT = [493, 80, 67, 64, 262, 444, 423, 87]                     # teak_c.jpg is eight planks side by side; the row of the one joint in each

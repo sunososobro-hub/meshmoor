@@ -5,7 +5,7 @@ knuckles, tendons, creases, nails and shade are worked in on a dense copy and ca
 Forearm: all code. The bracer (laced leather over the sleeve) is a guess for Three Kingdoms infantry (推測).
 Fixed by the game (`HAND` in index.html): right hand, back +Y, knuckles -Z, thumb -X, grip channel along X through y -.006 z -.018."""
 import json, os, struct, sys, urllib.request
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege')); import where
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege')); import where
 import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial import cKDTree

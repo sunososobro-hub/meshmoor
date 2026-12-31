@@ -2,7 +2,7 @@
 python3 tools/props/furniture/hiding.py [name ...]   (needs numpy and bpy, see kit.py). The game bends the node `cloth` upwards from its top edge, so that node is always a flat run of cloth facing +z;
 every cloth here is one surface cut into two nodes along shared points, so no corner can open."""
 import json, os, sys, numpy as np
-sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')]; from kit import *; import ship
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')]; from kit import *; import ship
 from shapes import ROOT
 from leisure import bx, face, mitre
 sn, cs, pi, lin = np.sin, np.cos, np.pi, np.linspace; X = (1, 0, 0)

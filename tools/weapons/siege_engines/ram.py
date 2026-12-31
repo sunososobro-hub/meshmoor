@@ -5,7 +5,7 @@ Colours below are display colours; the file stores linear ones. A bluish grey co
 Front is -z. The beam slides -0.33 .. +0.77 along z under fixed ropes, so its rope bands are as wide as that travel.
   python3 tools/weapons/siege_engines/ram.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
 import math, os, random, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege'))
 import where
 import numpy as np
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))

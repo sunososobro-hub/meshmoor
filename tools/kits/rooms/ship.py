@@ -1,4 +1,4 @@
-"""The parts the four decks of the liner are built from (the whole ship from outside: liner.py). python3 tools/cruise/ship.py [name ...]
+"""The parts the four decks of the liner are built from (the whole ship from outside: liner.py). python3 tools/kits/rooms/ship.py [name ...]
 Wall pieces are 1.6 m wide, 3.4 m high, back at z = 0 and facing +z; floor pieces have their base at y = 0."""
 import os, sys, json, time, numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from kit import *; import kit

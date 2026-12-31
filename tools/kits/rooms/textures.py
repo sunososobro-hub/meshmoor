@@ -1,4 +1,4 @@
-"""Tileable textures for the cruise-ship set, drawn by code (CC0). python3 tools/cruise/textures.py <out dir>"""
+"""Tileable textures for the cruise-ship set, drawn by code (CC0). python3 tools/kits/rooms/textures.py <out dir>"""
 import sys, os, numpy as np, cv2
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True); N = 512
 def fbm(seed, fx=4, fy=4, oct=5, n=N, m=N):

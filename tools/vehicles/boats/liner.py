@@ -2,7 +2,7 @@
 Balconies are real recesses: the upper half of each cabin sits 1.7 m back, the lower half (glass and chairs) is on the front plane, both cut from balcony_wall_c.
 Same origin, outer size, node and material names as the first one in ship.py. After docs/refs/cruise/liner_exterior.jpg; no real ship is copied, how the davits and masts are built is a guess."""
 import os, sys, json, numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../../cruise', HERE + '/../..']; from ship import *; import kit
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../../kits/rooms', HERE + '/../..']; from ship import *; import kit
 from base import glb
 from kit import Model, MATS
 A = np.array; NAME = 'ocean_liner'; BAND = (.42, .34, .24); FACADE = (.8, .8, .8)                    # emission: the game multiplies it by 9, full strength burnt the bow white

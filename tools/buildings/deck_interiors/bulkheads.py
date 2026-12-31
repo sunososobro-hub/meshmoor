@@ -2,7 +2,7 @@
 1.6 m wide, 3.4 m high, back at z = 0, facing +z; everything that reaches x = -.8 / .8 carries on in the next piece. The game shows 70 to 400 of each, so only faces one can see are made:
 steel, tile and deck walls stay under 400 triangles, mahogany under 632."""
 import os, sys, json, numpy as np
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *; import kit, ship
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from kit import *; import kit, ship
 from shopfronts import mould, face, run, ROOT
 W, HT, X0 = 1.6, 3.4, .8; pi, lin = np.pi, np.linspace
 

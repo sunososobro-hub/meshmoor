@@ -3,7 +3,7 @@
   python3 tools/vehicles/cars/vans.py <out folder> pack <name> ...       shrink the pictures, copy the files to the shelf and write index.json (WORK as when they were made)
 How a car is made: one smooth skin per car (Skin), wrapped round nose and tail. Every panel is an outline drawn on that skin (sheet), so light runs on over the gaps.
 Coordinates on the skin: u along the car (equal to y on the flanks, going on round the corners), z up. On the nose `a` and on the tail `b` count from the middle, left is +."""
-import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../trucks', HERE + '/../../offroad']
+import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE + '/../trucks', HERE + '/../../kits/offroad']
 from kit import *
 import kit
 from base import glb

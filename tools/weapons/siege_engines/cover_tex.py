@@ -3,7 +3,7 @@ bridge_kit.webp  1024 x 1024, read through TEXCOORD_1 of bridge_deck_23, bridge_
 mantlet.webp     1024 x 1024, read through TEXCOORD_0 of mantlet, final colour (no vertex colours): front | back of the board wall, below them pole wood, rope, iron
 v runs DOWN in both (flipY = false). The rectangles are in cover.py (KIT, SHIELD). Wood grain comes from base/textures/surface/wood_planks_c.jpg (the owner's, CC0); everything else is painted here."""
 import os, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege'))
 import where
 import numpy as np
 from PIL import Image

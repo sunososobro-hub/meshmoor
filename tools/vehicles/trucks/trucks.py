@@ -2,7 +2,7 @@
   WORK=<scratch> python3 tools/vehicles/trucks/trucks.py <shelf folder> <name> [--look | --again]      names: see TRUCKS and WHEELS at the end
   WORK=<scratch> python3 tools/vehicles/trucks/trucks.py <shelf folder> --index       adds the finished ones to index.json
 --look only builds and takes quick pictures, --again writes the files from the saved bake. Wheels are files of their own; each body has empty nodes `wheel_*` that carry place, turn and scale."""
-import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../offroad']
+import sys, os; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../kits/offroad']
 import pickup as PK
 from kit import *
 from functools import lru_cache

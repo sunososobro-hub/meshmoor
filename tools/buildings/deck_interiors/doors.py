@@ -2,7 +2,7 @@
 python3 tools/buildings/deck_interiors/doors.py [name ...]
 Same origin, outer size, node names, pivots and materials as the first set in shapes.py / ship.py. The doors open towards -z, so the stop bead is on the +z side."""
 import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cruise')); from parlour import *
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'kits', 'rooms')); from parlour import *
 S = {}; FIT = 'fittings'
 def shape(mid=False, **kw):
     def d(f): S[f.__name__] = (f, mid, kw); return f

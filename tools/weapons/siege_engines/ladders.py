@@ -4,7 +4,7 @@ The game multiplies vertex colour x its 2x2 picture atlas x one brown tint (#8a6
 TEXCOORD_1 lies on our own trim sheet lowpoly/tex/ladder.webp (ladders_paint.py). The game ignores it until it is hooked up: uv = uv2, map = that picture, vertex colours and tint stay.
 Fixed by the game: rungs at y = .35 + .4 n, rails at x = +-.42, rail length 12.6, climbers on the +z side, wall on the -z side."""
 import math, os, random, sys
-sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../kits/siege'))
 import where
 import numpy as np
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
