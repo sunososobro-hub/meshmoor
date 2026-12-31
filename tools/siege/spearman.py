@@ -7,11 +7,10 @@ Everything here is painted by this file (CC0). Plate size, cord colour, helmet b
 import json, os, struct, sys, numpy as np, cv2
 from scipy.ndimage import gaussian_filter as gf
 from scipy.spatial import cKDTree
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base import paint, shape
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from base.paint import step, normals as nrm
-from base.shape import even, relax as smooth
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'people')); import lamellar, lamellar_paint as lp
-from lamellar import FU, FV, FF, XZ, C0
+from lamellar import XZ, C0
 from lamellar_paint import lend, rgb, mix
 KIT = sys.modules[__name__]                     # the shared functions read this script's names when they are called
 SRC, OUT = sys.argv[1:3]; rng = np.random.default_rng(39); SW, SH = 2048, 1024     # one sheet, two 1024 squares side by side
@@ -136,7 +135,6 @@ def spear():
         for q in (1, -1): V = np.stack([np.stack([A0 + x * AX + e * t_ * SY, A0 + x * AX + q * w_ * SX]) for x, w_, t_ in zip(s, wd, th)]); w = np.zeros((12, 15)); w[:, GR] = 1; N = np.array([e * SY * .97 + q * SX * .25, e * SY * .8 + q * SX * .6]); m = V.mean((0, 1)) - (e * SY * 2 + q * SX * .6) * .02; grid(V, uv('blade', u[:, None] * np.ones(2), .5 + q * np.array([0, .49]) * np.ones((6, 1))), m, 1., w)
 
 # ---------------------------------------------------------------- body cloth and the side sword: old shape, new place on the sheet
-from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
 def body():
     for f in pieces(CLOTH):
         q = P[f]; y0, y1 = q[..., 1].min(), q[..., 1].max(); big = len(f)

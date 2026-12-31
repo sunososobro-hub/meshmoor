@@ -7,12 +7,12 @@ Hand items (w_*), skin, beards, bones and clips are copied as they are. Everythi
 import json, os, struct, sys, numpy as np, cv2
 from scipy.ndimage import gaussian_filter as gf
 from scipy.spatial import cKDTree
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base import paint, shape
-from base.paint import step, normals as nrm
-from base.shape import even, relax as smooth
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from base.paint import step
+from base.shape import even, relax as smooth         # crossbowman.py takes both from here
 sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'people')); import lamellar, lamellar_paint as lp
-from lamellar import FU, FV, FF, XZ, C0
-from lamellar_paint import lend, rgb, mix
+from lamellar import XZ, C0
+from lamellar_paint import lend, rgb
 KIT = sys.modules[__name__]                     # the shared functions read this script's names when they are called
 SRC, OUT = sys.argv[1:3]; rng = np.random.default_rng(57); SW, SH = 2048, 1024     # one sheet, two 1024 squares side by side
 PITCH, PITCH_NECK = .034, .026                  # width of one plate (m)
@@ -95,7 +95,6 @@ def trimmings():
             Q, L = even(E[g], 7); o = Q - [0, 0, -.005]; o[:, 1] = 0; o /= np.linalg.norm(o, axis=1, keepdims=True); V = np.stack([Q + o * a_ + [0, y, 0] for a_, y in ((-.004, -.010), (-.003, .0035), (.0040, .0035), (.0062, -.0125))]); grid(V, uv('tape', np.linspace(0, min(L / .25, .98), 7)[None] * np.ones((4, 1)), np.array([.0, .1, .25, 1])[:, None] * np.ones(7)), lambda V: (V - [0, 1.2, -.005]) * [1, .3, 1], .85, carry(V.reshape(-1, 3))[0])
 
 # ---------------------------------------------------------------- body cloth: old shape, new place on the sheet
-from scipy.sparse import coo_matrix; from scipy.sparse.csgraph import connected_components
 def body():
     MAT[0] = 'Cloth'
     for f in pieces(CLOTH):

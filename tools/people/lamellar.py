@@ -40,14 +40,14 @@ def row(kit, name, sel, c, ax, pitch=None, flip=False, lift=1., gain=1.):
 def strips(kit, lam, thigh_below):
     """the old strips are separate pieces of mesh: per face the lowest y of its piece, where its middle is, and whether it is on the arm, head or thigh"""
     lab = connected_components(coo_matrix((np.ones(len(kit.BODY) * 2), (np.r_[kit.BODY[:, 0], kit.BODY[:, 1]], np.r_[kit.BODY[:, 1], kit.BODY[:, 2]])), (len(kit.P), len(kit.P))), False)[1][kit.BODY[:, 0]]; lo = np.zeros(len(kit.BODY)); xc = np.zeros(len(kit.BODY)); arm = np.zeros(len(kit.BODY), bool); hd = np.zeros(len(kit.BODY), bool); zc = np.zeros(len(kit.BODY)); thigh = np.zeros(len(kit.BODY), bool)
-    nm = [kit.J['nodes'][x]['name'] for x in kit.J['skins'][0]['joints']]; ua = [i for i, x in enumerate(nm) if x.startswith('UpperArm')]; th = [i for i, x in enumerate(nm) if x.startswith('Thigh')]
+    nm = [kit.J['nodes'][x]['name'] for x in kit.J['skins'][0]['joints']]; ua = [i for i, x in enumerate(nm) if x.startswith('UpperArm')]
     for l in np.unique(lab[lam]):
         k = lab == l; v = np.unique(kit.BODY[k]); lo[k] = kit.P[v, 1].min(); xc[k] = kit.P[v, 0].mean(); zc[k] = kit.P[v, 2].mean(); arm[k] = kit.W[v][:, ua].sum() > .5; hd[k] = kit.W[v][:, kit.HEAD].mean() > .2; thigh[k] = lo[k].max() < thigh_below
     return lo, xc, zc, arm, hd, thigh
 def arm_rows(kit, arm, xc, lo, s, bands):
     """rows of the upper arm guard on side s (1 or -1), round an axis that hangs a little outwards"""
     for i, (a, b) in enumerate(bands):
-        k = kit.LAM & arm & (xc * s > 0) & (lo > a) & (lo < b); Q = kit.P[np.unique(kit.BODY[k])]; q = Q - Q.mean(0); down = np.array([s * .28, -.96, 0]); down /= np.linalg.norm(down); x = np.array([0, 0, 1.]); z = np.cross(x, down); kit.row(f'sh{s}{i}', k, Q.mean(0) - np.array([s * .022, 0, 0]), np.array([x, z]), flip=s < 0)
+        k = kit.LAM & arm & (xc * s > 0) & (lo > a) & (lo < b); Q = kit.P[np.unique(kit.BODY[k])]; down = np.array([s * .28, -.96, 0]); down /= np.linalg.norm(down); x = np.array([0, 0, 1.]); z = np.cross(x, down); kit.row(f'sh{s}{i}', k, Q.mean(0) - np.array([s * .022, 0, 0]), np.array([x, z]), flip=s < 0)
 def tube(kit, ring_, prof, name, rep, col, w=None, c=None, cell=(0, 0, 1, 1), n=None):
     """sweep a profile [(up, out, v)...] along a closed level ring given as f(angle) -> point, outside direction"""
     n = n or 36; per = n // rep; a = np.linspace(0, 2 * np.pi, n + 1)
