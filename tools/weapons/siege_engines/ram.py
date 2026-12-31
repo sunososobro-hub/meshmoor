@@ -1,14 +1,14 @@
 """The battering ram (near, far, swinging beam) and the small cart wheel, with vertex colours and the game's 2 x 2 texture atlas.
 Atlas cells: 0 wood (ten boards side by side, grain along v), 1 hide (three rows of two), 3 iron (left 70%), end grain (right, top) and rope (right, below).
-The game's own atlas knows only wood, hide and iron, so every spot also works with that one; tools/siege/ram_tex.py paints the matching full one.
+The game's own atlas knows only wood, hide and iron, so every spot also works with that one; tools/weapons/siege_engines/ram_tex.py paints the matching full one.
 Colours below are display colours; the file stores linear ones. A bluish grey counts as iron: weather() gives it rust and wear. Timber is greyed by weather, hides are raw (pale) or have hair left on (dark).
 Front is -z. The beam slides -0.33 .. +0.77 along z under fixed ropes, so its rope bands are as wide as that travel.
-  python3 tools/siege/ram.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
-import json, math, os, random, struct, sys
+  python3 tools/weapons/siege_engines/ram.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
+import math, os, random, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from glbkit import Mesh
+from glbkit import Mesh, glb
 OUT = None
 WOOD, HIDE, IRON = 0, 1, 3
 CELL = {WOOD: (0, .5), HIDE: (.5, .5), IRON: (.5, 0)}
@@ -140,11 +140,10 @@ class Paint(Mesh):
         for i, q in enumerate(parts): b = q.tobytes(); views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == 4 else 34962}); b += b'\0' * (-len(b) % 4); blob += b; off += len(b)
         ac = lambda v, t, **k: {'bufferView': v, 'componentType': 5126, 'count': len(A), 'type': t, **k}
         m = {'name': mat, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}} if mat else {'name': name, 'doubleSided': True, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': .9}}
-        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege', 'copyright': 'CC BY 4.0, Army at the Walls by sunososobro-hub'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [m],
+        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/weapons/siege_engines', 'copyright': 'CC BY 4.0, Army at the Walls by sunososobro-hub'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [m],
              'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2, 'COLOR_0': 3}, 'indices': 4, 'material': 0}]}],
              'accessors': [ac(0, 'VEC3', min=A[:, :3].min(0).tolist(), max=A[:, :3].max(0).tolist()), ac(1, 'VEC3'), ac(2, 'VEC2'), ac(3, 'VEC3'), {'bufferView': 4, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}], 'bufferViews': views, 'buffers': [{'byteLength': off}]}
-        js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-        with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + off) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', off, b'BIN\0') + blob)
+        glb.save(path, j, blob)
         print(f'{name}: {len(I) // 3} triangles, {len(A)} vertices, box {A[:, :3].min(0).round(3)} {A[:, :3].max(0).round(3)}')
 
 def wheel(m, r, at, hub, rim, spokes, both, clamps=5):

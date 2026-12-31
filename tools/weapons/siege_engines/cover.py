@@ -4,12 +4,12 @@ TEXCOORD_0 of deck, rail and screen points into the game's 2 x 2 atlas (ART.tex)
 points into lowpoly/tex/bridge_kit.webp (same use: multiplied by the vertex colours). `mantlet`: TEXCOORD_0 points into lowpoly/tex/mantlet.webp; until the
 game loads that picture it draws the shield in ONE colour, so stains and holes are also in the normals. cover_tex.py paints both pictures.
 Shapes of the covers are a reconstruction (推測).
-  python3 tools/siege/cover.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
-import json, math, os, random, struct, sys
+  python3 tools/weapons/siege_engines/cover.py [name ...]      rebuilds <name>.glb at its place in styles/three-kingdoms/lowpoly"""
+import math, os, random, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from glbkit import Mesh
+from glbkit import Mesh, glb
 OUT = None
 DOWN = (0, -1, 0)                                           # normal that gets almost no light: gaps and cracks
 WOOD, WOOD_D, WORN, IRON, ROPE = (.170, .108, .062), (.085, .052, .030), (.235, .165, .100), (.060, .055, .052), (.300, .220, .120)
@@ -59,13 +59,12 @@ class CMesh(Mesh):
         v, I = self.build(); parts = [v[:, a:b].tobytes() for a, b in ((0, 3), (3, 6), (6, 9), (9, 11), (11, 13))[:4 if self.R is SHIELD else 5]] + [I.tobytes()]; views, off = [], 0; q = len(parts) - 1
         for i, b in enumerate(parts): views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == q else 34962}); parts[i] = b + b'\0' * (-len(b) % 4); off += len(parts[i])
         A = lambda i, t, **k: {'bufferView': i, 'componentType': 5126, 'count': len(v), 'type': t, **k}; lo, hi = v[:, :3].min(0), v[:, :3].max(0)
-        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
+        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/weapons/siege_engines'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
              'materials': [{'name': 'Paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}],
              'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2, 'TEXCOORD_0': 3, **({'TEXCOORD_1': 4} if q == 5 else {})}, 'indices': q, 'material': 0}]}],
              'accessors': [A(0, 'VEC3', min=lo.tolist(), max=hi.tolist()), A(1, 'VEC3'), A(2, 'VEC3'), A(3, 'VEC2'), *([A(4, 'VEC2')] if q == 5 else []), {'bufferView': q, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}],
              'bufferViews': views, 'buffers': [{'byteLength': off}]}
-        js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-        with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + off) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', off, b'BIN\0') + b''.join(parts))
+        glb.save(path, j, b''.join(parts))
         print(f'{name}: {len(I) // 3} triangles, {len(v)} vertices, box {lo.round(3)} {hi.round(3)}')
 
     # ---- parts

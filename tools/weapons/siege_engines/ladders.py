@@ -1,15 +1,15 @@
-"""Scaling ladder and its wheeled base (issues 12, 36).  python3 tools/siege/ladders.py [ladder|ladder_cart]
+"""Scaling ladder and its wheeled base (issues 12, 36).  python3 tools/weapons/siege_engines/ladders.py [ladder|ladder_cart]
 The game multiplies vertex colour x its 2x2 picture atlas x one brown tint (#8a6a44), front faces only. So: colours here are display values made for that tint
 (iron is bluish to come out grey), uv points into an atlas cell: WOOD = tex/wood.jpg (ten planks side by side, grain along v), PLAIN = grey noise.
 TEXCOORD_1 lies on our own trim sheet lowpoly/tex/ladder.webp (ladders_paint.py). The game ignores it until it is hooked up: uv = uv2, map = that picture, vertex colours and tint stay.
 Fixed by the game: rungs at y = .35 + .4 n, rails at x = +-.42, rail length 12.6, climbers on the +z side, wall on the -z side."""
-import json, math, os, random, struct, sys
+import math, os, random, sys
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from glbkit import Mesh
+from glbkit import Mesh, glb
 from ladders_paint import ROWS, ENDS
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.baking import hemisphere
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.baking import hemisphere
 OUT = None
 WOOD, HIDE, PLAIN = (0, .5), (.5, .5), (.5, 0)
 OAK, OAK2, END, ROPE, IRON, HOOK = (.82, .94, 1.13), (.69, .79, .95), (.92, .96, .98), (1.34, 1.68, 2.05), (.60, .75, 1.10), (.80, 1.00, 1.44)
@@ -106,10 +106,9 @@ class Painted(Mesh):
         V = A(V, np.float32); I = A(I, np.uint16); assert len(V) < 65535; parts = [V[:, :3], V[:, 3:6], V[:, 6:9], V[:, 9:11], V[:, 11:], I]; views, off, raw = [], 0, b''
         for i, q in enumerate(parts): b = q.tobytes(); views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == 5 else 34962}); b += b'\0' * (-len(b) % 4); raw += b; off += len(b)
         acc = [{'bufferView': i, 'componentType': 5126, 'count': len(V), 'type': t} for i, t in enumerate(('VEC3', 'VEC3', 'VEC3', 'VEC2', 'VEC2'))] + [{'bufferView': 5, 'componentType': 5123, 'count': len(I), 'type': 'SCALAR'}]; acc[0].update(min=V[:, :3].min(0).tolist(), max=V[:, :3].max(0).tolist())
-        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [{'name': 'Paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}],
+        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/weapons/siege_engines'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [{'name': 'Paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}],
              'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2, 'TEXCOORD_0': 3, 'TEXCOORD_1': 4}, 'indices': 5, 'material': 0}]}], 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': off}]}
-        js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)
-        with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + off) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', off, b'BIN\0') + raw)
+        glb.save(path, j, raw)
         print(f'{name}: {len(I) // 3} triangles, {len(V)} vertices, box {V[:, :3].min(0).round(3)} {V[:, :3].max(0).round(3)}')
     def normals(self):
         keep = [i for i, t in enumerate(self.tris) if np.linalg.norm(np.cross(np.subtract(t[0][1], t[0][0]), np.subtract(t[0][2], t[0][0]))) > 1e-10]; self.tris = [self.tris[i] for i in keep]; self.cols = [self.cols[i] for i in keep]; self.uv2 = [self.uv2[i] for i in keep]
