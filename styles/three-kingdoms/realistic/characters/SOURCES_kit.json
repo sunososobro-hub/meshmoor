@@ -2,7 +2,7 @@
  "repo": "https://github.com/makehumancommunity/makehuman",
  "commit": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
  "license": "CC0 1.0 (core assets; LICENSE.md section C, LICENSE.ASSETS.md)",
- "note": "A497 kit (wei_sword, civ_*). base mesh / rig / weights / eye texture: see SOURCES.json. Soldier faces (tools/siege/faces.py, issue #27) use these too; tex/army_face_*.jpg and tex/army_beard.png are painted by that script (only the eyeball comes from brown_eye.png).",
+ "note": "A497 kit (wei_sword, civ_*). base mesh / rig / weights / eye texture: see SOURCES.json. Soldier faces (tools/people/soldiers/faces.py, issue #27) use these too; tex/army_face_*.jpg and tex/army_beard.png are painted by that script (only the eyeball comes from brown_eye.png).",
  "files": [
   {
    "file": "makehuman/data/targets/cheek/l-cheek-bones-incr.target",

@@ -1,21 +1,20 @@
 """Small tools for painting pictures by numbers: noise, colour mixing, height to normals, filling triangles."""
+import os, sys
 import numpy as np, cv2, numba as nb
 from scipy.ndimage import gaussian_filter as gf, distance_transform_edt as edt
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base import paint as _paint      # `paint` is a file of its own in this folder
+from base.paint import step as sm, normals as nrm
 rng = np.random.default_rng(228)
 def seed(n):
     global rng
     rng = np.random.default_rng(n)
-def noise(h, w, s): n = gf(rng.standard_normal((h, w)), s, mode='wrap'); return n / (n.std() + 1e-9)
-def fbm(h, w, s, o=4): return sum(noise(h, w, tuple(np.atleast_1d(s) / 2 ** i) if np.ndim(s) else s / 2 ** i) * .5 ** i for i in range(o)) / 1.6
+def noise(h, w, s): return _paint.noise(rng, h, w, s)
+def fbm(h, w, s, o=4): return _paint.fbm(rng, h, w, s, o)
 def mix(a, b, t): return a + (np.asarray(b) - a) * np.asarray(t)[..., None]
 def col(*c): return np.array(c, float) / 255
 def hexc(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255
 def lin(c): c = np.asarray(c, float); return np.where(c <= .04045, c / 12.92, ((np.maximum(c, 0) + .055) / 1.055) ** 2.4)
-def sm(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def bump(x, at, w): return np.exp(-((x - at) / w) ** 2)
-def nrm(H, mm_px):
-    """height in mm -> normals, green up"""
-    gx = np.gradient(H, axis=1) / mm_px; gy = np.gradient(H, axis=0) / mm_px; N = np.stack([-gx, gy, np.ones_like(H)], -1); return N / np.linalg.norm(N, axis=-1, keepdims=True)
 def add_n(a, b): N = np.stack([a[..., 0] + b[..., 0], a[..., 1] + b[..., 1], a[..., 2] * b[..., 2]], -1); return N / np.linalg.norm(N, axis=-1, keepdims=True)
 @nb.njit
 def _raster(uv, F, A, pr, w, h, o, z, own):

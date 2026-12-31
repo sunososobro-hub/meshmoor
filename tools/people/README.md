@@ -1,5 +1,7 @@
 # tools/people：寫實的現代台灣人
 
+最外層是台灣人的腳本；其他人物腳本見最後一節。
+
 一個描述（`people.py` 一筆）→ 一個 `styles/taiwan/realistic/characters/people/<名>.glb`。
 
 - **身體和臉**：MakeHuman 基礎網格和滑桿（CC0），`body.py`。手臂先張開穿衣服，再放下，腋下的布才不會打結。
@@ -7,6 +9,14 @@
 - **皮膚**：毛孔、嘴唇、一根根眉毛、鬍碴、皺紋、指甲（`skin.py`）。**頭髮**：一束束髮片（`hair.py`，八種髮型）。沒有用任何照片，也沒有照哪個真人做。
 - **檔案**：三個網格 `near`（約 5 萬面）、`middle`（1.4 萬）、`far`（4 千），共用一張底色（有洞，給頭髮）、一張法線、一張 ORM（WebP）。15 根骨頭，名字跟 `people_clips.glb`、`people_moves.glb` 一樣，沒有預轉，動作直接套。
 - **換色**：網格的 `extras.parts` 記每件衣服是哪一段頂點，檔案的 `extras.dyes` 是建議的顏色（乘在頂點色上，線性）。
+
+## 其他人物腳本（#447）
+| 在哪 | 做什麼 |
+|---|---|
+| `passengers/` | 郵輪乘客和船員（`people.py`），以及換裝和死後膚色（`crew.py` 是共用件） |
+| `hands/` | 第一人稱的手：裸手、握把、手套 |
+| `drowned/` | 水下的九個人和坐著的司機（救援繩是道具，在 `tools/props/fittings/rope.py`） |
+| `hero.py`、`moves.py`、`thick.py` | 主角、15 根骨頭的日常動作、身體加寬 |
 
 ## 重做或加人
 ```
@@ -59,3 +69,7 @@ MH_DATA=makehuman/makehuman/data PEOPLE_CACHE=/tmp/cloth python3 tools/people/pe
 - 面數只從手、褲子、頭髮、鞋底省（`KEEP`），留下的點都是舊的，骨架、換色、分件照舊。頂點色存 8 位元。
 - 頭髮四周要留寬（`APART`）：不然遠看時縮圖會把旁邊衣服的血色混進頭髮。
 - 套到別人身上要拍圖看過（阿伯和其他七人做過）。沒有死亡圖的人（路人）只出 GLB。
+
+## 魏軍甲兵共用件（#447）
+`lamellar.py`（甲片列、盔、腰帶、肩帶、寫回 GLB）和 `lamellar_paint.py`（鐵、繩、鎏金銅、皮、織邊、布）給 `tools/people/soldiers/army_kit.py`、`spearman.py`、`armor.py`、`crossbowman.py` 用。函式第一個參數是呼叫它的腳本，種子、尺寸、顏色都從那裡讀；某一個兵畫法不同的部分，寫在他自己的腳本裡。舊輸入取自 git 歷史，commit 寫在各腳本開頭。
+士兵和平民腳本在 `soldiers/`，第一人稱手臂在 `hands/arms.py`；`tools/weapons/melee/shield_sword/` 是盾和刀，屬武器。

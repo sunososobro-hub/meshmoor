@@ -33,11 +33,13 @@
 
 ## 做法
 
-- 用程式做：`tools/siege/glbkit.py`（把多邊形變成 glb）＋一個造型一個函式，範例看 `tools/siege/shapes.py`。每組開自己的檔 `tools/siege/<組名>.py`，**不要改 `glbkit.py` 和別組的檔**，這樣大家不會撞在一起。`glbkit` 缺頂點色就在自己的檔裡繼承它再加。
+- 用程式做：`tools/base/mesh.py`（把多邊形變成 glb）＋一個造型一個函式，範例看 `tools/kits/siege/shapes.py`；低模共用的管子、球、流蘇等在 `tools/base/lowpoly.py`。每組開自己的檔 `tools/<種類>/<組名>.py`，**不要改 `base/` 和別組的檔**，這樣大家不會撞在一起。`Mesh` 缺頂點色就在自己的檔裡繼承它再加。
 - 要布林、倒角、雕凹凸，用 Blender：`pip install bpy --break-system-packages`（沒有視窗，用程式叫）。
 - 人的臉、手、身體不要從零捏，改現成的那個。
 
 ## 驗收：一定要自己看圖
+
+有參考圖的單，先過 [reference-match.md](reference-match.md)（同鏡頭比對、最多三輪、六項評分），再走下面。
 
 1. 單獨看：正面、斜上方、側面各一張。找破洞、翻面（看得到裡面）、浮在空中的零件。
 2. 在遊戲裡看（攻城的 `mods/`）：先 commit 在自己的分支，再到 `army-at-the-walls` 的 `dev` 跑

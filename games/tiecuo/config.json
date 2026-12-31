@@ -260,7 +260,13 @@
 		"supply_stack": "styles/modern/realistic/street/supply_stack.glb",
 		"sealed_shopfront": "styles/modern/realistic/street/sealed_shopfront.glb",
 		"military_backpack": "styles/modern/realistic/props/military_backpack.glb",
-		"arm_bandage": "styles/modern/realistic/props/arm_bandage.glb"
+		"arm_bandage": "styles/modern/realistic/props/arm_bandage.glb",
+		"templeCenser": "styles/taiwan/realistic/temple/incense_burner_mid.glb",
+		"templeColumnLeft": "styles/taiwan/realistic/temple/dragon_column_left_mid.glb",
+		"templeColumnRight": "styles/taiwan/realistic/temple/dragon_column_mid.glb",
+		"templeLionMale": "styles/taiwan/realistic/temple/stone_lion_male_mid.glb",
+		"templeLionFemale": "styles/taiwan/realistic/temple/stone_lion_female_mid.glb",
+		"templeLantern": "styles/taiwan/realistic/temple/stone_lantern_mid.glb"
 	},
 	"notWired": [
 		"scooter_fallen",
@@ -644,6 +650,8 @@
 		"sign_fallen": {"zh": "倒下的路牌", "group": "街道與車輛", "sub": "街道殘骸"},
 		"pole_fallen": {"zh": "倒下的電線桿", "group": "街道與車輛", "sub": "街道殘骸"},
 		"bollard": {"zh": "港邊繫船柱", "group": "街道與車輛", "sub": "路邊設施"},
+		"suspension_tower": {"zh": "吊橋橋塔", "group": "街道與車輛", "sub": "路邊設施"},
+		"steel_cable": {"zh": "鋼纜（一段）", "group": "街道與車輛", "sub": "路邊設施"},
 		"tyreFender": {"zh": "輪胎護舷", "group": "街道與車輛", "sub": "路邊設施"},
 		"footbridge": {"zh": "天橋", "group": "街道與車輛", "sub": "路邊設施"},
 		"fire_escape": {"zh": "鐵製防火梯", "group": "街道與車輛", "sub": "路邊設施"},
@@ -652,7 +660,14 @@
 		"supply_stack": {"zh": "物資箱堆", "group": "街道與車輛", "sub": "街道殘骸"},
 		"sealed_shopfront": {"zh": "封死店面", "group": "街道與車輛", "sub": "街道殘骸"},
 		"military_backpack": {"zh": "軍用後背包", "group": "武器與手持", "sub": "穿戴與隨身物"},
-		"arm_bandage": {"zh": "手臂包紮帶", "group": "武器與手持", "sub": "穿戴與隨身物"}
+		"arm_bandage": {"zh": "手臂包紮帶", "group": "武器與手持", "sub": "穿戴與隨身物"},
+		"greenTurtle": {"zh": "綠蠵龜", "group": "自然", "sub": "動物"},
+		"templeCenser": {"zh": "廟埕香爐", "group": "建物", "sub": "廟宇"},
+		"templeColumnLeft": {"zh": "龍柱（左）", "group": "建物", "sub": "廟宇"},
+		"templeColumnRight": {"zh": "龍柱（右）", "group": "建物", "sub": "廟宇"},
+		"templeLionMale": {"zh": "石獅（公）", "group": "建物", "sub": "廟宇"},
+		"templeLionFemale": {"zh": "石獅（母）", "group": "建物", "sub": "廟宇"},
+		"templeLantern": {"zh": "石燈籠", "group": "建物", "sub": "廟宇"}
 	},
 	"sounds": {
 		"car_start": {"file": "base/sfx/engine/car_start.wav", "zh": "小車・發動", "group": "音效", "sub": "開車"},
