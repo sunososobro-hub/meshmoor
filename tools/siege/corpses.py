@@ -7,6 +7,7 @@ import numpy as np, cv2
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import to_linear as linear, to_srgb as disp
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); SRC = os.path.join(ROOT, 'styles/three-kingdoms/realistic/characters/')
 ROBE = ['#4d678c', '#8a3a2c', '#cdbf9c']                       # Wei, Shu (same as the living, build_army.py); civilians: undyed hemp
 GAME_BOX = {0: ((-.322, 0, -.143), (.332, 1.778, .233)), 1: ((-.165, .02, -.311), (.426, 1.778, .354)), 2: ((-.503, .01, -.188), (.456, 1.778, .144)),
@@ -18,8 +19,6 @@ def rot(axis, deg):
     a, t = unit(axis), np.radians(deg); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]); return np.eye(3) + np.sin(t) * K + (1 - np.cos(t)) * K @ K
 def aim(a, b):
     a, b = unit(a), unit(b); c = np.cross(a, b); s = np.linalg.norm(c); return np.eye(3) if s < 1e-8 else rot(c, np.degrees(np.arctan2(s, a @ b)))
-disp = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055)
-linear = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
 def vnorm(V, F):
     n = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); N = np.zeros_like(V)
     for k in range(3): np.add.at(N, F[:, k], n)

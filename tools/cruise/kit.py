@@ -1,10 +1,11 @@
 """Small mesh kit for the cruise-ship set: chamfered boxes, lathes, tubes, cloth grids -> textured .glb with baked vertex AO.
 Metres, y up, front faces +z, base at y = 0. Needs numpy and bpy (only for its ray caster)."""
-import json, struct, numpy as np
+import json, os, struct, sys, numpy as np               # scripts that say `from kit import *` count on json and struct
 from contextlib import contextmanager
 import bpy
 from mathutils.bvhtree import BVHTree
 from mathutils import Vector
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.glb import save as save_glb
 V = lambda *a: np.array(a, np.float64)
 def rot(axis, deg):
     a = np.radians(deg); c, s = np.cos(a), np.sin(a); return {'x': np.array([[1, 0, 0], [0, c, -s], [0, s, c]]), 'y': np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]), 'z': np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])}[axis]
@@ -148,5 +149,4 @@ class Model:
                 prim.append(dict(attributes=dict(POSITION=acc((U[:, :3] - o).astype(np.float32), 5126, 'VEC3', 34962, mm=True), NORMAL=acc(U[:, 3:6].astype(np.float32), 5126, 'VEC3', 34962), TEXCOORD_0=acc(np.stack([U[:, 6], 1 - U[:, 7]], 1).astype(np.float32), 5126, 'VEC2', 34962), COLOR_0=acc(c, 5121, 'VEC4', 34962, True)), indices=acc(idx.astype(np.uint16) if len(U) < 65535 else idx.astype(np.uint32), 5123 if len(U) < 65535 else 5125, 'SCALAR', 34963), material=mat(m)))
             J['meshes'].append(dict(name=nn, primitives=prim)); J['scenes'][0]['nodes'].append(len(J['nodes'])); J['nodes'].append(dict(name=nn, mesh=len(J['meshes']) - 1, translation=o.tolist()))
         while len(B) % 4: B.append(0)
-        J['buffers'] = [dict(byteLength=len(B))]; j = json.dumps(J, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4)
-        open(path, 'wb').write(struct.pack('<4sII', b'glTF', 2, 28 + len(j) + len(B)) + struct.pack('<I4s', len(j), b'JSON') + j + struct.pack('<I4s', len(B), b'BIN\0') + bytes(B)); return tri, np.round(hi - lo, 2).tolist()
+        J['buffers'] = [dict(byteLength=len(B))]; save_glb(path, J, bytes(B)); return tri, np.round(hi - lo, 2).tolist()

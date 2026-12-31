@@ -2,9 +2,13 @@
 Cliff and bank: a fine height field made with numpy (shape, colour, roughness), cut down to three sizes, each baked on one seamless chart. Hillside: single crowns on a slope.
   python3 tools/offroad/valley_field.py <out folder> [slate_cliff|slate_bank|forest_slope]      needs bpy, opencv-python-headless, scipy
 Space: glTF (x right, y up, front +z). The outer boxes are those of the first version, the games place them by hand."""
-import bpy, cv2, json, math, os, struct, sys
+import bpy, cv2, json, math, os, sys
 import numpy as np
 from scipy.ndimage import gaussian_filter as blur, map_coordinates
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from base.baking import bgr8, pixels
+from base.glb import save as save_glb
+from base.paint import to_srgb
 
 # ---------- numpy helpers ----------
 def noise(P, seed=0):
@@ -157,7 +161,7 @@ def paint(hi, C, R):
 def coat(lo): m = bpy.data.materials.new('lo'); m.use_nodes = True; t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.name = 'ti'; m.node_tree.nodes.active = t; lo.data.materials.append(m)
 def finish(path, name, V, N, U, F, z, c, ao, lod, orm=None):
     """pictures to sRGB, normals and roughness at half size on the big one, then the file"""
-    orm = np.dstack([ao, np.clip(z['r'][..., 1], .04, 1), ao * 0]) if orm is None else orm; c = np.where(c <= .0031308, c * 12.92, 1.055 * np.maximum(c, 1e-9) ** (1 / 2.4) - .055); pic = lambda a, q: cv2.imencode('.jpg', np.clip(a[..., ::-1] * 255 + .5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, q])[1].tobytes(); half = lambda a: cv2.resize(a, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
+    orm = np.dstack([ao, np.clip(z['r'][..., 1], .04, 1), ao * 0]) if orm is None else orm; c = to_srgb(c); pic = lambda a, q: cv2.imencode('.jpg', bgr8(a), [cv2.IMWRITE_JPEG_QUALITY, q])[1].tobytes(); half = lambda a: cv2.resize(a, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
     save(path, name, V, N, U, F, [pic(c, 82), pic(z['n'] if lod else half(z['n']), 84), pic(half(orm), 78)])
 def only(o): bpy.ops.object.select_all(action='DESELECT'); o.select_set(True); bpy.context.view_layer.objects.active = o
 def cut(o, tris, flat):
@@ -175,7 +179,7 @@ def bake(hi, lo, size, ao, reach):
         I = bpy.data.images.new(k, size, size, float_buffer=True); I.colorspace_settings.name = 'Non-Color'; s.cycles.samples = sp; ti.image = I
         if kind == 'EMIT': T.links.new(T.nodes[k].outputs[0], em.inputs[0]); T.links.new(em.outputs[0], out)
         else: T.links.new(bs.outputs[0], out)
-        bpy.ops.object.bake(type=kind, margin=12, use_clear=True, use_selected_to_active=True, cage_extrusion=reach, max_ray_distance=reach * 2.5); A = np.empty(size * size * 4, np.float32); I.pixels.foreach_get(A); res[k] = A.reshape(size, size, 4)[::-1, :, :3].copy(); bpy.data.images.remove(I)
+        bpy.ops.object.bake(type=kind, margin=12, use_clear=True, use_selected_to_active=True, cage_extrusion=reach, max_ray_distance=reach * 2.5); res[k] = pixels(I)[..., :3]; bpy.data.images.remove(I)
     return res
 def blades(spots, full):
     """grass tufts on the ledges, facing the front; colours come from the strip at the bottom of the picture"""
@@ -196,7 +200,7 @@ def save(path, name, V, N, U, F, pics):
     put(F.astype('<u4' if big else '<u2').tobytes(), target=34963); [put(p) for p in pics]; A = lambda v, t, c=5126, n=len(u), **k: dict(bufferView=v, componentType=c, count=n, type=t, **k)
     j = dict(asset=dict(version='2.0', generator='meshmoor offroad'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)], meshes=[dict(name=name, primitives=[dict(attributes=dict(POSITION=0, NORMAL=1, TEXCOORD_0=2), indices=3, material=0)])], materials=[dict(name='Trim', pbrMetallicRoughness=dict(baseColorTexture=dict(index=0), metallicRoughnessTexture=dict(index=2)), normalTexture=dict(index=1), occlusionTexture=dict(index=2))],
              accessors=[A(0, 'VEC3', min=u[:, :3].min(0).tolist(), max=u[:, :3].max(0).tolist()), A(1, 'VEC3'), A(2, 'VEC2'), A(3, 'SCALAR', 5125 if big else 5123, F.size)], textures=[dict(source=i, sampler=0) for i in range(3)], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=10497, wrapT=10497)], images=[dict(bufferView=4 + i, mimeType='image/jpeg') for i in range(3)], bufferViews=views, buffers=[dict(byteLength=len(blob))])
-    t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); os.makedirs(os.path.dirname(path), exist_ok=True); open(path, 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(blob)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(blob), 0x004E4942) + blob); print(os.path.basename(path), len(F), 'triangles', len(u), 'points', f'{os.path.getsize(path) / 1e6:.2f} MB', u[:, :3].min(0).round(2), u[:, :3].max(0).round(2), flush=True)
+    os.makedirs(os.path.dirname(path), exist_ok=True); save_glb(path, j, blob); print(os.path.basename(path), len(F), 'triangles', len(u), 'points', f'{os.path.getsize(path) / 1e6:.2f} MB', u[:, :3].min(0).round(2), u[:, :3].max(0).round(2), flush=True)
 def make(name, out):
     if name == 'forest_slope': return forest_slope(out)
     bpy.ops.wm.read_factory_settings(use_empty=True); P, L, C, R, o = globals()[name](); B = np.array(o['box']); a, b = L.reshape(-1, 3).min(0), L.reshape(-1, 3).max(0); k = (B[1] - B[0]) / (b - a); print(name, 'box fitted by', k.round(3)); fit = lambda Q: (Q - a) * k + B[0]; P, L = fit(P), fit(L); up = o.get('floor', False); hi = grid('hi', P, up); paint(hi, C.reshape(-1, 3), np.repeat(R.reshape(-1, 1), 3, 1)); info = {}; half = lambda n: np.r_[0:n - 1:2, n - 1]; L = L[half(L.shape[0])][:, half(L.shape[1])]

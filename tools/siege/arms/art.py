@@ -1,13 +1,13 @@
 """Painted textures for the shield and ring-pommel sword. One 2048 sheet per side (wei, shu): base colour, normal, occlusion/roughness/metal."""
-import math, sys, numpy as np, cv2, cairocffi as cairo
+import math, os, sys, numpy as np, cv2, cairocffi as cairo
 from scipy.ndimage import gaussian_filter as gf
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base import paint; from base.paint import step
 S = 2048; W, H = .46, .74                       # metres covered by the front / back panels
 FW, FH = 960, 1544                              # panel size in pixels
 R = dict(front=(0, 0, FW, FH), back=(FW + 16, 0, FW, FH), boss=(0, 1560, 480, 480), leather=(496, 1560, 760, 120), blade=(496, 1696, 1536, 160), grip=(496, 1872, 512, 160), ring=(1024, 1872, 256, 160), wood=(1296, 1872, 736, 160), iron=(1272, 1560, 760, 120))
 rng = np.random.default_rng(5)
-def noise(h, w, s): n = gf(rng.standard_normal((h, w)), s, mode='wrap'); return n / (n.std() + 1e-9)
-def fbm(h, w, s, o=4): return sum(noise(h, w, tuple(np.atleast_1d(np.array(s, float)) / 2 ** i) if np.ndim(s) else s / 2 ** i) * .5 ** i for i in range(o)) / 1.6
-def step(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+noise = lambda h, w, s: paint.noise(rng, h, w, s)
+fbm = lambda h, w, s, o=4: paint.fbm(rng, h, w, s, o)
 rgb = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 mix = lambda a, b, t: a + (b - a) * t[..., None]
 

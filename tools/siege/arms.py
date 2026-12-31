@@ -10,6 +10,7 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial import cKDTree
 import arms_paint
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.baking import hemisphere
 
 MH = 'https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/'
 CACHE = os.path.expanduser('~/.cache/meshmoor-mh'); GC = np.array([-.006, -.018])   # grip centre (y, z)
@@ -127,7 +128,7 @@ def blender(V, F, level=0, target=0):
 def shade(P, N, V, I, reach, rays=72):
     """how open each point is, 0..1"""
     from mathutils.bvhtree import BVHTree
-    t = BVHTree.FromPolygons(V.tolist(), I.tolist()); k = np.arange(rays) + .5; z = 1 - k / rays; a = np.pi * (1 + 5 ** .5) * k; r = np.sqrt(1 - z * z); D = np.stack([r * np.cos(a), r * np.sin(a), z], 1); o = np.empty(len(P))
+    t = BVHTree.FromPolygons(V.tolist(), I.tolist()); D = hemisphere(rays); z = D[:, 2]; o = np.empty(len(P))
     for i, (p, n) in enumerate(zip(P, N)):
         u = uni(np.cross(n, [0, 1, 0] if abs(n[1]) < .9 else [1, 0, 0])); L = D @ np.stack([u, np.cross(n, u), n]); s = p + n * 4e-4; o[i] = sum(w for d, w in zip(L, z) if t.ray_cast(s.tolist(), d.tolist(), reach)[0] is None) / z.sum()
     return o

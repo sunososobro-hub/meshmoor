@@ -1,14 +1,13 @@
 """Paint for the first-person arms (used by arms.py): skin, worn cloth and leather, worked out per texel from the shape itself. All of it is made here, no outside pictures.
 The game only shows vertex colours today, so arms.py also samples these pictures down to COLOR_0; `lowpoly/tex/<name>.webp` is the full picture for when the game takes a map
 (then: map alone, no vertex colours, flipY off)."""
-import os
+import os, sys
 import numpy as np
 from scipy.ndimage import gaussian_filter, distance_transform_edt
 from scipy.spatial import cKDTree
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import to_linear as lin1, to_srgb as srgb
 
 SIZE = 1024
-lin1 = lambda c: np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4)
-srgb = lambda c: np.where(c <= .0031308, c * 12.92, 1.055 * np.clip(c, 1e-9, None) ** (1 / 2.4) - .055)
 col = lambda h: lin1(np.array([int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]))
 step = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((np.asarray(x, float) - a) / (b - a), 0, 1))
 bump = lambda x, c, w: np.exp(-((np.asarray(x) - c) / w) ** 2)

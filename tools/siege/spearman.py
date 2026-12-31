@@ -7,6 +7,9 @@ Everything here is painted by this file (CC0). Plate size, cord colour, helmet b
 import json, os, struct, sys, numpy as np, cv2
 from scipy.ndimage import gaussian_filter as gf
 from scipy.spatial import cKDTree
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base import paint, shape
+from base.paint import step, normals as nrm
+from base.shape import even, relax as smooth
 SRC, OUT = sys.argv[1:3]; rng = np.random.default_rng(39); SW, SH = 2048, 1024     # one sheet, two 1024 squares side by side
 PITCH, PITCH_NECK = .039, .035                  # width of one plate (m)
 LAP, LIFT, THICK = .13, .0030, .0022            # share hidden under the next plate, height of the raised side, plate thickness (m)
@@ -15,12 +18,10 @@ LAP, LIFT, THICK = .13, .0030, .0022            # share hidden under the next pl
 CELL = dict(skirt=(0, 0, 1024, 320), robe=(0, 320, 1024, 256), sleeve=(0, 576, 512, 448), puttee=(512, 576, 512, 256), pants=(512, 832, 512, 192),
             plate=(1024, 0, 510, 510), dome=(1536, 0, 512, 144), band=(1536, 144, 512, 48), belt=(1536, 192, 512, 48), tape=(1536, 240, 512, 30), strap=(1536, 270, 512, 44), scarf=(1536, 314, 512, 120), trim=(1536, 434, 512, 76),
             shaft=(1024, 512, 1024, 64), wrap=(1024, 576, 512, 64), bind=(1536, 576, 256, 64), socket=(1792, 576, 256, 64), lacquer=(1024, 640, 512, 64), hilt=(1024, 704, 256, 64), bronze=(1280, 704, 256, 64), blade=(1536, 640, 512, 128), shoe=(1024, 768, 512, 256)); SS = 3
-def noise(h, w, s): n = gf(rng.standard_normal((h, w)), s, mode='wrap'); return n / (n.std() + 1e-9)
-def fbm(h, w, s, o=4): return sum(noise(h, w, np.asarray(s) / 2 ** i) * .5 ** i for i in range(o)) / 1.6
-def step(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+noise = lambda h, w, s: paint.noise(rng, h, w, s)
+fbm = lambda h, w, s, o=4: paint.fbm(rng, h, w, s, o)
 rgb = lambda s: np.array([int(s[i:i + 2], 16) / 255 for i in (1, 3, 5)])
 mix = lambda a, b, t: a + (b - a) * np.asarray(t)[..., None]
-def nrm(H, px): gx = np.gradient(H, axis=1) / px; gy = np.gradient(H, axis=0) / px; N = np.stack([-gx, gy, np.ones_like(H)], -1); return N / np.linalg.norm(N, axis=-1, keepdims=True)   # H in mm, px = mm per pixel
 def scratches(h, w, n, L, ang, spread):
     s = np.zeros((h, w), np.float32)
     for _ in range(n): x, y, a, l = rng.uniform(0, w), rng.uniform(0, h), rng.normal(ang, spread), rng.uniform(.2, 1) * L; cv2.line(s, (int(x), int(y)), (int(x + l * np.cos(a)), int(y + l * np.sin(a))), float(rng.uniform(.2, .9)), 1, cv2.LINE_AA)
@@ -182,25 +183,13 @@ def carry(Q, tree=near, ids=av):                # bone weights and shading from 
 PARTS = []
 def put(V, N, U, F, col, w=None):
     """N picks the visible side; col = brightness (linear) per vertex or rgb"""
-    V, N, U, F = np.asarray(V, float), np.asarray(N, float), np.asarray(U, float), np.asarray(F, int); N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-12); g = np.cross(V[F[:, 1]] - V[F[:, 0]], V[F[:, 2]] - V[F[:, 0]]); f = (g * N[F].sum(1)).sum(1) < 0; F[f] = F[f][:, ::-1]; F = F[np.linalg.norm(g, axis=1) > 1e-10]
+    V, N, U, F = np.asarray(V, float), np.asarray(N, float), np.asarray(U, float), np.asarray(F, int); N, F = shape.facing(V, N, F)
     if w is None: w = np.zeros((len(V), 15)); w[:, HEAD] = 1
     col = np.asarray(col, float); col = np.broadcast_to(col, (len(V),)) if col.ndim < 1 else col; col = np.repeat(col[:, None], 3, 1) if col.ndim == 1 else col; PARTS.append((V, N, U, F, np.clip(col, 0, 1), w))
-def grid(P_, U, out, col, w=None):              # P_ rows x cols x 3; out = a point inside, or a function giving the outside direction
-    r, c = P_.shape[:2]; i = np.arange(r * c).reshape(r, c); a, b, e, f = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, :-1].ravel(), i[1:, 1:].ravel(); F = np.concatenate([np.stack([a, e, f], 1), np.stack([a, f, b], 1)])
-    du = np.gradient(P_, axis=1); dv = np.gradient(P_, axis=0); shut = np.linalg.norm(P_[:, 0] - P_[:, -1], axis=1).max() < 1e-6
-    if shut: du[:, 0] = du[:, -1] = (P_[:, 1] - P_[:, -2]) / 2
-    N = np.cross(dv, du).reshape(-1, 3); V = P_.reshape(-1, 3); o = out(V) if callable(out) else V - out; N *= np.sign((N * o).sum(1, keepdims=True)) + 1e-9; put(V, N, U.reshape(-1, 2), F, col, w)
+def grid(P_, U, out, col, w=None): V, N, F = shape.sheet(P_, out); put(V, N, U.reshape(-1, 2), F, col, w)
 HEAD = [i for i, x in enumerate(J['skins'][0]['joints']) if J['nodes'][x]['name'] == 'Head'][0]
 
-def curve(ids, c, ax=None):
-    """old vertices of one edge -> points ordered round c; ax = the two axes of the plane; returns (points, closed)"""
-    Q = np.unique(P[ids].round(4), axis=0); a = np.arctan2((Q - c) @ ax[0], (Q - c) @ ax[1]); o = np.argsort(a); Q, a = Q[o], a[o]; g = np.diff(np.r_[a, a[0] + 2 * np.pi]); k = int(np.argmax(g))
-    if g[k] > .75: return np.roll(Q, -k - 1, 0), False
-    return np.concatenate([Q, Q[:1]]), True
-def even(Q, m=161): s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; t = np.linspace(0, s[-1], m); return np.stack([np.interp(t, s, Q[:, k]) for k in range(3)], 1), s[-1]
-def smooth(Q, shut):
-    for _ in range(6): R = Q.copy(); R[1:-1] = (Q[:-2] + 2 * Q[1:-1] + Q[2:]) / 4; R[0] = R[-1] = (Q[1] + 2 * Q[0] + Q[-2]) / 4 if shut else Q[0]; R[-1] = R[0] if shut else Q[-1]; Q = R
-    return Q
+curve = lambda ids, c, ax: shape.ring(P[ids], c, ax)      # the old vertices of one edge, in order round c
 FU, FV = np.array([0, .5, 1, 1, .82, .18, 0]), np.array([0, 0, 0, .90, 1, 1, .90]); FF = np.array([[0, 6, 1], [1, 6, 5], [1, 5, 4], [1, 4, 3], [1, 3, 2]])
 NP = [0]; EDGE = {}
 def row(name, sel, c, ax, pitch=PITCH, flip=False, lift=1., gain=1.):
