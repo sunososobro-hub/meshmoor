@@ -1,5 +1,5 @@
 """Ballpark, ordinary quality (#171): pitcher's mound and on-deck circle; low-poly. python3 tools/siege/ballpark.py [name ...]
-cloudball gives every part its own material: mound and mat have one colour each, the ring has the team's. The dugouts are in dugout.py (#168)."""
+cloudball gives every part its own material: mound and mat have one colour each, the ring has the team's. The dugouts are in tools/buildings/ballpark/dugout.py (#168)."""
 import json, os, struct, sys
 import numpy as np
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/modern/lowpoly/ballpark/simple'); pi = np.pi
