@@ -1,9 +1,9 @@
 """Homes: styles/taiwan/lowpoly/homes/ (townhouse, walk-up apartment, lift tower, three-sided courtyard house, sheet-metal house).
-  python3 tools/homes/homes.py        needs numpy
-Same rules as tools/civic: one mesh, vertex colours, no texture, no lettering. Metres, origin at the middle of the plot, ground at y = 0, front +z,
+  python3 tools/buildings/homes/homes.py        needs numpy
+Same rules as tools/buildings/civic: one mesh, vertex colours, no texture, no lettering. Metres, origin at the middle of the plot, ground at y = 0, front +z,
 walls reach y = -1. Loose things (scooters) are not in the file: index.json "sockets" says where they go."""
 import json, math, os, sys
-for d in ('street', 'shops', 'civic'): sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', d))
+for up, d in ((('..', '..'), 'street'), (('..', '..'), 'shops'), (('..',), 'civic')): sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), *up, d))
 import numpy as np
 from build import Mesh, OUT
 from food_drink import pot, WHITE, CREAM, CEMENT, STEEL, DARK, FRAME, DWOOD

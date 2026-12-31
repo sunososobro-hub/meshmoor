@@ -9,8 +9,8 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 | `nature/` | 植物石頭 | trees, bamboo, fern, flower pots, rock, tetrapod |
 | `buildings/` | 建築攤位 | old-street house, ten shops, stalls, pavilion, huts |
 | `shops/` | 店面建築 | one-storey shops that stand alone (drink stand, breakfast shop, coffee shop, two-storey fast food, open-front hot pot eatery, retail store), 7.2 × 5.6 m plot, origin in its middle, plinth down to y = -1; `sockets` says where stools, tables and scooters go; `tools/shops/` |
-| `civic/` | 公共建築 | post office, bank, train station, metro entrance, police station, fire station, school, hospital (green cross), community centre, church, public toilet; own emblems, no lettering; origin in the middle of the plot, plinth down to y = -1; `sockets` says where scooters and benches go; `tools/civic/` |
-| `homes/` | 住宅 | townhouse, five-storey walk-up, 12-storey lift tower, three-sided courtyard house, two-storey sheet-metal house; whole buildings, origin in the middle of the plot, walls down to y = -1; `sockets` says where scooters go; `tools/homes/` |
+| `civic/` | 公共建築 | post office, bank, train station, metro entrance, police station, fire station, school, hospital (green cross), community centre, church, public toilet; own emblems, no lettering; origin in the middle of the plot, plinth down to y = -1; `sockets` says where scooters and benches go; `tools/buildings/civic/` |
+| `homes/` | 住宅 | townhouse, five-storey walk-up, 12-storey lift tower, three-sided courtyard house, two-storey sheet-metal house; whole buildings, origin in the middle of the plot, walls down to y = -1; `sockets` says where scooters go; `tools/buildings/homes/` |
 | `temple/` | 廟宇 | columns, furnace, incense burner, stone lions, offering table, lighthouse |
 | `lighting/` | 燈籠路燈 | lanterns, stone lanterns, lamp posts |
 | `festival/` | 節慶 | dragon and lion dance, glove puppets, Christmas trees, snowman |
@@ -20,8 +20,8 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 | `outdoor/` | 戶外家具 | bench, railing, tables, tent, telescope, basketball hoop |
 | `handheld/` | 手持小物 | broom, umbrella, camera, helmet, street snacks |
 | `street/`, `machines/` | 路邊設施、機具 | utility pole, wires, bus stop, cranes, wind turbine; `tools/street/build.py`, `tools/street/machines.py` |
-| `construction/` | 蓋房子 | half-built steel high-rise floors to stack, site fence; `tools/street/site.py` |
-| `house_parts/` | 房屋零件 | townhouse (透天厝) in pieces: arcade, shutters, walls, windows, air conditioners, tin roofs, water tanks; `tools/house/build.py` |
+| `construction/` | 蓋房子 | half-built steel high-rise floors to stack, site fence; `tools/buildings/construction/site.py` |
+| `house_parts/` | 房屋零件 | townhouse (透天厝) in pieces: arcade, shutters, walls, windows, air conditioners, tin roofs, water tanks; `tools/buildings/townhouse/build.py` |
 | `doors/` | 房門 | one wooden leaf, narrow and wide; origin at the hinge on the floor, the leaf runs along +x, same on both sides |
 | `signs/` | 店招牌 | 16 shop signs with made-up names: a board over the arcade and a blade sign; placed like a townhouse (front wall z = 0, faces +z), 4.5 m wide. Lettering outlines from Noto Sans CJK TC Black (SIL OFL 1.1) |
 
@@ -30,7 +30,7 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 - 一戶 4.5 公尺寬、12 公尺深，正面在 z = 0 朝 +z。由下往上：`arcade`＋`room`（高 3.6）→ 每層一個 `shell`（側牆、後牆）＋一個 `front_*`（正面），高 3.3 → `roof_flat` → 鐵皮、樓梯間、水塔
 - `index.json` 的 `sockets` 寫哪裡可以裝什麼：`[x, y, z, 轉幾度]`，數字是相對這個零件的原點
 - 名字是 `tint_1` 的節點由遊戲給顏色；有 `tint_texture` 的，可以再貼那張磁磚圖（一張等於 0.96 公尺見方，UV 的單位是公尺）
-- 範例街：`tools/house/street.html`，拍照用 `tools/house/street.mjs`
+- 範例街：`tools/buildings/townhouse/street.html`，拍照用 `tools/buildings/townhouse/street.mjs`
 
 ## 改模型前先看：雲蓮寺正在用這些檔案
 

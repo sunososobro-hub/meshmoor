@@ -1,8 +1,9 @@
 """A half-built steel high-rise: styles/taiwan/lowpoly/construction/. All shapes are written here, nothing is imported.
-  python3 tools/street/site.py        needs numpy; writes the files and their lines in index.json
+  python3 tools/buildings/construction/site.py        needs numpy; writes the files and their lines in index.json
 Same rules as build.py: one mesh, one primitive, vertex colours, no texture, ground at y = 0, front +z. No signs, no writing.
 The floors are 18 x 12 m and 3.2 m high and stack: the game puts floor i at y = 3.2 i, with site_top on the last one. The fence is 23 x 17 m around them."""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'street'))
 from build import Mesh, OUT, CONCRETE, DARK, WHITE, YELLOW
 
 H = 3.2

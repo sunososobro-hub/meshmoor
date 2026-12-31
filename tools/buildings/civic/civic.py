@@ -1,9 +1,9 @@
 """Public buildings: styles/taiwan/lowpoly/civic/ (post office, bank, train station, metro entrance, police station, fire station). The second set (school, hospital, community centre, church, toilet) is public.py.
-  python3 tools/civic/civic.py        needs numpy
+  python3 tools/buildings/civic/civic.py        needs numpy
 Same rules as tools/shops: one mesh, vertex colours, no texture, no lettering, emblems are our own plain shapes. Metres, origin at the middle of the
 plot, ground at y = 0, front +z, plinth down to y = -1. Loose things (scooter, bench) are not in the file: index.json "sockets" says where they go."""
 import json, math, os, sys
-for d in ('street', 'shops'): sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', d))
+for d in ('street', 'shops'): sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', d))
 import numpy as np
 from build import Mesh, OUT
 from food_drink import poly, oval, rect, pot, WHITE, CREAM, BEIGE, STONE, CEMENT, FLOOR, STEEL, DARK, FRAME, WOOD, DWOOD, PAPER, LEAF

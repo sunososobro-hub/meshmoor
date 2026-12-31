@@ -1,5 +1,5 @@
 """Inside a room: skirting board and door frame (styles/taiwan/lowpoly/house_parts/interior/) and the floor tile picture.
-  python3 tools/house/interior.py        needs numpy and Pillow
+  python3 tools/buildings/townhouse/interior.py        needs numpy and Pillow
 Back against the wall at z = 0, front +z, base at y = 0. Both are nearly white `tint` nodes: the game gives the colour.
 skirting: 1 m long around x = 0, stretch x to the wall. door_frame: for an opening 1.4 wide and 2.4 high around x = 0."""
 import json, os

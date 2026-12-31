@@ -1,5 +1,5 @@
 """Public buildings, second set: styles/taiwan/lowpoly/civic/ (school, hospital, community centre, church, public toilet).
-  python3 tools/civic/public.py        needs numpy
+  python3 tools/buildings/civic/public.py        needs numpy
 Same rules as civic.py: one mesh, vertex colours, no texture, no lettering. The hospital cross is green (the red one is a protected emblem).
 Metres, origin at the middle of the plot, ground at y = 0, front +z, plinth down to y = -1."""
 import json, math, os
