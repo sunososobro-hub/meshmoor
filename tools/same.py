@@ -6,9 +6,10 @@ Checks out --base (default origin/main) twice and the current commit once, each 
 runs the command in each, and compares what it wrote there. The base runs twice so that a script that never gives the same file twice is
 reported as such and not blamed on the refactor. Commit first: uncommitted changes are not seen. Scripts must write inside the repository.
 Exit 0 `SAME`; 1 `DIFFERENT`; 2 could not judge (command failed, nothing written, or the base differs from itself)."""
-import argparse, hashlib, json, os, shutil, struct, subprocess, sys, tempfile
+import argparse, hashlib, os, shutil, subprocess, sys, tempfile
 
-GLB, JSON, BIN = 0x46546C67, 0x4E4F534A, 0x004E4942
+from base import glb
+
 IGNORE = ('tools/', '.git')                              # code is what changed; only what it writes counts
 
 def git(*a, cwd=None):
@@ -16,24 +17,11 @@ def git(*a, cwd=None):
     if r.returncode: raise SystemExit(f"git {' '.join(a)}: {r.stderr.strip()[-300:]}")
     return r.stdout
 
-def glb(data):
-    """(json, bin) of a binary glTF; raises ValueError when it is cut short or not one"""
-    if len(data) < 20: raise ValueError('too short')
-    magic, version, total = struct.unpack_from('<III', data)
-    if magic != GLB or version != 2 or total != len(data): raise ValueError('bad header')
-    out, at = {}, 12
-    while at + 8 <= total:
-        size, kind = struct.unpack_from('<II', data, at); at += 8
-        if at + size > total: raise ValueError('chunk runs past the end')
-        out[kind] = data[at:at + size]; at += size
-    if JSON not in out: raise ValueError('no JSON chunk')
-    return json.loads(out[JSON]), out.get(BIN, b'')
-
 def differs(a, b, path=''):
     """None when two files hold the same thing, else a short reason. A glb may differ in asset.generator, which names the script."""
     if a == b: return None
     if not path.endswith('.glb'): return f'{len(a)} -> {len(b)} bytes'
-    try: (ja, ba), (jb, bb) = glb(a), glb(b)
+    try: (ja, ba), (jb, bb) = glb.unpack(a), glb.unpack(b)
     except ValueError as e: return f'unreadable glb: {e}'
     for j in (ja, jb): j.get('asset', {}).pop('generator', None)
     keys = [k for k in sorted({*ja, *jb}) if ja.get(k) != jb.get(k)]

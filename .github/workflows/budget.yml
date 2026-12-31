@@ -14,6 +14,7 @@ jobs:
       - run: python3 -m unittest discover -s tools -p 'test_budget.py'
       # Refactor gate (#447): python3 tools/same.py, run by hand on the scripts a refactor touches
       - run: python3 -m unittest discover -s tools -p 'test_same.py'
+      - run: python3 -m unittest discover -s tools -p 'test_base_*.py'
       - run: python3 tools/check.py --budget
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
