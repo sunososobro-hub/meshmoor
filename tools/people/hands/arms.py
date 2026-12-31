@@ -1,16 +1,16 @@
 """First-person arms: fp_hand (right hand closed round a grip) and fp_forearm (narrow sleeve, leather bracer, cuff).
-  pip install bpy scipy numpy --break-system-packages;  python3 tools/siege/arms.py [out folder] [--only fp_hand|fp_forearm]
+  pip install bpy scipy numpy --break-system-packages;  python3 tools/people/hands/arms.py [out folder] [--only fp_hand|fp_forearm]
 Hand: MakeHuman base mesh, rig and weights (CC0 1.0, files pinned below, downloaded once to ~/.cache/meshmoor-mh), posed here, then
 knuckles, tendons, creases, nails and shade are worked in on a dense copy and carried to the light mesh as normals and vertex colours.
 Forearm: all code. The bracer (laced leather over the sleeve) is a guess for Three Kingdoms infantry (推測).
 Fixed by the game (`HAND` in index.html): right hand, back +Y, knuckles -Z, thumb -X, grip channel along X through y -.006 z -.018."""
 import json, os, struct, sys, urllib.request
-import where
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege')); import where
 import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial import cKDTree
 import arms_paint
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.baking import hemisphere
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.baking import hemisphere
 
 MH = 'https://raw.githubusercontent.com/makehumancommunity/makehuman/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data/'
 CACHE = os.path.expanduser('~/.cache/meshmoor-mh'); GC = np.array([-.006, -.018])   # grip centre (y, z)

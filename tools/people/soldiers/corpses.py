@@ -1,14 +1,14 @@
 """The fallen (corpse_<pose>_t<team>, 15 files): the realistic soldier laid down limp, skirt draped by a small cloth solver, cut to at most 700 triangles.
 Source: styles/three-kingdoms/realistic/characters/army_armor.glb and army_cloth.glb (MakeHuman CC0 body, own gear). Needs numpy, scipy, opencv, bpy.
-python3 tools/siege/corpses.py [out folder] [pose ...]     Frame: body along y (feet at 0), ground is the lowest z, as the game expects (A373C)."""
+python3 tools/people/soldiers/corpses.py [out folder] [pose ...]     Frame: body along y (feet at 0), ground is the lowest z, as the game expects (A373C)."""
 import json, os, struct, sys
-import where
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege')); import where
 import numpy as np, cv2
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base.paint import to_linear as linear, to_srgb as disp
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../..'); SRC = os.path.join(ROOT, 'styles/three-kingdoms/realistic/characters/')
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); from base.paint import to_linear as linear, to_srgb as disp
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '../../..'); SRC = os.path.join(ROOT, 'styles/three-kingdoms/realistic/characters/')
 ROBE = ['#4d678c', '#8a3a2c', '#cdbf9c']                       # Wei, Shu (same as the living, build_army.py); civilians: undyed hemp
 GAME_BOX = {0: ((-.322, 0, -.143), (.332, 1.778, .233)), 1: ((-.165, .02, -.311), (.426, 1.778, .354)), 2: ((-.503, .01, -.188), (.456, 1.778, .144)),
             3: ((-.444, 0, -.199), (.356, 2.013, .38)), 4: ((-.356, 0, -.199), (.444, 2.013, .38))} # outer boxes of the shapes the game draws itself
@@ -268,7 +268,7 @@ def save(path, name, M):
     B = [M['V'][u].astype('<f4').tobytes(), M['N'][u].astype('<f4').tobytes(), np.clip(linear(np.clip(M['C'][u], 0, 1)), 0, 1).astype('<f4').tobytes(), F.astype('<u2').tobytes()]; views, off = [], 0
     for i, b in enumerate(B): views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == 3 else 34962}); B[i] = b + b'\0' * (-len(b) % 4); off += len(B[i])
     V = M['V'][u].astype('<f4'); A = lambda v, **k: {'bufferView': v, 'componentType': 5126, 'count': len(u), 'type': 'VEC3', **k}
-    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege/corpses.py', 'copyright': 'Body: MakeHuman (CC0 1.0). Gear: own work.'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
+    j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/people/soldiers/corpses.py', 'copyright': 'Body: MakeHuman (CC0 1.0). Gear: own work.'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': name, 'mesh': 0}],
          'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2}, 'indices': 3, 'material': 0, 'mode': 4}]}], 'materials': [{'name': 'Paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': 1}}],
          'accessors': [A(0, min=V.min(0).tolist(), max=V.max(0).tolist()), A(1), A(2), {'bufferView': 3, 'componentType': 5123, 'count': F.size, 'type': 'SCALAR'}], 'bufferViews': views, 'buffers': [{'byteLength': off}]}
     js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * (-len(js) % 4)

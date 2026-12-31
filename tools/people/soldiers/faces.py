@@ -1,11 +1,11 @@
 """Soldier faces (issue #27): four painted skins, six head shapes and new beards for army_armor, army_cloth, wei_spear, wei_sword.
-  AW_PEOPLE=<army-at-the-walls>/tools/people/mh MH_DATA=<makehuman>/makehuman/data python3 tools/siege/faces.py <gear.npz> <out folder> [--tex]
+  AW_PEOPLE=<army-at-the-walls>/tools/people/mh MH_DATA=<makehuman>/makehuman/data python3 tools/people/soldiers/faces.py <gear.npz> <out folder> [--tex]
 gear.npz comes from AW_PEOPLE/gear.py; needs numpy scipy numba opencv bpy. The earlier files are read from git commit SRC, so it can be run again.
 Heads: MakeHuman CC0 base mesh and targets (same commit as SOURCES.json). Skins, hair and beards are painted here. Bodies, armour, bones and clips are untouched.
 Written to each file's scene extras, for the game: faceCells[i] = [du, dv] to add to the head UVs (u < headUV[0] * 1, v < headUV[1]) for head shape i; vet[i] = true for the old soldier.
 Without that hook every head uses cell 0. Scars, tan and beard styles are guesses (推測)."""
 import os, sys, json, struct, subprocess
-ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(ME, '../..'); SRC = '6e7104e8e55c'; DIR = 'styles/three-kingdoms-realistic/'
+ME = os.path.dirname(os.path.abspath(__file__)); LIB = os.path.join(ME, '../../..'); SRC = '6e7104e8e55c'; DIR = 'styles/three-kingdoms-realistic/'
 GEAR, OUT = sys.argv[1:3]; TEXONLY = '--tex' in sys.argv; sys.path.insert(0, os.environ['AW_PEOPLE']); sys.argv = ['faces', GEAR, OUT]
 import numpy as np, cv2, build_army as A, rays
 from scipy.spatial import cKDTree

@@ -1,14 +1,14 @@
 """Near Wei sword-and-shield soldier (issue #31): new helmet, lamellar armour and belt for wei_sword.glb, with painted textures.
-  python3 tools/siege/armor.py <folder that holds the OLD wei_sword.glb and tex/> <output folder>
+  python3 tools/people/soldiers/armor.py <folder that holds the OLD wei_sword.glb and tex/> <output folder>
 Old files: git show e8d7ef2:styles/three-kingdoms-realistic/... (the armour must still be the strip version; faces, beards, sword and shield may differ).
 The old armour rows give the shape, the shading and the bone weights; every row is rebuilt as separate overlapping plates. Everything else in the file is copied as it is.
 Everything here is painted by this file (CC0). Plate size, cord colour, brow band, belt hook place and shoulder straps are guesses (推測)."""
 import json, os, struct, sys, numpy as np, cv2
 from scipy.ndimage import gaussian_filter as gf
 from scipy.spatial import cKDTree
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from base.paint import step, normals as nrm
-sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'people')); import lamellar, lamellar_paint as lp
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lamellar, lamellar_paint as lp
 from lamellar import XZ, C0
 from lamellar_paint import lend, rgb, mix
 KIT = sys.modules[__name__]                     # the shared functions read this script's names when they are called

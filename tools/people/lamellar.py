@@ -1,4 +1,4 @@
-"""Pieces of the lamellar soldiers (siege/army_kit.py, spearman.py, armor.py; crossbowman.py through army_kit): rows of plates, helmet, belt, straps, and writing the .glb back.
+"""Pieces of the lamellar soldiers (soldiers/army_kit.py, spearman.py, armor.py; crossbowman.py through army_kit): rows of plates, helmet, belt, straps, and writing the .glb back.
 As in lamellar_paint.py every function takes the script as `kit` and reads the old file, the box of the helmet and the lists of pieces there."""
 import json
 import numpy as np

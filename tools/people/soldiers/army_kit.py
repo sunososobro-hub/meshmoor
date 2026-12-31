@@ -1,5 +1,5 @@
 """Crossbowman, archer, stone thrower (issue #57): new lamellar armour, helmet, belt and cloth for the bodies `Soldier` and `Cloth` of army_armor.glb, with one painted sheet.
-  python3 tools/siege/army_kit.py <folder that holds the OLD army_armor.glb and tex/> <output folder>
+  python3 tools/people/soldiers/army_kit.py <folder that holds the OLD army_armor.glb and tex/> <output folder>
 Old files: git show 5c946e3:styles/three-kingdoms/realistic/characters/... (the armour must still be the strip version; faces and beards may differ).
 Same method as the near sword soldier (issue #31), iron a little darker and warmer because the sky turns it blue in the shade: the old armour rows give the shape, the shading and the bone weights; every row is rebuilt as separate overlapping plates.
 Body cloth keeps its shape and folds and gets a new weave. The robe, sleeves and skirt are painted pale grey: the game multiplies the team colour in (material `Cloth`). Faces that the armour hides are dropped.
@@ -7,10 +7,10 @@ Hand items (w_*), skin, beards, bones and clips are copied as they are. Everythi
 import json, os, struct, sys, numpy as np, cv2
 from scipy.ndimage import gaussian_filter as gf
 from scipy.spatial import cKDTree
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from base.paint import step
 from base.shape import even, relax as smooth         # crossbowman.py takes both from here
-sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'people')); import lamellar, lamellar_paint as lp
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lamellar, lamellar_paint as lp
 from lamellar import XZ, C0
 from lamellar_paint import lend, rgb
 KIT = sys.modules[__name__]                     # the shared functions read this script's names when they are called

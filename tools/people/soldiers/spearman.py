@@ -1,5 +1,5 @@
 """Wei spearman (issue #39): new lamellar armour, helmet, belt, spear, side sword and cloth for wei_spear.glb, with one painted sheet.
-  python3 tools/siege/spearman.py <folder that holds the OLD wei_spear.glb> <output folder>
+  python3 tools/people/soldiers/spearman.py <folder that holds the OLD wei_spear.glb> <output folder>
 Old file: git show b3ae599:styles/three-kingdoms-realistic/wei_spear.glb (the armour must still be the strip version; faces and beards may differ).
 Same method as the near sword soldier (issue #31): the old armour rows give the shape, the shading and the bone weights; every row is rebuilt as separate overlapping plates.
 Body cloth keeps its shape and folds and gets a new weave. Faces that the armour hides are dropped to pay for the plates. Skin, beards, bones and clips are copied as they are.
@@ -7,9 +7,9 @@ Everything here is painted by this file (CC0). Plate size, cord colour, helmet b
 import json, os, struct, sys, numpy as np, cv2
 from scipy.ndimage import gaussian_filter as gf
 from scipy.spatial import cKDTree
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from base.paint import step, normals as nrm
-sys.path.append(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'people')); import lamellar, lamellar_paint as lp
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import lamellar, lamellar_paint as lp
 from lamellar import XZ, C0
 from lamellar_paint import lend, rgb, mix
 KIT = sys.modules[__name__]                     # the shared functions read this script's names when they are called
