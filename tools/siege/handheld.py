@@ -3,11 +3,10 @@ Node and material names come from the glb already on the shelf; a colour that wa
 The camera is one mesh with vertex colours, as before. Faces are single-sided, so every shape is closed or its back is buried."""
 import json, math, os, struct, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
-from festival import Kit, V, cos, mix, pi, read, sin
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, disc, lin, mix, pi, read, sin, turn
 
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/handheld')
-lin = lambda h: [((v / 12.92) if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for v in (int(h[x:x + 2], 16) / 255 for x in (0, 2, 4))]
 
 def save(K, name):
     """keys of K are ('body', '<hex>'); all colours in one mesh when the old file has vertex colours"""
@@ -36,14 +35,6 @@ def save(K, name):
     with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) / 1024:.1f} KB, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
-def turn(K, col, prof, c, n, axis='y', crease=50, sx=1, sz=1, wob=None):
-    """profile [(radius, height)] around a vertical (or z) axis through c, open ends; the outside is on the right hand going up, so a profile may fold over a rim and come down inside"""
-    def at(r, h, k):
-        a = 2 * pi * (k % n) / n; w = wob(k % n, h) if wob else 1; x, z = r * w * sin(a) * sx, r * w * cos(a) * sz
-        return tuple(V(*c) + ((x, h, z) if axis == 'y' else (z, x, h)))
-    K('body', col).grid([[at(r, h, k) for k in range(n + 1)] for r, h in prof], None, crease, True)
-def disc(K, col, c, r, n, out=(0, 1, 0), sx=1, sz=1, a0=0):
-    P = [V(*c) + ((r * sin(a) * sx, 0, r * cos(a) * sz) if out[1] else (r * cos(a), r * sin(a), 0)) for a in [a0 + 2 * pi * k / n for k in range(n)]]; K.face(('body', col), P, out, 20)
 
 # ---------------------------------------------------------------- beef noodles
 def bowl():

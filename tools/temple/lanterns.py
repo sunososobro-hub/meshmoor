@@ -1,10 +1,10 @@
 """Round, shop and old street lanterns, second round (#298), low-poly: near, _mid, _far (level q = 0, 1, 2; lantern_round_far is still the one from lighting_more.py). python3 tools/temple/lanterns.py [name ...]
-Same nodes, materials and outer box as the files on the shelf; colours that were not there are body_2 / c_<hex>. Kit, save and the folded paper come from tools/siege."""
+Same nodes, materials and outer box as the files on the shelf; colours that were not there are body_2 / c_<hex>. Kit comes from tools/base; save and the folded paper from tools/siege/lighting_more.py."""
 import os, sys
 import numpy as np
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../siege'))
-from festival import Kit, V, cos, mix, pi, sin, unit
-from lighting import polar
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, mix, pi, polar, sin, unit
 from lighting_more import bellows, egg, fit, save
 
 # ---------------------------------------------------------------- brush characters: a stroke is (x0, y0, w0, x1, y1, w1, ...) in a box from -1 to 1

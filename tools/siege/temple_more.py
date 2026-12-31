@@ -3,10 +3,9 @@ Node and material names, and the root node, come from the glb already on the she
 import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from festival import Kit, V, cos, mix, pi, read, sin, unit
-from handheld import lin
-from lighting import polar
-from lighting_more import short, weld, write
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, bar, cos, frustum, lin, mix, pi, polar, read, short, sin, unit, weld
+from lighting_more import write
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/temple')
 
 def save(K, name):
@@ -38,18 +37,7 @@ def save(K, name):
     print(f'{name}: {tris} tris, {os.path.getsize(path)} B, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 NEW = {'incense_burner_bronze': ('body_5',)}
 
-def frustum(K, key, c, y0, y1, h0, h1, top=False, bottom=False):
-    """square block, half width h0 at y0 and h1 at y1"""
-    q = lambda y, h: [V(c[0] + a * h, y, c[1] + b * h) for a, b in ((-1, 1), (1, 1), (1, -1), (-1, -1))]; A, B = q(y0, h0), q(y1, h1); m = V(c[0], 0, c[1])
-    for i in range(4): k = (i + 1) % 4; K.face(key, [A[i], A[k], B[k], B[i]], (A[i] + A[k]) / 2 * (1, 0, 1) - m, 20)
-    if top: K.face(key, B, (0, 1, 0), 20)
-    if bottom: K.face(key, A, (0, -1, 0), 20)
 
-def bar(K, key, prof, half, along):
-    """flat profile [(s, y)] (counter-clockwise, may be concave only at the bottom) made 2 * half thick; s runs along x (0) or z (1)"""
-    at = lambda s, y, t: V(s, y, t) if along == 0 else V(t, y, s); n = len(prof); side = (0, 0, 1) if along == 0 else (1, 0, 0); cs, cy = np.mean(prof, 0)
-    for t in (half, -half): K.face(key, [at(s, y, t) for s, y in prof], V(*side) * t, 20)
-    for (s0, y0), (s1, y1) in zip(prof, prof[1:] + prof[:1]): o = V(y1 - y0, s0 - s1); o = o if o @ V((s0 + s1) / 2 - cs, (y0 + y1) / 2 - cy) > 0 else -o; K.face(key, [at(s0, y0, half), at(s1, y1, half), at(s1, y1, -half), at(s0, y0, -half)], at(o[0], o[1], 0), 20)
 
 def tongues(K, key, R, y, h, n, edge, mid, up, part):
     """ring of n carved tongues on a round body R(y); the outline lies on the body, the middle swells out"""

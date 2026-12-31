@@ -2,9 +2,9 @@
 One mesh, one material, colour per vertex (linear), same nodes and material as the file on the shelf. Front is +z."""
 import math, os, sys
 import numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../siege', HERE + '/../..']
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../..']
 from base import glb
-from festival import Kit, V, cos, mix, pi, rad, read, sin, unit
+from base.lowpoly import Kit, V, cos, mix, pi, rad, read, sin, unit
 
 DIR = os.path.join(os.path.dirname(__file__), '../../../styles/taiwan/lowpoly')
 

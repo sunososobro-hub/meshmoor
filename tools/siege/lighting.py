@@ -2,9 +2,8 @@
 Node and material names come from the glb already on the shelf. The lamp posts carry vertex colours in one mesh; lantern colours are material numbers of the old file."""
 import json, os, struct, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
-from festival import Kit, V, cos, mix, pi, read, sin, unit
-from handheld import lin
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, flutes, hook, leaf, lin, mix, pi, polar, read, sin, tassel, unit
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/lighting')
 
 def save(K, name):
@@ -32,32 +31,14 @@ def save(K, name):
     with open(path, 'wb') as f: f.write(struct.pack('<4sII', b'glTF', 2, 28 + len(js) + len(blob)) + struct.pack('<I4s', len(js), b'JSON') + js + struct.pack('<I4s', len(blob), b'BIN\0') + blob)
     print(f'{name}: {tris} tris, {os.path.getsize(path) / 1024:.1f} KB, from {np.min(box, 0).round(3)} to {np.max(box, 0).round(3)}')
 
-def leaf(K, key, c, w, tip):
-    """4-triangle point without a base, smooth so that it needs few vertices"""
-    c, tip = V(*c), V(*tip); d = unit(tip - c); s = unit(np.cross(d, (0, 0, 1)) if abs(d[2]) < .8 else (1, 0, 0)); t = np.cross(d, s); q = [c + w * v for v in (s, t, -s, -t)]
-    for i in range(4): K.face(key, [q[i], q[(i + 1) % 4], tip], (q[i] + q[(i + 1) % 4]) / 2 - c, 170)
 
 def squash(K, z, x=1):
     """the old lanterns were a little shallower than wide; keeps the outer box"""
     for m in K.m.values(): m.tris = [([(p[0] * x, p[1], p[2] * z) for p in t[0]], *t[1:]) for t in m.tris]
     return K
 
-polar = lambda r, a, y: V(r * sin(a), y, r * cos(a))                                                                            # a = 0 is the front (+z)
 
-def tassel(K, key, c, top, bot, r, n, head=True):
-    """silk tassel: a bound head and a skirt pleated into threads, hollow underneath because people look up at it; n threads"""
-    c = V(c[0], 0, c[2]); L = top - bot; hh = min(L * .3, r * 1.5); y1 = top - hh
-    ring = lambda y, r0, r1: [c + polar(r1 if k % 2 else r0, pi * k / n, y) for k in range(2 * n + 1)]
-    if head: K.blob(key, c + V(0, top - hh * .5, 0), (r * .62, hh * .55, r * .62), max(4, min(8, n)), 3 if n < 7 else 4, (0, 1, 0), crease=70)
-    P = [ring(y1 + hh * .12, r * .5, r * .42), ring(y1 - hh * .3, r * .74, r * .56), ring(bot, r, r * .74)]
-    if n < 5: P = P[::2]
-    K.sheet(key, P, [c + V(0, (p[0][1] + q[0][1]) / 2, 0) for p, q in zip(P, P[1:])] + [c], 25 if n > 4 else 100)
-    for k in range(2 * n): K.face(key, [P[-1][k], P[-1][k + 1], c + V(0, bot + L * .3, 0)], (0, -1, 0), 170)
 
-def hook(K, key, y0, y1, r, ring, q):
-    """thin rod with an eye on top"""
-    n = (6, 4, 3)[q]; K.tube(key, [(0, y0, 0), (0, y1 - 2 * ring, 0)], r, n, 80, False); t = r * (1, 1.05, 1.25)[q]
-    K.ring(key, (0, y1 - ring - t * .7, 0), (0, 0, 1), ring - t * .35, t, (12, 7, 5)[q], (4, 3, 3)[q])
 
 def strokes(K, key, S, at, seg):
     """brush strokes (x0, y0, x1, y1, w0, w1) laid on a curved surface at(x, y)"""
@@ -172,9 +153,6 @@ def hex_lantern_post(q):
     tassel(K, T, (0, 0, 0), (.285, .285, .355)[q], 0, (.108, .108, .12)[q], (9, 6, 3)[q], q < 2); return K
 
 # ---------------------------------------------------------------- lamp posts
-def flutes(K, key, y0, y1, r0, r1, n):
-    """column with n flat ribs and n grooves"""
-    P = [[polar(r * (1 if k % 4 < 2 else .84), pi / 2 * ((k // 4) * 4 + (0, 1.7, 2.35, 3.35)[k % 4]) / n, y) for k in range(4 * n + 1)] for y, r in ((y0, r0), (y1, r1))]; K.sheet(key, P, (0, (y0 + y1) / 2, 0), 20)
 
 def lamp_post_harbor(q):
     K = Kit(); N = 'Mesh_0'; D, E, W = (N, '272b2f'), (N, '363d44'), (N, 'ffd98f'); n = (8, 8, 6)[q]; L = lambda key, p, m=n, cr=25, caps=True: K(*key).lathe(p, m, crease=cr, caps=caps)

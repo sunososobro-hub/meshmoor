@@ -1,7 +1,7 @@
 """Small mesh builder for shapes made by code: polygons in, one smooth-shaded glb out (separate buffers, as three r128 needs)."""
-import math, os, sys
+import math
 import numpy as np
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from base import glb
+from . import glb
 
 class Mesh:
     def __init__(self): self.tris = []                       # (3 points, 3 uvs, crease degrees, forced normals or None)
@@ -55,7 +55,7 @@ class Mesh:
         V, I = self.build(); parts = [V[:, :3].tobytes(), V[:, 3:6].tobytes(), V[:, 6:].tobytes(), I.tobytes()]; views, off = [], 0
         for i, b in enumerate(parts): views.append({'buffer': 0, 'byteOffset': off, 'byteLength': len(b), 'target': 34963 if i == 3 else 34962}); parts[i] = b + b'\0' * (-len(b) % 4); off += len(parts[i])
         A = lambda v, n, t, **k: {'bufferView': v, 'componentType': 5126, 'count': n, 'type': t, **k}
-        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/siege'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
+        j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/base/mesh.py'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
              'materials': [{'name': name, 'doubleSided': True, 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': .9}}],
              'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'TEXCOORD_0': 2}, 'indices': 3, 'material': 0}]}],
              'accessors': [A(0, len(V), 'VEC3', min=V[:, :3].min(0).tolist(), max=V[:, :3].max(0).tolist()), A(1, len(V), 'VEC3'), A(2, len(V), 'VEC2'), {'bufferView': 3, 'componentType': 5123 if I.dtype == np.uint16 else 5125, 'count': len(I), 'type': 'SCALAR'}],

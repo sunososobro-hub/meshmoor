@@ -3,16 +3,14 @@ Node and material names come from the glb already on the shelf. Colours are per 
 The outline follows the old trees, because the game hangs its own light bulbs on it."""
 import json, os, struct, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
-from festival import V, cos, mix, pi, read, sin, unit
-from glbkit import Mesh
-from handheld import lin
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import V, cos, lin, mix, pi, read, short, sin, unit
+from base.mesh import Mesh
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/festival')
 PAL = []
 def col(h):
     if h not in PAL: PAL.append(h)
     return PAL.index(h)
-short = lambda a: [float(str(x)) for x in a]                                                       # shortest text that is still exactly this float32
 rnd = lambda *k: (sin(sum(x * w for x, w in zip(k, (12.9898, 78.233, 37.719)))) * 43758.5453) % 1  # same number every run
 
 class Tree:

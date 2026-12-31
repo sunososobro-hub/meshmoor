@@ -1,8 +1,8 @@
 """Nine arhats of the temple: one body and robe, nine people.  python3 tools/temple/arhats.py [name ...]
 Left shoulder covered, right shoulder in the under-robe or bare (the old way of wearing the kasaya). Which arhat is which is our own reading of the pose (推測)."""
 import os, sys
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from figkit import *
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.figkit import *
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../styles/taiwan/lowpoly/figures/')
 S, C = lambda d: np.sin(np.radians(d)), lambda d: np.cos(np.radians(d))
 SKIN, CREAM, GOLD, INK, WHITE, WOOD = map(lin, ('#d9b48f', '#dfd0ae', '#c9a24e', '#2c2320', '#ece6d8', '#6f5238'))

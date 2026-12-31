@@ -6,8 +6,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../siege'))
 import temple_more
-from festival import Kit, V, cos, pi, sin
-from lighting import polar
+sys.path.append(os.path.join(HERE, '../..'))
+from base.lowpoly import Kit, V, cos, pi, polar, sin
 
 W, R, RD, ST, SL, SD, DK, WD, WL, GD, GL, MT = 'f2eee4 b8322a 8f231d b6ae9f c6bfb1 968e80 2c3034 4a3422 65482f d9a441 3f5560 716858'.split()
 Y = [1.2, 3, 4.8, 6.6, 8.2]

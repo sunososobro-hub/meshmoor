@@ -3,9 +3,9 @@ One node per colour, as in the glb already on the shelf: its nodes, materials an
 import json, os, struct, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from festival import Kit, V, cos, mix, pi, read, sin, step, unit
-from lighting import polar
-from lighting_more import CHAR, short, weld
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, mix, pi, polar, read, short, sin, step, unit, weld
+from lighting_more import CHAR
 DIR = os.path.join(os.path.dirname(__file__), '../../styles/taiwan/lowpoly/temple')
 
 def save(K, name):

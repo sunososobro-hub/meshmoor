@@ -4,8 +4,8 @@ import os, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import lighting
-from festival import Kit, V, cos, mix, pi, sin, unit
-from lighting import flutes, hook, leaf, polar, tassel
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from base.lowpoly import Kit, V, cos, flutes, hook, leaf, mix, pi, polar, sin, tassel, unit
 
 def rib(K, key, P, up, side, w, h, fine=True):
     """raised line along points P: a little gable (fine) or a flat strip"""

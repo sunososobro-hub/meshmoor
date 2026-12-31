@@ -4,9 +4,8 @@ Metres, front +z. The dolphin has vertex colours; the hawk and the tiger have on
 import math, os, sys
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-sys.path.insert(0, os.path.join(ROOT, 'tools', 'temple'))
-from figkit import A, Fig, cap, cast, ell, join, lin, rot, unit
 sys.path.append(os.path.join(ROOT, 'tools'))
+from base.figkit import A, Fig, cap, cast, ell, join, lin, rot, unit
 from base.glb import save as save_glb
 
 def write(path, name, nodes, mats, colours=False):

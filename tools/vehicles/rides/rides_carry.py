@@ -3,7 +3,7 @@ Same nodes, materials, origin and outside size as flyers.py / rides.py, which st
 import sys, os
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, HERE + '/../../siege', HERE + '/../..']
-from festival import V, cos, mix, pi, rad, sin, step, unit
+from base.lowpoly import V, cos, mix, pi, rad, sin, step, unit
 from flyers import Craft, RAW
 from rides import Ride, COL
 RAW.update(belt=(60500, 58200, 53000), tyre=(3600, 3700, 4000), hem=(40000, 5200, 900))

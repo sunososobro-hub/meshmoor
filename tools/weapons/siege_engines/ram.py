@@ -8,7 +8,9 @@ import math, os, random, sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np
-from glbkit import Mesh, glb
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
+from base.mesh import Mesh
 OUT = None
 WOOD, HIDE, IRON = 0, 1, 3
 CELL = {WOOD: (0, .5), HIDE: (.5, .5), IRON: (.5, 0)}

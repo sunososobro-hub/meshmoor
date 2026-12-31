@@ -3,9 +3,10 @@ Head and pearl come from festival.py (#107). Run this one, not festival.py, to r
 Every segment is two shingles that lie over the front of the next segment, so segA and segB can be repeated at any bend."""
 import json, os, sys
 import numpy as np
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(__file__)); sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import festival as F
-from festival import V, unit, sin, cos, rad, GREEN, GOLD, RED, WOOD, WHITE
+from festival import GREEN, GOLD, RED, WOOD, WHITE
+from base.lowpoly import V, unit, sin, cos, rad
 
 N, HALF = 7, 126                                                      # scales across the back; they end HALF degrees from the spine
 def segment(K, part, c, s, d, gold=False, closed=False):

@@ -6,9 +6,8 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '../../siege'))
 import temple_more
-from festival import Kit, V, cos, pi, sin
-from lighting import polar
-from temple_more import bar, frustum
+sys.path.append(os.path.join(HERE, '../..'))
+from base.lowpoly import Kit, V, bar, cos, frustum, pi, polar, sin
 S, R = ('Mesh_0', 0), ('Mesh_1', 0)
 
 def leaves(K, y0, y1, r0, r1, n, up, swell=.03, lift=0):

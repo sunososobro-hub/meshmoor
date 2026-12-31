@@ -9,7 +9,9 @@ import math, os, sys
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../siege'))
 import where
 import numpy as np, cv2
-from glbkit import Mesh, glb
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
+from base import glb
+from base.mesh import Mesh
 OUT = None
 W, H = 512, 256                                             # picture: shaft strip (rows 0-96), feather (104-184), iron head (192-256)
 FIN = [math.radians(a) for a in (15, 135, 255)]             # this turn makes three feathers fill a square box
