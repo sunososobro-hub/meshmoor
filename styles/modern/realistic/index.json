@@ -679,6 +679,21 @@
       2.99
      ],
      "parts": []
+    },
+    "shrub_round": {
+     "zh": "矮樹叢（寫實）",
+     "file": "nature/garden/shrub_round.glb",
+     "mid": "nature/garden/shrub_round_mid.glb",
+     "far": "nature/garden/shrub_round_far.glb",
+     "tris": 624,
+     "tris_mid": 196,
+     "tris_far": 6,
+     "size": [
+      7.63,
+      1.53,
+      5.99
+     ],
+     "parts": []
     }
    }
   },
