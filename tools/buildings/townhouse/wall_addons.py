@@ -97,7 +97,37 @@ def drying(m, lv):
         cloth(m, .28, h, z, [(-.2, -.08, -.66), (.2, -.08, -.66)], None, ((0, .42), (.42, .56), (.56, 1)), ('#7f93a3', '#e4e0d2', '#7f93a3')); cloth(m, .86, h, z, [(-.22, .01, -.68), (0, .01, -.69), (.22, .01, -.68)], None, ((0, .7), (.7, 1)), ('#ddd6c4', '#c9a99b'))
     else: cloth(m, .28, h, z, [(-.22, -.07, -.64), (.22, -.07, -.64)], '#8795a0'); cloth(m, .86, h, z, [(-.22, .01, -.68), (.22, .01, -.68)], '#d3c6b6')
 
-PARTS = [(balcony, '陽台（單獨掛）', 'walls', 'wall_tile')]
+# ---- window trims: a raised cement frame with a sill and a small drip edge over it, as around the windows of front_wide and front_two. y = 0 is the bottom of the opening
+def window_trim(w, lv, wide, s, h=1.4, out=.055, back=-.082):
+    """w x h: the opening; wide: width of the frame. The reveal comes with it, 2 mm inside the opening, back to the frame of the window"""
+    m = Mesh(); a, o, e = w / 2 - .002, w / 2 + wide, w / 2 + .11; t, H = h - .002, h + wide; y = -.012          # the frame stands in the slope of the sill
+    old = weather(s, .34); dirt = m.shade = lambda p, n: old(p, n) * (1 - .26 * math.exp(-max(0, p[1]) / .12) * (abs(n[1]) < .5) - .24 * (p[2] < -.05) - .16 * (p[1] > H - .01) - .14 * (p[1] < -.09))
+    q = lambda n, *p: m.quad('body', *p, TRIM, n); cut = lambda u, v, d: [u, v] if lv else split([u, v], d)
+    for x in (-1, 1):
+        V = cut(y, t, .5)
+        for c, d in zip(V, V[1:]):
+            q((0, 0, 1), (x * a, c, out), (x * o, c, out), (x * o, d if d < t else H, out), (x * a, d, out)); q((-x, 0, 0), (x * a, c, out), (x * a, d, out), (x * a, d, back), (x * a, c, back))
+        q((x, 0, 0), (x * o, y, 0), (x * o, y, out), (x * o, H, out), (x * o, H, 0))
+    U = cut(-a, a, .7)
+    for i, (c, d) in enumerate(zip(U, U[1:])): q((0, 0, 1), (c, t, out), (d, t, out), (o if d == a else d, H, out), (-o if c == -a else c, H, out)); q((0, -1, 0), (c, t, out), (d, t, out), (d, t, back), (c, t, back))
+    # drip edge on top of the frame: stands out 4 cm more, slopes to the street
+    f, g, b, r = o + .02, .095, H - .03, .045; U = cut(-f, f, .7)
+    for c, d in zip(U, U[1:]): q((0, 0, 1), (c, b, g), (d, b, g), (d, b + r, g), (c, b + r, g)); q((0, 1, .3), (c, b + r, g), (d, b + r, g), (d, b + r + .035, 0), (c, b + r + .035, 0))
+    if lv < 2: q((0, -1, 0), (-f, b, out), (f, b, out), (f, b, g), (-f, b, g)); [q((x, 0, 0), (x * f, b, 0), (x * f, b, g), (x * f, b + r, g), (x * f, b + r + .035, 0)) for x in (-1, 1)]
+    # sill: the top runs from the window to the front edge, a drip groove below
+    z, top, low = .13, -.036, -.1; U = cut(-e, e, .6)
+    for c, d in zip(U, U[1:]): q((0, 0, 1), (c, low, z), (d, low, z), (d, top, z), (c, top, z)); q((0, 1, .2), (c, top, z), (d, top, z), (d, .002, 0), (c, .002, 0))
+    q((0, 1, 0), (-a, .002, 0), (a, .002, 0), (a, .002, back), (-a, .002, back)); lv < 2 and q((0, -1, 0), (-e, low, 0), (e, low, 0), (e, low, z), (-e, low, z)); lv < 2 and [q((x, 0, 0), (x * e, low, 0), (x * e, low, z), (x * e, top, z), (x * e, .002, 0)) for x in (-1, 1)]
+    if lv == 0:                         # drip groove, and dark streaks where the rain leaves the window and the drip edge
+        m.shade = None; m.quad('body', (-e + .03, low - .002, z - .035), (e - .03, low - .002, z - .035), (e - .03, low - .002, z - .02), (-e + .03, low - .002, z - .02), '#4c4a44', (0, -1, 0))
+        runs(m, 'body', TRIM, dirt, (0, 0, 1), lambda u, v: (u, v, z + .002), [(u, .05, top, low, k) for u, k in ((-w / 2 + .05, .42), (w * .21, .3), (w / 2 - .04, .46))])
+        runs(m, 'body', TRIM, dirt, (0, 0, 1), lambda u, v: (u, v, out + .002), [(-o + .035, .03, b, .5, .36), (o - .03, .028, b, .75, .4), (-w * .17, .06, b, t + .004, .3)])
+    return m
+def window_trim_wide(lv=0): return window_trim(2.4, lv, .09, 3)
+def window_trim_half(lv=0): return window_trim(1.2, lv, .07, 6)
+
+PARTS = [(balcony, '陽台（單獨掛）', 'walls', 'wall_tile'),
+         (window_trim_wide, '窗框凸邊（大窗）', 'windows', None), (window_trim_half, '窗框凸邊（小窗）', 'windows', None)]
 if __name__ == '__main__':
     f = os.path.join(OUT, 'index.json'); raw = open(f, encoding='utf8').read(); ix = json.loads(raw); items = ix['categories'][KIND]['items']
     for fn, zh, sub, tex in PARTS:
