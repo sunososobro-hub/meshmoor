@@ -10,23 +10,46 @@ from build import CONCRETE
 from furniture import Kit, V, sin, cos, pi
 
 ZINC, ZINC2, GLASS, BLACK = '#99a09f', '#868d8d', '#c4c3b2', '#2a2b2c'
+IRON, SHADE, PLATE = '#565c5d', '#70797a', '#c9a63a'
 
-def street_lamp():                      # galvanised, 8 m, one arm that bends out over the lane, a flat head at its end
-    m = Kit(); n = 10; r = lambda y: .095 - .0055 * y
-    m.block(-.26, -.5, -.26, .26, .04, .26, CONCRETE, 'y'); m.block(-.17, .04, -.17, .17, .062, .17, ZINC2, 'y')
-    for a in range(4): t = pi / 4 + a * pi / 2; m.lathe([(.017, .06), (.015, .1)], 5, ZINC2, (.185 * cos(t), 0, .185 * sin(t)), crease=20)
-    m.lathe([(r(.06) + .028, .06, ZINC2), (r(.22), .22)], n, ZINC, crease=60, cap=False)
-    m.lathe([(r(y), y) for y in (.22, 3, 7.2)], n, ZINC, crease=60, cap=False)
-    m.block(-.05, .62, .07, .05, .98, .1, ZINC2, 'z'); m.block(.02, .78, .1, .035, .83, .108, BLACK, 'z')            # hatch for the fuse, and its lock
-    path = [V(0, 7.15, 0), V(0, 7.55, .1), V(0, 7.84, .38), V(0, 7.98, .85), V(0, 8.05, 1.55)]
-    for i, (a, b) in enumerate(zip(path, path[1:])):
-        d = b - a; l = float(np.linalg.norm(d)); w = lambda k: .056 - .004 * k; m.lathe([(w(i), -.012 if i else 0), (w(i + 1), l + .012)], 8, ZINC, a, d, crease=70, cap=i == len(path) - 2)
-    a, b, h = 1.42, 2.12, 8.06                                                                                     # the head, wider in the middle, dark glass below
-    top = [(-.07, a), (.07, a), (.15, a + .2), (.15, b - .12), (.09, b), (-.09, b), (-.15, b - .12), (-.15, a + .2)]
-    low = [(x * 1.06, z) for x, z in top]; P = lambda q, y, k=1.: [V(x * k, y, z) for x, z in q]
-    m.face(P(top, h + .075, .72), ZINC2, 20, (0, 1, 0)); m.face(P(low, h - .02), ZINC2, 20, (0, -1, 0)); m.face(P([(x * .78, a + .2 + (z - a) * .68) for x, z in top], h - .026), GLASS, 20, (0, -1, 0))
-    A, B = P(low, h - .02), P(top, h + .075, .72)
-    for i in range(8): j = (i + 1) % 8; q = [A[i], A[j], B[j], B[i]]; m.face(q, ZINC2, 50, sum(q) / 4 - V(0, h, (a + b) / 2))
+class Kit(Kit):
+    def bevel(s, a, b, y0, y1, col):
+        """square slope between two half widths, and its flat top"""
+        q = lambda w, y: [V(x * w, y, z * w) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; A, B = q(a, y0), q(b, y1)
+        for i in range(4): j = (i + 1) % 4; s.face([A[i], A[j], B[j], B[i]], col, 20, A[i] + A[j])
+        s.face(B, col, 20, (0, 1, 0))
+
+def street_lamp():                      # galvanised, 8 m: a tapered post bolted to its foot, an arm that bends out over the lane, a lamp with a shade and a lens of its own
+    m = Kit(); n = 10; r = lambda y: .118 - .0088 * y
+    m.block(-.26, -.5, -.26, .26, .0, .26, CONCRETE, 'yY'); m.bevel(.26, .225, 0, .04, CONCRETE)
+    m.block(-.19, .04, -.19, .19, .066, .19, ZINC2, 'y')                                                            # flange, four nuts on their studs, four ribs
+    for a in range(4):
+        t = pi / 4 + a * pi / 2; x, z = .212 * cos(t), .212 * sin(t); m.lathe([(.027, .066), (.027, .094)], 5, IRON, (x, 0, z), crease=20, turn=a); m.lathe([(.014, .094), (0, .135)], 3, ZINC, (x, 0, z), crease=20)
+        d = V(cos(a * pi / 2), 0, sin(a * pi / 2)); e = V(-d[2], 0, d[0]) * .007; y = lambda h: V(0, h, 0)
+        q = [d * .1 + y(.066), d * .182 + y(.066), d * .182 + y(.085), d * .1 + y(.25)]
+        for g in (1, -1): m.face([p + e * g for p in q], ZINC2, 20, e * g)
+        m.face([q[2] - e, q[2] + e, q[3] + e, q[3] - e], ZINC2, 20, d + y(.5))
+    m.lathe([(r(0), .066), (r(6.98), 6.98)], n, ZINC, crease=60, cap=False)
+    f = r(.8) + .004; m.block(-.058, .58, .06, .058, 1.06, f, IRON, 'z'); m.block(-.046, .595, .06, .046, 1.045, f + .012, ZINC2, 'z'); m.lathe([(.012, 0), (.012, .009)], 4, IRON, (0, .97, f + .012), (0, 0, 1), crease=20)     # the door of the fuse box: dark gap round it, its key hole
+    b = r(1.95) + .004; m.flat([(-.05, 1.86), (.05, 1.86), (.05, 2.02), (-.05, 2.02)], -b, PLATE, True)                       # number plate towards the sidewalk, blank
+    m.lathe([(.058, 6.88, ZINC2), (.082, 6.9, ZINC2), (.082, 7.12, ZINC2), (.05, 7.16, ZINC2)], 7, ZINC2, crease=40, cap=False)      # sleeve where the arm is pushed on, and its clamp screw
+    m.block(.07, 6.985, -.016, .102, 7.025, .016, IRON, 'x')
+    P = [V(0, 7.1, 0), V(0, 7.4, .03), V(0, 7.64, .14), V(0, 7.83, .33), V(0, 7.96, .6), V(0, 8.035, .95), V(0, 8.065, 1.5)]; R = [.054, .052, .05, .047, .044, .041, .038]; ring = []; k = 6; e = len(P) - 1
+    for i, p in enumerate(P):
+        d = P[min(i + 1, e)] - P[max(i - 1, 0)]; d = d / np.linalg.norm(d); u = V(1, 0, 0); v = np.cross(d, u); ring.append([p + R[i] * (cos(2 * pi * j / k) * u + sin(2 * pi * j / k) * v) for j in range(k)])
+    for i in range(e):
+        for j in range(k): q = [ring[i][j], ring[i][(j + 1) % k], ring[i + 1][(j + 1) % k], ring[i + 1][j]]; m.face(q, ZINC, 70, sum(q) / 4 - (P[i] + P[i + 1]) / 2)
+    # the lamp: a shade that swells from the collar and drops to a nose; below it a rim, and a lens set into the rim
+    W = [(1.34, .054, 8.018, 8.118), (1.5, .068, 8.014, 8.14), (1.68, .15, 8.0, 8.19), (1.93, .17, 8.0, 8.195), (2.13, .122, 8.0, 8.145), (2.2, .055, 8.004, 8.07)]
+    rim = lambda q: [V(x * q[1], y, q[0]) for x, y in ((-1, q[2]), (-.93, q[2] + (q[3] - q[2]) * .5), (-.42, q[3]), (.42, q[3]), (.93, q[2] + (q[3] - q[2]) * .5), (1, q[2]))]
+    H = [rim(q) for q in W]; c = V(0, 8.05, 0)
+    for i, (A, B) in enumerate(zip(H, H[1:])):
+        for j in range(5): q = [A[j], A[j + 1], B[j + 1], B[j]]; mid = sum(q) / 4; m.face(q, SHADE if i else IRON, 50, (mid - c) * V(1, 1, 0) + V(0, .02 if j in (1, 2, 3) else 0, 0))
+    m.face(H[0], IRON, 20, (0, 0, -1)); m.face(H[-1], SHADE, 20, (0, 0, 1))
+    for A, B in zip(H, H[1:]): m.face([A[0], A[-1], B[-1], B[0]], IRON, 20, (0, -1, 0))
+    L = lambda s, y: [V(s * .125 * sin(a) * (.92 if abs(cos(a)) > .5 else 1), y, 1.9 + s * .21 * cos(a)) for a in (2 * pi * i / 8 for i in range(8))]; A, B = L(1, 7.997), L(.74, 7.945)
+    for i in range(8): j = (i + 1) % 8; q = [A[i], A[j], B[j], B[i]]; m.face(q, GLASS, 60, sum(q) / 4 - V(0, 8.05, 1.9))
+    m.face(B, GLASS, 60, (0, -1, 0)); m.lathe([(.03, 8.185, IRON), (.026, 8.235, SHADE)], 5, IRON, (0, 0, 1.78), crease=20)                     # the switch that feels daylight
     return m
 
 def transformer_box():                  # the grey-green cabinets of the power company: two pairs of doors, louvres, a pitched lid, a concrete foot

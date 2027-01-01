@@ -1482,11 +1482,11 @@
     "street_lamp": {
      "zh": "路燈",
      "file": "street/street_lamp.glb",
-     "tris": 256,
+     "tris": 395,
      "size": [
       0.52,
-      8.64,
-      2.38
+      8.73,
+      2.46
      ]
     },
     "transformer_box": {
