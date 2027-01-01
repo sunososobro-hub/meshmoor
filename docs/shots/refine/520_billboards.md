@@ -16,3 +16,14 @@
 ```sh
 THREE_DIR=<three@0.128> PLAYWRIGHT=<playwright> CHROME=<chromium> BILLBOARD_ONLY=farm_acacia,farm_betel_palm node tools/billboards/bake.mjs
 ```
+
+## 檔案減重（2027-01-01）
+
+![低模／第一版／減重後；最下排是遊戲裡的大小](520_billboards_light.jpg)
+
+WebP 的透明度是無損存的：相思樹葉縫多，245 階的透明度自己就占 52.7 KB（整張 81.7 KB）。現在樹冠裡的針孔補實、透明度降階，尺寸仍是 512×512，矩形、`fill`、提亮都不變，法線圖沒動。數字寫在 `bake.mjs` 的 `LIGHT`，照上面那行重烤就得到同一份。
+
+| 名字 | 透明度 | 顏色品質 | 大小（bytes） | 128 像素寬時的輪廓差（alpha > 0.4） |
+|---|---|---|---|---|
+| `farm_acacia` | 8 階，3×3 平均超過 0.7 的補實 | 65 | 81,724 → 19,080 | 0.1% |
+| `farm_betel_palm` | 16 階 | 88（不變） | 23,344 → 15,676 | 0.4% |

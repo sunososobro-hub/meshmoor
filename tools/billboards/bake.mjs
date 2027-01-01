@@ -43,7 +43,20 @@ for (const [name, zh, file] of selected) {
   for (const k of ['c', 'n']) fs.writeFileSync(`/tmp/${name}_${k}.rgba`, Buffer.from(r[k], 'base64')); items[name] = { zh, color: `${name}_c.webp`, normal: `${name}_n.webp`, from: file, height: +r.height.toFixed(2), fill: +r.fill.toFixed(3) }; console.log(name, items[name].fill)
 }
 await b.close(); srv.close(); fs.mkdirSync(path.join(ROOT, OUT), { recursive: true });
-const { execFileSync } = await import('node:child_process'); execFileSync('python3', ['-c', `import sys\nfrom PIL import Image\nfor n in sys.argv[2:]:\n  for k,q in(('c',88),('n',90)):\n    im=Image.frombytes('RGBA',(512,512),open(f'/tmp/{n}_{k}.rgba','rb').read());(im if k=='c' else im.convert('RGB')).save(f'{sys.argv[1]}/{n}_{k}.webp',quality=q,method=6,exact=True)`, path.join(ROOT, OUT), ...Object.keys(items)]);
+const { execFileSync } = await import('node:child_process');
+// Alpha is stored without loss, and ragged leaf edges in 256 steps of it weigh more than the colours: these keep fewer steps,
+// and a pixel is made solid where the 3x3 around it is on average more than `solid` (pin holes within the crown). [steps of alpha, colour quality, solid]
+const LIGHT = { farm_acacia: [8, 65, .7], farm_betel_palm: [16, 88, 1] };
+execFileSync('python3', ['-c', `import sys,json
+from PIL import Image,ImageChops,ImageFilter
+light=json.loads(sys.argv[2])
+for n in sys.argv[3:]:
+  steps,quality,solid=light.get(n,(256,88,1))
+  for k,q in(('c',quality),('n',90)):
+    im=Image.frombytes('RGBA',(512,512),open(f'/tmp/{n}_{k}.rgba','rb').read())
+    if k=='c' and steps<256:
+      a=im.getchannel('A'); im.putalpha(ImageChops.lighter(a,a.filter(ImageFilter.BoxBlur(1)).point(lambda m:255*(m>255*solid))).point([round(round(a/255*(steps-1))*255/(steps-1)) for a in range(256)]))
+    (im if k=='c' else im.convert('RGB')).save(f'{sys.argv[1]}/{n}_{k}.webp',quality=q,method=6,exact=True)`, path.join(ROOT, OUT), JSON.stringify(LIGHT), ...Object.keys(items)]);
 const indexPath = path.join(ROOT, OUT, 'index.json');
 const previous = only ? JSON.parse(fs.readFileSync(indexPath, 'utf8')).items : {};
 fs.writeFileSync(indexPath, JSON.stringify({ about: 'Flat tree pictures, 512 px, made by tools/billboards/bake.mjs from our own models. fill = part of the picture height the tree takes: draw the square at height / fill.', items: { ...previous, ...items } }, null, 1) + '\n');
