@@ -1,0 +1,632 @@
+{
+ "version": 1,
+ "surfaces": [
+  {
+   "surface_id": "concrete_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/concrete_c.jpg": "baseColor",
+    "base/textures/surface/concrete_n.jpg": "normal",
+    "base/textures/surface/concrete_orm.jpg": "orm",
+    "base/textures/surface/concrete_pebble_1024_c.webp": "baseColor",
+    "base/textures/surface/concrete_pebble_1024_n.webp": "normal",
+    "base/textures/surface/concrete_pebble_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG Concrete048",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "concrete_pebble_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/concrete_pebble_1024_c.webp": "baseColor",
+    "base/textures/surface/concrete_pebble_1024_n.webp": "normal",
+    "base/textures/surface/concrete_pebble_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG Concrete049",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "plaster_01",
+   "class": "plaster",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/plaster_1024_c.webp": "baseColor",
+    "base/textures/surface/plaster_1024_n.webp": "normal",
+    "base/textures/surface/plaster_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG Plaster001",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "wood_raw_01",
+   "class": "wood",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/wood_raw_1024_c.webp": "baseColor",
+    "base/textures/surface/wood_raw_1024_n.webp": "normal",
+    "base/textures/surface/wood_raw_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG Wood096",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "wood_strips_01",
+   "class": "wood",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/wood_strips_1024_c.webp": "baseColor",
+    "base/textures/surface/wood_strips_1024_n.webp": "normal",
+    "base/textures/surface/wood_strips_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG WoodFloor051",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "fabric_woven_01",
+   "class": "fabric",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/fabric_n.jpg": "normal",
+    "base/textures/surface/fabric_orm.jpg": "orm",
+    "base/textures/surface/fabric_plain_1024_c.webp": "baseColor",
+    "base/textures/surface/fabric_plain_1024_n.webp": "normal",
+    "base/textures/surface/fabric_plain_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG Fabric083 (normal/ORM only; colour from factor or own map)",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "fabric_plain_01",
+   "class": "fabric",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/fabric_plain_1024_c.webp": "baseColor",
+    "base/textures/surface/fabric_plain_1024_n.webp": "normal",
+    "base/textures/surface/fabric_plain_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG Fabric084",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "leather_01",
+   "class": "leather",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/leather_c.jpg": "baseColor",
+    "base/textures/surface/leather_n.jpg": "normal",
+    "base/textures/surface/leather_orm.jpg": "orm"
+   },
+   "source": "ambientCG Leather038",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "steel_corrugated_01",
+   "class": "metal",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/corrugated_steel_1024_c.webp": "baseColor",
+    "base/textures/surface/corrugated_steel_1024_n.webp": "normal",
+    "base/textures/surface/corrugated_steel_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG CorrugatedSteel009",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "metal_brushed_01",
+   "class": "metal",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr",
+    "factor_only_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/surface/metal_smooth_1024_c.webp": "baseColor",
+    "base/textures/surface/metal_smooth_1024_n.webp": "normal",
+    "base/textures/surface/metal_smooth_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG Metal049A",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "asphalt_01",
+   "class": "asphalt",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "",
+   "textures": {
+    "base/textures/paving/asphalt_1024_c.webp": "baseColor",
+    "base/textures/paving/asphalt_1024_n.webp": "normal",
+    "base/textures/paving/asphalt_1024_r.webp": "roughness"
+   },
+   "source": "ambientCG Road012A",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "glass_clear",
+   "class": "glass",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "factor_only_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "",
+   "textures": {},
+   "source": "factors only, no map",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "plastic_smooth",
+   "class": "plastic",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "factor_only_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "",
+   "textures": {},
+   "source": "factors only, no map",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "metal_polished",
+   "class": "metal",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "factor_only_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "",
+   "textures": {},
+   "source": "factors only, no map",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "paint_smooth",
+   "class": "paint",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "factor_only_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "",
+   "textures": {},
+   "source": "factors only, no map",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "concrete_atlas",
+   "class": "concrete",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "wood_atlas",
+   "class": "wood",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "plastic_atlas",
+   "class": "plastic",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "rubber_atlas",
+   "class": "rubber",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "metal_atlas",
+   "class": "metal",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "fabric_atlas",
+   "class": "fabric",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "leather_atlas",
+   "class": "leather",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "skin_atlas",
+   "class": "skin",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "foliage_atlas",
+   "class": "foliage",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "ceramic_atlas",
+   "class": "ceramic",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "stone_atlas",
+   "class": "stone",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "paper_atlas",
+   "class": "paper",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "paint_atlas",
+   "class": "paint",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "own UV atlas",
+   "textures": {},
+   "source": "model-specific atlas; source and licence go in the review record",
+   "license": "see review record"
+  },
+  {
+   "surface_id": "special",
+   "class": "none",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "special_render"
+   ],
+   "requires": {
+    "normal": false
+   },
+   "suggested_size": 0,
+   "use": "",
+   "textures": {},
+   "source": "not a physical surface",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "rail_ballast_01",
+   "class": "stone",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "loose crushed rock, one tile = 3.6 x 3.6 m",
+   "textures": {
+    "base/textures/railway/ballast_1024_c.webp": "baseColor",
+    "base/textures/railway/ballast_1024_n.webp": "normal",
+    "base/textures/railway/ballast_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/railway.py; grain from ambientCG Rock023",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "rail_track_sleepers_01",
+   "class": "stone",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "ballast with concrete sleepers and fastenings, no rails, one tile = 3.6 x 3.6 m",
+   "textures": {
+    "base/textures/railway/track_sleepers_1024_c.webp": "baseColor",
+    "base/textures/railway/track_sleepers_1024_n.webp": "normal",
+    "base/textures/railway/track_sleepers_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/railway.py; grain from ambientCG Concrete048 and Rock023",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "rail_track_slab_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "viaduct slab track with fastenings and drain, no rails, one tile = 3.6 x 3.6 m",
+   "textures": {
+    "base/textures/railway/track_slab_1024_c.webp": "baseColor",
+    "base/textures/railway/track_slab_1024_n.webp": "normal",
+    "base/textures/railway/track_slab_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/railway.py; grain from ambientCG Concrete048",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "viaduct_parapet_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "outer face of a viaduct parapet, one tile = 4 x 1.75 m, wraps along the track only",
+   "textures": {
+    "base/textures/railway/viaduct_parapet_1024_c.webp": "baseColor",
+    "base/textures/railway/viaduct_parapet_1024_n.webp": "normal",
+    "base/textures/railway/viaduct_parapet_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/railway.py; grain from ambientCG Concrete048",
+   "license": "CC0 1.0"
+  }
+ ]
+}
