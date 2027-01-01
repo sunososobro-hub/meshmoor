@@ -149,6 +149,13 @@ def round_(kind):
             card(m, p - d * H * .46, d, np.cross(d, o), H, H, 'round_a' if pick < .5 else 'round_b', lambda p, up, s, f: nz(nz((p - cen) / ext) * .6 + nz(p - c) * .5 + UP * .30), light, ph, stiff=(.15, .75), flip=flip)
     return m
 def tree_round(kind): return fit(round_(kind), 'tree_round', fit(round_(''), 'tree_round') if kind else None)
+LIFT = 1.35                                            # so much higher is the crown of the one beside a pavement: nothing of it hangs below 2.3 m
+def round_tall(kind):
+    """the same tree with its lower limbs taken off in time: one clear stem that divides above a man's head"""
+    a, m = round_(kind), Mesh(); lathe(m, kind == '', np.array([V(0, -.22, 0), V(0, .06, 0), V(.045, .58, .03), V(.055, 1.20, -.02), V(.01, 1.82, -.03), V(-.02, 1.02 + LIFT, 0)]), [.30, .205, .160, .142, .140, .172], 'smooth', 8, (0, 2, 4, 5), [.62, .80, .90, .92, .84, .66]); at = len(a.P[0])
+    for P, N, U, W, C, I in list(zip(a.P, a.N, a.U, a.W, a.C, a.I))[1:]: m.add(P + UP * LIFT, N, U, W, C, I - at); at += len(P)
+    return m
+def tree_round_tall(kind): return fit(round_tall(kind), 'tree_round', fit(round_(''), 'tree_round'))
 
 # ---------- shell ginger ----------
 def shell_ginger(kind):
@@ -198,7 +205,7 @@ def hibiscus(kind):
     return m
 
 # name: Chinese name, how to make it, is it a tree, does it stand in for a low-poly one (and where that is)
-KINDS = {'shrub_round': ('矮樹叢（寫實）', shrub_round, False), 'cherry_tree': ('櫻花（寫實）', cherry_tree, True), 'pine': ('松樹（寫實）', pine, True), 'court_tree': ('庭院樹（柏，寫實）', court_tree, True), 'tree_round': ('圓樹（寫實）', tree_round, True), 'shell_ginger': ('月桃（寫實）', shell_ginger, False), 'hibiscus': ('朱槿（寫實）', hibiscus, False)}
+KINDS = {'shrub_round': ('矮樹叢（寫實）', shrub_round, False), 'cherry_tree': ('櫻花（寫實）', cherry_tree, True), 'pine': ('松樹（寫實）', pine, True), 'court_tree': ('庭院樹（柏，寫實）', court_tree, True), 'tree_round': ('圓樹（寫實）', tree_round, True), 'tree_round_tall': ('圓樹，修過下枝（寫實）', tree_round_tall, True), 'shell_ginger': ('月桃（寫實）', shell_ginger, False), 'hibiscus': ('朱槿（寫實）', hibiscus, False)}
 ORDER = ['shrub_round', 'cherry_tree', 'pine', 'court_tree', 'tree_round', 'shell_ginger', 'hibiscus']
 
 # ---------- far ----------
@@ -206,6 +213,13 @@ CAP = {'pine': 1.75, 'court_tree': 4.4}                 # a spire wears its pict
 def far_cell(i, j): return (i * 4 + j) % (FAR_S // FAR), (i * 4 + j) // (FAR_S // FAR)
 def far(name):
     """the wood's own far plant, with the garden's places in the picture"""
+    if name == 'tree_round_tall':                     # the picture of the other one: its lower line of points goes down to where the stem is still one, and only what is below it gets longer
+        m = far('tree_round'); k = fit(round_(''), 'tree_round').k[1]; bare = .42
+        for p, u in list(zip(m.P, m.U))[:3]:
+            y = np.unique(p[:, 1].round(3)); line = np.isclose(p[:, 1], y[1], atol=.01); foot, top = u[p[:, 1] < .01, 1].mean(), u[p[:, 1] > y[-1] - .01, 1].mean()
+            p[line, 1] = bare; u[line, 1] = foot + (top - foot) * bare / y[-1]; p[p[:, 1] > .1, 1] += LIFT * k
+        m.P[3][:, 1] += LIFT * k                       # and the one from above
+        return m
     F.KINDS[name] = KINDS[name][:3]; old = F.far_cell, F.FAR_S; F.far_cell, F.FAR_S = far_cell, FAR_S
     try:
         m = F.far(ORDER.index(name), name, KINDS[name][2])
@@ -216,7 +230,7 @@ def far(name):
 def index():
     f = os.path.join(OUT, '../../index.json'); J = json.load(open(f, encoding='utf8')); it = J['categories']['nature']['items']
     for name, (zh, make, tree) in KINDS.items():
-        a, b, c = make(''), make('_mid'), far(name); P = np.concatenate(a.P); it[name] = dict(zh=zh, file=f'nature/garden/{name}.glb', mid=f'nature/garden/{name}_mid.glb', far=f'nature/garden/{name}_far.glb', tris=a.tris(), tris_mid=b.tris(), tris_far=c.tris(), size=[round(float(v), 2) for v in np.ptp(np.maximum(P, [-99, 0, -99]), 0)], parts=[])
+        a, b, c = make(''), make('_mid'), far(name); P = np.concatenate(a.P); tags = it.get(name, {}).get('tags') or ['garden', 'plant', 'tree' if tree else 'shrub']; it[name] = dict(zh=zh, file=f'nature/garden/{name}.glb', mid=f'nature/garden/{name}_mid.glb', far=f'nature/garden/{name}_far.glb', tris=a.tris(), tris_mid=b.tris(), tris_far=c.tris(), size=[round(float(v), 2) for v in np.ptp(np.maximum(P, [-99, 0, -99]), 0)], parts=[], tags=tags)
     open(f, 'w', encoding='utf8').write(json.dumps(J, ensure_ascii=False, indent=1) + '\n')
 if __name__ == '__main__':
     only = [a for a in sys.argv[1:] if a in KINDS] or list(KINDS); J = {}
@@ -225,5 +239,5 @@ if __name__ == '__main__':
         a, b = KINDS[name][1](''), KINDS[name][1]('_mid'); save(a, name); save(b, name + '_mid'); P = np.concatenate(a.P); k = getattr(a, 'k', V(1, 1, 1)); print(f'{name:12} near {a.tris():5} mid {b.tris():4}  stretched {k.round(2)}  box {P.min(0).round(2)} {P.max(0).round(2)}')
     if 'far' in sys.argv: index()
     else:
-        for name, (zh, make, tree) in KINDS.items(): R, H, x, z = F.box(make('')); J[name] = dict(R=R, H=H, x=x, z=z, tree=tree, cells=[far_cell(ORDER.index(name), j) for j in range(4)])
+        for name, (zh, make, tree) in ((n, KINDS[n]) for n in ORDER): R, H, x, z = F.box(make('')); J[name] = dict(R=R, H=H, x=x, z=z, tree=tree, cells=[far_cell(ORDER.index(name), j) for j in range(4)])
         json.dump(J, open('/tmp/garden_far.json', 'w'))

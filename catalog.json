@@ -72,14 +72,14 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "88ebb2b24e4bfc44e92695e8a027bfc09b42302b",
+   "ref": "f447298ff5edfe734c1931edc713b892053d6248",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 236.1,
+   "size_mb": 236.0,
    "models": 699
   }
  },
@@ -123,6 +123,7 @@
   "styles/modern/realistic/nature/garden/shell_ginger.glb": ["garden", "forest", "plant", "herb", "taiwan"],
   "styles/modern/realistic/nature/garden/shrub_round.glb": ["garden", "plant", "shrub"],
   "styles/modern/realistic/nature/garden/tree_round.glb": ["garden", "plant", "tree"],
+  "styles/modern/realistic/nature/garden/tree_round_tall.glb": ["garden", "street", "plant", "tree"],
   "styles/modern/realistic/nature/pots/foam_box.glb": ["street", "plant", "potted", "taiwan"],
   "styles/modern/realistic/nature/pots/hedge_box.glb": ["plant", "potted"],
   "styles/modern/realistic/nature/pots/planter_tree.glb": ["plant", "potted"],

@@ -1313,6 +1313,27 @@
       "seaweed",
       "taiwan"
      ]
+    },
+    "tree_round_tall": {
+     "zh": "圓樹，修過下枝（寫實）",
+     "file": "nature/garden/tree_round_tall.glb",
+     "mid": "nature/garden/tree_round_tall_mid.glb",
+     "far": "nature/garden/tree_round_tall_far.glb",
+     "tris": 880,
+     "tris_mid": 206,
+     "tris_far": 48,
+     "size": [
+      3.24,
+      5.54,
+      3.8
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "street",
+      "plant",
+      "tree"
+     ]
     }
    }
   },
