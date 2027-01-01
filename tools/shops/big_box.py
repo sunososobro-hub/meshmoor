@@ -34,9 +34,13 @@ def trolley(m, x, z):
     m.beam((x - .2, .27, z), (x + .28, .27, z), .46, STEEL, .025)
     m.beam((x - .42, 1.04, z - .26), (x - .42, 1.04, z + .26), .05, '#c9483a')
 
+STOCK = 1.                                          # share of the goods that is there: tools/shops/states.py takes them away
+def has(*at): return (sum(a * b for a, b in zip(at, (37, 101, 59))) % 97 + .5) / 97 < STOCK
+
 def crate(m, x, y, z, fruit, n=3):
     """open wooden crate heaped with fruit"""
     m.box(x - .42, y, z - .3, x + .42, y + .16, z + .3, WOOD)
+    if not has(round(x * 10), round(y * 10), 3): return
     for i in range(3):
         for j in range(3): m.ball((x - .27 + i * .27, y + .19 + .03 * (j == 1), z - .18 + j * .18), .13, fruit, 4, 2)
 
@@ -47,7 +51,9 @@ def shelves(m, x0, x1, z, h=1.7, seed=0):
     for r, y in enumerate((.3, .75, 1.2)):
         m.box(x0, y, z - .2, x1, y + .04, z + .12, STEEL)
         n = int((x1 - x0) / .6)
-        for k in range(n): x = x0 + .03 + k * (x1 - x0) / n; m.box(x, y + .04, z - .14, x + (x1 - x0) / n - .06, y + .24 + .1 * ((k + r) % 3 == 0), z + .06, C[(k * 3 + r + seed) % len(C)])
+        for k in range(n):
+            if not has(k, r, seed): continue
+            x = x0 + .03 + k * (x1 - x0) / n; m.box(x, y + .04, z - .14, x + (x1 - x0) / n - .06, y + .24 + .1 * ((k + r) % 3 == 0), z + .06, C[(k * 3 + r + seed) % len(C)])
 
 # 2026-12-26: reshaped after realistic reference pictures (weathered tile, grey roofs, natural colours)
 TAN, TAN2, JOINT, ROOF, SLAB, GREY, GREY2 = '#c6b69a', '#bdac90', '#968a76', '#9b9a93', '#b4b1a8', '#b5b7b4', '#8b8f90'

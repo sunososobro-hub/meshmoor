@@ -1,12 +1,15 @@
 # meshmoor 零件工廠
 
-**放心下載，不用擔心。** 全部是 CC0：可以商用、可以改、可以轉傳，不用問，也不用標名字。想標的話，寫 meshmoor 就好。
+**全部 CC0，放心下載**：可商用、可改、可轉傳，不用問、不用標名字。
 
-*Free for anything: CC0. Commercial use, changes and re-sharing are all fine. No need to ask or credit; "meshmoor" is welcome if you want to.*
+![素材圖牆：模型、貼圖、音效（音效以波形表示）](docs/wall.webp)
 
-![零件樹：先分題材，再分低模或寫實，再分種類](docs/tree.svg)
+```mermaid
+flowchart LR
+  A["素材庫<br>模型・貼圖・音效"] -->|推上 main| B["Cloudflare R2"] -->|下載| C["遊戲載入"]
+```
 
-## 模型長這樣（點開看照片）
+<details><summary><b>全部模型照片</b>（按題材分）</summary>
 
 <!-- tree:start -->
 <details open><summary><b>三國・低模</b>　96 個</summary><br>
@@ -19,27 +22,34 @@
 ![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
 
 </details>
-<details><summary><b>台灣・低模</b>　230 個</summary><br>
+<details><summary><b>台灣・低模</b>　242 個</summary><br>
 
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
 </details>
-<details><summary><b>台灣・寫實</b>　34 個</summary><br>
+<details><summary><b>台灣・寫實</b>　74 個</summary><br>
 
 ![台灣・寫實的模型照片](docs/shots/taiwan-realistic.webp)
 
 </details>
-<details><summary><b>現代・低模</b>　25 個</summary><br>
+<details><summary><b>現代・低模</b>　59 個</summary><br>
 
 ![現代・低模的模型照片](docs/shots/modern-lowpoly.webp)
 
 </details>
-<details><summary><b>現代・寫實</b>　224 個</summary><br>
+<details><summary><b>現代・寫實</b>　236 個</summary><br>
 
 ![現代・寫實的模型照片](docs/shots/modern-realistic.webp)
 
 </details>
 <!-- tree:end -->
+
+</details>
+<details><summary><b>零件樹、常用文件、英文說明</b></summary>
+
+*Free for anything: CC0. Commercial use, changes and re-sharing are all fine. No need to ask or credit; "meshmoor" is welcome if you want to.*
+
+![零件樹：先分題材，再分低模或寫實，再分種類](docs/tree.svg)
 
 **怎麼運作**：在這裡改模型 → 自動送到 R2 → 玩家下載。
 
@@ -67,6 +77,8 @@ Run `python3 tools/catalog.py --update` after adding or changing models, then pu
 Pick a shelf in [`catalog.json`](catalog.json), copy its `ref` into your project. No credit needed. Address: `https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@<ref>/<path>/<file>`. A commit never changes, so your project keeps looking the same.
 
 `version.json` in the root is read only by an older live build of Army at the Walls. Leave it until that build is replaced.
+
+</details>
 
 </details>
 

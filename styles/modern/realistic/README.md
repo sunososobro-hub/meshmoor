@@ -19,9 +19,9 @@ An ageing luxury liner: mahogany, brass, red velvet, cream paint. `index.json` l
 - Movable parts (doors, trunk lid, slot lever, roulette wheel, shower curtain, seat) are separate nodes with the origin on the hinge or axle: just rotate the node.
 - `buffet_table`, `kitchen_counter` and `balcony_railing` are 1.6 m wide and can be placed end to end.
 - Textures are shared in `tex/`, not embedded: keep the folder layout. Soft shadows are baked into vertex colours (`COLOR_0`).
-- All geometry and textures are made by code: `tools/cruise/textures.py` and `tools/cruise/shapes.py` (`pip install bpy opencv-python-headless`). Change a shape there and run `python3 tools/cruise/shapes.py <name>`. `display_case` and `costume_rack` (with its `_mid`) come from `tools/cruise/showcase.py`, `beach_cabin` and `ad_board` from `tools/cruise/leisure.py`. `roulette_table`, and `roulette_skirt`, `lounger_towel` (each with its `_mid`) come from `tools/cruise/hiding.py`. `grand_piano`, and `folding_screen`, `theatre_seat`, `prop_trunk` (each with its `_mid`) come from `tools/cruise/salon.py`, their pictures from `python3 tools/cruise/salon_tex.py styles/modern/realistic/tex`; they have material names of their own (`FrenchPolish`, `Plush`, `PianoLacquer`, `Hide` ...). `watertight_door`, `fire_box` and `emergency_phone` (with its `_mid`) come from `tools/cruise/alarms.py`; `trash_cart` from `tools/cruise/carts.py`, `staff_locker`, `laundry_cart` and `roll_cage` (both with `_mid`) and `towel_cart` from `tools/cruise/backstage.py`, `bookcase` and `double_bed` (with its `_mid`) from `tools/cruise/cabin.py`; the door's `leaf` is one mesh, a child of `body`.
+- All geometry and textures are made by code: `tools/kits/rooms/textures.py` and `tools/kits/rooms/shapes.py` (`pip install bpy opencv-python-headless`). Change a shape there and run `python3 tools/kits/rooms/shapes.py <name>`. `display_case` and `costume_rack` (with its `_mid`) come from `tools/props/furniture/showcase.py`, `beach_cabin` and `ad_board` from `tools/props/furniture/leisure.py`. `roulette_table`, and `roulette_skirt`, `lounger_towel` (each with its `_mid`) come from `tools/props/furniture/hiding.py`. `grand_piano`, and `folding_screen`, `theatre_seat`, `prop_trunk` (each with its `_mid`) come from `tools/props/furniture/salon.py`, their pictures from `python3 tools/props/furniture/salon_tex.py styles/modern/realistic/tex`; they have material names of their own (`FrenchPolish`, `Plush`, `PianoLacquer`, `Hide` ...). `watertight_door`, `fire_box` and `emergency_phone` (with its `_mid`) come from `tools/props/fittings/alarms.py`; `trash_cart` from `tools/props/furniture/carts.py`, `staff_locker`, `laundry_cart` and `roll_cage` (both with `_mid`) and `towel_cart` from `tools/props/furniture/backstage.py`, `bookcase` and `double_bed` (with its `_mid`) from `tools/props/furniture/cabin.py`; `grand_stair`, `service_stair`, `gallery_edge`, `pipe_rack` and `skylight` from `tools/buildings/deck_interiors/stairs.py`; the door's `leaf` is one mesh, a child of `body`.
 - Reference sheets: `docs/refs/cruise/`.
-- People in `characters/`: 8 passengers and crew, each with a `_zombie` on the same body, first person hands, and `people_clips.glb` with every motion. `people_moves.glb`: everyday walking, jogging, running and three ways of standing with both hands free, feet that do not slide, and holding a forearm up to be looked at (`tools/moves/moves.py`). Made by `tools/cruise/people.py` (needs the MakeHuman data, see its top); 15-bone rig shared with the `civ_*` villagers. The two crew members then get their uniform from `tools/cruise/crew.py`: running `people.py` for them brings the old torn shirt back.
+- People in `characters/`: 8 passengers and crew, each with a `_zombie` on the same body, first person hands, and `people_clips.glb` with every motion. `people_moves.glb`: everyday walking, jogging, running and three ways of standing with both hands free, feet that do not slide, and holding a forearm up to be looked at (`tools/people/moves.py`). Made by `tools/people/passengers/people.py` (needs the MakeHuman data, see its top); 15-bone rig shared with the `civ_*` villagers. The two crew members then get their uniform from `tools/people/passengers/crew.py`: running `people.py` for them brings the old torn shirt back.
 
 CC0 1.0, original work: designed with the owner's own AI-generated reference images.
 
@@ -30,8 +30,8 @@ CC0 1.0, original work: designed with the owner's own AI-generated reference ima
 `vehicles/ocean_liner.glb` is the whole ship from outside: 330 m, bow towards +z, waterline at y = 0. The other parts build four walkable decks (crew passage, indoor street, cabins, top deck).
 
 - Wall pieces (`interiors/walls/`) are 1.6 m wide and 3.4 m high with their back at z = 0; `gallery_edge` has the floor at y = 0 and hangs 0.6 m below it; stairs rise 4 m over 6.4 m from +z to -z.
-- `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/cruise/lod.mjs`.
-- Rebuild: `python3 tools/cruise/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/cruise/ship.py [name ...]`. The lifeboat (node `cover` is the lid, hinge on the +x side): `python3 tools/cruise/lifeboat.py`. The bar (`bar_counter`, `bar_shelf`): `python3 tools/cruise/bar.py`. The dining set (`round_table`, `buffet_table`, both with `_mid`, `kitchen_counter`, `kitchen_cupboard`): `python3 tools/cruise/dining.py`. Its own materials `SteelSheet`, `Napery`, `Jacquard`, `GoldSatin`, `Gilt` and `Crystal` get their pictures from `python3 tools/cruise/dining_tex.py styles/modern/realistic/tex`. The generator set and the washing machine (`engine_block`, `washing_machine`): `python3 tools/cruise/machines.py`. The two planters (`planter_tree`, `round_planter`): `python3 tools/cruise/planters.py`. The chandelier, `tube_lamp` and `lamp_post`: `python3 tools/cruise/lamps.py`. `cargo_crates`, `luggage_pile` and `ceiling_lamp` (with its `_mid`): `python3 tools/cruise/freight.py`; their boards, stitched hide and sheet of stencils and labels (all names invented) come from `python3 tools/cruise/freight_tex.py styles/modern/realistic/tex`.
+- `<name>_mid.glb` is a light copy for scenes with hundreds of pieces. Made by `tools/props/lod.mjs`.
+- Rebuild: `python3 tools/vehicles/boats/ship_textures.py styles/modern/realistic/tex`, then `python3 tools/kits/rooms/ship.py [name ...]`. The lifeboat (node `cover` is the lid, hinge on the +x side): `python3 tools/vehicles/boats/lifeboat.py`. The bar (`bar_counter`, `bar_shelf`): `python3 tools/props/furniture/bar.py`. The dining set (`round_table`, `buffet_table`, both with `_mid`, `kitchen_counter`, `kitchen_cupboard`): `python3 tools/props/furniture/dining.py`. Its own materials `SteelSheet`, `Napery`, `Jacquard`, `GoldSatin`, `Gilt` and `Crystal` get their pictures from `python3 tools/props/furniture/dining_tex.py styles/modern/realistic/tex`. The generator set and the washing machine (`engine_block`, `washing_machine`): `python3 tools/props/machines/machines.py`. The two planters (`planter_tree`, `round_planter`): `python3 tools/nature/plants/planters.py`. The chandelier, `tube_lamp` and `lamp_post`: `python3 tools/props/lighting/lamps.py`. `cargo_crates`, `luggage_pile` and `ceiling_lamp` (with its `_mid`): `python3 tools/props/cargo/freight.py`; their boards, stitched hide and sheet of stencils and labels (all names invented) come from `python3 tools/props/cargo/freight_tex.py styles/modern/realistic/tex`.
 
 All original, CC0. Layout follows how large liners are arranged in general; no real ship, name or logo is copied.
 
@@ -57,11 +57,11 @@ An old off-road truck and a grey slate valley in the rain. `index.json` lists si
 - Trees and shrub: cut-out leaves (`MASK`), webp pictures (`EXT_texture_webp`). Always draw them with InstancedMesh. `silvergrass` is real blades with `uv` and `uv1` like the dry grass in `three-kingdoms/realistic/nature`.
 - Water, spray, drops on the glass and mist belong to the game.
 
-CC0 1.0, original work, all made by code: `tools/offroad/` (`vehicles.py`, `pickup.py`, `gear.py`, `river.py`, `plants.py`, then `pack.py`). Body, wheel and roof rack now come from `truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
+CC0 1.0, original work, all made by code: `tools/vehicles/trucks/` (`vehicles.py`, `pickup.py`) and `tools/props/cargo/gear.py`, then `tools/kits/offroad/pack.py`; the river stones are `tools/nature/stones/river.py`, the valley plants `tools/nature/plants/valley/plants.py`. Body, wheel and roof rack now come from `tools/vehicles/trucks/truck.py` (run it after `vehicles.py` and `pack.py`); `slate_cliff`, `slate_bank` and `forest_slope` from `valley_field.py`.
 
 ## Everyday cars (`vehicles/cars/`): saloon, hatchback, city car, coupe, nineties saloon
 
-Our own designs: no real make, no badge, the plates are blank. Made by `tools/cars/sedans.py` (then `sedans_pack.py`), CC0.
+Our own designs: no real make, no badge, the plates are blank. Made by `tools/vehicles/cars/sedans.py` (then `sedans_pack.py`), CC0.
 
 - `sedan_body`, `hatchback_body`, `citycar_body`, `coupe_body`, `sedan_90s_body` come without wheels. Empty nodes `wheel_fl`, `wheel_fr`, `wheel_rl`, `wheel_rr` mark the hubs (right-hand ones are already turned round): hang a copy of the wheel there. `index.json` -> `wheels` says which wheel, its places and its scale.
 - `car_wheel_alloy` and `car_wheel_cap` turn about x, outside towards +x, radius 0.32 m.
@@ -72,7 +72,7 @@ Our own designs: no real make, no badge, the plates are blank. Made by `tools/ca
 
 ## Work trucks (`vehicles/cars/truck_*`): drop-side, canvas, box, garbage, concrete mixer
 
-Lorries as they are seen in Taiwanese streets. Our own designs: no real make, badge, office name or plate (plates are blank: nodes `plate_f`, `plate_r`). Made by `tools/cars/trucks.py`, CC0.
+Lorries as they are seen in Taiwanese streets. Our own designs: no real make, badge, office name or plate (plates are blank: nodes `plate_f`, `plate_r`). Made by `tools/vehicles/trucks/trucks.py`, CC0.
 
 - Bodies: `truck_flatbed`, `truck_canvas`, `truck_box`, `truck_garbage`, `truck_mixer`, each with `_mid` (beyond about 12 m) and `_far` (beyond about 40 m). They come without wheels.
 - Wheels: empty nodes `wheel_*` carry place, turn and scale: hang a copy of the wheel named in `index.json` (`wheel`) on each. A wheel turns about its own x. Outer rear wheels of a pair are put on the other way round, so they show their hollow side, as on real lorries.
@@ -85,14 +85,25 @@ Lorries as they are seen in Taiwanese streets. Our own designs: no real make, ba
 
 - `apparitions/drowned_1` to `drowned_9`: nine different people, men and women, standing still, faces turned into a spiral. Turn the picture of material `SpiralFace` (centre 0.5, 0.5) to make the face move; share it with the emissive map. Meant for murky water, 3.5 m or more away. Feet at y = 0.
 - `characters/driver_man`: a man seated with his hands out to a wheel, same 24 bones as `athletes/`. Turn bone `head`. In `vehicles/pickup_body` he sits at (0.40, 0.02, 0.13).
-- `props/rescue_rope`: hangs down, origin at the top of its `loop`. Flat tow strap with a sewn eye; made by `tools/drowned/rope.py` (run it again after `build.mjs`, which still writes the old round one).
-- All made by `tools/drowned/build.mjs`: change a line in `PEOPLE` and run it again. The driver's clothes, boots, cap and hair come from `tools/drowned/driver.py`: run it after, on the file `build.mjs` made.
+- `props/rescue_rope`: hangs down, origin at the top of its `loop`. Flat tow strap with a sewn eye; made by `tools/props/fittings/rope.py` (run it again after `build.mjs`, which still writes the old round one).
+- All made by `tools/people/drowned/build.mjs`: change a line in `PEOPLE` and run it again. The driver's clothes, boots, cap and hair come from `tools/people/drowned/driver.py`: run it after, on the file `build.mjs` made.
 
 CC0 1.0. Bodies derived from `athletes/athlete_normal.glb` (MakeHuman, CC0); the rest is original work.
 
-## Bank beside a road (7): `nature/bank/`
+## Bank beside a road (10): `nature/bank/`
 
-What covers a slope beside a road: knee-high grass, low grass that lies over the kerb, grass with seeds, a patch 2.7 m wide for further away, and three slate stones (boulder, slab, shard) that sit half in the earth. The grass is bent blades coloured by their corners, 144 triangles near, 32 to 48 `_mid`, 26 to 39 `_far`, no picture; base at 0. `TEXCOORD_0.y` and `TEXCOORD_1.x` = how much a corner moves in the wind. The stones share one picture, `tex/bank_stone_c.webp`, so all of them fit in one draw call. Made by `tools/nature/bank.py`; laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
+What covers a slope beside a road: knee-high grass, low grass that lies over the kerb, grass with seeds, a patch 2.7 m wide for further away, and three slate stones (boulder, slab, shard) that sit half in the earth. The grass is bent blades coloured by their corners, 144 triangles near, 32 to 48 `_mid`, 26 to 39 `_far`, no picture; base at 0. `TEXCOORD_0.y` and `TEXCOORD_1.x` = how much a corner moves in the wind. `earth_bank` is a bare slope of soil with stones in it, 3.6 x 2.0 m and 1.1 m high, to be placed by itself; its higher back is towards -z. The stones and the slope share one set of PBR maps, `tex/bank_stone_{c,n,orm}.webp` (orm: R occlusion, G roughness; no light or shade in the colour), so all of them fit in one draw call.
+
+| | near | `_mid` | `_far` |
+|---|---|---|---|
+| `bank_boulder` | 396 | 196 | 102 |
+| `bank_slab` | 396 | 194 | 66 |
+| `bank_shard` | 298 | 138 | 22 |
+| `earth_bank` | 1,110 | 350 | 90 |
+
+Grass by `tools/nature/plants/bank.py`, stones and slope by `tools/nature/stones/bank_pbr.py` (colour and relief from ambientCG Rock023, Rock051, Ground103, all CC0); the grass and stones are laid out and drawn by `bankRules` and `createForestAround` of partmoor. CC0 1.0.
+
+`bank_face_a` and `_b` (its mirror) are bare rock for land too steep for grass: patches 14 m wide and 8 m deep, stored without the slope they lie on (y = height over the slope, -z uphill). Add the slope when drawing (`lean` in partmoor): they never float, and look like a cliff on slopes of 0.9 to 2.2 metres per metre. Overlap them. 2,300 triangles, 760 `_mid`, 140 `_far`, one picture `tex/bank_face_c.webp`. Made by `tools/nature/stones/bank_face.py` from `slate_cliff`.
 
 ## Hill wood (13): `nature/forest/`
 
@@ -109,7 +120,7 @@ Trees and undergrowth of a warm, wet hill wood, made to be drawn by the thousand
 - `COLOR_0` is how much light gets in there. `TEXCOORD_1`: x = how much it moves in the wind (0 is wood, above 0.05 is leaf), y = a number per branch.
 - Small copies of a cut-out picture lose their leaves: lower the alpha cut-off with distance.
 - Metres, foot at y = 0 (trunks go 0.35 m into the ground), +y up. Scale 0.75 to 1.25 for more sizes.
-- Remake: `python3 tools/forest/atlas.py`, `python3 tools/forest/trees.py`, `node tools/forest/bake.mjs`, `python3 tools/forest/trees.py far`.
+- Remake: `python3 tools/nature/plants/forest/atlas.py`, `python3 tools/nature/plants/forest/trees.py`, `node tools/nature/plants/forest/bake.mjs`, `python3 tools/nature/plants/forest/trees.py far`.
 
 CC0 1.0, original work, all drawn by code; no photograph and nobody else's model.
 
@@ -118,11 +129,11 @@ CC0 1.0, original work, all drawn by code; no photograph and nobody else's model
 A clay pot, a brown plastic pot and a polystyrene box grown full, as they stand along Taiwanese house fronts. `<name>` 140 to 240 triangles (up to about 20 m), `<name>_mid` 74 to 120.
 
 - One mesh, one material, one shared picture `tex/pots_c.webp` (its leaves are cut from the hill wood's). Draw them like the hill wood: cut-out, both sides, do not turn the normal round; `COLOR_0` is how much light gets in.
-- Metres, foot at y = 0. CC0 1.0, made by `tools/nature/pots_real.py`.
+- Metres, foot at y = 0. CC0 1.0, made by `tools/nature/plants/pots_real.py`.
 
 ## Street cars: SUVs, vans, taxi
 
-`vehicles/cars/`, made by `tools/cars/vans.py`. Our own designs: no real make, badge, plate or company name. All have `_mid` and `_far`; sizes, moving parts and wheel places (`note`) are in `index.json`.
+`vehicles/cars/`, made by `tools/vehicles/cars/vans.py`. Our own designs: no real make, badge, plate or company name. All have `_mid` and `_far`; sizes, moving parts and wheel places (`note`) are in `index.json`.
 
 - Bodies come without wheels. A wheel turns about x, outside towards +x; turn it 180 degrees about y for the right side.
 - Recolour with the colour of material `Paint` (white picture underneath). Number plates are blank.
@@ -136,7 +147,7 @@ CC0 1.0, original work, all made by code.
 
 ## Big and official cars: city bus, coach, ambulance, patrol car, fire engine
 
-`vehicles/cars/`, made by `tools/cars/service.py`, CC0. Our own designs: no real make, badge, unit name or plate; the ambulance has no protected emblem. Letters (救護車, 警察, 消防車) sit in node `marking`, those on a door or bonnet in `marking_<door>` (a child of it, so they move along); hide them if not wanted.
+`vehicles/cars/`, made by `tools/vehicles/cars/service.py`, CC0. Our own designs: no real make, badge, unit name or plate; the ambulance has no protected emblem. Letters (救護車, 警察, 消防車) sit in node `marking`, those on a door or bonnet in `marking_<door>` (a child of it, so they move along); hide them if not wanted.
 
 - `bus_city`, `coach`, `ambulance`, `police_car`, `fire_engine` come without wheels. `index.json` -> `wheels` says which wheel goes where (`file`, and `file_rear` where the back axle has twin tyres; places are for the left side, put a second one at -x turned 180 degrees about y). Wheels turn about x: `service_wheel_large` (front of big ones), `service_wheel_dual` (twin, behind), `service_wheel_small`.
 - Recolour with materials `Paint` and `Accent` (second colour); their pictures are white.
@@ -146,8 +157,8 @@ CC0 1.0, original work, all made by code.
 
 ## Townhouse furniture (`furniture/home/`)
 
-`sofa`, `coffee_table`, `tv_cabinet`, `fridge`: a living room and kitchen of today. Metres, base at y = 0, front +z, centred (put the -z side against the wall), shared textures in `tex/`, soft shadows in `COLOR_0`. The family altar is `../../taiwan/realistic/furniture/altar_table.glb`. CC0 1.0, all made by code: `python3 tools/house/furniture.py`.
+`sofa`, `coffee_table`, `tv_cabinet`, `fridge`: a living room and kitchen of today. Metres, base at y = 0, front +z, centred (put the -z side against the wall), shared textures in `tex/`, soft shadows in `COLOR_0`. The family altar is `../../taiwan/realistic/furniture/altar_table.glb`. CC0 1.0, all made by code: `python3 tools/props/furniture/furniture.py`.
 
 ## Ruined-city street pieces
 
-`street/`, `vehicles/wrecks/` and two things in `props/` (military backpack, arm bandage). Metres, front +z; `fire_escape` has its back at z = 0, its drop ladder ends 0.9 m above y = 0; `pole_fallen` starts at its stump (origin) and runs towards +x; `litter_*` are patches meant to be repeated and turned. One shared picture, `tex/debris_c.jpg` (16 tiles), with tint and soft shadow in `COLOR_0`. All made by code: `python3 tools/street/apocalypse.py [name ...]` (needs numpy, scipy, pillow); `vehicles/wrecks/sedan_wrecked.glb` is our `sedan_body_mid` crumpled and rusted by `python3 tools/street/wreck.py`. No text, no logo.
+`street/`, `vehicles/wrecks/` and two things in `props/` (military backpack, arm bandage). Metres, front +z; `fire_escape` has its back at z = 0, its drop ladder ends 0.9 m above y = 0; `pole_fallen` starts at its stump (origin) and runs towards +x; `litter_*` are patches meant to be repeated and turned. One shared picture, `tex/debris_c.jpg` (16 tiles), with tint and soft shadow in `COLOR_0`. All made by code: `python3 tools/props/street/apocalypse.py [name ...]` (needs numpy, scipy, pillow); `vehicles/wrecks/sedan_wrecked.glb` is our `sedan_body_mid` crumpled and rusted by `python3 tools/vehicles/wrecks/wreck.py`. No text, no logo.

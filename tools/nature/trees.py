@@ -144,23 +144,25 @@ def cedar(src):
     for (_, P), (_, N, C) in zip(T, p.t): q.tri(P, N if N[0][1] == -1 else None, C)
     q.t += trunk; save('cedar', src, [q])
 
-def banyan(src):
+def banyan_far(src): return banyan(src, True)
+def banyan(src, far=False):
+    """far: the same tree with fewer, larger leaf points, limbs of fewer sides and two roots in a beard instead of three"""
     rnd = random.Random(11); wood, hang, red, leaf = Part(), Part(), Part(), [Part(), Part(), Part()]
     # the trunk: one fluted core with roots crawling out, and stems that came down as air roots and grew into it
     wood.tube([(0, 0, 0), (0, .55, 0), (.05, 1.9, 0), (-.05, 4.6, .05), (.1, 9.6, 0)], [1.32, 1.12, .98, .86, .5], 10, None, lambda i, a: 1 + [.24, .15, .11, .12, .1][i] * math.cos(5 * a + .3), .16)
-    for a, r in ((.5, .30), (2.3, .34), (4.1, .28)): s, c = math.sin(a), math.cos(a); wood.tube([(s * 1.6, 0, c * 1.6), (s * 1.1, 1.4, c * 1.1), (s * 1.0, 4.4, c * 1.0), (s * 2.1, 8.4, c * 2.1)], [r * 1.25, r * .8, r * .8, r], 5)
-    for a in (1.35, 3.2, 5.2): s, c = math.sin(a), math.cos(a); wood.tube([(s * .85, .75, c * .85), (s * 1.55, .2, c * 1.55), (s * 2.05, -.0, c * 2.05)], [.34, .2, .05], 4)
-    for a, l, y in ((.1, 3.3, 9.3), (1.5, 3.5, 9.0), (2.9, 3.3, 9.4), (4.7, 3.5, 9.1)): s, c = math.sin(a), math.cos(a); wood.tube([(s * .35, 6.3, c * .35), (s * 1.7, 8.1, c * 1.7), (s * l, y, c * l)], [.62, .42, .2], 5)
+    for a, r in ((.5, .30), (2.3, .34), (4.1, .28)): s, c = math.sin(a), math.cos(a); wood.tube([(s * 1.6, 0, c * 1.6), (s * 1.1, 1.4, c * 1.1), (s * 1.0, 4.4, c * 1.0), (s * 2.1, 8.4, c * 2.1)], [r * 1.25, r * .8, r * .8, r], 3 if far else 5)
+    for a in (1.35, 3.2, 5.2): s, c = math.sin(a), math.cos(a); wood.tube([(s * .85, .75, c * .85), (s * 1.55, .2, c * 1.55), (s * 2.05, -.0, c * 2.05)], [.34, .2, .05], 3 if far else 4)
+    for a, l, y in ((.1, 3.3, 9.3), (1.5, 3.5, 9.0), (2.9, 3.3, 9.4), (4.7, 3.5, 9.1)): s, c = math.sin(a), math.cos(a); wood.tube([(s * .35, 6.3, c * .35), (s * 1.7, 8.1, c * 1.7), (s * l, y, c * l)], [.62, .42, .2], 4 if far else 5)
     L = [((0, 11, 0), (3.6, 2.6, 3.6))]
     for k in range(8): a = k * math.pi / 4 + .2; z = k % 2; r = 3.75 - .2 * z; L.append(((math.sin(a) * r, 9.6 + 1.0 * z, math.cos(a) * r), (2.05, 1.5 + .35 * z, 2.05)))
     for k in range(5): a = k * 1.2566 + .6; L.append(((math.sin(a) * 2.6, 12.15 + .25 * (k % 2), math.cos(a) * 2.6), (2.1, 1.45, 2.1)))
     L += [((.5, 12.95, -.3), (2.3, 1.25, 2.2))]
-    T, V = leafed(rnd, L, 380, .98, (-5.27, 7.1, -5.31), (5.27, 14.93, 5.31))
+    T, V = leafed(rnd, L, 168 if far else 380, 1.34 if far else .98, (-5.27, 7.1, -5.31), (5.27, 14.93, 5.31))
     for i, t, N in T: h = np.mean(N, 0)[1] + (t[:, 1].mean() - 11) * .1; leaf[0 if h > .25 else 1].tri(t, N)      # three greens: light on top, dark below
     for i, t, N in V: h = N[2][1] + (t[:, 1].mean() - 11) * .1 + rnd.uniform(-.3, .3); leaf[2 if h > .42 else 0 if h > -.15 else 1].tri(t, N)
     for k in range(7):                                     # beards of air roots under the boughs, all ending above head height
         a = k * .8976 + .45; r = rnd.uniform(2.3, 3.5)
-        for q in range(3): x, z = math.sin(a) * r + rnd.uniform(-.4, .4), math.cos(a) * r + rnd.uniform(-.4, .4); y = rnd.uniform(3.6, 5.6); hang.tube([(x, 9.1, z), (x + rnd.uniform(-.12, .12), y, z + rnd.uniform(-.12, .12))], [.075, .022], 3)
+        for q in range(2 if far else 3): x, z = math.sin(a) * r + rnd.uniform(-.4, .4), math.cos(a) * r + rnd.uniform(-.4, .4); y = rnd.uniform(3.6, 5.6); hang.tube([(x, 9.1, z), (x + rnd.uniform(-.12, .12), y, z + rnd.uniform(-.12, .12))], [.075, .022], 3)
     # the red cloth of a sacred tree: a flat band that follows the trunk, with two tails
     way = [2 * math.pi * k / 90 for k in range(90)]; pull = [max(1.17, *(1.1 * math.cos(d - q) + r for q, r in ((.5, .36), (2.3, .45), (4.1, .34)))) for d in way]      # cloth pulled tight around the core and the three stems
     tight = lambda a: min(h / math.cos(a - d) for h, d in zip(pull, way) if math.cos(a - d) > .3)
@@ -171,8 +173,8 @@ def banyan(src):
         for a, b in ((A, B), (B, D)): red.tri((a[k], a[q], b[q])); red.tri((a[k], b[q], b[k]))
     K = np.array((.2, 1.44, tight(.14) + .1)); red.t += [t for t in part_box(K, (.17, .15, .1))]
     for x, l in ((-.17, .72), (.15, .58)): P = [K + v for v in ((x * .2 - .07, 0, .07), (x - .12, -l, .16), (x + .12, -l - .08, .16), (x * .2 + .07, 0, .07))]; red.tri(P[:3]); red.tri((P[0], P[2], P[3])); red.tri((P[2], P[1], P[0])); red.tri((P[3], P[2], P[0]))
-    return save('banyan', src, [wood, *leaf, hang, red])
+    return save('banyan_far' if far else 'banyan', src, [wood, *leaf, hang, red])
 
 if __name__ == '__main__':
-    for f in (banyan, broadleaf, cedar):
+    for f in (banyan, banyan_far, broadleaf, cedar):
         if len(sys.argv) < 3 or f.__name__ in sys.argv[2:]: f(sys.argv[1])
