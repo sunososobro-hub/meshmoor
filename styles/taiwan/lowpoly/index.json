@@ -2214,6 +2214,25 @@
       1.62,
       0.21
      ]
+    },
+    "drain_pipe": {
+     "zh": "外牆水管（一層樓，可往上接）",
+     "file": "house_parts/utilities/drain_pipe.glb",
+     "tris": 410,
+     "size": [
+      0.59,
+      3.3,
+      0.16
+     ],
+     "sockets": {
+      "up": [
+       [
+        0,
+        3.3,
+        0
+       ]
+      ]
+     }
     }
    }
   },
