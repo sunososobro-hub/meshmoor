@@ -32,7 +32,7 @@ flowchart LR
 ![台灣・寫實的模型照片](docs/shots/taiwan-realistic.webp)
 
 </details>
-<details><summary><b>現代・低模</b>　25 個</summary><br>
+<details><summary><b>現代・低模</b>　27 個</summary><br>
 
 ![現代・低模的模型照片](docs/shots/modern-lowpoly.webp)
 
