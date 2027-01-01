@@ -26,7 +26,7 @@ def views(n, old=None):
         c, l, fov = k['field']; st = k['step']; rnd = random.Random(4); put = []; side = int(14 / st) + 2
         for iz in range(1, int(k['deep'] * .6 / st) + 1):
             for ix in range(-side, side + 1): x = (ix + .5 + rnd.uniform(-.25, .25)) * st; z = -(iz + rnd.uniform(-.25, .25)) * st; d = math.hypot(x - c[0], z - c[2]); t, s = rnd.uniform(0, 6.28), rnd.uniform(.88, 1.08); put.append([have('' if d < 14 else '_mid' if d < 40 else '_far'), x, 0, z, t, s])
-        put.append([TARO + '.glb', *(1.1, 0, -4.2) if n != 'shrub_round' else (-3.0, 0, -3.2), 1, 1]); o.append(dict(name=f'field_{tag}', w=1280, h=640, cam=c, look=l, fov=fov, size=26, put=put))
+        put.append([TARO + '.glb', *((1.1, 0, -4.2) if n != 'shrub_round' else (-3.0, 0, -3.2)), 1, 1]); o.append(dict(name=f'field_{tag}', w=1280, h=640, cam=c, look=l, fov=fov, size=26, put=put))
     return o
 def sheet(n, work, out):
     k = V[n]; ft, fb = ImageFont.truetype(FONT, 15), ImageFont.truetype(FONT, 22); two = k['two']; rows = [[('stand', '站著看'), ('near', '近看 1.5 m')], [('extra', k['extra'][0]), ('extra2', k['extra2'][0])], [('mid', '中級 _mid'), ('far', '遠級 _far')]]; c = 400; o = Image.new('RGB', (1600, 40 + 3 * (c - 40 + 26) + 430), 'white'); d = ImageDraw.Draw(o); d.text((10, 6), f'{k["zh"]} {n}　{two[0]}（舊）／{two[1]}（新）　旁邊的大葉子是寫實姑婆芋', font=fb, fill='#222'); y = 40

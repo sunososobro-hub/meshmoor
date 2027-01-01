@@ -77,16 +77,90 @@ def shrub_tip(seed=102):
             D = M[-1] - M[-2]; e = np.clip(M[-1], 74, W - 74); rosette(g, e, math.atan2(D[0], D[1]), r.uniform(.35, .7), 62 * r.uniform(.85, 1.05), base * 1.05, d, r.uniform(.5, 1.), 6)
     return g.done()
 
+# ---------- cherry ----------
+def blossom(g, p, R, a, q, d, warm, half=False):
+    """one flower: five notched petals, pale at the edge and deeper to the heart, stamens with yellow ends. a, q = the way it is turned and how much of it is seen from the front"""
+    r = g.r; c, s = math.cos(a), math.sin(a); o = r.uniform(0, 6.28); T = lambda x, y: C(p[0] + x * c + y * q * s, p[1] - x * s + y * q * c); rim, mid, deep = C(248, 222, 228) * (1 - warm) + C(240, 190, 206) * warm, C(240, 190, 206) * (1 - warm) + C(226, 150, 178) * warm, C(196, 92, 126)
+    for i in r.permutation(5):
+        b = o + i * 2 * math.pi / 5 + r.normal(0, .06); u, v = C(math.sin(b), math.cos(b)), C(math.cos(b), -math.sin(b)); k = d * (.90 + .14 * (u[0] * -.5 + u[1] * .8)) * r.uniform(.95, 1.05); nrm = (u[0] * .45, u[1] * .45, 1)
+        for sg in (-1, 1):
+            out = [(.06, .02), (.30, .22), (.62, .41), (.86, .36), (1.0, .17), (.90, 0)]; f = lambda sc: [T(*((u * x + v * sg * y) * R * sc)) for x, y in out]; kk = k * (1.04 if sg < 0 else .95); g.poly(f(1.) + [T(0, 0)], rim * kk, nrm); g.poly([T(*((u * x + v * sg * y * .74) * R)) for x, y in ((.05, .02), (.30, .2), (.58, .34), (.74, .2), (.70, 0))] + [T(0, 0)], mid * kk, nrm)
+        g.poly([T(*(u * R * .05 + v * R * .03)), T(*(u * R * .44)), T(*(u * R * .05 - v * R * .03))], deep * k, (0, 0, 1))
+    g.poly([T(R * .13 * math.cos(t), R * .13 * math.sin(t)) for t in np.linspace(0, 6.28, 10)], deep * d * .8, (0, 0, 1))
+    for i in range(9):
+        b = o + i * .7 + r.normal(0, .1); l = R * r.uniform(.26, .42); e = T(math.sin(b) * l, math.cos(b) * l); w = C(.5, .5); g.poly([T(0, 0) - w * .6, T(0, 0) + w * .6, e + w * .5, e - w * .5], C(246, 214, 222) * d, (0, 0, 1)); g.ball(e, max(1.1, R * .05), C(226, 176, 62) * d)
+def cherry(cell, seed, twigs):
+    """a branch in full flower: on every spur a bunch of three to six flowers on thin stalks, some buds, the bark to be seen between the bunches, here and there a young bronze leaf"""
+    g = Page(cell, seed); r = g.r; W = 512
+    for z in range(3):
+        d = C(*((.74, .60, .64), (.90, .82, .84), (1, 1, 1))[z]); main = arc((W / 2 + r.uniform(-16, 16), 0), r.uniform(-.14, .14), W * (.80, .84, .82)[z], 12, r.uniform(-.35, .35), r, .06); T = [(main, 1.)]
+        for i in range(twigs): k = 1 + int(i * 9 / twigs); sg = 1 if (i + z) % 2 else -1; T.append((arc(main[k], sg * r.uniform(.7, 1.3), W * r.uniform(.28, .48) * (1.05 - .05 * k), 7, -sg * r.uniform(-.1, .8), r, .07), .6))
+        spots = []
+        for M, w in T:
+            g.stick(M, 4.6 * w, 1.7 * w, C(96, 70, 62) * d); n = len(M) - 1; D = np.linalg.norm(np.diff(M, axis=0), axis=1).sum(); m = max(2, int(D / 62))
+            for j in range(m + 1):
+                t = min(.999, (.10 if w == 1 else .22) + (1 - (.10 if w == 1 else .22)) * j / m); k = int(t * n); q = M[k + 1] - M[k]; spots.append((M[k] + q * (t * n - k), math.atan2(q[0], q[1]), t))
+        r.shuffle(spots)
+        for p, a, t in spots:
+            if r.random() < .12: continue
+            g.shade(p, 40, .30)
+            if r.random() < .30: b = a + r.normal(0, .8); g.leaf(p, b, r.uniform(38, 54), r.uniform(8, 11), C(142, 120, 66) * r.uniform(.85, 1.1) * d, r.uniform(-.5, .5), (1., r.uniform(.5, 1.)), .9, .12, 3)
+            for _ in range(int(r.integers(0, 3))):       # buds
+                b = a + r.normal(0, 1.1); e = p + C(math.sin(b), math.cos(b) * .9 - .25) * r.uniform(26, 44)
+                if 10 < e[0] < W - 10 and 10 < e[1] < W - 10: g.stick([p, (p + e) / 2 + C(0, 2), e], 1.1, .9, C(132, 128, 74) * d); g.ball(e, r.uniform(4.6, 6), C(214, 104, 142) * d, 1.35, b)
+            for i in range(int(r.integers(3, 6))):
+                b = a + i * 2.3 + r.normal(0, .5); l = r.uniform(10, 27); e = p + C(math.sin(b), math.cos(b)) * l; R = r.uniform(18.5, 23.5)
+                if not (R + 3 < e[0] < W - R - 3 and R + 3 < e[1] < W - R - 3): continue
+                g.stick([p, (p + e) / 2, e], 1.1, .9, C(128, 122, 70) * d); g.shade(e - C(0, 3), R * .9, .22); blossom(g, e, R, r.uniform(0, 6.28), r.uniform(.55, 1.), d * r.uniform(.94, 1.04), r.uniform(.1, .9))
+    return g.done()
+
+# ---------- pine ----------
+def tuft(g, p, a, L, d, n=30, open=1.15, young=.3):
+    """the end of a shoot: needles in pairs, all from the last piece of the twig, pointing forward; a pale candle in the middle"""
+    r = g.r; u = C(math.sin(a), math.cos(a)); g.shade(p + u * L * .35, L * .55, .34); K = sorted((r.normal(0, .48) * open for _ in range(n)), key=lambda x: -abs(x))
+    for b in K:
+        aa = a + b; l = L * r.uniform(.82, 1.08) * (1.02 - .14 * abs(b)); q = p - u * r.uniform(0, L * .38) * (1 if abs(b) > .3 else .3); lit = .5 + .5 * (math.sin(aa) * -.45 + math.cos(aa) * .8); c = (C(70, 94, 54) * (1 - young * r.random()) + C(124, 146, 66) * young * r.random()) * (.74 + .46 * lit) * r.uniform(.86, 1.14) * d; M = arc(q, aa, l, 4, r.uniform(-.22, .22) - .12 * math.sin(aa)); M[:, 0] = np.clip(M[:, 0], 3, g.w - 3); M[:, 1] = np.clip(M[:, 1], 2, g.h - 3); D = C(math.cos(aa), -math.sin(aa)); w = np.array([1.15, 1.35, 1.25, .95, .25])[:, None]; side = .7 if r.random() < .5 else -.7; g.poly(np.r_[M - D * w, (M + D * w)[::-1]], c, (D[0] * side, D[1] * side, 1)); g.poly(np.r_[M - D * w, M[::-1]], c * 1.22, (-D[0] * .5, -D[1] * .5, 1))
+    g.stick([p - u * 4, p + u * L * .22], 2.1, 1.0, C(170, 142, 92) * d)
+def pine(cell, seed, shoots):
+    """a flat branch of pine: a rough twig, its side shoots turned up, a brush of needles at the end of each"""
+    g = Page(cell, seed); r = g.r; W = 512
+    for z in range(3):
+        d = (.46, .74, 1.)[z]; main = arc((W / 2 + r.uniform(-10, 10), 0), r.uniform(-.10, .10), W * .70, 10, r.uniform(-.3, .3), r, .06); ends = [(main[-1], math.atan2(*(main[-1] - main[-2])))]; g.stick(main, 4.6, 2.2, C(112, 84, 62) * d)
+        for i in range(shoots):
+            k = 2 + int(i * 8 / shoots); sg = 1 if (i + z) % 2 else -1; M = arc(main[k], sg * r.uniform(.7, 1.15), W * r.uniform(.16, .36) * (1.08 - .05 * k), 6, -sg * r.uniform(.2, .9), r, .06); g.stick(M, 2.8, 1.7, C(112, 84, 62) * d); ends.append((M[-1], math.atan2(*(M[-1] - M[-2]))))
+            if r.random() < .6: q = arc(M[3], math.atan2(*(M[3] - M[2])) + sg * r.uniform(-1.1, -.5), W * r.uniform(.07, .13), 4, 0, r, .05); g.stick(q, 2.2, 1.6, C(112, 84, 62) * d); ends.append((q[-1], math.atan2(*(q[-1] - q[-2]))))
+        ends.sort(key=lambda e: -e[0][1])
+        for p, a in ends: tuft(g, np.clip(p, 50, W - 50), a, r.uniform(66, 84), d * r.uniform(.92, 1.06))
+    return g.done()
+def pine_top(seed=133):
+    """a brush seen from its end: needles all round"""
+    g = Page('pine_top', seed); r = g.r
+    for z, n in enumerate((34, 34, 26)):
+        for i in range(n): a = 2 * math.pi * (i + r.random()) / n; l = (118, 108, 78)[z] * r.uniform(.78, 1.); d = (.5, .78, 1.)[z]; lit = .5 + .5 * (math.sin(a) * -.45 + math.cos(a) * .8); M = arc((128, 128), a, l, 4, r.uniform(-.25, .25)); D = C(math.cos(a), -math.sin(a)); w = np.array([1.3, 1.5, 1.4, 1.0, .3])[:, None]; c = C(72, 102, 52) * (.76 + .42 * lit) * r.uniform(.85, 1.15) * d; g.poly(np.r_[M - D * w, (M + D * w)[::-1]], c, (D[0] * .6, D[1] * .6, 1)); g.poly(np.r_[M - D * w, M[::-1]], c * 1.2, (-D[0] * .5, -D[1] * .5, 1))
+    g.ball((128, 128), 7, C(172, 146, 96)); return g.done()
+
 # ---------- bark ----------
 def bark(kind):
     x0, x1 = STRIP[kind]; w = x1 - x0 + 8; h = S; i = list(STRIP).index(kind) * 10 + 300; mix = lambda c, k, o: c * (1 - k[..., None]) + C(*o) * k[..., None]
     if kind == 'smooth':                                # grey, with small cracks and warts and pale lichen
         a, b, l = wave(h, w, .9, i, 4, 60), wave(h, w, .25, i + 1, 2, 14), wave(h, w, .15, i + 2, 1, 14); hgt = .5 + .30 * (a - .5) + .25 * (b - .5); col = C(122, 114, 98) * (.62 + .76 * hgt)[..., None]; col = mix(col, np.clip((l - .62) * 5, 0, 1) * .5, (164, 168, 150)); hgt = hgt * .7
+    elif kind == 'cherry':                              # red-brown and smooth like silk, girdled with pale warty lines; older plates peel
+        a, b, l = wave(h, w, 1.4, i, 3, 60), wave(h, w, .5, i + 1, 2, 10), wave(h, w, .12, i + 2, 1, 12); r = np.random.default_rng(i); band = np.zeros((h, w)); x = np.arange(w)
+        for _ in range(330): y, c0, ln, t = r.integers(h), r.uniform(0, w), r.uniform(7, 26), r.uniform(1.0, 2.6); q = np.exp(-(np.clip(np.abs(x - c0) - ln, 0, None) / 2.) ** 2); Y = (np.arange(h) - y + h / 2) % h - h / 2; s = np.abs(Y) < 9; band[s] = np.maximum(band[s], np.exp(-(Y[s, None] / t) ** 2) * q[None])
+        hgt = .45 + .22 * (a - .5) + .15 * (b - .5) + .40 * band; col = C(98, 72, 62) * (.66 + .70 * a)[..., None]; col = mix(col, np.clip((b - .55) * 3, 0, 1) * .5, (126, 108, 98)); col = mix(col, band * .62, (168, 142, 118)); col = mix(col, np.clip((l - .66) * 6, 0, 1) * .5, (150, 156, 138))
+    elif kind == 'pine':                                # thick plates with deep dark cracks between, red-brown where they have flaked
+        r = np.random.default_rng(i); n = 300; P = np.c_[r.uniform(0, w, n), r.uniform(0, h, n)]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); wx, wy = (wave(h, w, 1., i + 3, 2, 20) - .5) * 9, (wave(h, w, 1., i + 4, 2, 20) - .5) * 14; d1, d2, who = np.full((h, w), 1e9, np.float32), np.full((h, w), 1e9, np.float32), np.zeros((h, w), int)
+        for j, (px, py) in enumerate(P):
+            for ox in (-w, 0, w):
+                X = xx + wx - px - ox
+                if np.abs(X).min() > 60: continue
+                Y = (yy + wy - py + h / 2) % h - h / 2; d = np.hypot(X, Y * .60); new = d < d1; d2 = np.where(new, d1, np.minimum(d2, d)); who = np.where(new, j, who); d1 = np.where(new, d, d1)
+        crack = np.clip((d2 - d1) / 6.5, 0, 1) ** .7; tone = r.uniform(.78, 1.16, n)[who]; fl = (r.random(n)[who] < .30) * 1.; a = wave(h, w, .8, i + 5, 4, 70); hgt = .15 + .62 * crack + .24 * (a - .5) + .12 * (tone - 1); col = C(128, 104, 86) * (tone * (.72 + .50 * a))[..., None]; col = mix(col, fl * .45 * crack, (142, 100, 76)); col = col * (.34 + .66 * crack)[..., None]
     else: return x0 - 4, np.full((h, w, 3), 110.), np.dstack([np.zeros((h, w)), np.zeros((h, w)), np.ones((h, w))])
     gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5; return x0 - 4, col, np.dstack([-gx, gy, np.ones_like(gx)])
 
 SOLID = ()
-def draw(): return {'shrub_mat': shrub_mat, 'shrub_tip': shrub_tip}
+def draw(): return {'shrub_mat': shrub_mat, 'shrub_tip': shrub_tip, 'cherry_a': lambda: cherry('cherry_a', 111, 5), 'cherry_b': lambda: cherry('cherry_b', 112, 7), 'pine_a': lambda: pine('pine_a', 131, 7), 'pine_b': lambda: pine('pine_b', 132, 9), 'pine_top': pine_top}
 def main(out):
     c = np.zeros((S, S, 3), np.float32); c[:] = (84, 104, 48); a = np.zeros((S, S), np.float32); n = np.zeros((S, S, 3), np.float32); n[..., 2] = 1
     for k in STRIP: x, col, nor = bark(k); c[:, x:x + col.shape[1]] = col; n[:, x:x + col.shape[1]] = nor; a[:, x:x + col.shape[1]] = 1

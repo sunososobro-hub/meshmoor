@@ -686,12 +686,42 @@
      "mid": "nature/garden/shrub_round_mid.glb",
      "far": "nature/garden/shrub_round_far.glb",
      "tris": 624,
-     "tris_mid": 196,
+     "tris_mid": 168,
      "tris_far": 6,
      "size": [
       7.63,
       1.53,
       5.99
+     ],
+     "parts": []
+    },
+    "cherry_tree": {
+     "zh": "櫻花（寫實）",
+     "file": "nature/garden/cherry_tree.glb",
+     "mid": "nature/garden/cherry_tree_mid.glb",
+     "far": "nature/garden/cherry_tree_far.glb",
+     "tris": 978,
+     "tris_mid": 258,
+     "tris_far": 48,
+     "size": [
+      5.5,
+      5.76,
+      5.06
+     ],
+     "parts": []
+    },
+    "pine": {
+     "zh": "松樹（寫實）",
+     "file": "nature/garden/pine.glb",
+     "mid": "nature/garden/pine_mid.glb",
+     "far": "nature/garden/pine_far.glb",
+     "tris": 1004,
+     "tris_mid": 248,
+     "tris_far": 48,
+     "size": [
+      2.68,
+      3.9,
+      3.09
      ],
      "parts": []
     }
