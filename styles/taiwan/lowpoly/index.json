@@ -15,7 +15,13 @@
       1.2
      ],
      "mid": "nature/bamboo_mid.glb",
-     "far": "nature/bamboo_far.glb"
+     "far": "nature/bamboo_far.glb",
+     "tags": [
+      "forest",
+      "plant",
+      "bamboo",
+      "taiwan"
+     ]
     },
     "banyan": {
      "zh": "榕樹",
@@ -25,6 +31,12 @@
       10.54,
       14.93,
       10.62
+     ],
+     "tags": [
+      "street",
+      "plant",
+      "tree",
+      "taiwan"
      ]
     },
     "broadleaf": {
@@ -35,6 +47,12 @@
       0.66,
       1.02,
       0.79
+     ],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
      ]
     },
     "cedar": {
@@ -45,6 +63,12 @@
       4.33,
       15.12,
       5.0
+     ],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
      ]
     },
     "cherry_tree": {
@@ -57,7 +81,13 @@
       5.06
      ],
      "mid": "nature/cherry_tree_mid.glb",
-     "far": "nature/cherry_tree_far.glb"
+     "far": "nature/cherry_tree_far.glb",
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "court_tree": {
      "zh": "庭院樹",
@@ -69,7 +99,13 @@
       3.92
      ],
      "mid": "nature/court_tree_mid.glb",
-     "far": "nature/court_tree_far.glb"
+     "far": "nature/court_tree_far.glb",
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "fern": {
      "zh": "蕨",
@@ -79,6 +115,12 @@
       2.15,
       0.7,
       2.17
+     ],
+     "tags": [
+      "forest",
+      "plant",
+      "fern",
+      "taiwan"
      ]
     },
     "flower_pot_large": {
@@ -91,7 +133,13 @@
       0.71
      ],
      "mid": "nature/flower_pot_large_mid.glb",
-     "far": "nature/flower_pot_large_far.glb"
+     "far": "nature/flower_pot_large_far.glb",
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "flower_pot_shop": {
      "zh": "店面花盆",
@@ -103,7 +151,13 @@
       0.53
      ],
      "mid": "nature/flower_pot_shop_mid.glb",
-     "far": "nature/flower_pot_shop_far.glb"
+     "far": "nature/flower_pot_shop_far.glb",
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "flower_pot_street": {
      "zh": "老街花盆",
@@ -115,7 +169,13 @@
       0.48
      ],
      "mid": "nature/flower_pot_street_mid.glb",
-     "far": "nature/flower_pot_street_far.glb"
+     "far": "nature/flower_pot_street_far.glb",
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "palm": {
      "zh": "椰子樹",
@@ -125,6 +185,12 @@
       6.2,
       8.22,
       6.81
+     ],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
      ]
     },
     "pine": {
@@ -137,7 +203,13 @@
       3.09
      ],
      "mid": "nature/pine_mid.glb",
-     "far": "nature/pine_far.glb"
+     "far": "nature/pine_far.glb",
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "sea_rock": {
      "zh": "海岸岩石",
@@ -149,7 +221,13 @@
       6.26
      ],
      "mid": "nature/sea_rock_mid.glb",
-     "far": "nature/sea_rock_far.glb"
+     "far": "nature/sea_rock_far.glb",
+     "tags": [
+      "shore",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "tetrapod": {
      "zh": "消波塊",
@@ -159,6 +237,12 @@
       1.42,
       1.4,
       1.42
+     ],
+     "tags": [
+      "shore",
+      "landform",
+      "stone",
+      "taiwan"
      ]
     },
     "tree_round": {
@@ -171,7 +255,13 @@
       3.8
      ],
      "mid": "nature/tree_round_mid.glb",
-     "far": "nature/tree_round_far.glb"
+     "far": "nature/tree_round_far.glb",
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "betel_palm": {
      "zh": "檳榔樹",
@@ -183,7 +273,13 @@
       3.98
      ],
      "mid": "nature/betel_palm_mid.glb",
-     "far": "nature/betel_palm_far.glb"
+     "far": "nature/betel_palm_far.glb",
+     "tags": [
+      "farm",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "banana": {
      "zh": "香蕉",
@@ -195,7 +291,13 @@
       2.99
      ],
      "mid": "nature/banana_mid.glb",
-     "far": "nature/banana_far.glb"
+     "far": "nature/banana_far.glb",
+     "tags": [
+      "farm",
+      "plant",
+      "crop",
+      "taiwan"
+     ]
     },
     "giant_taro": {
      "zh": "姑婆芋",
@@ -207,7 +309,13 @@
       2.1
      ],
      "mid": "nature/giant_taro_mid.glb",
-     "far": "nature/giant_taro_far.glb"
+     "far": "nature/giant_taro_far.glb",
+     "tags": [
+      "forest",
+      "plant",
+      "herb",
+      "taiwan"
+     ]
     },
     "rice_patch": {
      "zh": "水稻田塊",
@@ -219,7 +327,13 @@
       2.28
      ],
      "mid": "nature/rice_patch_mid.glb",
-     "far": "nature/rice_patch_far.glb"
+     "far": "nature/rice_patch_far.glb",
+     "tags": [
+      "farm",
+      "plant",
+      "crop",
+      "taiwan"
+     ]
     },
     "acacia": {
      "zh": "相思樹",
@@ -231,7 +345,14 @@
       5.13
      ],
      "mid": "nature/acacia_mid.glb",
-     "far": "nature/acacia_far.glb"
+     "far": "nature/acacia_far.glb",
+     "tags": [
+      "forest",
+      "farm",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "river_rocks": {
      "zh": "河床卵石",
@@ -243,7 +364,13 @@
       2.95
      ],
      "mid": "nature/river_rocks_mid.glb",
-     "far": "nature/river_rocks_far.glb"
+     "far": "nature/river_rocks_far.glb",
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "grass_tuft": {
      "zh": "草叢（一叢，白底，鋪整片用）",
@@ -253,6 +380,12 @@
       0.23,
       0.3,
       0.27
+     ],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
      ]
     }
    }
@@ -1048,6 +1181,12 @@
       1.15,
       1.04,
       3.4
+     ],
+     "tags": [
+      "sea",
+      "animal",
+      "mammal",
+      "taiwan"
      ]
     },
     "hawk": {
@@ -1058,6 +1197,12 @@
       4.2,
       0.26,
       1.65
+     ],
+     "tags": [
+      "sky",
+      "animal",
+      "bird",
+      "taiwan"
      ]
     },
     "tiger_deity": {
@@ -1068,6 +1213,11 @@
       0.48,
       0.66,
       0.74
+     ],
+     "tags": [
+      "animal",
+      "mammal",
+      "taiwan"
      ]
     }
    }

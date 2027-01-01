@@ -16,6 +16,12 @@
     1.27,
     0.89,
     1.11
+   ],
+   "tags": [
+    "grassland",
+    "plant",
+    "grass",
+    "north_china"
    ]
   },
   "dry_grass_tuft": {
@@ -30,6 +36,12 @@
     1.0,
     0.39,
     0.86
+   ],
+   "tags": [
+    "grassland",
+    "plant",
+    "grass",
+    "north_china"
    ]
   },
   "dry_grass_short": {
@@ -44,6 +56,12 @@
     0.73,
     0.22,
     0.7
+   ],
+   "tags": [
+    "grassland",
+    "plant",
+    "grass",
+    "north_china"
    ]
   },
   "dry_grass_bent": {
@@ -58,6 +76,12 @@
     1.12,
     0.43,
     1.31
+   ],
+   "tags": [
+    "grassland",
+    "plant",
+    "grass",
+    "north_china"
    ]
   },
   "dry_grass_stalks": {
@@ -72,6 +96,12 @@
     0.85,
     1.01,
     0.58
+   ],
+   "tags": [
+    "grassland",
+    "plant",
+    "grass",
+    "north_china"
    ]
   },
   "rock_boulder": {
@@ -86,6 +116,12 @@
     1.21,
     0.7,
     0.99
+   ],
+   "tags": [
+    "grassland",
+    "landform",
+    "stone",
+    "north_china"
    ]
   },
   "rock_slab": {
@@ -100,6 +136,12 @@
     0.81,
     0.26,
     0.6
+   ],
+   "tags": [
+    "grassland",
+    "landform",
+    "stone",
+    "north_china"
    ]
   },
   "rock_chunk": {
@@ -114,6 +156,12 @@
     0.31,
     0.21,
     0.29
+   ],
+   "tags": [
+    "grassland",
+    "landform",
+    "stone",
+    "north_china"
    ]
   }
  }

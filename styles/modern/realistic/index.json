@@ -3,22 +3,26 @@
  "front": "+z",
  "categories": {
   "nature": {
-   "zh": "植物石頭",
+   "zh": "植物石頭與動物",
    "items": {
     "potted_palm": {
      "zh": "大型盆栽",
-     "file": "nature/potted_palm.glb",
+     "file": "nature/pots/potted_palm.glb",
      "tris": 5490,
      "size": [
       1.98,
       1.79,
       1.95
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "plant",
+      "potted"
+     ]
     },
     "planter_tree": {
      "zh": "木箱盆樹",
-     "file": "nature/planter_tree.glb",
+     "file": "nature/pots/planter_tree.glb",
      "tris": 1344,
      "size": [
       1.37,
@@ -26,11 +30,15 @@
       1.07
      ],
      "parts": [],
-     "note": "柚木花箱加修剪過的小樹，高約 2 m"
+     "note": "柚木花箱加修剪過的小樹，高約 2 m",
+     "tags": [
+      "plant",
+      "potted"
+     ]
     },
     "round_planter": {
      "zh": "圓形花台",
-     "file": "nature/round_planter.glb",
+     "file": "nature/pots/round_planter.glb",
      "tris": 1172,
      "size": [
       1.78,
@@ -38,13 +46,17 @@
       1.67
      ],
      "parts": [],
-     "note": "中央大街用，直徑 1.5 m，外圈能坐"
+     "note": "中央大街用，直徑 1.5 m，外圈能坐",
+     "tags": [
+      "plant",
+      "potted"
+     ]
     },
     "slate_boulder": {
      "zh": "板岩大石",
-     "file": "nature/slate_boulder.glb",
-     "mid": "nature/slate_boulder_mid.glb",
-     "far": "nature/slate_boulder_far.glb",
+     "file": "nature/valley/slate_boulder.glb",
+     "mid": "nature/valley/slate_boulder_mid.glb",
+     "far": "nature/valley/slate_boulder_far.glb",
      "tris": 1634,
      "tris_mid": 690,
      "tris_far": 106,
@@ -53,13 +65,19 @@
       0.9,
       1.18
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "slate_slab": {
      "zh": "板岩石板",
-     "file": "nature/slate_slab.glb",
-     "mid": "nature/slate_slab_mid.glb",
-     "far": "nature/slate_slab_far.glb",
+     "file": "nature/valley/slate_slab.glb",
+     "mid": "nature/valley/slate_slab_mid.glb",
+     "far": "nature/valley/slate_slab_far.glb",
      "tris": 1038,
      "tris_mid": 494,
      "tris_far": 68,
@@ -68,13 +86,19 @@
       0.31,
       0.83
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "slate_shard": {
      "zh": "板岩碎石",
-     "file": "nature/slate_shard.glb",
-     "mid": "nature/slate_shard_mid.glb",
-     "far": "nature/slate_shard_far.glb",
+     "file": "nature/valley/slate_shard.glb",
+     "mid": "nature/valley/slate_shard_mid.glb",
+     "far": "nature/valley/slate_shard_far.glb",
      "tris": 386,
      "tris_mid": 196,
      "tris_far": 24,
@@ -83,13 +107,19 @@
       0.13,
       0.34
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "slate_bank": {
      "zh": "石灘",
-     "file": "nature/slate_bank.glb",
-     "mid": "nature/slate_bank_mid.glb",
-     "far": "nature/slate_bank_far.glb",
+     "file": "nature/valley/slate_bank.glb",
+     "mid": "nature/valley/slate_bank_mid.glb",
+     "far": "nature/valley/slate_bank_far.glb",
      "tris": 27998,
      "tris_mid": 9499,
      "tris_far": 2949,
@@ -98,13 +128,19 @@
       0.42,
       4
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "slate_cliff": {
      "zh": "板岩崖壁",
-     "file": "nature/slate_cliff.glb",
-     "mid": "nature/slate_cliff_mid.glb",
-     "far": "nature/slate_cliff_far.glb",
+     "file": "nature/valley/slate_cliff.glb",
+     "mid": "nature/valley/slate_cliff_mid.glb",
+     "far": "nature/valley/slate_cliff_far.glb",
      "tris": 25651,
      "tris_mid": 8909,
      "tris_far": 2568,
@@ -113,13 +149,19 @@
       8.93,
       9.44
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "driftwood": {
      "zh": "漂流木",
-     "file": "nature/driftwood.glb",
-     "mid": "nature/driftwood_mid.glb",
-     "far": "nature/driftwood_far.glb",
+     "file": "nature/valley/driftwood.glb",
+     "mid": "nature/valley/driftwood_mid.glb",
+     "far": "nature/valley/driftwood_far.glb",
      "tris": 2588,
      "tris_mid": 696,
      "tris_far": 176,
@@ -128,13 +170,20 @@
       0.86,
       1.68
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "shore",
+      "plant",
+      "deadwood",
+      "taiwan"
+     ]
     },
     "forest_slope": {
      "zh": "遠看的林坡",
-     "file": "nature/forest_slope.glb",
-     "mid": "nature/forest_slope_mid.glb",
-     "far": "nature/forest_slope_far.glb",
+     "file": "nature/valley/forest_slope.glb",
+     "mid": "nature/valley/forest_slope_mid.glb",
+     "far": "nature/valley/forest_slope_far.glb",
      "tris": 34490,
      "tris_mid": 11770,
      "tris_far": 3741,
@@ -143,13 +192,20 @@
       62.68,
       65.77
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "tree_broadleaf_tall": {
      "zh": "闊葉樹（高）",
-     "file": "nature/tree_broadleaf_tall.glb",
-     "mid": "nature/tree_broadleaf_tall_mid.glb",
-     "far": "nature/tree_broadleaf_tall_far.glb",
+     "file": "nature/forest/tree_broadleaf_tall.glb",
+     "mid": "nature/forest/tree_broadleaf_tall_mid.glb",
+     "far": "nature/forest/tree_broadleaf_tall_far.glb",
      "tris": 4540,
      "tris_mid": 2226,
      "tris_far": 724,
@@ -158,13 +214,19 @@
       9.47,
       5.66
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "plant",
+      "tree"
+     ]
     },
     "tree_broadleaf_wide": {
      "zh": "闊葉樹（矮寬）",
-     "file": "nature/tree_broadleaf_wide.glb",
-     "mid": "nature/tree_broadleaf_wide_mid.glb",
-     "far": "nature/tree_broadleaf_wide_far.glb",
+     "file": "nature/forest/tree_broadleaf_wide.glb",
+     "mid": "nature/forest/tree_broadleaf_wide_mid.glb",
+     "far": "nature/forest/tree_broadleaf_wide_far.glb",
      "tris": 4556,
      "tris_mid": 2242,
      "tris_far": 744,
@@ -173,13 +235,19 @@
       8.46,
       7.93
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "plant",
+      "tree"
+     ]
     },
     "shrub_broadleaf": {
      "zh": "灌木",
-     "file": "nature/shrub_broadleaf.glb",
-     "mid": "nature/shrub_broadleaf_mid.glb",
-     "far": "nature/shrub_broadleaf_far.glb",
+     "file": "nature/forest/shrub_broadleaf.glb",
+     "mid": "nature/forest/shrub_broadleaf_mid.glb",
+     "far": "nature/forest/shrub_broadleaf_far.glb",
      "tris": 1008,
      "tris_mid": 636,
      "tris_far": 188,
@@ -188,13 +256,19 @@
       1.63,
       2.28
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "plant",
+      "shrub"
+     ]
     },
     "silvergrass": {
      "zh": "芒草",
-     "file": "nature/silvergrass.glb",
-     "mid": "nature/silvergrass_mid.glb",
-     "far": "nature/silvergrass_far.glb",
+     "file": "nature/forest/silvergrass.glb",
+     "mid": "nature/forest/silvergrass_mid.glb",
+     "far": "nature/forest/silvergrass_far.glb",
      "tris": 4318,
      "tris_mid": 593,
      "tris_far": 61,
@@ -203,11 +277,19 @@
       2.35,
       2.8
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "hedge_box": {
      "zh": "樹籬花箱",
-     "file": "nature/hedge_box.glb",
+     "file": "nature/pots/hedge_box.glb",
      "tris": 1964,
      "size": [
       1.63,
@@ -218,7 +300,11 @@
       "leaf_L",
       "leaf_R"
      ],
-     "note": "長 1.5 m、高約 1.8 m，後面躲得下人；左右兩邊的葉子是獨立零件 leaf_L、leaf_R，往兩邊撥"
+     "note": "長 1.5 m、高約 1.8 m，後面躲得下人；左右兩邊的葉子是獨立零件 leaf_L、leaf_R，往兩邊撥",
+     "tags": [
+      "plant",
+      "potted"
+     ]
     },
     "tree_slim_a": {
      "zh": "高瘦闊葉樹（細葉）",
@@ -233,7 +319,13 @@
       15.6,
       7.68
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "tree_slim_b": {
      "zh": "高瘦闊葉樹（斜）",
@@ -248,7 +340,13 @@
       13.89,
       4.96
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "tree_round_a": {
      "zh": "圓冠闊葉樹",
@@ -263,7 +361,13 @@
       12.97,
       8.32
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "tree_round_b": {
      "zh": "圓冠闊葉樹（矮寬）",
@@ -278,7 +382,13 @@
       10.34,
       9.8
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "cryptomeria_a": {
      "zh": "柳杉",
@@ -293,7 +403,13 @@
       20.88,
       6.16
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "cryptomeria_b": {
      "zh": "柳杉（瘦、下枝少）",
@@ -308,7 +424,13 @@
       17.81,
       5.74
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "sapling_a": {
      "zh": "小樹",
@@ -323,7 +445,13 @@
       5.35,
       3.25
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "sapling_b": {
      "zh": "小樹（細葉、歪）",
@@ -338,7 +466,13 @@
       4.67,
       2.42
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "bamboo_clump": {
      "zh": "竹叢",
@@ -353,7 +487,13 @@
       10.85,
       6.69
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "bamboo",
+      "taiwan"
+     ]
     },
     "shrub_wild": {
      "zh": "野生灌木",
@@ -368,7 +508,13 @@
       1.46,
       2.79
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "shrub",
+      "taiwan"
+     ]
     },
     "weed_flower": {
      "zh": "野花雜草",
@@ -383,7 +529,14 @@
       0.87,
       1.92
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "roadside",
+      "plant",
+      "herb",
+      "taiwan"
+     ]
     },
     "fern_clump": {
      "zh": "蕨叢",
@@ -398,7 +551,13 @@
       0.43,
       2.06
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "fern",
+      "taiwan"
+     ]
     },
     "giant_taro": {
      "zh": "姑婆芋",
@@ -413,7 +572,13 @@
       1.35,
       2.01
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "herb",
+      "taiwan"
+     ]
     },
     "pot_clay": {
      "zh": "陶盆闊葉",
@@ -426,7 +591,13 @@
       0.79,
       1.02
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "pot_plastic": {
      "zh": "塑膠盆蕨",
@@ -439,7 +610,13 @@
       0.69,
       0.94
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "foam_box": {
      "zh": "保麗龍箱盆栽",
@@ -452,7 +629,13 @@
       0.53,
       0.67
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "bank_grass_a": {
      "zh": "邊坡長草",
@@ -467,7 +650,13 @@
       0.65,
       1.6
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "bank_grass_b": {
      "zh": "貼地長草",
@@ -482,7 +671,13 @@
       0.32,
       1.21
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "bank_grass_c": {
      "zh": "抽穗長草",
@@ -497,7 +692,13 @@
       1.27,
       1.43
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "bank_sweep": {
      "zh": "一片長草（遠看用）",
@@ -512,7 +713,13 @@
       0.88,
       3.04
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "bank_boulder": {
      "zh": "半埋大石",
@@ -527,7 +734,13 @@
       0.9,
       1.18
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "bank_slab": {
      "zh": "半埋石板",
@@ -542,7 +755,13 @@
       0.31,
       0.83
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "bank_shard": {
      "zh": "碎石",
@@ -557,7 +776,13 @@
       0.13,
       0.34
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "earth_bank": {
      "zh": "裸露土坡",
@@ -572,7 +797,13 @@
       1.12,
       2.03
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "bank_face_a": {
      "zh": "貼坡岩壁",
@@ -587,7 +818,13 @@
       5.57,
       7.99
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "bank_face_b": {
      "zh": "貼坡岩壁（鏡像）",
@@ -602,7 +839,13 @@
       5.57,
       7.99
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "street_tree": {
      "zh": "行道樹",
@@ -618,7 +861,13 @@
       4.48
      ],
      "parts": [],
-     "note": "樹幹直，最低的葉子離地 2.55 公尺；材質 Forest，和山林樹共用一張圖"
+     "note": "樹幹直，最低的葉子離地 2.55 公尺；材質 Forest，和山林樹共用一張圖",
+     "tags": [
+      "street",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "betel_palm": {
      "zh": "檳榔樹（寫實）",
@@ -633,7 +882,13 @@
       9.85,
       3.98
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "farm",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "rice_patch": {
      "zh": "水稻田塊（寫實）",
@@ -648,7 +903,13 @@
       0.65,
       2.28
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "farm",
+      "plant",
+      "crop",
+      "taiwan"
+     ]
     },
     "acacia": {
      "zh": "相思樹（寫實）",
@@ -663,7 +924,14 @@
       7.33,
       5.13
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "farm",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "banana": {
      "zh": "香蕉叢（寫實）",
@@ -678,7 +946,13 @@
       3.24,
       2.99
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "farm",
+      "plant",
+      "crop",
+      "taiwan"
+     ]
     },
     "shrub_round": {
      "zh": "矮樹叢（寫實）",
@@ -693,7 +967,12 @@
       1.53,
       5.99
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "shrub"
+     ]
     },
     "cherry_tree": {
      "zh": "櫻花（寫實）",
@@ -708,7 +987,13 @@
       5.76,
       5.06
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "pine": {
      "zh": "松樹（寫實）",
@@ -723,7 +1008,13 @@
       3.9,
       3.09
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "court_tree": {
      "zh": "庭院樹（柏，寫實）",
@@ -738,7 +1029,13 @@
       10.5,
       3.92
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "tree_round": {
      "zh": "圓樹（寫實）",
@@ -753,7 +1050,12 @@
       4.22,
       3.8
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "tree"
+     ]
     },
     "shell_ginger": {
      "zh": "月桃（寫實）",
@@ -768,7 +1070,14 @@
       2.06,
       2.32
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "garden",
+      "forest",
+      "plant",
+      "herb",
+      "taiwan"
+     ]
     },
     "hibiscus": {
      "zh": "朱槿（寫實）",
@@ -783,7 +1092,227 @@
       2.03,
       2.13
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "shrub",
+      "taiwan"
+     ]
+    },
+    "green_turtle": {
+     "zh": "綠蠵龜",
+     "file": "nature/sea/green_turtle.glb",
+     "tris": 3060,
+     "size": [
+      1.35,
+      0.39,
+      1.32
+     ],
+     "parts": [],
+     "clips": [
+      "swim",
+      "graze",
+      "breathe"
+     ],
+     "far": "nature/sea/green_turtle_far.glb",
+     "note": "頭朝 +z、背朝 +y，原點在背甲中間（游泳用，不是底部）。一個網格、一個材質、15 根骨頭；不播動作也能直接當靜態網格用",
+     "tags": [
+      "sea",
+      "animal",
+      "turtle",
+      "taiwan"
+     ]
+    },
+    "coral_table": {
+     "zh": "桌形珊瑚",
+     "file": "nature/sea/coral_table.glb",
+     "tris": 3312,
+     "size": [
+      1.24,
+      0.56,
+      1.21
+     ],
+     "parts": [],
+     "far": "nature/sea/coral_table_far.glb",
+     "note": "原點在底部中間，底座往下多 4 公分埋進海底；兩層盤，邊緣有小枝",
+     "tags": [
+      "sea",
+      "animal",
+      "coral",
+      "taiwan"
+     ]
+    },
+    "coral_branch": {
+     "zh": "分枝珊瑚",
+     "file": "nature/sea/coral_branch.glb",
+     "tris": 2546,
+     "size": [
+      0.76,
+      0.45,
+      0.72
+     ],
+     "parts": [],
+     "far": "nature/sea/coral_branch_far.glb",
+     "note": "原點在底部中間，底座往下多 4 公分；鹿角狀，枝尖淺色",
+     "tags": [
+      "sea",
+      "animal",
+      "coral",
+      "taiwan"
+     ]
+    },
+    "coral_brain": {
+     "zh": "腦紋珊瑚",
+     "file": "nature/sea/coral_brain.glb",
+     "tris": 986,
+     "size": [
+      1.04,
+      0.69,
+      0.9
+     ],
+     "parts": [],
+     "far": "nature/sea/coral_brain_far.glb",
+     "note": "團塊形。原點在底部中間，往下多 4 公分",
+     "tags": [
+      "sea",
+      "animal",
+      "coral",
+      "taiwan"
+     ]
+    },
+    "coral_soft": {
+     "zh": "軟珊瑚",
+     "file": "nature/sea/coral_soft.glb",
+     "tris": 1764,
+     "size": [
+      0.85,
+      0.45,
+      0.78
+     ],
+     "parts": [],
+     "far": "nature/sea/coral_soft_far.glb",
+     "note": "皮革狀菇形軟珊瑚，一大兩小。原點在底部，往下多 4 公分",
+     "tags": [
+      "sea",
+      "animal",
+      "coral",
+      "taiwan"
+     ]
+    },
+    "fish_butterfly": {
+     "zh": "漂浮蝴蝶魚",
+     "file": "nature/sea/fish_butterfly.glb",
+     "tris": 420,
+     "size": [
+      0.06,
+      0.13,
+      0.18
+     ],
+     "parts": [],
+     "far": "nature/sea/fish_butterfly_far.glb",
+     "note": "體長 18 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做",
+     "tags": [
+      "sea",
+      "animal",
+      "fish",
+      "taiwan"
+     ]
+    },
+    "fish_sergeant": {
+     "zh": "條紋豆娘魚",
+     "file": "nature/sea/fish_sergeant.glb",
+     "tris": 412,
+     "size": [
+      0.05,
+      0.1,
+      0.16
+     ],
+     "parts": [],
+     "far": "nature/sea/fish_sergeant_far.glb",
+     "note": "雀鯛科，體長 16 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做",
+     "tags": [
+      "sea",
+      "animal",
+      "fish",
+      "taiwan"
+     ]
+    },
+    "fish_parrot": {
+     "zh": "綠鸚哥魚",
+     "file": "nature/sea/fish_parrot.glb",
+     "tris": 404,
+     "size": [
+      0.1,
+      0.15,
+      0.32
+     ],
+     "parts": [],
+     "far": "nature/sea/fish_parrot_far.glb",
+     "note": "體長 32 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做",
+     "tags": [
+      "sea",
+      "animal",
+      "fish",
+      "taiwan"
+     ]
+    },
+    "fish_idol": {
+     "zh": "角蝶魚",
+     "file": "nature/sea/fish_idol.glb",
+     "tris": 458,
+     "size": [
+      0.06,
+      0.21,
+      0.23
+     ],
+     "parts": [],
+     "far": "nature/sea/fish_idol_far.glb",
+     "note": "體長 20 公分，背鰭長絲往後拖。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做",
+     "tags": [
+      "sea",
+      "animal",
+      "fish",
+      "taiwan"
+     ]
+    },
+    "seagrass": {
+     "zh": "海草（泰來藻）",
+     "file": "nature/sea/seagrass.glb",
+     "tris": 2024,
+     "size": [
+      0.98,
+      0.31,
+      0.93
+     ],
+     "parts": [],
+     "far": "nature/sea/seagrass_far.glb",
+     "note": "一叢寬約 0.9 m、高 0.28。原點在海底中間，根往下 3 公分；葉片是雙面單片，不用去背圖",
+     "tags": [
+      "sea",
+      "plant",
+      "seaweed",
+      "taiwan"
+     ]
+    },
+    "sargassum": {
+     "zh": "馬尾藻",
+     "file": "nature/sea/sargassum.glb",
+     "tris": 1880,
+     "size": [
+      0.41,
+      0.5,
+      0.35
+     ],
+     "parts": [],
+     "far": "nature/sea/sargassum_far.glb",
+     "note": "一叢高 0.47 m，有小氣囊。原點在海底中間，根往下 3 公分；葉片是雙面單片，不用去背圖",
+     "tags": [
+      "sea",
+      "plant",
+      "seaweed",
+      "taiwan"
+     ]
     }
    }
   },

@@ -1,11 +1,11 @@
 """Subtropical valley plants: two broadleaf trees, a shrub, silvergrass.  python3 tools/nature/plants/valley/plants.py <out folder>
-Leaves are cards cut from one picture (nature/tex/leaves_c.webp) that this file draws itself; silvergrass is real blades, no picture."""
+Leaves are cards cut from one picture (nature/forest/tex/leaves_c.webp) that this file draws itself; silvergrass is real blades, no picture."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'kits', 'offroad'))
 from kit import *
 import cv2
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 from base.glb import save as save_glb
-OUT = sys.argv[1] + '/nature'; os.makedirs(OUT + '/tex', exist_ok=True)
+OUT = sys.argv[1] + '/nature/forest'; os.makedirs(OUT + '/tex', exist_ok=True)
 
 def leaves():
     """2 x 2 sprays of leaves on clear ground, seen from the front; rendered at 1024 with the colour bled under the edges"""
