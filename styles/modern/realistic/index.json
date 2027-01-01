@@ -603,6 +603,22 @@
       7.99
      ],
      "parts": []
+    },
+    "street_tree": {
+     "zh": "行道樹",
+     "file": "nature/forest/street_tree.glb",
+     "mid": "nature/forest/street_tree_mid.glb",
+     "far": "nature/forest/street_tree_far.glb",
+     "tris": 958,
+     "tris_mid": 250,
+     "tris_far": 70,
+     "size": [
+      4.5,
+      6.9,
+      4.48
+     ],
+     "parts": [],
+     "note": "樹幹直，最低的葉子離地 2.55 公尺；材質 Forest，和山林樹共用一張圖"
     }
    }
   },
