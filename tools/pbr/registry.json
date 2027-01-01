@@ -774,6 +774,30 @@
    },
    "source": "tools/surfaces/station.py",
    "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "concrete_aged_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 512,
+   "use": "old outdoor concrete ground, cold grey with stones, pits and hairlines, one tile = 3 x 3 m; _mask: R = roughness, G and B = 0",
+   "textures": {
+    "base/textures/terrain/concrete_aged_c.webp": "baseColor",
+    "base/textures/terrain/concrete_aged_n.webp": "normal",
+    "base/textures/terrain/concrete_aged_mask.webp": "roughness",
+    "base/textures/terrain/concrete_aged_1024_c.webp": "baseColor",
+    "base/textures/terrain/concrete_aged_1024_n.webp": "normal",
+    "base/textures/terrain/concrete_aged_1024_mask.webp": "roughness"
+   },
+   "source": "tools/surfaces/concrete_aged.py; sand from ambientCG Concrete049",
+   "license": "CC0 1.0"
   }
  ]
 }
