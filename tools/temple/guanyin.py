@@ -204,7 +204,7 @@ def bangles(p):
     """gold rings on both wrists"""
     out = np.full(len(p), 1., np.float32)
     for s in SIDES:
-        S, E, W = ARM[s]; E, W = V(*E), V(*W); n = (W - E) / np.linalg.norm(W - E); h = HAND[s]; c = W + n * .006; q = p - c; a = q @ n; r = length(q - a[:, None] * n)
+        S, E, W = ARM[s]; E, W = V(*E), V(*W); n = (W - E) / np.linalg.norm(W - E); c = W + n * .006; q = p - c; a = q @ n; r = length(q - a[:, None] * n)
         for o in (-.011, .011): out = np.minimum(out, np.hypot(r - .043, a - o) - .0075)
     return out
 def forearms(p):
@@ -258,7 +258,7 @@ def border(C, g, o, s, width, ground):
     inside = (o < width) & (o > -.02); C = np.where(inside[:, None], ground, C); g = np.where(inside, 0, g); line = np.maximum(step(.0070, .0052, np.abs(o - .0045)), step(.0052, .0036, np.abs(o - width + .003))); return C, np.maximum(g, np.maximum(line, scroll(s, o - width * .52, width * .30) * inside))
 def make_paint(which, FLOWERS):
     def paint(k, p, n, ao, e):
-        x, y, z = p.T; ax = np.abs(x); m = len(p); g = np.zeros(m); rough = np.full(m, .74); soot = .5; grain = noise(p * V(1, .12, 1), .0035); blot = fbm(p, .09); fine = noise(p, .012); f = np.abs(n[:, 2]) > np.abs(n[:, 0]); u = np.where(f, x, z); across = p[:, 0] * .0 + np.arctan2(x, z + .12) * .33
+        x, y, z = p.T; ax = np.abs(x); m = len(p); g = np.zeros(m); rough = np.full(m, .74); soot = .5; grain = noise(p * V(1, .12, 1), .0035); blot = fbm(p, .09); fine = noise(p, .012); across = np.arctan2(x, z + .12) * .33
         full = lambda c: np.broadcast_to(c, (m, 3)).copy()
         if k == 'robe':
             C = full(IVORY); soot = .90; o = opening(p); g = sown(p, FLOWERS['robe'], .029); inner = (o < .004) | ((n[:, 2] > .55) & (y > 1.02) & (o < .03) & (z < -.15) & (ax < .15)); C, g = border(C, g, o, y + .5 * z, .036, BLUE)
@@ -286,7 +286,7 @@ def make_paint(which, FLOWERS):
             C = full(GOLD); g[:] = 1
             if k == 'beads': w = which(p); c = np.stack([GOLD, CORAL, JADE])[w]; C = np.where((w > 0)[:, None], c, C); g = (w == 0) * 1.; rough[:] = .30
             if k == 'crown':
-                a, yy, r = crown_uv(p); d, who, U = petals(a, yy); gem = (np.hypot(U[:, 0], (U[:, 1] - .34) * .13) < .0120) & (who > 0) & (r > .004); back = r < -.002; C = np.where(gem[:, None], np.where((who % 4 < 2)[:, None], CORAL, JADE), C); g = np.where(gem, 0, g); rough[gem] = .25
+                a, yy, r = crown_uv(p); d, who, U = petals(a, yy); gem = (np.hypot(U[:, 0], (U[:, 1] - .34) * .13) < .0120) & (who > 0) & (r > .004); C = np.where(gem[:, None], np.where((who % 4 < 2)[:, None], CORAL, JADE), C); g = np.where(gem, 0, g); rough[gem] = .25
                 field = (who > 0) & (d > .009) & (e < -.15) & ~gem & (r > 0); C = np.where(field[:, None], BLUE, C); g = np.where(field, 0, g); halo = (who == 0) & (d > .009) & (e < .05) & (r < .0065) & (r > 0); C = np.where(halo[:, None], VERMILION, C); g = np.where(halo, 0, g)
         elif k == 'vase': C = mix(full(GLAZE), rgb(150, 182, 172), step(-.2, .6, blot)); h = y - VASE[1]; g = np.maximum(step(.0055, .0035, np.abs(h - .184)), np.maximum(step(.008, .006, np.abs(h - .244)), step(.008, .005, np.abs(h - .005)))); g = np.maximum(g, flower(np.arctan2(x - VASE[0], z - VASE[2]) * .068, h - .066, .061, .016) * (h > .07) * (h < .130)); rough[:] = .22; soot = .15
         elif k == 'willow': C = mix(full(LEAF), rgb(128, 158, 78), step(-.6, .8, fine)); rough[:] = .6; soot = .1

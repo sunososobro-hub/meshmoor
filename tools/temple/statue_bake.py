@@ -1,7 +1,6 @@
 """From a carved statue (dense meshes, one per garment) to a glb: few triangles, one atlas with base colour, normal and ORM (#440).
 Every texel is traced to the dense mesh of its own part, and painted there by the statue's own paint(part, points, normals, shade, edge)."""
 import io, os, sys, numpy as np, trimesh
-from sdf import length
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from base import glb
 from base.paint import to_srgb
@@ -75,7 +74,7 @@ def charts(v, f, least=.30):
     """cut a folded surface into as few flat pieces as possible: neighbours merge, best first, while every face still looks the same way and nothing overlaps
     -> piece of each face, its flat axis"""
     import heapq
-    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); u = unit(n); m = len(f); par = np.arange(m); mem = {i: [i] for i in range(m)}; total = {i: n[i] + u[i] * 1e-7 for i in range(m)}; E = {}
+    n = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); u = unit(n); m = len(f); mem = {i: [i] for i in range(m)}; total = {i: n[i] + u[i] * 1e-7 for i in range(m)}; E = {}
     for i, t in enumerate(f):
         for k in range(3): E.setdefault(tuple(sorted((t[k], t[(k + 1) % 3]))), []).append(i)
     near = {i: set() for i in range(m)}
@@ -179,7 +178,7 @@ def bake(parts, low, paint, weight, sizes, scene, over=2, log=print):
 
 def write(path, name, geo, pics, quality, extras):
     from PIL import Image
-    V, N, U, F = geo; out, views, blob = [], [], b''
+    V, N, U, F = geo; views, blob = [], b''
     def put(b, target=None):
         nonlocal blob
         views.append({'buffer': 0, 'byteOffset': len(blob), 'byteLength': len(b), **({'target': target} if target else {})}); blob = glb.pad(blob + b); return len(views) - 1
