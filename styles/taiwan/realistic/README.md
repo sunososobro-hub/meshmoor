@@ -40,6 +40,12 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 - 不用骨架也行：靜止姿勢鰭是攤開的，partmoor `shoal` 的 `createManta`（`rigid` 約 0.55）可以直接拍前鰭
 - 自製，CC0 1.0：`python3 tools/nature/sea/turtle.py`，再跑 `tools/bake.py`
 
+## 珊瑚（`nature/coral_*.glb`）
+
+台灣西南海域淺海的珊瑚：`coral_table` 桌形（寬 1.2 m、高 0.52）、`coral_branch` 分枝（寬 0.75、高 0.41）、`coral_brain` 腦紋團塊（寬 1.0、高 0.65）、`coral_soft` 皮革狀軟珊瑚一大兩小（寬 0.85、高 0.41）。實際大小，公尺；原點在底部中間，底座往下多 4 公分，地不平也不會懸空。
+
+一個網格、一個材質、一張底色圖（近 512、遠 `_far` 256），`COLOR_0` 是烤好的遮蔽和深淺。近 990～3,300 三角形，給身邊幾公尺用；`_far` 140～270 三角形，給大量重複畫的用。要換顏色就整體染色，不另存檔。自製，CC0 1.0：`python3 tools/nature/sea/corals.py`，再跑 `tools/bake.py`。
+
 ## footage（手機亂拍的影片）
 
 直拍、低畫質的短影片，給遊戲裡的手機畫面用。看那個資料夾的 README。CC0 1.0，街道資料 © OpenStreetMap contributors。
