@@ -1541,7 +1541,7 @@
  "styles/taiwan/lowpoly/street/hydrant.glb": [449, 0, 1, 1, 0, 14056],
  "styles/taiwan/lowpoly/street/mailbox_pair.glb": [310, 0, 1, 1, 0, 13896, "#362 郵筒精修：凹入投信口、遮雨折邊、門鉸鏈與圓角，310 三角形仍低於 400，在單子允許的 1.5 倍內"],
  "styles/taiwan/lowpoly/street/ring_sculpture.glb": [1530, 0, 1, 1, 0, 28356],
- "styles/taiwan/lowpoly/street/shrub_cluster.glb": [581, 0, 1, 1, 0, 37568, "#309：單子核准的上限內放大（造型重做）"],
+ "styles/taiwan/lowpoly/street/shrub_cluster.glb": [870, 0, 1, 1, 0, 46452, "#511 第 3 項准許 870 面：葉片打散、大小不一，取代一圈圈的葉裙"],
  "styles/taiwan/lowpoly/street/stone_stele.glb": [400, 0, 1, 1, 0, 17960, "#309：單子核准的上限內放大（造型重做）"],
  "styles/taiwan/lowpoly/street/store_front_brick.glb": [2378, 0, 1, 1, 0, 97704],
  "styles/taiwan/lowpoly/street/store_front_plum.glb": [2389, 0, 1, 1, 0, 96264],
