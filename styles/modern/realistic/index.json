@@ -4746,6 +4746,54 @@
      ],
      "parts": [],
      "note": "直立、半徑 1、高 1，兩端不封；照粗細和長度拉成主纜、吊索、斜纜（partmoor cables 的 rodMatrix）"
+    },
+    "pedestrian_rail": {
+     "zh": "馬路護欄段 2 公尺",
+     "file": "street/pedestrian_rail.glb",
+     "mid": "street/pedestrian_rail_mid.glb",
+     "far": "street/pedestrian_rail_far.glb",
+     "tris": 362,
+     "tris_mid": 152,
+     "tris_far": 86,
+     "size": [
+      2.08,
+      1.1,
+      0.15
+     ],
+     "parts": [],
+     "note": "原點在段中央，每 2 公尺接一段，只帶左柱（x = -1），最後放端柱；漆面近白，遊戲可染色"
+    },
+    "pedestrian_rail_corner": {
+     "zh": "馬路護欄圓弧轉角",
+     "file": "street/pedestrian_rail_corner.glb",
+     "mid": "street/pedestrian_rail_corner_mid.glb",
+     "far": "street/pedestrian_rail_corner_far.glb",
+     "tris": 400,
+     "tris_mid": 212,
+     "tris_far": 122,
+     "size": [
+      1.1,
+      1.1,
+      1.08
+     ],
+     "parts": [],
+     "note": "半徑 1 公尺，從 +x 轉 90 度到 -z，原點在自己的柱心"
+    },
+    "pedestrian_rail_end": {
+     "zh": "馬路護欄端柱",
+     "file": "street/pedestrian_rail_end.glb",
+     "mid": "street/pedestrian_rail_end_mid.glb",
+     "far": "street/pedestrian_rail_end_far.glb",
+     "tris": 148,
+     "tris_mid": 38,
+     "tris_far": 18,
+     "size": [
+      0.15,
+      1.1,
+      0.15
+     ],
+     "parts": [],
+     "note": "原點在柱心，+x 側封住扶手"
     }
    }
   }
