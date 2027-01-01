@@ -174,7 +174,7 @@ def flower(m, near, p, d, R, ph):
     s0 = nz(np.cross(d, V(.13, 1, .07))); s1 = np.cross(s0, d); nor = lambda q, up, s, f: nz(d * .7 + nz(q - p) * .35 + UP * .35)
     if not near: M = [p + s1 * R * 1.05, p - s1 * R * 1.05]; sheet(m, np.array(M), [s0, s0], [d, d], [R * 2.1] * 2, 'hib_flower', nor, lambda p, v, x: 1., ph, lambda v, x: .2, us=(0, 1)); return
     for i in range(5):
-        a = i * 2 * math.pi / 5 + ph; o = s0 * math.cos(a) + s1 * math.sin(a); sd = np.cross(d, o); M = np.array([p - d * R * .28 + o * R * .03, p + d * R * .10 + o * R * .62, p - d * R * .02 + o * R * 1.06]) + d * .004 * (i % 3); tw = .16
+        a = i * 2 * math.pi / 5 + ph * 2.6; o = s0 * math.cos(a) + s1 * math.sin(a); sd = np.cross(d, o); M = np.array([p - d * R * .28 + o * R * .03, p + d * R * .10 + o * R * .62, p - d * R * .02 + o * R * 1.06]) + d * .004 * (i % 3); tw = .16
         sheet(m, M, [nz(sd + d * tw)] * 3, [nz(d - o * .5), d, nz(d + o * .4)], [R * 1.16] * 3, 'petal', nor, lambda q, v, x: .80 + .22 * v, ph, lambda v, x: .10 + .25 * v, us=(0, 1), vs=(0, .60, 1))
     c = nz(d * .9 - UP * .22 + s0 * .12)
     for s in (s0, s1): card(m, p - d * R * .2, c, s, R * .44, R * 1.72, 'stamen', nor, lambda q, v, x: 1., ph, stiff=(.1, .2))
@@ -193,7 +193,7 @@ def hibiscus(kind):
             card(m, p - d * H * .46, d, np.cross(d, o), H, H, 'hib', lambda p, up, s, f: nz(nz((p - cen) / ext) * .6 + nz(p - c) * .45 + UP * .32), light, ph, stiff=(.15, .8), flip=flip)
     for i, (a, y) in enumerate(((1.15, .92), (1.95, 1.46), (.15, 1.16), (3.2, 1.22), (4.3, .90), (5.3, 1.42))):
         if not near and i in (0, 3): continue
-        o = V(math.cos(a), 0, math.sin(a)); f = nz(o + UP * (.22 + .25 * (y > 1.4))); t = np.linspace(1.3, .1, 60); p = next((V(0, y, 0) + o * x for x in t if (np.linalg.norm(V(0, y, 0) + o * x - C, axis=1) / K).min() < .97), V(0, y, 0) + o * .6); flower(m, near, p + f * .12, f, .105, i * .9)
+        o = V(math.cos(a), 0, math.sin(a)); f = nz(o + UP * (.22 + .25 * (y > 1.4))); t = np.linspace(1.3, .1, 60); p = next((V(0, y, 0) + o * x for x in t if (np.linalg.norm(V(0, y, 0) + o * x - C, axis=1) / K).min() < .97), V(0, y, 0) + o * .6); flower(m, near, p + f * .12, f, .105, i * .9 % 1)
         if near: q = p + np.cross(o, UP) * .17 + UP * .05 - o * .04; e = nz(o * .8 + UP * .75); [card(m, q - e * .03, e, s, .050, .20, 'calyx', lambda p, up, s, f: nz(o + UP * .5), lambda p, v, x: 1., .5, stiff=(.1, .3)) for s in (np.cross(o, UP), np.cross(np.cross(o, UP), e))] if i in (0, 2, 4) else None
     return m
 
