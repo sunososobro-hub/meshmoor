@@ -107,7 +107,31 @@ def rice_far():
         quad(0, lambda u, v: V(mx + R * (2 * u - 1), H * v, mz + k), UP + V(0, 0, .15)); quad(1, lambda u, v: V(mx + k, H * v, mz - R * (2 * u - 1)), UP + V(.15, 0, 0))
     quad(3, lambda u, v: V(mx + R * (2 * u - 1), H * .60, mz - R * (2 * v - 1)), UP); return m
 
-KINDS = {'betel_palm': ('檳榔樹（寫實）', betel, True), 'rice_patch': ('水稻田塊（寫實）', rice, False)}
+# ---------- acacia ----------
+def acacia(kind):
+    """a crooked grey trunk that forks low into long limbs; at their ends loose clumps of sickle leaves, with sky and wood to be seen between them"""
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(6); T = np.array([V(0, -.20, 0), V(.02, .10, 0), V(.10, .9, .05), V(.02, 1.75, .12), V(-.10, 2.5, .04)]); W = [.235, .185, .150, .135, .125]; pick = [0, 1, 2, 3, 4] if near else [0, 2, 4]; tube(m, T[pick], [W[i] for i in pick], 8 if near else 5, 'acacia', [(.62, .78, .86, .80, .70)[i] for i in pick])
+    # limbs: (from where on the trunk, towards, out, up, thick)
+    LIMBS = [(4, .35, 1.75, 2.9, .088), (4, 1.75, 1.55, 3.15, .080), (3, 2.95, 1.95, 3.15, .086), (4, 4.15, 1.45, 3.55, .084), (3, 5.35, 1.90, 2.95, .080), (4, 0.9, .35, 4.05, .085)]; B = []
+    for k, (j, a, out, up, w) in enumerate(LIMBS):
+        o = V(math.cos(a), 0, math.sin(a)); p = T[j]; side = V(-o[2], 0, o[0]) * r.uniform(-.28, .28); Q = np.array([p - UP * .12, p + o * out * .30 + UP * up * .34 + side, p + o * out * .62 + UP * up * .68 - side * .6, p + o * out * .95 + UP * up * .97]); tube(m, Q if near else Q[[0, 2, 3]], [w, w * .78, w * .52, .018] if near else [w, w * .6, .02], 4 if near else 3, 'acacia', [.66, .70, .62, .5] if near else [.66, .62, .5], k * .7)
+        B.append((Q[3] + o * .12 + UP * .05, r.uniform(.84, .98)))
+        for i, (h, d) in enumerate(((1, 1), (2, -1), (2, 1))):   # forks
+            if k == 5 and i: continue
+            g = a + d * r.uniform(.75, 1.25); e = Q[h] + V(math.cos(g), 0, math.sin(g)) * r.uniform(.72, 1.02) + UP * r.uniform(.62, 1.05) * (1.5 if h == 1 else .75)
+            if near: tube(m, [Q[h], (Q[h] + e) / 2 + r.normal(0, .07, 3) + UP * .08, e], [w * .45, w * .30, .012], 3, 'acacia', [.62, .58, .5], i * .9)
+            B.append((e, r.uniform(.62, .80)))
+    M, K = np.array([b[0] for b in B]), np.array([b[1] for b in B]); lo, hi = (M - K[:, None] * .8).min(0), (M + K[:, None] * .8).max(0); cen, ext = (lo + hi) / 2, (hi - lo) / 2; share = K ** 2 / (K ** 2).sum(); z = 0; n = 296
+    for (c, k), q in zip(B, share):
+        for _ in range(round(n * q)):
+            z += 1; g = np.random.default_rng((6, z)); o = nz(g.normal(0, 1, 3) + UP * .15); p = c + o * k * V(1, .60, 1) * g.uniform(.35, 1.1); d = nz(o * V(1, .6, 1) * .9 + nz(g.normal(0, 1, 3)) * .55 + UP * .10); h = .86 * g.uniform(.78, 1.16); keep, flip, ph, tint, side = g.random(), g.random() < .5, g.random(), g.uniform(.86, 1.12), g.normal(0, 1, 3); pick = g.random()
+            cell = 'acacia_f' if pick < .20 else 'acacia_a' if pick < .62 else 'acacia_b'
+            if not near and keep > .25: continue
+            def light(x, v, u): e, f = min(1.15, np.linalg.norm((x - cen) / ext)), min(1.15, np.linalg.norm((x - c) / (k * V(1, .7, 1)))); return np.clip((.40 + .58 * e ** 1.5) * (.58 + .44 * f ** 1.4) * (.74 + .28 * np.clip((x[1] - c[1]) / k + .55, 0, 1)) * (.84 + .18 * np.clip((x[1] - lo[1]) / (hi[1] - lo[1]) * 1.5, 0, 1)) * 1.26 * tint, .12, 1)
+            g2 = 1. if near else 1.62; card(m, p - d * h * g2 * .42, d, side, h * g2, h * g2, cell, lambda x, up, s, f: nz(nz((x - cen) / ext) * .55 + nz((x - c) / k) * .50 + UP * .24), light, ph, 1, 0, 0, (.35, 1.), flip)
+    return fit(m, 'acacia')
+
+KINDS = {'betel_palm': ('檳榔樹（寫實）', betel, True), 'rice_patch': ('水稻田塊（寫實）', rice, False), 'acacia': ('相思樹（寫實）', acacia, True)}
 
 # ---------- far ----------
 def far_cell(i, j): return (i * 4 + j) % (FAR_S // FAR), (i * 4 + j) // (FAR_S // FAR)

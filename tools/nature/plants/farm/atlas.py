@@ -130,7 +130,7 @@ def ear(g, p, a, L, bend, d=1., size=1.):
 def ear_page(seed=9): g = Page('ear', seed); [ear(g, (54 + 9 * i, 2), (-.06, .1)[i], 250, (.9, .4)[i], (.7, 1)[i], 1.35) for i in range(2)]; return g.done()
 
 # ---------- acacia ----------
-def sprig(cell, seed, flowers, twigs=9):
+def sprig(cell, seed, flowers, twigs=7):
     """the end of a branch: thin twigs, and on them sickle leaves one by one, left and right, hanging a little; the twigs behind are darker"""
     g = Page(cell, seed); r = g.r; W = g.w
     for z in range(3):
@@ -138,16 +138,16 @@ def sprig(cell, seed, flowers, twigs=9):
         for i in range(twigs):
             t = .10 + .84 * (i + r.uniform(.1, .9)) / twigs; k = min(11, int(t * 12)); sg = 1 if (i + z) % 2 else -1; L = W * .46 * math.sin(math.pi * min(1, .26 + .66 * t)) ** .8 * r.uniform(.72, 1.06); T.append((arc(main[k], sg * r.uniform(.65, 1.2) * (1.1 - .45 * t), L, 8, sg * r.uniform(-.2, .8), r, .05), 2.0))
         for M, w in T:
-            g.stick(M, w, w * .4, C(112, 92, 62) * d); D = np.linalg.norm(np.diff(M, axis=0), axis=1).sum(); n = max(3, int(D / 17))
+            g.stick(M, w, w * .4, C(112, 92, 62) * d); D = np.linalg.norm(np.diff(M, axis=0), axis=1).sum(); n = max(3, int(D / 23))
             for i in range(n + 1):
                 t = i / n; k = min(len(M) - 2, int(t * (len(M) - 1))); p = M[k] + (M[k + 1] - M[k]) * (t * (len(M) - 1) - k); q = M[k + 1] - M[k]; a = math.atan2(q[0], q[1]); sg = 1 if i % 2 else -1
                 if w > 3 and t < .10: continue
                 for s2 in ((sg,) if i < n else (0, .6)):
-                    aa = a + s2 * r.uniform(.45, 1.0); aa += .30 * math.sin(aa) * r.random(); L = r.uniform(66, 98); B = arc(p, aa, L, 9, (s2 or 1) * r.uniform(-1.05, -.35) if r.random() < .75 else r.uniform(.2, .8)); 
+                    aa = a + s2 * r.uniform(.45, 1.0); aa += .30 * math.sin(aa) * r.random(); L = r.uniform(88, 128); B = arc(p, aa, L, 9, (s2 or 1) * r.uniform(-1.05, -.35) if r.random() < .75 else r.uniform(.2, .8)); 
                     if B[:, 0].min() < 5 or B[:, 0].max() > W - 5 or B[:, 1].max() > W - 5 or B[:, 1].min() < 2: continue
-                    X = np.linspace(0, 1, 10); ww = r.uniform(5.0, 6.8) * np.sin(np.pi * X ** .82) ** .75 + .5; k2 = r.random(); c = C(78, 100, 44) * r.uniform(.82, 1.16); c = C(132, 146, 62) * r.uniform(.9, 1.05) if k2 < .12 else C(134, 108, 56) if k2 < .145 else c; g.blade(B, ww, c * d, None, (1.15, .86), 1.28, .12, .78)
+                    X = np.linspace(0, 1, 10); ww = r.uniform(6.4, 8.6) * np.sin(np.pi * X ** .82) ** .75 + .5; k2 = r.random(); c = C(74, 106, 50) * r.uniform(.84, 1.18); c = C(132, 146, 62) * r.uniform(.9, 1.05) if k2 < .12 else C(134, 108, 56) if k2 < .13 else c; g.blade(B, ww, c * d, None, (1.15, .86), 1.28, .12, .78)
                 if flowers and z and r.random() < .34: 
-                    for _ in range(int(r.integers(1, 4))): e = p + r.normal(0, 9, 2); g.ball(np.clip(e, 10, W - 10), r.uniform(5.4, 7.4), C(222, 176, 40) * d * r.uniform(.9, 1.08))
+                    for _ in range(int(r.integers(1, 4))): e = p + r.normal(0, 12, 2); g.ball(np.clip(e, 10, W - 10), r.uniform(7.0, 9.4), C(222, 176, 40) * d * r.uniform(.9, 1.08))
     return g.done()
 
 # ---------- banana ----------
@@ -206,12 +206,12 @@ def bark(kind):
         wob = (wave(h, w, 1., 72, 1, 2.5) - .5) * 7 + (wave(h, w, 1., 76, 2, 12) - .5) * 2; J = (Y[:, None] + wob).astype(int) % h; ring, below = ring[J], below[J]; a, b, l = .35 * wave(h, w, .8, 73, 3, 60) + .65 * wave(h, w, .10, 77, 3, 40), wave(h, w, .07, 74, 1, 9), wave(h, w, .12, 75, 2, 30); hgt = .45 + .22 * (a - .5) + .26 * ring - .20 * below
         col = C(116, 114, 92) * (.72 + .55 * a)[..., None]; gr = np.clip((b - .42) * 3, 0, 1)[..., None] * .6; col = col * (1 - gr) + C(94, 108, 66) * (.8 + .4 * a)[..., None] * gr; col = col * (1 - .34 * below)[..., None]; k = np.clip(ring, 0, 1)[..., None] * .42; col = col * (1 - k) + C(156, 150, 126) * k; li = np.clip((l - .64) * 7, 0, 1)[..., None] * .62; col = col * (1 - li) + C(182, 186, 170) * li
     else:                                              # smooth and grey when young, fine cracks up and down, knots
-        a, b, c, l = wave(h, w, .22, 81, 3, 50), wave(h, w, 1.0, 82, 8), wave(h, w, .5, 83, 1, 8), wave(h, w, .3, 84, 1, 12); crack = np.clip((.40 - a) * 5, 0, 1); hgt = np.clip(.70 - .55 * crack + .22 * (b - .5), 0, 1); col = C(124, 108, 88) * (.45 + .75 * hgt + .25 * (c - .5))[..., None]; li = np.clip((l - .62) * 5, 0, 1)[..., None] * .5; col = col * (1 - li) + C(150, 150, 130) * li * (.5 + .6 * hgt)[..., None]
+        a, b, c, l = wave(h, w, .55, 81, 4, 50), wave(h, w, .9, 82, 8), wave(h, w, .07, 83, 1, 8), wave(h, w, .09, 84, 1, 14); crack = np.clip((.42 - a) * 3.2, 0, 1); hgt = np.clip(.70 - .50 * crack + .26 * (b - .5), 0, 1); col = C(126, 112, 94) * (.52 + .66 * hgt + .28 * (c - .5))[..., None]; li = np.clip((l - .60) * 4, 0, 1)[..., None] * .45; col = col * (1 - li) + C(156, 156, 138) * li * (.5 + .6 * hgt)[..., None]
     gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5; n = np.dstack([-gx, gy, np.ones_like(gx)]); return x0 - 4, col, n
 
 def draw():
     return {'pseudo': pseudo, 'shaft': shaft, 'dry': dry, 'frond_a': lambda: frond('frond_a', 1), 'frond_b': lambda: frond('frond_b', 2), 'banana_a': lambda: banana('banana_a', 3, (3, 5)), 'banana_b': lambda: banana('banana_b', 8, (15, 12)),
-            'acacia_a': lambda: sprig('acacia_a', 41, False), 'acacia_b': lambda: sprig('acacia_b', 42, False, 11), 'acacia_f': lambda: sprig('acacia_f', 43, True), 'rice_a': lambda: rice('rice_a', 21, 0), 'rice_b': lambda: rice('rice_b', 22, 3), 'bunch': bunch, 'nuts': nuts, 'bud': bud, 'ear': ear_page}
+            'acacia_a': lambda: sprig('acacia_a', 41, False), 'acacia_b': lambda: sprig('acacia_b', 42, False, 8), 'acacia_f': lambda: sprig('acacia_f', 43, True), 'rice_a': lambda: rice('rice_a', 21, 0), 'rice_b': lambda: rice('rice_b', 22, 3), 'bunch': bunch, 'nuts': nuts, 'bud': bud, 'ear': ear_page}
 def main(out):
     c = np.zeros((S, S, 3), np.float32); c[:] = (84, 104, 48); a = np.zeros((S, S), np.float32); n = np.zeros((S, S, 3), np.float32); n[..., 2] = 1
     for k in STRIP: x, col, nor = bark(k); c[:, x:x + col.shape[1]] = col; n[:, x:x + col.shape[1]] = nor; a[:, x:x + col.shape[1]] = 1
