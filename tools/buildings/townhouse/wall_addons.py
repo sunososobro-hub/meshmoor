@@ -6,7 +6,7 @@ import json, math, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.dirname(os.path.dirname(HERE))]
 import build as B
-from build import Mesh, CEMENT, DEEP, F, OUT, KIND, STEEL, TRIM, WHITE, cells, cloth, grime, noise, runs, shirt, split, weather
+from build import Mesh, DEEP, F, OUT, KIND, STEEL, TRIM, WHITE, cells, cloth, grime, noise, pipe, runs, shirt, split, weather
 from bake import bake
 B.MATS['metal'] = (.75, .65)            # as in the files of this folder after #361
 SUF = ('', '_mid', '_far'); SOFFIT, TILE, BLOCK = '#dedacf', '#9a5f4a', '#d3cdbd'
@@ -58,7 +58,7 @@ def balcony(lv=0):
     if lv < 2:                          # drain spout through the foot of the low wall, rain streaks
         m.rod('body', (-1.02, .03, Z), (-1.02, .0, Z + .1), .028, '#c4c0b2', k=6 if lv == 0 else 4, caps=False); m.shade = None; m.quad('body', *[(-1.02 + .02 * u, .002 + .02 * v, Z + .088) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], '#2c2b28', (0, 0, 1))
         runs(m, 'tint', DEEP, G, (0, 0, 1), lambda u, y: (u, y, Z + .004), [(-1.33, .06, TOP - .02, .0, .5), (1.36, .05, TOP - .02, .12, .46)] + ([(.35, .05, .2, -.03, .45), (-.62, .04, .2, -.02, .4)] if lv == 0 else []))
-    m.sockets = {'door_balcony': [[0, 0, 0]], 'ac': [[-i, FLOOR + .36, .54, 90]]}; return m
+    m.sockets = {'door_balcony': [[0, 0, 0]], 'ac': [[-i, round(FLOOR + .36, 2), .54, 90]]}; return m
 
 def blocks(m, g, lv):
     """pierced blocks (花磚), the same as in front_balcony: squares of 40 cm, each with a diamond between its corners"""
@@ -126,8 +126,41 @@ def window_trim(w, lv, wide, s, h=1.4, out=.055, back=-.082):
 def window_trim_wide(lv=0): return window_trim(2.4, lv, .09, 3)
 def window_trim_half(lv=0): return window_trim(1.2, lv, .07, 6)
 
+# ---- rain pipe: one floor (3.3 m) of it. y = 0 is the floor line, x = 0 the middle of the thick pipe; put the next one at `up`
+def drain_pipe(lv=0):
+    """grey plastic pipe with the floor drain running into it, a thin cable duct beside it, both under the same straps. The collar at the foot takes the pipe below, so stacked floors show no seam"""
+    m = Mesh(); z, r, k = .1, .05, (7, 6, 4)[lv]; C, D, J = '#d2cebf', '#b9b8ae', '#c0bbab'
+    old = lambda p: .8 + .2 * noise(p[1], p[0] * 3, 3); joints = (0, .3); m.shade = lambda p, n: old(p) * (1 - .22 * sum(math.exp(-abs(p[1] - y) / .1) for y in joints) - .12 * (n[2] < -.2))
+    Y = (0, F) if lv == 2 else (0, .5, 1.9, F)
+    for a, b in zip(Y, Y[1:]): m.rod('body', (0, a, z), (0, b, z), r, C, k=k, caps=False)
+    def collar(a, b, q=.011):           # a sleeve: bevelled at both ends, so nothing is open
+        if lv == 2: m.rod('body', (0, a, z), (0, b, z), r + q, J, k=k, caps=False); return
+        e = .012; [m.rod('body', (0, c, z), (0, d, z), r + u, J, r + v, k=k, caps=False) for c, d, u, v in ((a - e, a, 0, q), (a, b, q, q), (b, b + e, q, 0))]
+    collar(.012, .12); collar(.24, .46, .009)
+    if lv == 0: R = [(r * .96 * math.cos(t), .001, z + r * .96 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 7)]; [m.quad('body', (0, .001, z), *R[i:i + 3], '#45443f', (0, -1, 0)) for i in range(0, 6, 2)]          # the lowest one ends open: dark inside
+    # floor drain: out of the wall, an elbow, down into the thick pipe at 45 degrees
+    m.shade = lambda p, n: old(p) * (1 - .3 * math.exp(-max(0, p[2]) / .04)); P = [(.36, .72, 0), (.36, .72, z), (.03, .37, z)]
+    if lv == 2: [m.rod('body', a, b, .034, C, k=4, caps=False) for a, b in zip(P, P[1:])]
+    else: pipe(m, 'body', P, .036, C, k=6 - lv, bend=(.07, .05)[lv], end=False)
+    if lv == 0: m.rod('body', (.36, .72, 0), (.36, .72, .012), .056, J, .05, k=7); m.rod('body', (.185, .534, z), (.13, .476, z), .044, J, k=6)          # cover ring at the wall, sleeve of the branch
+    # cable duct
+    x = -.13; m.shade = lambda p, n: .85 + .2 * noise(p[1] * 1.3, 2, 5); m.rod('body', (x, 0, .035), (x, F, .035), .016, D, k=(5, 4, 3)[lv], caps=False)
+    if lv < 2: m.rod('body', (x, 0, .035), (x, .07, .035), .021, '#a3a298', k=(5, 4)[lv], caps=lv == 0)
+    # straps: flat iron screwed to the wall, rust below
+    m.shade = None; G = '#99958a'
+    for y in (.95, 2.65):
+        if lv == 2: m.quad('body', (-.17, y, z + r + .008), (.075, y, z + r + .008), (.075, y + .04, z + r + .008), (-.17, y + .04, z + r + .008), G, (0, 0, 1)); continue
+        L = [(-.175, .006), (-.155, .058), (-.1, .058), (-.06, z + .03), (-.034, z + r + .006), (.034, z + r + .006), (.06, z + .03), (.066, .006), (.11, .006)] if lv == 0 else [(-.175, .006), (-.155, .058), (-.1, .058), (-.05, z + r + .006), (.05, z + r + .006), (.066, .006), (.11, .006)]
+        for (a, c), (b, d) in zip(L, L[1:]):
+            n = np.array([c - d, 0, b - a]); m.quad('body', (a, y, c), (b, y, d), (b, y + .04, d), (a, y + .04, c), G, n)
+            if lv == 0: [m.quad('body', (a, h, c), (b, h, d), (b, h, max(0, d - .03)), (a, h, max(0, c - .03)), '#7f7c72', (0, t, 0)) for h, t in ((y, -1), (y + .04, 1))]
+        if lv == 0: m.box('body', .083, y + .012, .006, .099, y + .028, .012, '#7d5a45', 'kb')
+    if lv == 0: m.sockets = {'up': [[0, F, 0]]}
+    return m
+
 PARTS = [(balcony, '陽台（單獨掛）', 'walls', 'wall_tile'),
-         (window_trim_wide, '窗框凸邊（大窗）', 'windows', None), (window_trim_half, '窗框凸邊（小窗）', 'windows', None)]
+         (window_trim_wide, '窗框凸邊（大窗）', 'windows', None), (window_trim_half, '窗框凸邊（小窗）', 'windows', None),
+         (drain_pipe, '外牆水管（一層樓，可往上接）', 'utilities', None)]
 if __name__ == '__main__':
     f = os.path.join(OUT, 'index.json'); raw = open(f, encoding='utf8').read(); ix = json.loads(raw); items = ix['categories'][KIND]['items']
     for fn, zh, sub, tex in PARTS:
