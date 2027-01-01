@@ -170,10 +170,9 @@ def shell(K, head):
     vs = np.r_[pick(lv, (SKIRT, .97, 1.30, 1.84, 2.15, 2.45, 2.75, 3.06), (SKIRT, 1.30, 1.84, 2.45), (SKIRT, 1.30, 2.0)), SPRING, SPRING + (VTOP - SPRING) * ROOF[lv]]
     stripes = lambda a, b: [(rrect(a, b, y0, y1, 0, 0), t) for y0, y1, t in STRIPES]
     for side in (-1, 1):
-        ends = (1, 0 if head else 1) if lv < FAR else (0, 0); F = body(side, -L, z1, ends); us = grid(-L, z1, step)
-        if lv == NEAR: us = np.unique(np.r_[us[(us > -L + .15) & (us < (z1 - .15 if not head else 99))], [-L + t for t in (0, .012, .04, .09)], [] if head else [L - t for t in (0, .012, .04, .09)]])
-        S = stripes(-L, z1)
-        if lv == NEAR: S += [(rrect(c + s * 1.02 - .005, c + s * 1.02 + .005, SKIRT, SPRING, 0, 0), 'groove') for c in DOORS for s in (-1, 1)] + [(rrect(-L, z1, SPRING - .009, SPRING, 0, 0), 'groove')]
+        ends = (1, 0 if head else 1) if lv < FAR else (0, 0); F = body(side, -L, z1, ends); lo, hi = (-L + .09 * ends[0], z1 - .09 * ends[1]); us = grid(lo, hi, step)
+        S = stripes(lo, hi)
+        if lv == NEAR: S += [(rrect(c + s * 1.02 - .005, c + s * 1.02 + .005, SKIRT, SPRING, 0, 0), 'groove') for c in DOORS for s in (-1, 1)] + [(rrect(lo, hi, SPRING - .009, SPRING, 0, 0), 'groove')]
         wins = [rrect(a, b, W0, W1, .13, n) for a, b in windows(head)]
         if lv < FAR: S += [(grow(w, .028), 'gasket') for w in wins]
         S += [(w, 'glass') for w in wins]
@@ -182,6 +181,8 @@ def shell(K, head):
             if lv < FAR: S.append((grow(d, .022), 'gasket'))
             S.append((d, None))
         K.sheet(F, skin(np.unique(np.r_[us, [x for p, t in S if t == 'groove' for x in p[:, 0]]]), vs[vs >= SPRING], [], 'cream'), look)        # the roof by itself: its steps are long and narrow and must stay a plain grid
+        t = np.array(pick(lv, (0, .012, .04, .09), (0, .03, .09), (0, .09))); ys = np.unique(np.r_[vs, [y for q in STRIPES for y in q[:2]], [SPRING - .009] if lv == NEAR else []])      # the rounded ends, a plain grid as well
+        for c in ([-L + t] if ends[0] else []) + ([z1 - t[::-1]] if ends[1] else []): K.sheet(F, skin(c, ys, stripes(c[0], c[-1]) + ([(rrect(c[0], c[-1], SPRING - .009, SPRING, 0, 0), 'groove')] if lv == NEAR else []), 'cream'), look)
         cut = skin(us, vs[vs <= SPRING], S, 'cream'); K.sheet(F, cut, look, skip=('glass',))
         for mat, out, lift in glass: K.sheet(F, cut, {'glass': ((1, 1, 1), mat)}, out=out, lift=-.004 * out, only=('glass',))
         for c in DOORS:

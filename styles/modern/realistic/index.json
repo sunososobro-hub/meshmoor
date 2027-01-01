@@ -4965,7 +4965,7 @@
     "metro_head": {
      "zh": "電車車頭（外觀）",
      "file": "vehicles/rail/metro_head.glb",
-     "tris": 20285,
+     "tris": 20337,
      "size": [
       3.18,
       3.98,
@@ -4985,14 +4985,14 @@
      ],
      "note": "配 metro_head_cabin；原點在軌面、車中央，+z 往前，+x 是左邊；開門照 extras.slide；轉向架 bogie_f、bogie_r 繞自己的中心轉",
      "mid": "vehicles/rail/metro_head_mid.glb",
-     "tris_mid": 4577,
+     "tris_mid": 4681,
      "far": "vehicles/rail/metro_head_far.glb",
      "tris_far": 1129
     },
     "metro_middle": {
      "zh": "電車中間節（外觀）",
      "file": "vehicles/rail/metro_middle.glb",
-     "tris": 17840,
+     "tris": 17984,
      "size": [
       3.18,
       3.98,
@@ -5012,7 +5012,7 @@
      ],
      "note": "配 metro_middle_cabin；兩節之間空 0.60 m 放 metro_gangway",
      "mid": "vehicles/rail/metro_middle_mid.glb",
-     "tris_mid": 3880,
+     "tris_mid": 4088,
      "far": "vehicles/rail/metro_middle_far.glb",
      "tris_far": 880
     },

@@ -179,3 +179,25 @@ CC0 1.0, original work, all made by code.
 - 遠近：`_mid` 大約 12 m 外，`_far` 大約 35 m 外（推測值，遊戲裡未實測）。
 - 擺起來的樣子：[示意月台](../../../docs/shots/refine/522-platform.jpg)、[三級比較](../../../docs/shots/refine/522-parts.jpg)。
 - 自製，CC0 1.0：`python3 tools/props/fittings/station.py`（會順便烘焙並寫進 `index.json`）。
+
+## 電車（`vehicles/rail/`，5）：車頭、中間節、連通道，車內另外一檔
+
+坐在裡面看風景用的都會電車，自己設計，沒有業者標誌、編號、文字。公尺，y = 0 是軌面，+z 往前，**+x 是左邊**，原點在車中央。
+
+| 檔 | 是什麼 | 三角形 近／中／遠 | 繪製次數 |
+|---|---|---|---|
+| `metro_head` | 車頭外觀 | 20,337／4,681／1,129 | 24／19／7 |
+| `metro_middle` | 中間節外觀 | 17,984／4,088／880 | 22／17／5 |
+| `metro_gangway` | 連通道 | 1,230／466／160 | 5／5／4 |
+| `metro_head_cabin`、`metro_middle_cabin` | 車內，只有近和 `_mid` | 57,666／8,154、65,792／8,346 | 5／5 |
+
+- **怎麼疊**：車內和外觀放同一個位置。近級外觀的玻璃是透明的、殼只有外面那一面，**一定要配車內**：自己坐的那節配近級車內，其他節配 `_cabin_mid`。`_mid`、`_far` 的玻璃是不透明深色，不用載車內。
+- **尺寸**：車身長 23.50、寬 3.18、車頂 3.75（含空調 3.96），地板 1.10，標準軌，輪徑 0.86，軸距 2.20。車窗寬 2.56、高 1.22（下緣離地板 0.74），坐著的眼高是離地板 1.20。
+- **接車**：兩節車身中間空 0.60，所以兩節中心相距 24.10；連通道放在正中間（車中心往前或往後 12.05）。最後一節用車頭轉 180 度。彎道上 `half_f` 跟前車轉、`half_r` 跟後車轉，`sleeve` 留在中間遮縫。
+- **節點**：`bogie_f`、`bogie_r` 在 z = ±7.25，繞自己的 y 轉；底下的 `bogie_*_axle_1/2` 繞 x 轉就是輪子在滾。`doors_left_f`、`doors_left_r`、`doors_right_f`、`doors_right_r`：同一側往前滑、往後滑的門各一個節點（一側三個門口一起開，省繪製次數）。
+- **開門**：根節點 `extras.slide`，每個門節點兩個位移：先往外 0.05，再沿車身 ±0.73。門開著會比車身寬約 3 公分，月台邊要留空。
+- **掛點**：根節點 `extras.sockets`。`view_window_left_1/2`、`view_window_right_1/2`：從對面長椅坐著看左邊／右邊車窗；`view_front`（只有車頭）：往前看。每個是兩點：眼睛的位置、視線往前 1 公尺的點。另有 `coupling_f/r`（接車點）、`door_left/right`（門口，地板高）、`bogie_f/r`。
+- **遠近**：`_mid` 大約 40 m 外，`_far` 大約 120 m 外（推測值，遊戲裡未實測）。`_far` 的車門和輪軸併進車身和轉向架，沒有獨立節點。
+- **材質**：`TrainPaint`、`TrainDark`、`CabinPanel`（平滑表面，顏色在 `COLOR_0`）、`SeatFabric`（共用的 `surface/fabric`）、`FloorVinyl`（程式產生的地板花紋）、`GlassOut`（從外面看是深色）、`GlassIn`（從裡面看幾乎全透明）、`GlassDark`（中遠級）、`HeadLamp`、`TailLamp`、`LampStrip`。前後端要換亮燈，改 `HeadLamp`、`TailLamp` 的自發光。
+- 圖：[外觀](../../../docs/shots/refine/521-outside.jpg)、[車內](../../../docs/shots/refine/521-inside.jpg)、[三級](../../../docs/shots/refine/521-levels.jpg)、[和概念圖比](../../../docs/shots/refine/521-concept.jpg)。
+- 自製，CC0 1.0；座椅布紋是 ambientCG Fabric083（CC0）：`python3 tools/vehicles/rail/metro.py`。
