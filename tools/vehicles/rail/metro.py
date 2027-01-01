@@ -192,7 +192,7 @@ def shell(K, head):
         for s in (-1, 1):
             node = f"doors_{'left' if side > 0 else 'right'}_{'f' if s > 0 else 'r'}"
             for c in DOORS:
-                a, b = sorted((c + s * .006, c + s * (DOOR - .004))); hole = rrect(c + s * .375 - .235, c + s * .375 + .235, 1.66, 2.96, .11, n); Xo, Xi = W - .018, W - .060
+                a, b = sorted((c + s * (.006 if lv == NEAR else 0), c + s * (DOOR - .004))); hole = rrect(c + s * .375 - .235, c + s * .375 + .235, 1.66, 2.96, .11, n); Xo, Xi = W - .018, W - .060
                 for X, out in ((Xo, 1), (Xi, -1)):
                     if out < 0 and lv > NEAR: continue
                     G = Surface(lambda z, v, X=X: np.stack([np.full(np.shape(z), side * X), v, z], -1), ((a, D0), (b, D1)), -side); shp = []
@@ -277,9 +277,10 @@ def bogie(K, node, z):
             for x, q in ((.80, s), (.675, -s)):
                 if lv == FAR and q != s: continue
                 a = np.arange(n) * 2 * np.pi / n; rr = [WHEEL - .004, WHEEL - .05, .17, .10] if lv == NEAR else [WHEEL, 0] if lv == FAR else [WHEEL - .004, .12]; xx = [x, x, x - (q * .035 if q == s else -s * .03) * s * s, x] if lv == NEAR else [x] * len(rr)
-                for (r0, x0, r1, x1, col) in zip(rr, xx, rr[1:], xx[1:], (COL['tread'] * .8, COL['rust'], COL['rust'] * .8)):
+                rr[0] = rim[0 if q != s else -1][1]                              # as wide as the tread's own edge on that side
+                for (r0, x0, r1, x1, col) in zip(rr, xx, rr[1:], xx[1:], (COL['tread'] * .8, COL['rust'], COL['rust'] * .8) if lv == NEAR else (COL['rust'],)):
                     R = lambda r, x: np.stack([np.full(n, s * x), WHEEL + r * np.sin(a), c + r * np.cos(a)], 1); i0 = np.arange(n); j0 = (i0 + 1) % n; f = np.concatenate([np.stack([i0, j0, n + j0], 1), np.stack([i0, n + j0, n + i0], 1)]) if r1 else np.stack([i0, j0, n + i0], 1); K.add(np.r_[R(r0, x0), R(r1, x1)], f if q < 0 else f[:, ::-1], col, node=nm, mat='TrainDark')
-        if lv < FAR: K.tube([(-.70, WHEEL, c), (.70, WHEEL, c)], .085, pick(lv, 10, 6, 4), COL['rust'], caps=False, node=nm)
+        if lv < FAR: K.tube([(-.84, WHEEL, c), (.84, WHEEL, c)], pick(lv, .108, .135, 0), pick(lv, 12, 8, 4), COL['rust'], node=nm)
         if lv < FAR: B(-.42, .42, .22, .56, *sorted((c - e * .12, c - e * .62)), COL['under'], bevel=.05)
     for g in K.list[k0:]: g['P'] = g['P'] + [0, 0, z]
 
