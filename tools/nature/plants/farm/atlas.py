@@ -72,30 +72,32 @@ def cloud(h, w, seed, fy, fx):
 
 # ---------- betel palm ----------
 def frond(cell, seed):
-    """one great feather: a pale yellow-green rib, leaflets on both sides that bow forward, broad and close at the middle, the last ones grown together"""
-    g = Page(cell, seed); r = g.r; W, H = g.w, g.h; cx = W / 2; base = C(74, 101, 48); rib = lambda t: C(cx + 5 * math.sin(t * 2.4 + seed), H * t); n = 29
-    for z in (0, 1):                                   # the row behind shows darker through the gaps
+    """one long feather: a pale yellow-green rib, leaflets on both sides as wide as two fingers with air between them, bowed forward and their ends hanging; the last ones grown together and cut off ragged"""
+    g = Page(cell, seed); r = g.r; W, H = g.w, g.h; cx = W / 2; base = C(78, 108, 50); rib = lambda t: C(cx + 5 * math.sin(t * 2.4 + seed), H * t); n = 23
+    for z in (0, 1):                                   # a few behind, darker, where the leaflets do not lie in one plane
         for i in range(n):
-            t = .175 + .745 * ((i + .5 * (1 - z) + r.uniform(-.16, .16)) / n); env = min(1, (.42 + 2.6 * (t - .175))) * (1 if t < .48 else 1 - .80 * ((t - .48) / .46) ** 1.3)
+            t = .150 + .785 * ((i + .5 * (1 - z) + r.uniform(-.14, .14)) / n); env = min(1, (.50 + 3.0 * (t - .150))) * (1 if t < .52 else 1 - .66 * ((t - .52) / .42) ** 1.5)
             for sg in (-1, 1):
-                if z and r.random() < .035: continue  # one is missing here and there
-                a = sg * (1.30 - .92 * max(0, (t - .2) / .8) ** 1.25 + r.normal(0, .05)); L = W * .505 * env * r.uniform(.84, 1.05) / max(.80, abs(math.sin(a)) ** .5); M = arc(rib(t + .01 * (sg > 0)), a, L, 9, -sg * r.uniform(.10, .55)); M[:, 0] = np.clip(M[:, 0], 4, W - 4); M[:, 1] = np.minimum(M[:, 1], H - 5)
-                T = np.linspace(0, 1, 10); w = (8.6 if z else 8.4) * (.66 + .34 * env) * np.clip(T * 7 + .25, 0, 1) * np.clip((1.02 - T) * 2.1, 0, 1) ** .72 * r.uniform(.88, 1.1)
-                c = base * r.uniform(.84, 1.16) * (1 if z else .50); c = c * (1 + C(.16, .10, 0) * r.random()); tip = c * C(1.18, 1.10, .8) if r.random() < .8 else C(138, 112, 62) * (1 if z else .5); g.blade(M, w, c, tip, (1.13, .84) if sg < 0 else (1.06, .90), 1.42, .11, .62)
-                if z and r.random() < .5:              # a split end
-                    e = M[-1]; d = M[-1] - M[-3]; d /= np.linalg.norm(d) + 1e-9; q = C(d[1], -d[0]); g.poly([M[-2] + q * 2, e + d * 12 + q * 5, M[-2] - q * 1], c * 1.05, (0, .2, 1))
-        g.stick([rib(t) for t in np.linspace(0, .92, 40)], (11, 13)[z], (1.5, 2.2)[z], C(128, 136, 66) * (.6, 1)[z])
+                if (z and r.random() < .03) or (not z and r.random() < .62): continue
+                a = sg * (1.16 - .74 * max(0, (t - .15) / .8) ** 1.2 + r.normal(0, .05)); L = W * .56 * env * r.uniform(.88, 1.06) / max(.74, abs(math.sin(a)) ** .6); M = arc(rib(t + .012 * (sg > 0)), a, L, 10, -sg * r.uniform(.05, .30) + sg * r.uniform(0, .25) * (r.random() < .3)); M[:, 0] = np.clip(M[:, 0], 4, W - 4); M[:, 1] = np.minimum(M[:, 1], H - 5)
+                T = np.linspace(0, 1, 11); w = 12.6 * (.62 + .38 * env) * np.clip(T * 5 + .22, 0, 1) * np.clip((1.03 - T) * 1.75, 0, 1) ** .78 * r.uniform(.88, 1.1)
+                c = base * r.uniform(.86, 1.16) * (1 if z else .52); c = c * (1 + C(.14, .09, 0) * r.random()); tip = c * C(1.16, 1.08, .8) if r.random() < .82 else C(142, 116, 64) * (1 if z else .5); g.blade(M, w, c, tip, (1.16, .82) if sg < 0 else (1.08, .88), 1.42, .085, .64, .75)
+                for k in (-.5, .5):                    # the folds along a leaflet
+                    D = np.gradient(M, axis=0); D /= np.linalg.norm(D, axis=1)[:, None] + 1e-9; Q = np.c_[D[:, 1], -D[:, 0]]; X = M + Q * (w * k)[:, None]; g.poly(np.r_[X[1:9] - Q[1:9] * .55, (X[1:9] + Q[1:9] * .55)[::-1]], c * (.84 if k < 0 else 1.16), (Q[4][0] * k, Q[4][1] * k, 1))
+                if z and r.random() < .55:             # a split end
+                    e = M[-1]; d = M[-1] - M[-3]; d /= np.linalg.norm(d) + 1e-9; q = C(d[1], -d[0]); g.poly([M[-3] + q * 4, np.clip(e + d * 9 + q * 8, 4, (W - 4, H - 4)), M[-3] - q * 1], c * 1.05, (0, .2, 1))
+        g.stick([rib(t) for t in np.linspace(0, .94, 40)], (9, 11.5)[z], (1.4, 2.0)[z], C(132, 142, 70) * (.6, 1)[z])
     return g.done()
 def nuts(seed=5):
-    """a fruit cluster, drawn foot up: it hangs from its foot"""
-    g = Page('nuts', seed); r = g.r
+    """one fruit cluster, drawn foot up: it hangs from its foot. A few strings close together, the nuts along them green, yellow and orange"""
+    g = Page('nuts', seed); r = g.r; g.stick([(128, 0), (128, 20), (127, 46)], 6.5, 4.5, C(138, 146, 76))
     for z in range(3):
-        for i in range(13):
-            a = (i - 6) * .155 + r.normal(0, .07); M = arc((128, 2), a * .6, r.uniform(150, 235), 12, a * 1.1, r, .03); M = np.clip(M, 8, 246); d = (.5, .75, 1.)[z]; g.stick(M, 3.2, 1.2, C(150, 150, 78) * d)
-            for j in range(3, 12):
+        for i in range(6):
+            a = (i - 2.5) * .24 + r.normal(0, .06); M = arc((128, 22), a, r.uniform(150, 222) * (1 - .12 * abs(i - 2.5) / 2.5), 12, -a * .85, r, .03); M[:, 0] = np.clip(M[:, 0], 14, 242); M[:, 1] = np.clip(M[:, 1], 1, 244); d = (.5, .76, 1.)[z]; g.stick(M, 3.0, 1.2, C(150, 152, 80) * d)
+            for j in range(3, 13):
                 for sg in (-1, 1):
-                    if r.random() < .30: continue
-                    p = M[j] + C(sg * r.uniform(6, 11), r.uniform(-5, 5)); c = C(196, 118, 38) if r.random() < .42 else C(112, 130, 48) if r.random() < .7 else C(170, 146, 52); g.ball(np.clip(p, 10, 246), r.uniform(7.2, 9.0), c * d * r.uniform(.88, 1.1), 1.28, r.uniform(-.4, .4))
+                    if r.random() < .26: continue
+                    p = M[j] + C(sg * r.uniform(7, 12), r.uniform(-5, 5)); k = r.random(); c = C(206, 122, 40) if k < .34 else C(112, 134, 50) if k < .76 else C(178, 152, 56); g.ball(np.clip(p, 12, 243), r.uniform(8.6, 10.4), c * d * r.uniform(.88, 1.1), 1.30, r.uniform(-.4, .4))
     return g.done()
 def shaft():
     """the green sleeve under the leaves: smooth, waxy, its leaf bases wrapped round one another"""

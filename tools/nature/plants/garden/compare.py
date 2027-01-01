@@ -1,6 +1,6 @@
 """The comparison sheet of one garden plant: low-poly and real, same camera, same light, beside the giant taro of the wood. What has no low-poly one stands beside a figure 1.7 m high; the betel palm is shown before and after.
   THREE_DIR=<three@0.128> python3 tools/nature/plants/garden/compare.py <kind> <out.jpg> [folder with the old betel_palm]      draws with ../farm/compare.mjs
-  ... all <out.jpg> <folder with the single sheets' pictures>      one sheet of all"""
+  WORK=<folder> ... all <out.jpg>      one sheet of all, out of the pictures the single sheets left in WORK"""
 import glob, json, math, os, random, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__)); R = 'styles/modern/realistic/nature/'; LOW = 'styles/taiwan/lowpoly/'; TARO = R + 'forest/giant_taro'
@@ -53,10 +53,19 @@ def sheet(n, work, out):
         y += c - 40 + 26
     for q, (tag, zh) in enumerate(zip(('low', 'new'), two)): i = Image.open(f'{work}/field_{tag}.jpg').resize((796, 398)); o.paste(i, (2 + q * 800, y)); d.text((6 + q * 800, y + 400), f'一片（近→中→遠三級）　{zh}', font=ft, fill='#222')
     keep(o, out)
+def every(work, out):
+    c = 264; ft, fb = ImageFont.truetype(FONT, 13), ImageFont.truetype(FONT, 20); o = Image.new('RGB', (c * 6, 36 + 8 * (c + 20)), 'white'); d = ImageDraw.Draw(o); d.text((8, 5), '#534 庭院植物寫實版（低模／寫實、檳榔改前／改後），旁邊的大葉子是寫實姑婆芋', font=fb, fill='#222')
+    for j, n in enumerate(['shrub_round', 'cherry_tree', 'pine', 'court_tree', 'tree_round', 'shell_ginger', 'hibiscus', 'betel_palm']):
+        y = 36 + j * (c + 20)
+        if n in NEW: k = NEW[n]; row = [(f's{i}', k['shots'][i][0]) for i in (0, 1, 2, 3, 5)] + [('field', '一片')]
+        else: k = V[n]; row = [(f'{v}_{t}', f'{zh}　{w}') for v, zh in (('stand', '站著看'), ('near', '近看 1.5 m')) for t, w in zip(('low', 'new'), k['two'])] + [('extra_new', f'{k["extra"][0]}　{k["two"][1]}'), ('field_new', f'一片　{k["two"][1]}')]
+        for i, (f, zh) in enumerate(row): p = Image.open(f'{work}/{n}/{f}.jpg'); w, h = p.size; p = p.crop(((w - h) // 2, 0, (w + h) // 2, h)); o.paste(p.resize((c - 4, c - 4), Image.LANCZOS), (i * c + 2, y)); d.text((i * c + 5, y + c - 4), f'{k["zh"]}　{zh}', font=ft, fill='#222')
+    keep(o, out)
 def keep(o, out):
     for q in range(88, 46, -4):
         o.save(out, quality=q, optimize=True)
         if os.path.getsize(out) < 300000: break
     print(out, os.path.getsize(out), q)
-if __name__ == '__main__':
+if __name__ == '__main__' and sys.argv[1] == 'all': every(os.environ['WORK'], sys.argv[2])
+elif __name__ == '__main__':
     n, out = sys.argv[1:3]; work = os.environ.get('WORK') or tempfile.mkdtemp(); work += '/' + n; os.makedirs(work, exist_ok=True); json.dump(views_new(n) if n in NEW else views(n, *sys.argv[3:4]), open(work + '/list.json', 'w')); subprocess.run(['node', os.path.join(HERE, '../farm/compare.mjs'), work, work + '/list.json'], check=True); (sheet_new if n in NEW else sheet)(n, work, out)
