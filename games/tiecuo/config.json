@@ -660,7 +660,7 @@
 		"farm_betel_palm": {"zh": "檳榔樹（寫實）", "group": "自然", "sub": "樹"},
 		"farm_acacia": {"zh": "相思樹（寫實）", "group": "自然", "sub": "樹"},
 		"farm_banana": {"zh": "香蕉叢（寫實）", "group": "自然", "sub": "樹"},
-		"farm_rice_patch": {"zh": "水稻（寫實）", "group": "自然", "sub": "草與灌木"},
+		"farm_rice_patch": {"zh": "水稻（寫實）", "group": "自然", "sub": "農田與盆栽"},
 		"street_tree": {"zh": "行道樹", "group": "自然", "sub": "樹"},
 		"silvergrass": {"zh": "芒草", "group": "自然", "sub": "草與灌木"},
 		"grass_tuft": {"zh": "草叢（一叢，白底，鋪整片用）", "group": "自然", "sub": "草與灌木"},
