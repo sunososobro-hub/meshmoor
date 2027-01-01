@@ -1,6 +1,6 @@
 """Is there anything in this picture, and does it join up when it is laid side by side? Arrays in, numbers out: no files, no model names (docs/pbr-gate.md).
 Every array is (height, width) or (height, width, channels) in 0..255, whole or float. A script can ask before it saves: `require(a, 'baseColor', wrap='xy', name='pavement_c')`.
-The thresholds come from the pictures in this library, January 2027: 1,398 different ones for FLAT, 344 tiling ones and 2,064 cut wrong on purpose for the seams.
+The thresholds come from the pictures in this library, January 2027: 1,398 different ones for FLAT, 354 tiling ones and 2,115 cut too short on purpose for the seams.
 The seam measure (the seam against the LARGEST step inside the picture, so that joints and planks do not count as seams) follows the idea of seam_ratio in
 github.com/RNT56/agent-skill-blender-export-three.js (MIT, commit 630165a); written anew here."""
 import numpy as np
