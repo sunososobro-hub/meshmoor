@@ -331,6 +331,37 @@
      ]
     }
    }
+  },
+  "construction": {
+   "zh": "工地",
+   "items": {
+    "bamboo_scaffold_bay": {
+     "zh": "竹棚跨段",
+     "file": "construction/bamboo_scaffold_bay.glb",
+     "tris": 1416,
+     "size": [
+      1.66,
+      2.08,
+      1.12
+     ],
+     "parts": [
+      "bamboo_scaffold_bay"
+     ]
+    },
+    "bamboo_scaffold_end": {
+     "zh": "竹棚收尾柱",
+     "file": "construction/bamboo_scaffold_end.glb",
+     "tris": 448,
+     "size": [
+      0.17,
+      2.08,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_end"
+     ]
+    }
+   }
   }
  }
 }
