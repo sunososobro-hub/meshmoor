@@ -4958,6 +4958,113 @@
      "note": "原點在柱心，+x 側封住扶手"
     }
    }
+  },
+  "vehicles/rail": {
+   "zh": "軌道車輛",
+   "items": {
+    "metro_head": {
+     "zh": "電車車頭（外觀）",
+     "file": "vehicles/rail/metro_head.glb",
+     "tris": 20433,
+     "size": [
+      3.18,
+      3.98,
+      23.8
+     ],
+     "parts": [
+      "doors_right_r",
+      "doors_right_f",
+      "doors_left_r",
+      "doors_left_f",
+      "bogie_f",
+      "bogie_f_axle_1",
+      "bogie_f_axle_2",
+      "bogie_r",
+      "bogie_r_axle_1",
+      "bogie_r_axle_2"
+     ],
+     "note": "配 metro_head_cabin；原點在軌面、車中央，+z 往前，+x 是左邊；開門照 extras.slide；轉向架 bogie_f、bogie_r 繞自己的中心轉",
+     "mid": "vehicles/rail/metro_head_mid.glb",
+     "tris_mid": 4745,
+     "far": "vehicles/rail/metro_head_far.glb",
+     "tris_far": 1129
+    },
+    "metro_middle": {
+     "zh": "電車中間節（外觀）",
+     "file": "vehicles/rail/metro_middle.glb",
+     "tris": 18080,
+     "size": [
+      3.18,
+      3.98,
+      24.1
+     ],
+     "parts": [
+      "doors_right_r",
+      "doors_right_f",
+      "doors_left_r",
+      "doors_left_f",
+      "bogie_f",
+      "bogie_f_axle_1",
+      "bogie_f_axle_2",
+      "bogie_r",
+      "bogie_r_axle_1",
+      "bogie_r_axle_2"
+     ],
+     "note": "配 metro_middle_cabin；兩節之間空 0.60 m 放 metro_gangway",
+     "mid": "vehicles/rail/metro_middle_mid.glb",
+     "tris_mid": 4152,
+     "far": "vehicles/rail/metro_middle_far.glb",
+     "tris_far": 880
+    },
+    "metro_gangway": {
+     "zh": "電車連通道",
+     "file": "vehicles/rail/metro_gangway.glb",
+     "tris": 1230,
+     "size": [
+      2.04,
+      2.44,
+      0.8
+     ],
+     "parts": [
+      "half_f",
+      "half_r",
+      "sleeve"
+     ],
+     "note": "放在兩節正中間；half_f 跟前車、half_r 跟後車轉",
+     "mid": "vehicles/rail/metro_gangway_mid.glb",
+     "tris_mid": 466,
+     "far": "vehicles/rail/metro_gangway_far.glb",
+     "tris_far": 160
+    },
+    "metro_head_cabin": {
+     "zh": "電車車頭（車內）",
+     "file": "vehicles/rail/metro_head_cabin.glb",
+     "tris": 57666,
+     "size": [
+      3.16,
+      2.59,
+      23.41
+     ],
+     "parts": [],
+     "note": "和 metro_head 同一個原點疊上去；遠景不用載",
+     "mid": "vehicles/rail/metro_head_cabin_mid.glb",
+     "tris_mid": 8154
+    },
+    "metro_middle_cabin": {
+     "zh": "電車中間節（車內）",
+     "file": "vehicles/rail/metro_middle_cabin.glb",
+     "tris": 65792,
+     "size": [
+      3.16,
+      2.26,
+      23.5
+     ],
+     "parts": [],
+     "note": "和 metro_middle 同一個原點疊上去；遠景不用載",
+     "mid": "vehicles/rail/metro_middle_cabin_mid.glb",
+     "tris_mid": 8346
+    }
+   }
   }
  }
 }
