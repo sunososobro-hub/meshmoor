@@ -360,8 +360,8 @@
      "file": "nature/forest/shrub_wild.glb",
      "mid": "nature/forest/shrub_wild_mid.glb",
      "far": "nature/forest/shrub_wild_far.glb",
-     "tris": 184,
-     "tris_mid": 46,
+     "tris": 272,
+     "tris_mid": 68,
      "tris_far": 6,
      "size": [
       2.73,

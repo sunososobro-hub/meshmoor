@@ -141,24 +141,44 @@ def stone_stele():                      # memorial: stepped base, moulded pedest
         m.face([ed(s, 0) - dn, ed(s, N // 2) - dn, ed(s, N) - dn, V(0, 6.36, 0)], '#6b6962', V(0, -1, 0))
     m.bar((-.56, 6.93, 0), (.56, 6.93, 0), .1, '#aeaba2', ends='ab'); m.lathe(0, 0, [(.07, 6.95, '#aeaba2'), (.11, 7.03, '#aeaba2'), (0, 7.1, WHITE)], 4); return m
 
-def shrub_cluster():                    # same eleven spots as the first version, each now a mound of overlapping leaf skirts
-    m = Kit(); r = np.random.default_rng(7); C = ('#4d7a3a', '#5a8a42', '#436d36', '#668f4a'); L = []
-    for i in range(11): a, d = r.random() * 6.28, 2.9 * math.sqrt(r.random()); R = .7 + r.random() * .55; L.append((V(d * math.cos(a), R * .45, d * math.sin(a)), R, C[i % 4]))
-    q = np.random.default_rng(3); inside = lambda p, me: any(o is not me and np.linalg.norm((p - o[0]) / V(1, .8, 1)) < o[1] * .86 for o in L)
+def shrub_cluster(leaves=321):          # same eleven spots as before and a few small mounds between them, grown into one clump; leaves are strewn over it, none in rows
+    m = Kit(); r = np.random.default_rng(7); C = ('#4d7a3a', '#5a8a42', '#436d36', '#668f4a'); L = []; lo, hi = V(-3.89, -.56, -3.05), V(3.744, 1.526, 2.943)
+    for i in range(11): a, d = r.random() * 6.28, 2.9 * math.sqrt(r.random()); R = .7 + r.random() * .55; L.append([V(d * math.cos(a), R * .38, d * math.sin(a)), V(R, R * .92, R), C[i % 4]])
+    q = np.random.default_rng(12)
+    for i in range(4):                                                                                                      # fillers lean against a big one, lower than it
+        b, t = L[i * 2 % 11], q.random() * 6.28; R = q.uniform(.42, .62); L.append([V(b[0][0] + math.cos(t) * b[1][0], R * .3, b[0][2] + math.sin(t) * b[1][0]), V(R, R * .95, R), C[(i + 2) % 4]])
+    for l in L: l[1] = l[1] * q.uniform(.90, 1.10, 3)
+    depth = lambda p, me: min([np.linalg.norm((p - o[0]) * (1, 1 if p[1] > o[0][1] else 0, 1) / o[1]) for o in L if o is not me] or [9])               # < 1: inside another mound; below its middle a mound goes straight down
+    dark, mid, top = '#1d3a1f', None, '#a9cb62'; T = []
+    def tone(p, n, g, k=0.):                                                                                                # light falls from above, the foot and the gaps stay dark
+        t = .52 * min(1, max(0, (p[1] + .15) / 1.45)) + .34 * max(0, n[1]) + k - .28 * max(0, 1.25 - depth(p, g)) * 2; g = g[2]; return mix(dark, g, max(0, min(1, t * 2.1))) if t < .476 else mix(g, top, min(.85, (t - .476) * 1.25))
+    H = {}                                                                                                                  # every mound's hull, to ask whether a point is really hidden in it
+    def hidden(p, me):
+        for o in L:
+            if o is me: continue
+            A, e1, e2 = H[id(o)]; d = p - o[0]; h = np.cross(d, e2); a = (e1 * h).sum(1); a = np.where(abs(a) < 1e-12, 1e-12, a); x = o[0] - A; u = (x * h).sum(1) / a; k = np.cross(x, e1); v = (k @ d) / a; t = (e2 * k).sum(1) / a
+            if ((u >= 0) & (v >= 0) & (u + v <= 1) & (t > 1)).any(): return True                                            # the ray from its middle through p meets the hull behind p
+        return False
     for me in L:
-        c, R, g = me; spin = q.random() * 6.28; ax = unit(V(q.uniform(-.38, .38), 1, q.uniform(-.38, .38))); u = unit(np.cross(ax, V(0, 0, 1))); w = np.cross(u, ax)
-        at = lambda th, a, k: c + (u * math.sin(th) * math.cos(a) + ax * math.cos(th) + w * math.sin(th) * math.sin(a)) * V(1, .86, 1) * R * k
-        for k, (t0, t1, n) in enumerate(((0, 46, 6), (21, 80, 9), (45, 112, 7))):
-            t0, t1 = math.radians(t0), math.radians(t1); s = spin + k * .5; hi, lo = mix(g, '#b5d468', .42 - .16 * k), mix(g, '#1f3d22', .16 + .22 * k); T, D, B = [], [], []
-            for i in range(n):
-                a, b = s + 6.2832 * (i + q.uniform(-.22, .22)) / n, s + 6.2832 * (i + .5) / n
-                T.append(at(t1 * q.uniform(1.0, 1.2), a, 1.02 + .07 * q.random())); D.append(at(t0 + (t1 - t0) * q.uniform(.66, .74), b, 1.0)); B.append(at(t0, a, (1, .94, .8)[k]))
-            if k == 2: T = [V(c[0] + (p[0] - c[0]) * 1.0, -.56 + .1 * q.random(), c[2] + (p[2] - c[2]) * 1.0) for p in T]            # skirts reach into the ground, also on a slope
-            if k == 2: D = [V(c[0] + (p[0] - c[0]) * .97, -.04 - .1 * q.random(), c[2] + (p[2] - c[2]) * .97) for p in D]
-            top = at(0, 0, 1.02); nm = lambda p: unit((p - c) * V(1, 1.3, 1) + V(0, .15 * R, 0))
-            for i in range(n):
-                j = (i + 1) % n; F = [((top, T[i], D[i]), (lo, hi, lo)), ((top, D[i], T[j]), (lo, lo, hi))] if k == 0 else [((B[i], T[i], D[i]), (lo, hi, lo)), ((B[i], D[i], B[j]), (lo,) * 3), ((B[j], D[i], T[j]), (lo, lo, hi))]
-                for f, cs in F:
-                    if all(inside(p, me) for p in f): continue
-                    e = np.cross(f[1] - f[0], f[2] - f[0]); o = np.mean(f, 0) - c; e = unit(e) * (1 if e @ o > 0 else -1); m.face(f, cs, o, [unit(nm(p) + e * .5) for p in f])
-    return m
+        c, R, g = me; k = 7 if R[0] > .65 else 5; spin = q.random() * 6.28; rows = [(-1, .97), (.36, .98)]; P = []
+        for j, (h, w) in enumerate(rows): P.append([V(c[0] + math.cos(t) * R[0] * w * f, -.56 if j == 0 else c[1] + h * R[1] * f, c[2] + math.sin(t) * R[2] * w * f) for i in range(k) for t, f in [(spin + 6.2832 * (i + .5 * (j == 1) + q.uniform(-.16, .16)) / k, q.uniform(.90, 1.04))]])
+        tip = c + V(q.uniform(-.1, .1), R[1] * .93, q.uniform(-.1, .1)); nm = lambda p, c=c, R=R: unit((p - c) / R * V(1, 1 if p[1] > c[1] else .1, 1) + V(0, .12, 0)); F = []
+        for i in range(k): j = (i + 1) % k; F += [(P[0][i], P[0][j], P[1][i]), (P[0][j], P[1][j], P[1][i]), (P[1][i], P[1][j], tip)]
+        F = np.array(F); H[id(me)] = F[:, 0], F[:, 1] - F[:, 0], F[:, 2] - F[:, 0]; T += [(me, f, nm) for f in F]
+    show = [(u, v, 1 - u - v) for u in (.02, .25, .5, .75, .96) for v in (.02, .25, .5, .75, .96) if u + v <= 1]; T = [(me, f, nm) for me, f, nm in T if not all(x[1] < -.2 or hidden(x, me) for x in (np.array(w) @ f for w in show))]
+    for me, f, nm in T:
+            c = me[0]; o = sum(f) / 3 - c; o[1] = max(o[1], 0); m.face(f, [tone(x, nm(x), me, -.22) for x in f], o, [nm(x) for x in f])
+    area = np.cumsum([np.linalg.norm(np.cross(f[1] - f[0], f[2] - f[0])) * (.6 if f[0][1] < -.5 or f[1][1] < -.5 else 1) for _, f, _ in T]); at = []
+    while len(at) < leaves:
+        best = None
+        for _ in range(30):                                                                                                 # the loneliest of a few places: even, yet without a pattern
+            me, f, nm = T[int(np.searchsorted(area, q.random() * area[-1]))]; u, v = sorted(q.random(2)); p = f[0] * u + f[1] * (v - u) + f[2] * (1 - v)
+            if p[1] < -.12 or hidden(p + nm(p) * .04, me): continue
+            d = min((np.linalg.norm(p - x) for x in at), default=9)
+            if best is None or d > best[0]: best = d, me, p, nm(p)
+        if best is None: continue
+        _, me, p, n = best; at.append(p); up = unit(V(0, 1, 0) - n * n[1] + V(.02, 0, .01)); a = q.normal(0, 1.0) + (math.pi if q.random() < .22 else 0); t = up * math.cos(a) + np.cross(n, up) * math.sin(a)      # most tips up, every fifth one down
+        d = unit(t + n * q.uniform(.04, .34)); w = unit(np.cross(n, d)) + n * q.uniform(-.22, .22); u = unit(np.cross(d, w)); u = u if u @ n > 0 else -u; z = q.uniform(.44, .68) * (.62 + .50 * me[1][0]); p = p + n * .085
+        f = [p - d * z * .42 - u * z * .06, p - w * z * .37, p + d * z * .58 - u * z * .05, p + w * z * .37]; k = q.uniform(-.07, .07) + (.12 if q.random() < .06 else 0); c = [tone(x, n, me, k + e) for x, e in zip(f, (-.20, .0, .17, .05))]
+        for h, e in (((0, 1, 2), -1), ((0, 2, 3), 1)): g = unit(u * .75 + n * .7 + w * e * .30); m.face([f[x] for x in h], [c[x] for x in h], n, [g] * 3)
+    P = np.array(m.p); a, b = P.min(0), P.max(0); m.p = list(lo + (P - a) / (b - a) * (hi - lo)); return m

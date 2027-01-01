@@ -1452,11 +1452,11 @@
     "shrub_cluster": {
      "zh": "矮樹叢",
      "file": "street/shrub_cluster.glb",
-     "tris": 581,
+     "tris": 870,
      "size": [
       7.63,
       2.09,
-      6.0
+      5.99
      ]
     },
     "store_shell": {
@@ -1482,11 +1482,11 @@
     "street_lamp": {
      "zh": "路燈",
      "file": "street/street_lamp.glb",
-     "tris": 256,
+     "tris": 395,
      "size": [
       0.52,
-      8.64,
-      2.38
+      8.73,
+      2.46
      ]
     },
     "transformer_box": {
