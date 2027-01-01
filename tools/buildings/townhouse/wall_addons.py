@@ -58,7 +58,7 @@ def balcony(lv=0):
     if lv < 2:                          # drain spout through the foot of the low wall, rain streaks
         m.rod('body', (-1.02, .03, Z), (-1.02, .0, Z + .1), .028, '#c4c0b2', k=6 if lv == 0 else 4, caps=False); m.shade = None; m.quad('body', *[(-1.02 + .02 * u, .002 + .02 * v, Z + .088) for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1))], '#2c2b28', (0, 0, 1))
         runs(m, 'tint', DEEP, G, (0, 0, 1), lambda u, y: (u, y, Z + .004), [(-1.33, .06, TOP - .02, .0, .5), (1.36, .05, TOP - .02, .12, .46)] + ([(.35, .05, .2, -.03, .45), (-.62, .04, .2, -.02, .4)] if lv == 0 else []))
-    m.sockets = {'door_balcony': [[0, 0, 0]], 'ac': [[-i, FLOOR + .36, .54, 90]]}; return m
+    m.sockets = {'door_balcony': [[0, 0, 0]], 'ac': [[-i, round(FLOOR + .36, 2), .54, 90]]}; return m
 
 def blocks(m, g, lv):
     """pierced blocks (花磚), the same as in front_balcony: squares of 40 cm, each with a diamond between its corners"""
