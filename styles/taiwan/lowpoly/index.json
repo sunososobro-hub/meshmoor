@@ -1024,6 +1024,16 @@
       0.25,
       2.35
      ]
+    },
+    "delivery_box": {
+     "zh": "外送箱（裝在機車後面）",
+     "file": "vehicles/delivery_box.glb",
+     "tris": 144,
+     "size": [
+      0.47,
+      0.51,
+      0.49
+     ]
     }
    }
   },
