@@ -1394,17 +1394,21 @@
     "moto_cockpit": {
      "zh": "機車車頭（第一人稱）",
      "file": "vehicles/moto_cockpit.glb",
-     "tris": 3297,
+     "tris": 37908,
      "size": [
-      0.83,
-      0.63,
-      0.97
+      0.82,
+      0.62,
+      1.03
      ],
      "parts": [
       "body",
+      "tach_bar",
+      "digit_100",
+      "digit_10",
+      "digit_1",
       "handlebar"
      ],
-     "note": "和 scooter.glb 同一套座標；handlebar 節點繞自己的 y 轉就是打龍頭"
+     "note": "和 sportbike 同一台車、同一套座標，把手給 hands_glove_ride 握。handlebar 繞自己的 y 轉就是打龍頭。tach_bar 的 scale.x 0～1 是轉速（從騎士左邊長到右邊，檔案裡是 .11 怠速）；digit_100／10／1 共用一條 11 格的數字圖（0～9、空白），改貼圖 offset.x：要顯示 n，個位填 n/11，十位、百位填 (n-10)/11（檔案裡預設是空白）。材質 mirror 是鏡面、paint 是車色、Needle 和 GaugeLight 要自發光"
     },
     "sportbike": {
      "zh": "大型重機",

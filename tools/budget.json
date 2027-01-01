@@ -1233,7 +1233,7 @@
  "styles/modern/realistic/vehicles/cars/van_wheel_far.glb": [697, 196608, 1, 1, 0, 79452],
  "styles/modern/realistic/vehicles/cars/van_wheel_mid.glb": [2597, 786432, 1, 1, 0, 207596],
  "styles/modern/realistic/vehicles/lifeboat.glb": [2425, 524288, 5, 8, 0, 134184],
- "styles/modern/realistic/vehicles/moto_cockpit.glb": [3297, 0, 8, 12, 1, 100736],
+ "styles/modern/realistic/vehicles/moto_cockpit.glb": [37908, 3187968, 12, 18, 1, 1371948, "#540：第一人稱貼臉看、全場只有一台，照車輛預算重做：倒角、螺絲、拉桿、油管、可動儀表；材質改用一張共用 PBR 圖表"],
  "styles/modern/realistic/vehicles/ocean_liner.glb": [31086, 3407872, 20, 20, 0, 1754016],
  "styles/modern/realistic/vehicles/offroad_body.glb": [44276, 9961472, 8, 27, 1, 3545884],
  "styles/modern/realistic/vehicles/offroad_body_far.glb": [2488, 819200, 8, 27, 1, 355052],

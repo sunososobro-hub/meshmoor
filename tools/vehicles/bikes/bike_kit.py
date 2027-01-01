@@ -108,7 +108,7 @@ class Kit:
             for j in range(nc if closed_c else nc - 1):
                 if (i, j) in skip: continue
                 k = (j + 1) % nc; F.append((i * nc + j, i * nc + k, (i + 1) * nc + k, (i + 1) * nc + j)); MT.append(mats.get((i, j), mat))
-        sub = (2 if sub is None else sub) + (s.fine if sub is None else 0) - s.level; sub = max(0, sub)
+        sub = (2 if sub is None else sub) - s.level; sub = max(0, sub)
         # creases go in through a custom edge attribute, so the mesh is made here and handed over as is
         me = bpy.data.meshes.new('c'); me.from_pydata([tuple(p) for p in R.reshape(-1, 3)], [], F)
         cr = {}

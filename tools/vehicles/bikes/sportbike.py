@@ -96,7 +96,7 @@ def tank(k):
           (.050, (.120, .690), (.122, .742), (.156, .820), (.144, .882), (.076, .916), (0, .921)), (.150, (.144, .682), (.148, .742), (.194, .828), (.176, .890), (.096, .926), (0, .932)),
           (.260, (.166, .692), (.182, .752), (.214, .830), (.186, .886), (.102, .915), (0, .922)), (.350, (.162, .716), (.184, .772), (.204, .830), (.164, .872), (.090, .892), (0, .896)), (.425, (.134, .746), (.150, .786), (.158, .822), (.126, .850), (.070, .864), (0, .868))]
     rows = [[(x, y, z) for x, y in r] for z, *r in st]; rows.append([(x * .93, y - .030, .440) for x, y, z in rows[-1]])
-    k.skin(rows, 'Paint', sym=True, thick=0, crease_c={2: .9, 3: .2}, crease_r={6: .4}, out=(0, .76, .2))
+    k.skin(rows, 'Paint', sym=True, thick=0, crease_c={2: .9, 3: .2}, crease_r={6: .4}, sub=2 + k.fine, out=(0, .76, .2))
     # filler cap: ring, lid, lock, screws
     c, n = V(0, .9235, .172), unit(V(0, 1, .02))
     k.lathe([(.049, -.006), (.049, .002), (.046, .005), (.036, .005), (.035, .003), (0, .003)], c, n, 32, '#8f9295', 'metal')
@@ -125,7 +125,7 @@ def steering(k):
     for s in (1, -1):
         k.bolt(at(s * .122, -.012, .010), -Z, .0055, .006); k.bolt(at(s * .100, -.0115, .010), -Z, .0055, .006)
     if k.level < 2:      # ignition lock
-        k.box(at(0, .070, .012), (.040, .032, .034), np.stack([X, up, Z], 1), .008, BLACK, 'plastic'); k.lathe([(.0155, 0), (.0155, .006), (.012, .009), (.006, .009), (.006, .006), (0, .006)], at(0, .070, .029), up, 20, STEEL, 'metal')
+        k.box(at(0, .060, -.022), (.036, .030, .030), np.stack([X, up, Z], 1), .008, BLACK, 'plastic'); k.lathe([(.0155, 0), (.0155, .006), (.012, .009), (.006, .009), (.006, .006), (0, .006)], at(0, .060, -.007), up, 20, STEEL, 'metal')
         # lower clamp
         k.plate([(u * .95, v * .9) for u, v in poly], lambda u, v, w: at(u, v, w) + DOWN * .165, .026, .003, 0, '#3b3d41', 'cast')
     for s in (1, -1): bar(k, s)
@@ -181,17 +181,17 @@ def bar(k, s):
         for i in (0, 1): k.lathe([(.0060, 0), (.0060, .012), (.0052, .014)], top + unit(V(-s * .012, .004, .030)) * (.002 + .016 * i * 0), unit(V(-s * .012, .004, .030)), 8, STEEL, 'metal')
 
 # ---------------------------------------------------------------- the rest of the bike
-def side_panel(k, s):
+def side_panel(k, s, whole=True):
     rows = [[(.182, .716, .770), (.240, .724, .640), (.250, .735, .490), (.238, .746, .340), (.204, .750, .205)], [(.194, .628, .690), (.262, .642, .590), (.260, .650, .450), (.246, .664, .330), (.212, .678, .205)],
             [(.196, .530, .605), (.262, .544, .525), (.250, .556, .420), (.238, .570, .330), (.210, .588, .225)], [(.184, .425, .525), (.240, .438, .470), (.228, .446, .400), (.218, .458, .340), (.196, .476, .258)],
             [(.160, .300, .445), (.190, .306, .410), (.186, .314, .370), (.180, .322, .332), (.164, .334, .285)]]
-    R = np.array(rows) * [s, 1, 1]
-    k.skin(R, 'Paint', skip=[(1, 2), (2, 2)], mats={(i, 0): 'Accent' for i in range(1, 4)}, crease_r={1: .3}, crease_c={1: .8}, out=(0, .55, .35))
+    R = np.array(rows if whole else rows[:3]) * [s, 1, 1]
+    k.skin(R, 'Paint', skip=[(1, 2), (2, 2)] if whole else [(1, 2)], mats={(i, 0): 'Accent' for i in range(1, 4 if whole else 2)}, crease_r={1: .3}, crease_c={1: .8}, out=(0, .55, .35))
     # louvres in the vent
     if k.level < 2:
         for i in range(3):
             y = .618 - i * .030; k.box((s * .236, y, .385), (.004, .030, .100), turn((0, 0, 1), s * .7) @ turn((1, 0, 0), -.12), .001, BLACK, 'plastic')
-    if k.level == 0:
+    if k.level == 0 and whole:
         for p, n in (((.2435, .728, .55), (1, .25, .2)), ((.229, .742, .30), (1, .3, -.2)), ((.184, .325, .355), (1, -.2, 0))): k.bolt(V(s * p[0], p[1], p[2]), (s * n[0], n[1], n[2]), .0065, .003, '#2a2b2d')
 
 def belly(k):
@@ -425,8 +425,48 @@ def sportbike(level):
     name = 'sportbike' + ('', '_mid', '_far')[level]
     return k.save(os.path.join(ROOT, 'styles/modern/realistic/vehicles', name + '.glb'), MATS, SOCKETS, (1024, 512, 256)[level], alone=('wheel_front', 'wheel_rear'), quality=(86, 82, 78)[level], fold=FOLD[level])
 
+def digits():
+    """0 to 9 and an empty cell, seven bars each, drawn by us"""
+    w, h = 48, 80; im = Image.new('RGB', (w * 11, h), (3, 5, 6)); d = ImageDraw.Draw(im); t = 9; x0, x1, y0, y1 = 8, 40, 7, 73; ym = (y0 + y1) // 2; g = 2; c = (226, 242, 245)
+    def flat(o, x, y): d.polygon([(o + x + g, y), (o + x + g + t / 2, y - t / 2), (o + x1 - g - t / 2, y - t / 2), (o + x1 - g, y), (o + x1 - g - t / 2, y + t / 2), (o + x + g + t / 2, y + t / 2)], fill=c)
+    def up(o, x, a, b): d.polygon([(o + x, a + g), (o + x + t / 2, a + g + t / 2), (o + x + t / 2, b - g - t / 2), (o + x, b - g), (o + x - t / 2, b - g - t / 2), (o + x - t / 2, a + g + t / 2)], fill=c)
+    for n, on in enumerate(('abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg')):
+        o = n * w
+        for q, f in dict(a=lambda: flat(o, x0, y0), g=lambda: flat(o, x0, ym), d=lambda: flat(o, x0, y1), f=lambda: up(o, x0, y0, ym), e=lambda: up(o, x0, ym, y1), b=lambda: up(o, x1, y0, ym), c=lambda: up(o, x1, ym, y1)).items():
+            if q in on: f()
+    return im
+
+HIGH = {'paint': MATS['Paint'], 'plastic': dict(sheet=True), 'alu': dict(sheet=True), 'rubber': dict(sheet=True), 'accent': MATS['Accent'], 'glass': dict(MATS['Glass'], alpha=.26), 'mirror': MATS['Mirror'], 'screen': dict(col='#0a0f12', rough=.14, emissive=(.006, .010, .012), shade=0),
+        'LampHead': MATS['LampHead'], 'GaugeLight': dict(col='#9fc3c9', rough=.5, emissive=(.25, .42, .45), shade=0), 'Needle': dict(col='#e8f6f8', rough=.5, emissive=(.75, .9, .95), shade=0), 'digits': dict(picture='digits', rough=.3, emissive=(1, 1, 1), shade=0)}
+
+def moto_cockpit():
+    k = Kit(0, 1); k.on('body', (0, 0, 0)); cowl(k); lining(k); screen(k); mirrors(k); tank(k); at, R = dash(k)
+    for s in (1, -1): side_panel(k, s, False)
+    k.box((0, .715, .22), (.22, .10, .40), None, .02, '#141517', 'plastic')
+    quad = lambda x0, x1, y0, y1, z, mat, **kw: k.add([at(x0, y0, z), at(x1, y0, z), at(x1, y1, z), at(x0, y1, z)], [(0, 1, 2, 3)], mat, closed=False, out=at(0, 0, 1), **kw)     # x falls from the rider's left to his right
+    L, W = .064, .128
+    for i in range(13):         # rev scale: a long tick every second one, the last three in the warning colour
+        x = L - W * i / 12; w = .0010 if i % 2 == 0 else .0006; quad(x + w, x - w, .0268, .0322 if i % 2 == 0 else .0300, -.0020, 'accent' if i > 9 else 'GaugeLight')
+    quad(L, L - W * 9.5 / 12, .0110, .0120, -.0020, 'GaugeLight'); quad(L - W * 9.5 / 12, L - W, .0110, .0120, -.0020, 'accent')
+    for i in range(6):          # fuel and heat, in steps
+        y = -.0345 + i * .0062
+        for x, n in ((-.050, 4), (.064, 3)): quad(x, x - .014, y, y + .0042, -.0020, 'GaugeLight' if i < n else 'plastic', col='#22282b', tile='gloss')
+    for i in range(5):          # shift lamps in the frame, unlit
+        k.lathe([(.0032, 0), (.0028, .0012), (0, .0016)], at((2 - i) * .012, .0415, -.0044), R @ V(0, 0, -1), 10, '#3a1410' if i > 2 else '#20311f', 'gloss')
+    k.on('tach_bar', at(L, .0210, -.0026)); quad(L, L - W, .0135, .0258, -.0026, 'Needle'); k.scales = {'tach_bar': (.11, 1, 1)}
+    for i, n in enumerate(('digit_100', 'digit_10', 'digit_1')):
+        c = .0285 * (1 - i); k.on(n, at(c, -.0140, -.0024)); u = (10 if i < 2 else 0) / 11
+        quad(c + .0132, c - .0132, -.0355, .0075, -.0024, 'digits', uv=[[(u + .002, .99), (u + 1 / 11 - .002, .99), (u + 1 / 11 - .002, .01), (u + .002, .01)]])
+    k.on('handlebar', PIVOT); steering(k)
+    for s in (1, -1): k.tube([leg(s, .735), leg(s, .500)], .0210, '#d9dadb', 'metal', 16)
+    kind = lambda t: 'alu' if t in ('metal', 'cast', 'anodised', 'pipe', 'rim') else 'rubber' if t in ('grip', 'seat') else 'plastic'
+    for p in k.parts: p['mat'] = kind(p['tile']) if p['mat'] == 'Trim' else p['mat'] if p['mat'] in HIGH else p['mat'].lower()
+    return k.save(os.path.join(ROOT, 'styles/modern/realistic/vehicles/moto_cockpit.glb'), HIGH, {'steer_axis': SOCKETS['steer_axis'], 'eye': SOCKETS['eye']}, 1024, pictures={'digits': digits()},
+                  extras={'tach_bar': {'move': 'scale x 0..1'}, **{n: {'cells': 11} for n in ('digit_100', 'digit_10', 'digit_1')}})
+
 if __name__ == '__main__':
     want = sys.argv[1:] or ['sportbike', 'moto_cockpit']
     for w in want:
         if w == 'sportbike': [sportbike(i) for i in range(3)]
+        elif w == 'moto_cockpit': moto_cockpit()
         elif w[-1] in '012': sportbike(int(w[-1]))
