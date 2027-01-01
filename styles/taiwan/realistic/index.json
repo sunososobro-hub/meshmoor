@@ -496,15 +496,150 @@
     "green_turtle": {
      "zh": "綠蠵龜",
      "file": "nature/green_turtle.glb",
-     "tris": 5000,
+     "tris": 3060,
      "size": [
-      1.37,
+      1.35,
       0.39,
       1.32
      ],
      "parts": [],
+     "clips": [
+      "swim",
+      "graze",
+      "breathe"
+     ],
      "far": "nature/green_turtle_far.glb",
-     "note": "佔位版：頭朝 +z、背朝 +y，原點在身體中間（游泳用，不是底部）。一個面、一張 512 底色圖，沒有骨架"
+     "note": "頭朝 +z、背朝 +y，原點在背甲中間（游泳用，不是底部）。一個網格、一個材質、15 根骨頭；不播動作也能直接當靜態網格用"
+    },
+    "coral_table": {
+     "zh": "桌形珊瑚",
+     "file": "nature/coral_table.glb",
+     "tris": 3312,
+     "size": [
+      1.24,
+      0.56,
+      1.21
+     ],
+     "parts": [],
+     "far": "nature/coral_table_far.glb",
+     "note": "原點在底部中間，底座往下多 4 公分埋進海底；兩層盤，邊緣有小枝"
+    },
+    "coral_branch": {
+     "zh": "分枝珊瑚",
+     "file": "nature/coral_branch.glb",
+     "tris": 2546,
+     "size": [
+      0.76,
+      0.45,
+      0.72
+     ],
+     "parts": [],
+     "far": "nature/coral_branch_far.glb",
+     "note": "原點在底部中間，底座往下多 4 公分；鹿角狀，枝尖淺色"
+    },
+    "coral_brain": {
+     "zh": "腦紋珊瑚",
+     "file": "nature/coral_brain.glb",
+     "tris": 986,
+     "size": [
+      1.04,
+      0.69,
+      0.9
+     ],
+     "parts": [],
+     "far": "nature/coral_brain_far.glb",
+     "note": "團塊形。原點在底部中間，往下多 4 公分"
+    },
+    "coral_soft": {
+     "zh": "軟珊瑚",
+     "file": "nature/coral_soft.glb",
+     "tris": 1764,
+     "size": [
+      0.85,
+      0.45,
+      0.78
+     ],
+     "parts": [],
+     "far": "nature/coral_soft_far.glb",
+     "note": "皮革狀菇形軟珊瑚，一大兩小。原點在底部，往下多 4 公分"
+    },
+    "fish_butterfly": {
+     "zh": "漂浮蝴蝶魚",
+     "file": "nature/fish_butterfly.glb",
+     "tris": 420,
+     "size": [
+      0.06,
+      0.13,
+      0.18
+     ],
+     "parts": [],
+     "far": "nature/fish_butterfly_far.glb",
+     "note": "體長 18 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做"
+    },
+    "fish_sergeant": {
+     "zh": "條紋豆娘魚",
+     "file": "nature/fish_sergeant.glb",
+     "tris": 412,
+     "size": [
+      0.05,
+      0.1,
+      0.16
+     ],
+     "parts": [],
+     "far": "nature/fish_sergeant_far.glb",
+     "note": "雀鯛科，體長 16 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做"
+    },
+    "fish_parrot": {
+     "zh": "綠鸚哥魚",
+     "file": "nature/fish_parrot.glb",
+     "tris": 404,
+     "size": [
+      0.1,
+      0.15,
+      0.32
+     ],
+     "parts": [],
+     "far": "nature/fish_parrot_far.glb",
+     "note": "體長 32 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做"
+    },
+    "fish_idol": {
+     "zh": "角蝶魚",
+     "file": "nature/fish_idol.glb",
+     "tris": 458,
+     "size": [
+      0.06,
+      0.21,
+      0.23
+     ],
+     "parts": [],
+     "far": "nature/fish_idol_far.glb",
+     "note": "體長 20 公分，背鰭長絲往後拖。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做"
+    },
+    "seagrass": {
+     "zh": "海草（泰來藻）",
+     "file": "nature/seagrass.glb",
+     "tris": 2024,
+     "size": [
+      0.98,
+      0.31,
+      0.93
+     ],
+     "parts": [],
+     "far": "nature/seagrass_far.glb",
+     "note": "一叢寬約 0.9 m、高 0.28。原點在海底中間，根往下 3 公分；葉片是雙面單片，不用去背圖"
+    },
+    "sargassum": {
+     "zh": "馬尾藻",
+     "file": "nature/sargassum.glb",
+     "tris": 1880,
+     "size": [
+      0.41,
+      0.5,
+      0.35
+     ],
+     "parts": [],
+     "far": "nature/sargassum_far.glb",
+     "note": "一叢高 0.47 m，有小氣囊。原點在海底中間，根往下 3 公分；葉片是雙面單片，不用去背圖"
     }
    }
   },
