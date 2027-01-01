@@ -34,7 +34,7 @@
 ## 做法
 
 - 用程式做：`tools/base/mesh.py`（把多邊形變成 glb）＋一個造型一個函式，範例看 `tools/kits/siege/shapes.py`；低模共用的管子、球、流蘇等在 `tools/base/lowpoly.py`。每組開自己的檔 `tools/<種類>/<組名>.py`，**不要改 `base/` 和別組的檔**，這樣大家不會撞在一起。`Mesh` 缺頂點色就在自己的檔裡繼承它再加。
-- 要布林、倒角、雕凹凸，用 Blender：`pip install bpy --break-system-packages`（沒有視窗，用程式叫）。
+- 要布林、倒角、雕凹凸，用 Blender：`pip install bpy --break-system-packages`（沒有視窗，用程式叫）。先看 [踩坑表](blender-traps.md)；貼圖交件前跑 `python3 tools/pixel_check.py <檔>`。
 - 人的臉、手、身體不要從零捏，改現成的那個。
 
 ## 驗收：一定要自己看圖
