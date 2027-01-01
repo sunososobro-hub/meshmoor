@@ -754,6 +754,36 @@
       3.8
      ],
      "parts": []
+    },
+    "shell_ginger": {
+     "zh": "月桃（寫實）",
+     "file": "nature/garden/shell_ginger.glb",
+     "mid": "nature/garden/shell_ginger_mid.glb",
+     "far": "nature/garden/shell_ginger_far.glb",
+     "tris": 308,
+     "tris_mid": 88,
+     "tris_far": 6,
+     "size": [
+      2.19,
+      2.06,
+      2.32
+     ],
+     "parts": []
+    },
+    "hibiscus": {
+     "zh": "朱槿（寫實）",
+     "file": "nature/garden/hibiscus.glb",
+     "mid": "nature/garden/hibiscus_mid.glb",
+     "far": "nature/garden/hibiscus_far.glb",
+     "tris": 444,
+     "tris_mid": 70,
+     "tris_far": 6,
+     "size": [
+      2.09,
+      2.03,
+      2.13
+     ],
+     "parts": []
     }
    }
   },

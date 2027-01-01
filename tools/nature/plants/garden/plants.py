@@ -150,8 +150,55 @@ def round_(kind):
     return m
 def tree_round(kind): return fit(round_(kind), 'tree_round', fit(round_(''), 'tree_round') if kind else None)
 
+# ---------- shell ginger ----------
+def shell_ginger(kind):
+    """canes that lean out from one root, long leaves in two rows along each, every leaf a picture of its own; from the ends of some hang the white and yellow flowers"""
+    m, near = Mesh(), kind == ''; n = 8; z = 0
+    for i in range(n):
+        g = np.random.default_rng((61, i)); a = i * 2.39996 + g.uniform(-.25, .25); q = math.sqrt((i + .4) / n); o = V(math.cos(a), 0, math.sin(a)); s = V(-o[2], 0, o[0]); L = (1.58 - .26 * q) * g.uniform(.95, 1.05); foot = o * .20 * q; lean = .06 + .50 * q; dr = nz(UP + o * lean); at = lambda t: foot + dr * L * t - UP * .07 * (t == 0); flower = i in (1, 3, 4, 6, 7)
+        if not near and i in (2, 5): continue
+        tube(m, [at(t) for t in (0, .97)], [.019, .008] if near else [.024, .012], 3, 'ginger_a', [.5, .95], v0=.02, v1=.16)
+        k = 5 if near else 2
+        for j in range(k):
+            t = .20 + .78 * (j + (.9 if near else .8)) / k; sg = 1 if (j + i) % 2 else -1; z += 1; r = np.random.default_rng((61, 9, z)); last = j == k - 1; l = .84 * (1 - .7 * (t - .66) ** 2) * r.uniform(.92, 1.06) * (1 if near else 1.14); d = o * (.55 if last else .18) + s * sg * (.25 if last else 1.) + V(.001, 0, 0); b = math.atan2(d[2], d[0]); e = (1.25 if last else .98) - .30 * (1 - t) + r.uniform(-.10, .10); seg = 3 if near else 2; M, sd, up = bow(at(t), b, e, l, seg, (1.05 if last else 1.35) * r.uniform(.85, 1.15), sg * r.uniform(-.15, .55), 1.4); ph, tone = r.random(), r.uniform(.90, 1.08)
+            light = lambda p, v, x: np.clip((.52 + .44 * np.clip(p[1] / 1.5, 0, 1)) * (.78 + .24 * v) * 1.06 * tone, .15, 1)
+            sheet(m, M, sd, up, [l * (.225 if near else .27)] * (seg + 1), 'ginger_a' if r.random() < .5 else 'ginger_b', lambda p, up, s, f: nz(up * .9 + UP * .45 + s * .12), light, ph, lambda v, x: .06 + .5 * v + .1 * x, us=(0, 1), flip=r.random() < .5)
+        if flower and (near or i in (3, 7)):
+            p = at(.97); d = nz(o * .66 - UP * .85); card(m, p - d * .02, d, s, .25, .48, 'raceme', lambda p, up, s, f: nz(o * .6 + UP * .7), lambda p, v, x: 1., .5, 1, 0., -.62, stiff=(.05, .25), wide=near)
+    P = np.concatenate(m.P); m.k = V(1, 1, 1)
+    return m
+
+# ---------- hibiscus ----------
+def flower(m, near, p, d, R, ph):
+    """an open flower that looks towards d: five petals, each its own piece, bent back at the edge, and the long column out of the middle"""
+    s0 = nz(np.cross(d, V(.13, 1, .07))); s1 = np.cross(s0, d); nor = lambda q, up, s, f: nz(d * .7 + nz(q - p) * .35 + UP * .35)
+    if not near: M = [p + s1 * R * 1.05, p - s1 * R * 1.05]; sheet(m, np.array(M), [s0, s0], [d, d], [R * 2.1] * 2, 'hib_flower', nor, lambda p, v, x: 1., ph, lambda v, x: .2, us=(0, 1)); return
+    for i in range(5):
+        a = i * 2 * math.pi / 5 + ph; o = s0 * math.cos(a) + s1 * math.sin(a); sd = np.cross(d, o); M = np.array([p - d * R * .28 + o * R * .03, p + d * R * .10 + o * R * .62, p - d * R * .02 + o * R * 1.06]) + d * .004 * (i % 3); tw = .16
+        sheet(m, M, [nz(sd + d * tw)] * 3, [nz(d - o * .5), d, nz(d + o * .4)], [R * 1.16] * 3, 'petal', nor, lambda q, v, x: .80 + .22 * v, ph, lambda v, x: .10 + .25 * v, us=(0, 1), vs=(0, .60, 1))
+    c = nz(d * .9 - UP * .22 + s0 * .12)
+    for s in (s0, s1): card(m, p - d * R * .2, c, s, R * .44, R * 1.72, 'stamen', nor, lambda q, v, x: 1., ph, stiff=(.1, .2))
+def hibiscus(kind):
+    """a shrub of many stems, shining toothed leaves, red flowers as wide as a hand that look out of it on all sides, and some buds"""
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(71); cen, ext = V(0, 1.12, 0), V(.86, .86, .86); z = 0
+    for i in range(6 if near else 3):
+        a = i * 2.39996 * (1 if near else 1.6) + .4; o = V(math.cos(a), 0, math.sin(a)); h = r.uniform(1.15, 1.6); q = r.uniform(.30, .52); w = .024 if near else .036; P = [o * .06 - UP * .12, o * q * .42 + UP * h * .5, o * q + UP * h]; tube(m, P if near else [P[0], P[2]], [w, w * .72, .008] if near else [w, .012], 3, 'smooth', [.66, .72, .5] if near else [.66, .5], i * .7)
+    LOBES = [(V(0, 1.36, 0), .54)] + [(V(math.cos(a) * .42, y, math.sin(a) * .42), k) for a, y, k in ((.4, .84, .48), (1.65, 1.08, .47), (2.9, .76, .48), (4.15, 1.04, .47), (5.4, .80, .48))]; n = 148 if near else 33; K = np.array([k for _, k in LOBES]); C = np.array([c for c, _ in LOBES]); deep = lambda p, i: np.delete(np.linalg.norm(p - C, axis=1) / K, i).min()
+    for i, (c, k) in enumerate(LOBES):
+        nn = round(n * k ** 2 / (K ** 2).sum())
+        for s in range(nn):
+            z += 1; g = np.random.default_rng((71, z)); y = 1 - 1.70 * (s + .5) / nn; a = s * 2.39996 + i * 1.3; w = math.sqrt(max(0, 1 - y * y)); o = nz(V(math.cos(a) * w, y, math.sin(a) * w) + g.normal(0, .14, 3)); p = c + o * k * g.uniform(.62, .95); dd = deep(p, i); flip, ph, tint, turn, lift = g.random() < .5, g.random(), g.uniform(.88, 1.10), g.uniform(-1., 1.), g.uniform(.10, 1.0)
+            if dd < .66: continue
+            tang = nz(UP - o * o[1] + np.cross(o, UP) * turn + V(.01, 0, .02)); d = nz(tang + o * lift); H = (.54 if near else .92) * g.uniform(.82, 1.14); light = lambda p, v, x: np.clip((.42 + .56 * min(1.08, np.linalg.norm((p - cen) / ext)) ** 1.5) * min(1, .6 + .4 * (dd - .66) / .4) * (.76 + .26 * v) * (.68 + .34 * np.clip(p[1] / 1.4, 0, 1)) * 1.26 * tint, .12, 1)
+            card(m, p - d * H * .46, d, np.cross(d, o), H, H, 'hib', lambda p, up, s, f: nz(nz((p - cen) / ext) * .6 + nz(p - c) * .45 + UP * .32), light, ph, stiff=(.15, .8), flip=flip)
+    for i, (a, y) in enumerate(((1.15, .92), (1.95, 1.46), (.15, 1.16), (3.2, 1.22), (4.3, .90), (5.3, 1.42))):
+        if not near and i in (0, 3): continue
+        o = V(math.cos(a), 0, math.sin(a)); f = nz(o + UP * (.22 + .25 * (y > 1.4))); t = np.linspace(1.3, .1, 60); p = next((V(0, y, 0) + o * x for x in t if (np.linalg.norm(V(0, y, 0) + o * x - C, axis=1) / K).min() < .97), V(0, y, 0) + o * .6); flower(m, near, p + f * .12, f, .105, i * .9)
+        if near: q = p + np.cross(o, UP) * .17 + UP * .05 - o * .04; e = nz(o * .8 + UP * .75); [card(m, q - e * .03, e, s, .050, .20, 'calyx', lambda p, up, s, f: nz(o + UP * .5), lambda p, v, x: 1., .5, stiff=(.1, .3)) for s in (np.cross(o, UP), np.cross(np.cross(o, UP), e))] if i in (0, 2, 4) else None
+    return m
+
 # name: Chinese name, how to make it, is it a tree, does it stand in for a low-poly one (and where that is)
-KINDS = {'shrub_round': ('矮樹叢（寫實）', shrub_round, False), 'cherry_tree': ('櫻花（寫實）', cherry_tree, True), 'pine': ('松樹（寫實）', pine, True), 'court_tree': ('庭院樹（柏，寫實）', court_tree, True), 'tree_round': ('圓樹（寫實）', tree_round, True)}
+KINDS = {'shrub_round': ('矮樹叢（寫實）', shrub_round, False), 'cherry_tree': ('櫻花（寫實）', cherry_tree, True), 'pine': ('松樹（寫實）', pine, True), 'court_tree': ('庭院樹（柏，寫實）', court_tree, True), 'tree_round': ('圓樹（寫實）', tree_round, True), 'shell_ginger': ('月桃（寫實）', shell_ginger, False), 'hibiscus': ('朱槿（寫實）', hibiscus, False)}
 ORDER = ['shrub_round', 'cherry_tree', 'pine', 'court_tree', 'tree_round', 'shell_ginger', 'hibiscus']
 
 # ---------- far ----------

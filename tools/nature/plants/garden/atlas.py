@@ -183,6 +183,73 @@ def glossy(cell, seed, twigs):
             g.leaf(s, aa, l, l * r.uniform(.215, .255), c * d, -sg * r.uniform(-.2, .6), (1., r.uniform(.45, 1.)) if r.random() < .5 else (r.uniform(.45, 1.), 1.), .98, .20 if not new else .10, 5, 1.05, .80, 1.45)
     return g.done()
 
+# ---------- shell ginger ----------
+SHAPE = B.Pc([0, .035, .07, .13, .28, .48, .68, .85, .95, 1.], [.07, .07, .16, .52, .88, .98, .88, .56, .22, .01])
+def ginger(cell, seed):
+    """one leaf like a blade: a pale rib sunk in the middle, fine veins that leave it at a narrow angle, the face a little pleated along them and shining, the edge paler"""
+    _, _, W, H = CELL[cell]; w, h = W * K, H * K; y, x = np.mgrid[0:h, 0:w].astype(np.float32); Y = 1 - (y + .5) / h; X = ((x + .5) / w * 2 - 1) * 1.02 - .05 * np.sin(Y * 2.6 + seed) * Y; U = np.abs(X); edge = SHAPE(Y) * (1 + .018 * np.sin(Y * 46 + seed * X)); right = X > 0; q = Y - .115 * U; n = 6000; I = np.clip((q + .2) / 1.3 * n, 0, n - 1).astype(int)
+    big, fine = [np.array([line(n, seed * 7 + i + s, lo, hi) for s in (0, 1)])[right.astype(int), I] for i, lo, hi in ((0, 12, 40), (4, 120, 300))]; blot = cv2.resize(cloud(h // 4, w // 4, seed + 9, 10, 2), (w, h)); rel = U / np.maximum(edge, .02); col = C(74, 112, 50) * np.ones((h, w, 1)) * ((1 + .10 * big + .07 * fine) * np.where(right, .86, 1.12) * (.86 + .28 * blot))[..., None]
+    col *= (1 - .28 * np.exp(-((U - .07) / .07) ** 2))[..., None]; sh = np.exp(-((rel - (.52 if seed % 2 else .46)) / .16) ** 2) * ~right * np.clip(np.sin(Y * 3.4), 0, 1) * (.6 + .4 * blot) * (1 + .5 * big); col = col * (1 - .24 * np.clip(sh, 0, 1)[..., None]) + C(206, 224, 192) * .24 * np.clip(sh, 0, 1)[..., None]; e = np.clip((rel - .93) * 12, 0, 1)[..., None]; col = col * (1 - .45 * e) + C(160, 170, 96) * .45 * e
+    br = (np.clip((Y - .90) * 9, 0, 1) * np.clip(blot * 2 - .7, 0, 1))[..., None]; col = col * (1 - .7 * br) + C(140, 108, 62) * .7 * br; col *= (.72 + .28 * np.clip(Y * 5, 0, 1))[..., None]; nor = np.dstack([np.where(right, 1, -1) * (.30 + .4 * (U < .14)), np.clip(big * .22 + fine * .12, -.6, .6), np.ones((h, w))]); R = .070 * (1 - Y) ** .7 + .014; t = X / R; on = np.abs(t) < 1; rc = C(150, 176, 92) * (1.12 - .22 * t)[..., None] * (.8 + .2 * np.clip(Y * 6, 0, 1))[..., None]; col[on] = rc[on]; nor[on] = np.dstack([t * .8, 0 * t, np.ones_like(t)])[on]
+    g = Page(cell, 0); g.c, g.a, g.nm = col.astype(np.float32), ((U < edge) & (Y < .995)).astype(np.float32), (nor / np.linalg.norm(nor, axis=2, keepdims=True)).astype(np.float32); return g.done()
+def raceme(seed=161):
+    """the flowers, drawn foot up: they hang from their foot. Waxy white shells with pink ends on a downy stalk, the oldest open: a yellow lip with red lines"""
+    g = Page('raceme', seed); r = g.r; M = arc((128, 2), 0, 470, 24, .22); M[:, 0] = np.clip(M[:, 0], 40, 216); g.stick(M, 4.6, 2.0, C(150, 120, 84))
+    def shell(p, a, l, d): 
+        u = C(math.sin(a), math.cos(a)); g.shade(p + u * l * .5 - C(0, 4), l * .5, .24)
+        for s, c, w in ((.34, C(232, 228, 216), .27), (.58, C(238, 222, 216), .235), (.80, C(232, 158, 170), .165), (.94, C(214, 96, 122), .085)): g.ball(p + u * l * s, l * w, c * d * 1.22, 1.5, a)
+        g.blade(arc(p + u * l * .12, a + .05, l * .7, 6), np.array([.3, 1.4, 2.0, 2.0, 1.5, .9, .2]) * l / 60, C(250, 246, 238) * d, None, (1., .97), 0, 0, 1)
+    def bloom(p, a, l, d):
+        u = C(math.sin(a), math.cos(a)); v = C(u[1], -u[0]); shell(p, a - .55, l * .74, d * .96); shell(p, a + .55, l * .72, d * .9); T = np.linspace(0, 1, 9); w = l * np.array([.05, .16, .27, .34, .37, .36, .33, .26, .08]); L = arc(p + u * l * .12, a, l * 1.02, 8, -.25); D = np.c_[np.full(9, v[0]), np.full(9, v[1])]
+        g.poly(np.r_[L + D * w[:, None] * 1.0, (L - D * w[:, None] * 1.0)[::-1]], C(238, 196, 66) * d, (0, .2, 1)); g.poly(np.r_[L[2:] + D[2:] * w[2:, None] * .8, (L[2:] - D[2:] * w[2:, None] * .8)[::-1]], C(246, 212, 92) * d, (0, 0, 1))
+        for s in np.linspace(-.72, .72, 7):                # red lines fan out from the throat
+            P = np.array([L[i] + D[i] * w[i] * s * (.5 + .5 * i / 8) for i in range(1, 8 - int(abs(s) * 2))]); g.stick(P, l * .030, l * .012, C(196, 44, 46) * d)
+        g.poly([p + u * l * .05 - v * l * .09, p + u * l * .42, p + u * l * .05 + v * l * .09], C(206, 58, 52) * d, (0, 0, 1))
+    for z in (0, 1):
+        for i in range(13):
+            t = .10 + .84 * i / 12; x = t * 24; k = min(23, int(x)); p = M[k] + (M[k + 1] - M[k]) * (x - k); l = 74 * (1 - .52 * t) * r.uniform(.92, 1.08); sg = 1 if (i + z) % 2 else -1; d = (.84, 1.)[z]; a = sg * r.uniform(.75, 1.05) * (1.1 - .5 * t) * (1 if z else .7); (bloom if z and i in (1, 2, 4, 5) else shell)(p, a, l * (1.06 if i < 6 else 1), d)
+    shell(M[-3], .1, 34, 1.); return g.done()
+
+# ---------- hibiscus ----------
+def petal(seed=171):
+    """one petal, foot down: red, darker at the foot, lines that fan out, the edge in folds"""
+    _, _, W, H = CELL['petal']; w, h = W * K, H * K; y, x = np.mgrid[0:h, 0:w].astype(np.float32); Y = 1 - (y + .5) / h; X = ((x + .5) / w * 2 - 1) * 1.03; prof = B.Pc([0, .08, .25, .45, .65, .80, .92, .985, 1.], [.16, .20, .42, .72, .95, .97, .78, .36, .02]); edge = prof(Y) * (1 + .03 * np.sin(Y * 31 + X * 2)); top = .965 + .025 * np.sin(X * 11 + 1) - .05 * X ** 2; rel = X / np.maximum(prof(Y), .05); n = 3000; I = np.clip((rel + 1.1) / 2.2 * n, 0, n - 1).astype(int); vein, fold = line(n, seed, 12, 30)[I], line(n, seed + 1, 2, 7)[I]
+    k = np.clip(Y * 1.15, 0, 1); col = (C(122, 10, 26) * (1 - k[..., None]) + C(214, 34, 40) * k[..., None]) * (1 + (.06 * vein + .13 * fold * k))[..., None]; lip = np.clip((Y - .80) * 4, 0, 1)[..., None] * .30; col = col * (1 - lip) + C(238, 88, 74) * lip; g = Page('petal', 0); nor = np.dstack([fold * .35 * k + rel * .25, .2 * k, np.ones((h, w))]); g.c, g.a, g.nm = col.astype(np.float32), ((np.abs(X) < edge) & (Y < top)).astype(np.float32), (nor / np.linalg.norm(nor, axis=2, keepdims=True)).astype(np.float32); return g.done()
+def stamen(seed=172):
+    """the column that stands out of the flower: red, its upper half a brush of yellow anthers, five velvet knobs at the end"""
+    g = Page('stamen', seed); r = g.r; M = arc((32, 1), -.06, 226, 14, .12); g.stick(M, 4.6, 2.4, C(214, 62, 58))
+    for z in (0, 1):
+        for i in range(34): t = r.uniform(.46, .93); x = t * 14; k = min(13, int(x)); p = M[k] + (M[k + 1] - M[k]) * (x - k); sg = -1 if i % 2 else 1; e = np.clip(p + C(sg * r.uniform(5, 19), r.uniform(1, 11)), 5, (59, 250)); d = (.72, 1.)[z]; g.stick([p, (p + e) / 2, e], 1.0, .8, C(226, 104, 84) * d); g.ball(e, r.uniform(3.0, 4.0), C(240, 196, 62) * d * r.uniform(.9, 1.05))
+    for a in (-1.1, -.5, 0, .5, 1.1): e = M[-1] + C(math.sin(a) * 15, math.cos(a) * 17); g.stick([M[-1], (M[-1] + e) / 2, e], 1.3, 1.1, C(214, 62, 58)); g.ball(np.clip(e, 6, (58, 249)), 4.6, C(176, 18, 38))
+    return g.done()
+def hib_bud(seed=173):
+    """a bud: the red petals still rolled, in their green cup"""
+    g = Page('calyx', seed); g.stick([(32, 0), (32, 40), (32, 80)], 2.6, 3.2, C(92, 118, 56)); X = np.linspace(0, 1, 12)
+    for i, (s, b) in enumerate(((-.16, .30), (.16, -.30), (0, .06))): g.blade(arc((32 + s * 30, 104), s, 142, 11, b), 16 * np.sin(np.pi * np.clip(.12 + .88 * X, 0, 1)) ** .7 + .4, C(196, 30, 40) * (.78 + .12 * i), C(226, 66, 62), (1.14, .80), 1.2, .05, .8, .8)
+    for i, s in enumerate((-.34, .34, 0)): g.blade(arc((32, 76), s, 84, 9, -s * .9), 12 * np.sin(np.pi * np.linspace(.22, 1, 10)) ** .8 + .3, C(96, 128, 58) * (.84 + .1 * i), C(128, 152, 74), (1.12, .84), 1.25, .10, .9, .8)
+    return g.done()
+def hib_flower(seed=174):
+    """the whole flower from the front, for the copies further away"""
+    g = Page('hib_flower', seed); col, al, nor = petal(); P = (np.dstack([col, al * 255]).clip(0, 255)).astype(np.float32); out, nn = np.zeros((256 * K, 256 * K, 4), np.float32), np.dstack([np.zeros((256 * K, 256 * K, 2)), np.ones((256 * K, 256 * K))]).astype(np.float32)
+    for i in (0, 2, 4, 1, 3):
+        a = math.radians(i * 72 + 8); s = K * 122 / 250; c0, s0 = math.cos(a), math.sin(a); f = 128 * K; e = s * 1.62; M = np.array([[c0 * e, -s0 * s, f - c0 * 64 * e + s0 * 250 * s], [s0 * e, c0 * s, f - s0 * 64 * e - c0 * 250 * s]], np.float32); q = cv2.warpAffine(P, M, (256 * K, 256 * K), flags=cv2.INTER_LINEAR); m = q[..., 3] > 128; out[m] = q[m] * np.array([1, 1, 1, 1], np.float32) * (.92 + .05 * (i % 3)); nn[m] = (s0 * .5, c0 * .5, 1)
+    g.c, g.a, g.nm = out[..., :3], (out[..., 3] > 100).astype(np.float32), nn / np.linalg.norm(nn, axis=2, keepdims=True); g.shade((128, 128), 30, .45); g.stick([(128, 128), (122, 108), (118, 74)], 5, 3, C(214, 62, 58))
+    for i in range(26): t = g.r.uniform(.4, 1); g.ball((127 - 9 * t + g.r.normal(0, 7), 126 - 52 * t + g.r.normal(0, 4)), 4.2, C(240, 196, 62))
+    return g.done()
+def hib_leaves(seed=175):
+    """a shoot of hibiscus: egg-shaped leaves with a long point and a toothed edge, shining, on stalks that hold them out flat; small pale ones at the end"""
+    g = Page('hib', seed); r = g.r; W = 512; base = C(66, 104, 42)
+    for z in range(3):
+        d = (.42, .72, 1.)[z]; main = arc((W / 2 + r.uniform(-12, 12), 0), r.uniform(-.12, .12), W * (.74, .76, .80)[z], 10, r.uniform(-.3, .3), r, .04); T = [(main, 1.)] + [(arc(main[1 + int(i * 1.5)], (1 if (i + z) % 2 else -1) * r.uniform(.7, 1.1), W * r.uniform(.26, .40) * (1.05 - .07 * i), 6, -(1 if (i + z) % 2 else -1) * r.uniform(.1, .6), r, .05), .6) for i in range(5)]; L = []
+        for M, w in T:
+            g.stick(M, 3.8 * w, 1.6 * w, C(112, 108, 72) * d); D = np.linalg.norm(np.diff(M, axis=0), axis=1).sum(); n = max(3, int(D / 31))
+            for i in range(1, n + 1): t = i / n; x = t * (len(M) - 1); k = min(len(M) - 2, int(x)); q = M[k + 1] - M[k]; L.append((M[k] + q * (x - k), math.atan2(q[0], q[1]), 1 if i % 2 else -1, t))
+        L.sort(key=lambda q: q[3] + r.uniform(-.3, .3))
+        for p, a, sg, t in L:
+            aa = a + sg * r.uniform(.5, 1.2) * (1.1 - .6 * t); aa += .30 * math.sin(aa); l = r.uniform(80, 104) * (1 - .40 * (t > .85)); c = base * r.uniform(.84, 1.18); new = .5 if t > .85 else r.random() * .25; c = c * (1 - new) + C(140, 168, 70) * new; s = p + C(math.sin(aa), math.cos(aa)) * 16; g.stick([p, (p + s) / 2, s], 1.4, 1.1, C(128, 132, 74) * d); g.shade(s + C(math.sin(aa), math.cos(aa)) * l * .45 - C(0, 5), l * .38, .28)
+            g.leaf(s, aa, l, l * r.uniform(.29, .34), c * d, -sg * r.uniform(-.2, .5), (1., r.uniform(.45, 1.)) if r.random() < .5 else (r.uniform(.45, 1.), 1.), .66, .17, 5, 1.08, .78, 1.45, .26, n=15)
+    return g.done()
+
 # ---------- bark ----------
 def bark(kind):
     x0, x1 = STRIP[kind]; w = x1 - x0 + 8; h = S; i = list(STRIP).index(kind) * 10 + 300; mix = lambda c, k, o: c * (1 - k[..., None]) + C(*o) * k[..., None]
@@ -206,7 +273,8 @@ def bark(kind):
     gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5; return x0 - 4, col, np.dstack([-gx, gy, np.ones_like(gx)])
 
 SOLID = ()
-def draw(): return {'shrub_mat': shrub_mat, 'shrub_tip': shrub_tip, 'cherry_a': lambda: cherry('cherry_a', 111, 5), 'cherry_b': lambda: cherry('cherry_b', 112, 7), 'pine_a': lambda: pine('pine_a', 131, 7), 'pine_b': lambda: pine('pine_b', 132, 9), 'pine_top': pine_top, 'court_a': lambda: cypress('court_a', 141, 8), 'court_b': lambda: cypress('court_b', 142, 10), 'round_a': lambda: glossy('round_a', 151, 6), 'round_b': lambda: glossy('round_b', 152, 8)}
+def draw(): return {'shrub_mat': shrub_mat, 'shrub_tip': shrub_tip, 'cherry_a': lambda: cherry('cherry_a', 111, 5), 'cherry_b': lambda: cherry('cherry_b', 112, 7), 'pine_a': lambda: pine('pine_a', 131, 7), 'pine_b': lambda: pine('pine_b', 132, 9), 'pine_top': pine_top, 'court_a': lambda: cypress('court_a', 141, 8), 'court_b': lambda: cypress('court_b', 142, 10), 'round_a': lambda: glossy('round_a', 151, 6), 'round_b': lambda: glossy('round_b', 152, 8),
+                     'ginger_a': lambda: ginger('ginger_a', 161), 'ginger_b': lambda: ginger('ginger_b', 166), 'raceme': raceme, 'petal': petal, 'stamen': stamen, 'calyx': hib_bud, 'hib_flower': hib_flower, 'hib': hib_leaves}
 def main(out):
     c = np.zeros((S, S, 3), np.float32); c[:] = (84, 104, 48); a = np.zeros((S, S), np.float32); n = np.zeros((S, S, 3), np.float32); n[..., 2] = 1
     for k in STRIP: x, col, nor = bark(k); c[:, x:x + col.shape[1]] = col; n[:, x:x + col.shape[1]] = nor; a[:, x:x + col.shape[1]] = 1

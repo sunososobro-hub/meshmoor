@@ -12,6 +12,22 @@ V = dict(
  pine=K('松樹', LOW + 'nature/pine', ([0, 1.65, 5.6], [0, 1.95, 0], 52, [1.9, 0, 1.2]), ([.4, 1.6, 2.1], [0, 2.0, 0], 60, [1.15, 0, .1]), ('由上往下', [1.3, 4.6, 2.6], [0, 2.3, 0], 48), ('背光側', [-4, 1.65, -4], [0, 2, 0], 52), ([0, 1.7, 0], [0, 1.6, -24], 58), 4.2, 80),
  court_tree=K('庭院樹（柏）', LOW + 'nature/court_tree', ([0, 1.65, 13], [0, 5.1, 0], 54, [3.2, 0, 3.2]), ([.7, 1.6, 3.0], [0, 3.9, 0], 66, [-1.4, 0, .6]), ('樹冠', [2.4, 6.2, 5.0], [0, 6.4, 0], 45), ('背光側', [-9, 1.65, -9], [0, 5.1, 0], 54), ([0, 1.7, 0], [0, 4, -30], 60), 5.5, 100),
  tree_round=K('圓樹', LOW + 'nature/tree_round', ([0, 1.65, 6.2], [0, 2.1, 0], 54, [2.1, 0, 1.6]), ([.6, 1.6, 2.9], [0, 2.3, 0], 60, [1.45, 0, .6]), ('樹冠', [1.5, 3.4, 3.9], [0, 2.8, 0], 46), ('旁邊是 street_tree', [0, 1.65, 9.5], [1.6, 3, 0], 56), ([0, 1.7, 0], [0, 2, -24], 58), 4.8, 90))
+MAN = 'styles/taiwan/realistic/characters/people/uncle_v4.glb'      # 1.71 m; he stands at 0, the plant beside him at AT, for a copy of a figure with bones can not be moved
+AT = (1.35, 0, 0)
+NEW = dict(     # picture after picture: (what it shows, camera, looks at, how wide, which level, the man, the taro)
+ shell_ginger=dict(zh='月桃', step=2.6, shots=[('旁邊 1.7 m 人形', [.9, 1.6, 4.3], [.9, 1.0, 0], 44, '', 1, 0), ('近看 1.5 m', [1.6, 1.6, 1.75], [1.35, 1.15, 0], 52, '', 0, 1), ('花串', [1.9, 1.15, 1.45], [1.55, 1.05, .2], 34, '', 0, 0), ('由上往下', [1.9, 3.3, 1.9], [1.35, .8, 0], 48, '', 0, 0), ('背光側', [-.6, 1.6, -2.9], [1.35, 1.0, 0], 44, '', 0, 0), ('旁邊是姑婆芋', [1.9, 1.65, 4.0], [2.1, .9, 0], 48, '', 0, 1), ('中級 _mid', [1.9, 1.65, 4.0], [2.1, .9, 0], 48, '_mid', 0, 1), ('遠級 _far', [1.9, 1.65, 4.0], [2.1, .9, 0], 48, '_far', 0, 1)]),
+ hibiscus=dict(zh='朱槿', step=2.8, shots=[('旁邊 1.7 m 人形', [.9, 1.6, 4.3], [.9, 1.0, 0], 44, '', 1, 0), ('近看 1.5 m', [1.5, 1.6, 2.0], [1.35, 1.15, 0], 52, '', 0, 1), ('花', [1.95, 1.25, 1.55], [1.62, 1.02, .5], 34, '', 0, 0), ('由上往下', [1.9, 3.3, 1.9], [1.35, .9, 0], 48, '', 0, 0), ('背光側', [-.6, 1.6, -2.9], [1.35, 1.0, 0], 44, '', 0, 0), ('旁邊是姑婆芋', [1.9, 1.65, 4.0], [2.1, .9, 0], 48, '', 0, 1), ('中級 _mid', [1.9, 1.65, 4.0], [2.1, .9, 0], 48, '_mid', 0, 1), ('遠級 _far', [1.9, 1.65, 4.0], [2.1, .9, 0], 48, '_far', 0, 1)]))
+def views_new(n):
+    k = NEW[n]; f = R + 'garden/' + n; o = [dict(name=f's{i}', w=640, h=640, cam=c, look=l, fov=fov, size=5, put=[[f + lev + '.glb', *AT, 0]] + ([[MAN, 0, 0, 0, 0]] if man else []) + ([[TARO + lev + '.glb', 3.0, 0, .3, 1]] if taro else [])) for i, (_, c, l, fov, lev, man, taro) in enumerate(k['shots'])]
+    rnd = random.Random(4); st = k['step']; put = [[TARO + '.glb', 1.0, 0, -2.6, 1, 1]]
+    for iz in range(1, 22):
+        for ix in range(-9, 10): x = (ix + .5 + rnd.uniform(-.28, .28)) * st; z = -(iz + .2 + rnd.uniform(-.28, .28)) * st; d = math.hypot(x, z); put.append([f + ('' if d < 12 else '_mid' if d < 30 else '_far') + '.glb', x, 0, z, rnd.uniform(0, 6.28), rnd.uniform(.85, 1.08)])
+    o.append(dict(name='field', w=1600, h=560, cam=[0, 1.7, 0], look=[0, .9, -12], fov=46, size=20, put=put)); return o
+def sheet_new(n, work, out):
+    k = NEW[n]; ft, fb = ImageFont.truetype(FONT, 15), ImageFont.truetype(FONT, 22); o = Image.new('RGB', (1600, 40 + 2 * 422 + 586), 'white'); d = ImageDraw.Draw(o); d.text((10, 6), f'{k["zh"]} {n}　新做的，沒有低模版　（旁邊的大葉子是寫實姑婆芋）', font=fb, fill='#222')
+    for i, s in enumerate(k['shots']): x, y = i % 4 * 400, 40 + i // 4 * 422; o.paste(Image.open(f'{work}/s{i}.jpg').resize((396, 396)), (x + 2, y)); d.text((x + 6, y + 398), s[0], font=ft, fill='#222')
+    o.paste(Image.open(f'{work}/field.jpg').resize((1596, 559)), (2, 884)); d.text((6, 1446), '一片（近→中→遠三級）', font=ft, fill='#222'); keep(o, out)
+V['betel_palm'] = K('檳榔樹', None, ([0, 1.65, 11], [0, 4.6, 0], 58, [2.3, 0, 2.5]), ([.75, 1.6, 1.3], [.05, 1.35, 0], 55, [-.9, 0, -.5]), ('樹冠', [2.6, 7.4, 4.6], [0, 8.25, 0], 45), ('由下往上', [.6, 1.6, 1.5], [0, 8, 0], 52), ([0, 1.7, 0], [0, 4.2, -30], 60), 4.2, 70, two=('改前', '改後'))
 FONT = [f for f in glob.glob('/usr/share/fonts/**/*', recursive=True) if 'CJK' in f and 'Bold' in f and f.endswith(('ttc', 'otf', 'ttf'))][0]
 def files(n, k, old=None):
     """(before, after) without the ending"""
@@ -43,4 +59,4 @@ def keep(o, out):
         if os.path.getsize(out) < 300000: break
     print(out, os.path.getsize(out), q)
 if __name__ == '__main__':
-    n, out = sys.argv[1:3]; work = os.environ.get('WORK') or tempfile.mkdtemp(); work += '/' + n; os.makedirs(work, exist_ok=True); json.dump(views(n, *sys.argv[3:4]), open(work + '/list.json', 'w')); subprocess.run(['node', os.path.join(HERE, '../farm/compare.mjs'), work, work + '/list.json'], check=True); sheet(n, work, out)
+    n, out = sys.argv[1:3]; work = os.environ.get('WORK') or tempfile.mkdtemp(); work += '/' + n; os.makedirs(work, exist_ok=True); json.dump(views_new(n) if n in NEW else views(n, *sys.argv[3:4]), open(work + '/list.json', 'w')); subprocess.run(['node', os.path.join(HERE, '../farm/compare.mjs'), work, work + '/list.json'], check=True); (sheet_new if n in NEW else sheet)(n, work, out)
