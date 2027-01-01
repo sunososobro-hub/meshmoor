@@ -1,5 +1,5 @@
 """Railway surfaces seen from a driver's seat or a platform: concrete slab track on a viaduct, ballasted track, loose ballast, viaduct parapet.
-  python3 tools/surfaces/railway.py [slab ballast sleepers parapet]      needs pillow, numpy and scipy; about 2 minutes
+  python3 tools/surfaces/railway.py [slab ballast sleepers parapet]      needs pillow, numpy and scipy; about half a minute
 Writes base/textures/railway/<name>_1024_{c,n,orm}.webp. Fixed seed, so a rerun gives the same pictures.
 
 Everything is modelled first as a height field in metres and the three maps are worked out from that, so the normal maps have the true steepness.
@@ -20,6 +20,7 @@ W = 1024 * SS
 SIZE, GAUGE_C, STEP = 3.6, .7525, .6    # metres: tile, track centre to rail centre, between fastenings
 smooth = lambda a, b, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
 mix = lambda a, b, k: a + (np.asarray(b, np.float32) - a) * (k[..., None] if np.ndim(k) else k)
+mix2 = lambda a, b, k: a + (b - a) * k
 
 
 class Field:
@@ -45,6 +46,19 @@ class Field:
     def fbm(self, cx, cy, octaves=5):
         s = sum(self.noise(cx << i, cy << i) / 2 ** i for i in range(octaves)) / (2 - 2 ** (1 - octaves))
         return np.clip((s - .5) * 1.5 + .5, 0, 1)
+
+    def even(self, per_metre, octaves=5):
+        """fbm with round, not stretched, blobs"""
+        return self.fbm(round(per_metre * self.sx), max(1, round(per_metre * self.sy)), octaves)
+
+    def dots(self, per_m2, r0, r1):
+        """small round holes scattered about, 0..1"""
+        m = np.zeros((self.h, self.w), np.float32); where = self.even(5, 3)
+        for cx, cy, r in zip(*self.rng.uniform(0, 1, (2, int(per_m2 * self.sx * self.sy))), r0 * (r1 / r0) ** (self.rng.power(.45, int(per_m2 * self.sx * self.sy)))):
+            if where[int(cy * self.h), int(cx * self.w)] < self.rng.uniform(.25, .75): continue
+            at, x, y = near(self, cx * self.sx, cy * self.sy, r + 2 * self.px)
+            m[at] = np.maximum(m[at], np.clip((r - np.hypot(x, y)) / self.px + .5, 0, 1))
+        return m
 
     def blur(self, a, metres):
         return gaussian_filter(a, (metres / self.py, metres / self.px), mode=self.mode)
@@ -81,7 +95,7 @@ class Field:
         n = half(n); n = n / np.linalg.norm(n, axis=2, keepdims=True) * 127.5 + 127.5
         orm = half(np.stack([ao * 255, rough * 255, metal * 255], 2))
         os.makedirs(f'{T}/railway', exist_ok=True)
-        for a, end, q in ((half(c), 'c', 86), (n, 'n', 88), (orm, 'orm', 82)):
+        for a, end, q in ((half(c), 'c', 92), (n, 'n', 88), (orm, 'orm', 82)):
             f = f'{T}/railway/{name}_1024_{end}.webp'
             Image.fromarray(np.clip(a + .5, 0, 255).astype(np.uint8)).save(f, quality=q, method=6)
             print(f'{os.path.getsize(f) // 1024:5} KB', os.path.relpath(f, T), a.mean((0, 1)).round(0))
@@ -92,19 +106,19 @@ def stones(F, keep=lambda x, y: True):
     """crushed rock: every stone is a handful of cutting planes, the highest stone wins. Returns height and the number of the stone on top"""
     h = np.full((F.h, F.w), -.05, np.float32); who = np.zeros((F.h, F.w), np.int32)
     rng = np.random.default_rng(5061); count = 1
-    for spacing, r0, r1, z0, z1 in ((.040, .020, .030, -.030, -.012), (.041, .019, .031, -.014, .004), (.047, .017, .034, .000, .014)):
+    for spacing, r0, r1, z0, z1 in ((.040, .020, .030, -.030, -.012), (.040, .017, .033, -.014, .004), (.046, .014, .038, .000, .013)):
         n = round(F.sx / spacing)
         for j in range(n):
             for i in range(n):
                 cx, cy = (np.array((i, j)) + .5 + rng.uniform(-.46, .46, 2)) * F.sx / n
-                r, cz = rng.uniform(r0, r1), rng.uniform(z0, z1)
-                k = 9; ang = (np.arange(k) + rng.uniform(-.35, .35, k)) * 2 * np.pi / k + rng.uniform(0, 7)
+                r, cz = r0 + (r1 - r0) * rng.random() ** 1.3, rng.uniform(z0, z1)
+                k = 6; ang = (np.arange(k) + rng.uniform(-.35, .35, k)) * 2 * np.pi / k + rng.uniform(0, 7)
                 nz = np.concatenate([rng.uniform(.12, .75, k), rng.uniform(.9, 1, 2)]).astype(np.float32)
                 ang = np.append(ang, rng.uniform(0, 7, 2)); flat = np.sqrt(1 - nz * nz)
-                stretch, turn = rng.uniform(.68, 1), rng.uniform(0, 7)
+                stretch, turn = rng.uniform(.58, 1), rng.uniform(0, 7)
                 d = r * np.append(rng.uniform(.72, 1.02, k), rng.uniform(.5, .78, 2)); count += 1
                 if not keep(cx, cy): continue
-                m = int(r * 1.5 / F.px) + 1; ix, iy = int(cx / F.px), int(cy / F.py)
+                m = int(r * 2.1 / F.px) + 1; ix, iy = int(cx / F.px), int(cy / F.py)
                 xs, ys = np.arange(ix - m, ix + m + 1), np.arange(iy - m, iy + m + 1)
                 px = ((xs + .5) * F.px - cx).astype(np.float32)[None]; py = ((ys + .5) * F.py - cy).astype(np.float32)[:, None]
                 u = px * np.cos(turn) + py * np.sin(turn); v = (py * np.cos(turn) - px * np.sin(turn)) / stretch
@@ -128,13 +142,13 @@ def stone_look(F, h, who, count):
     grain = p[(yy // 2 + off[who, 0]) % 1024, (xx // 2 + off[who, 1]) % 1024]
     dust = F.fbm(7, 7)
     c *= (1 + np.clip(grain, -1, 1) * .16 + (F.noise(1024, 1024) - .5) * .12)[..., None]
-    c = mix(c, (128, 112, 92), .10 + .22 * dust)                        # brake and road dust
+    c = mix(c, (124, 112, 96), .10 + .20 * dust)                        # brake and road dust
     return c, .86 + .08 * dust + np.clip(grain, -1, 1) * .04
 
 
 def occlude(F, c, h):
     o = F.ao(h, (.006, .016, .04), .62)
-    return c * (.30 + .78 * o)[..., None], o
+    return c * (.27 + .74 * o)[..., None], o
 
 
 # ---------------------------------------------------------------- rail fastenings
@@ -196,7 +210,7 @@ def rust(F, c, part, width, amount):
     long = F.noise(160, 5) * .5 + F.noise(70, 12) * .3 + F.fbm(24, 24, 3) * .2
     k = np.exp(-(d / width) ** 2) * (.55 + .9 * long) * amount
     k = np.where(part > 0, k * .5, k)
-    c = mix(c, c * np.array((.80, .56, .40), np.float32) + np.array((20, 9, 2), np.float32), np.clip(k, 0, .92))
+    c = mix(c, c * np.array((.68, .53, .42), np.float32) + np.array((18, 10, 5), np.float32), np.clip(k, 0, .9))
     grease = np.exp(-(a / .30) ** 2) * (.4 + .8 * F.fbm(10, 4)) * .22  # soot and grease between the rails
     return c * (1 - grease - .20 * np.exp(-(d / .085) ** 2))[..., None]
 
@@ -205,10 +219,10 @@ def rust(F, c, part, width, amount):
 def concrete(F, colour, scale=1.2, blot=(5, 5), turn=False):
     """cast concrete: scan for the grain, large soft patches, pores. Returns colour, height, roughness"""
     g = F.scan('surface/concrete_c', scale, turn=turn) * .6 + F.scan('surface/concrete_c', scale, .47, .31, turn=turn) * .4
-    patch, fine = F.fbm(*blot), F.fbm(60, 60, 4)
-    pore = smooth(.80, .93, F.noise(430, 430)) * smooth(.45, .7, F.fbm(18, 18, 3))
-    c = np.array(colour, np.float32) * (1 + g * .055 + (patch - .5) * .22 + (fine - .5) * .13 - pore * .24)[..., None]
-    c = mix(c, c * np.array((1.03, .99, .92), np.float32), F.fbm(3, 4))
+    patch, fine = F.fbm(*blot), F.even(18, 5)
+    pore = F.dots(150, .0016, .0050)
+    c = np.array(colour, np.float32) * (1 + g * .055 + (patch - .5) * .20 + (fine - .5) * .11 - pore * .30)[..., None]
+    c = mix(c, c * np.array((1.01, .99, .965), np.float32), F.even(.9, 4))
     return c, g * .0005 + (fine - .5) * .0012 - pore * .0022, .86 + (fine - .5) * .14 - g * .015
 
 
@@ -238,13 +252,13 @@ def sleepers():
     h, who, n = stones(F, bare); c, r = stone_look(F, h, who, n)
     G = Field(W, W, SIZE, SIZE, 12); metal = np.zeros_like(h); part = np.zeros(h.shape, np.uint8)
     a = np.abs(G.x - SIZE / 2); k = np.floor(G.y / STEP).astype(int)
-    rng = np.random.default_rng(13); tone = rng.uniform(.90, 1.08, 6); warm = rng.uniform(0, 1, 6)
+    rng = np.random.default_rng(13); tone = rng.uniform(.93, 1.06, 6); warm = rng.uniform(0, 1, 6)
     waist = half - .014 * smooth(.45, .15, a)                           # a little narrower in the middle
-    chip = (G.fbm(70, 70, 3) - .5) * .010
+    chip = (G.fbm(200, 200, 3) - .5) * .006
     d = box(G.x - SIZE / 2, (G.y % STEP) - STEP / 2, long, 9, .02); d = np.maximum(d, np.abs((G.y % STEP) - STEP / 2) - waist) + np.maximum(chip, 0)
-    cc, ch, cr = concrete(G, (150, 147, 138), 1.2, (9, 12), turn=True)
-    cc *= tone[k][..., None]; cc = mix(cc, cc * np.array((1.04, .98, .88), np.float32), warm[k] * np.ones_like(d))
-    dirt = smooth(.05, 0, -d) * .30 + smooth(.35, .8, G.fbm(20, 30, 4)) * .22
+    cc, ch, cr = concrete(G, (138, 136, 129), 1.2, (9, 12), turn=True)
+    cc *= tone[k][..., None]; cc = mix(cc, cc * np.array((1.02, .99, .94), np.float32), warm[k] * np.ones_like(d))
+    dirt = smooth(.05, 0, -d) * .30 + smooth(.35, .8, G.fbm(20, 30, 4)) * .20
     cc = mix(cc, (96, 84, 70), dirt)
     dish = -.008 * smooth(.45, .30, a)
     sh = np.where(d < 0, top + dish + ch - .022 * smooth(-.016, 0, d), -9)
@@ -262,7 +276,7 @@ def slab():
     a = np.abs(F.x - SIZE / 2); edge = (F.fbm(90, 90, 3) - .5) * .008
     seam = np.minimum(F.y % SIZE, SIZE - F.y % SIZE) * np.ones_like(a)   # the joint lies on the edge of the tile, midway between two fastenings
     c, grain, r = concrete(F, (134, 132, 125), 1.2, (4, 3))             # deck
-    plinth_c, pg, pr = concrete(F, (163, 160, 151), .9, (7, 5))
+    plinth_c, pg, pr = concrete(F, (153, 150, 142), .9, (7, 5))
     d = np.abs(a - GAUGE_C) - .30 + np.maximum(edge, 0)                 # < 0 on a plinth
     d = np.maximum(d, .020 - seam + np.maximum(edge, 0))
     on = smooth(.002, -.002, d); up = smooth(0, -.018, d)
@@ -274,7 +288,7 @@ def slab():
     h = h - .075 * down
     wet = F.noise(26, 4) * .45 + F.fbm(12, 6, 4) * .55; flow = np.clip(1 - np.abs(a - .03 * (F.noise(1, 5) - .5)) / .17, 0, 1)
     silt = smooth(.42, .75, wet * .7 + flow * .35)
-    bed = c * (.60 - .10 * flow)[..., None]; bed = mix(bed, (88, 79, 64), silt * .55)
+    bed = c * (.60 - .10 * flow)[..., None]; bed = mix(bed, (88, 79, 64), silt * .75); bed = bed * (1.12 - .22 * smooth(.17, .215, a) + .14 * (F.noise(200, 200) - .5))[..., None]
     c = mix(c, bed, inside); r = r - inside * silt * .16
     lip = np.exp(-((a - .262) / .016) ** 2); c = c * (1 + .10 * lip * F.noise(5, 40))[..., None]
     # joint: sealant in the deck, a gap between the plinths
@@ -284,8 +298,8 @@ def slab():
     # water and dirt: along the foot of the plinths, across the deck towards the drain and the edge
     foot = np.where(d > 0, np.exp(-np.maximum(d, 0) / .035), 0)
     c = mix(c, (74, 69, 60), np.clip(foot * (.35 + .6 * F.fbm(30, 30, 3)), 0, .75) * (1 - inside))
-    run = F.noise(4, 90) * .5 + F.noise(9, 220) * .5
-    c = c * (1 - .20 * smooth(.5, .85, run) * (1 - on) * (1 - inside) * F.fbm(6, 6, 3))[..., None]
+    run = F.noise(5, 60) * .5 + F.noise(14, 110) * .5; long = F.noise(150, 4) * .6 + F.noise(320, 7) * .4
+    c = c * (1 - .11 * smooth(.45, .9, run) * (1 - on) * (1 - inside) * F.fbm(6, 6, 3) - .13 * smooth(.45, .85, long) * (1 - on))[..., None]
     crack = cracks(F, 7, .5); c = c * (1 - .28 * crack * (1 - inside))[..., None]; h = h - crack * .0012
     top = .07
     for i in range(6):
@@ -300,7 +314,7 @@ def slab():
     F.save('track_slab', c * (.42 + .62 * o)[..., None], h, r, metal, o, 1.6)
 
 
-mix2 = lambda a, b, k: a + (b - a) * k
+
 
 
 def parapet():
@@ -338,11 +352,11 @@ def parapet():
     c = mix(c, c * np.array((.46, .47, .45), np.float32), dark)
     lime = np.clip(runs(9, .008, .7, .8) * break_up, 0, .7); c = mix(c, (190, 188, 180), lime * .55)
     for hx, hy in holes[::5]: c = mix(c, (128, 92, 62), np.clip(runs(3, .006, .30, .6, (hx,), hy + .012) * break_up, 0, .6))
-    c = mix(c, (92, 88, 76), smooth(1.45, 1.78, y + (F.fbm(24, 6, 4) - .5) * .5) * .42)           # dirt rising from the foot
+    c = mix(c, (92, 88, 76), smooth(1.35, 1.80, y + (F.even(3, 5) - .5) * .30) * .40)           # dirt rising from the foot
     # coping: stands out 25 mm, weathered on its upper edge, drip groove and shadow under it
     wob = (F.noise(180, 1) - .5) * .004; e = y - cope + wob
-    onc = smooth(.003, -.003, e); moss = smooth(.10, .0, y + (F.fbm(40, 10, 4) - .5) * .14)
-    cc, cg, cr = concrete(F, (170, 167, 157), 1., (11, 4)); cc = mix(cc, (78, 79, 68), moss * .62)
+    onc = smooth(.003, -.003, e); moss = smooth(.095, .0, y + (F.fbm(90, 14, 5) - .5) * .12) * (.35 + .65 * F.fbm(14, 1, 3))
+    cc, cg, cr = concrete(F, (170, 167, 157), 1., (11, 4)); cc = mix(cc, (84, 84, 74), moss * .62)
     gap = smooth(.008, .004, seam); cc = cc * (1 - .55 * gap)[..., None]
     cc = cc * (1 - .25 * smooth(-.030, -.004, e) * F.noise(90, 2))[..., None]
     under = np.where(e > 0, np.exp(-np.maximum(e, 0) / .022), 0)

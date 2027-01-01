@@ -543,6 +543,90 @@
    "textures": {},
    "source": "not a physical surface",
    "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "rail_ballast_01",
+   "class": "stone",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "loose crushed rock, one tile = 3.6 x 3.6 m",
+   "textures": {
+    "base/textures/railway/ballast_1024_c.webp": "baseColor",
+    "base/textures/railway/ballast_1024_n.webp": "normal",
+    "base/textures/railway/ballast_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/railway.py; grain from ambientCG Rock023",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "rail_track_sleepers_01",
+   "class": "stone",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "ballast with concrete sleepers and fastenings, no rails, one tile = 3.6 x 3.6 m",
+   "textures": {
+    "base/textures/railway/track_sleepers_1024_c.webp": "baseColor",
+    "base/textures/railway/track_sleepers_1024_n.webp": "normal",
+    "base/textures/railway/track_sleepers_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/railway.py; grain from ambientCG Concrete048 and Rock023",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "rail_track_slab_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "viaduct slab track with fastenings and drain, no rails, one tile = 3.6 x 3.6 m",
+   "textures": {
+    "base/textures/railway/track_slab_1024_c.webp": "baseColor",
+    "base/textures/railway/track_slab_1024_n.webp": "normal",
+    "base/textures/railway/track_slab_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/railway.py; grain from ambientCG Concrete048",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "viaduct_parapet_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "outer face of a viaduct parapet, one tile = 4 x 1.75 m, wraps along the track only",
+   "textures": {
+    "base/textures/railway/viaduct_parapet_1024_c.webp": "baseColor",
+    "base/textures/railway/viaduct_parapet_1024_n.webp": "normal",
+    "base/textures/railway/viaduct_parapet_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/railway.py; grain from ambientCG Concrete048",
+   "license": "CC0 1.0"
   }
  ]
 }
