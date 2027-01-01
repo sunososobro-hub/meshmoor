@@ -19,7 +19,7 @@ from base import pixels
 METERS = 3.
 W = 2048                                                # worked out at this size, px
 MM = W / (METERS * 1000)                                # px in a millimeter
-MEAN = np.array([141., 144., 145.])                     # cold grey, as light as terrain/concrete
+MEAN = np.array([141., 143.5, 144.])                     # cold grey, as light as terrain/concrete
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = os.path.join(ROOT, 'base/textures/surface/concrete_pebble_1024_')
 rng = np.random.default_rng(5390)
@@ -138,8 +138,8 @@ def hairlines(cell, width):
     n = int((METERS * 1000 / cell) ** 2)
     p = rng.random((n, 2)) * W
     y, x = np.mgrid[0:W, 0:W].astype(np.float32)
-    bend = cell * MM * .16
-    q = np.stack([(y + noise(8, cell * 1.5, 1.3) * bend) % W, (x + noise(8, cell * 1.5, 1.3) * bend) % W], -1)
+    bend = cell * MM * .12
+    q = np.stack([(y + noise(cell / 6, cell * 1.5, 1.6) * bend) % W, (x + noise(cell / 6, cell * 1.5, 1.6) * bend) % W], -1)
     d, _ = cKDTree(p, boxsize=W).query(q.reshape(-1, 2), 2, workers=-1)
     gap = (d[:, 1] - d[:, 0]).reshape(W, W)
     return (1 - smooth(width * MM * .5, width * MM * 1.6, gap)).astype(np.float32)
@@ -150,17 +150,18 @@ rock, rock_h = sands()
 grey = rock.mean(2)
 rock_l = (grey - grey.mean()) / grey.std()
 rock_l = np.tanh(rock_l * .62) / .62                    # the photograph has white and black stones, this floor does not
-hue = (rock - grey[..., None]) * .12                    # a trace of their colour is left
+hue = rock - grey[..., None]
+hue = (hue - hue.mean((0, 1))) * .12                    # a trace of their colour is left
 
-stone, tone, warm = gravel(15000, 6, 30, 1.5)
+stone, tone, warm = gravel(26000, 7, 40, 1.15)
 
 # --- how far the cement is worn off. A stone shows when the wear at its place is deeper than the cement over it
 wear = .8 * noise(50, 380, .9) + .35 * noise(10, 60, .7)
 cover = np.clip(tone * .35 + warm * .45, -1.2, 1.2)     # some stones lie deeper than others
-show = stone * smooth(-.5, .35, wear - cover + .25 * noise(3, 14, .4) + .1)
+show = stone * smooth(-.6, .1, wear - cover + .25 * noise(3, 14, .4) + .1)
 bare = smooth(-.5, 1.1, wear + .7 * rock_h)             # sand out of the cement
-polish = smooth(-.2, 1.6, noise(60, 420, 1.1) + .35 * wear)           # trodden smooth, a little lighter
-chalk = smooth(.3, 1.8, noise(30, 260, 1.) + .5 * noise(4, 30, .5)) * (1 - polish) * (1 - show)        # the skin crumbles to powder
+polish = smooth(-1.6, 2.2, noise(25, 420, .9) + .3 * wear + .5 * noise(3, 20, .4))           # trodden smooth, a little lighter
+chalk = smooth(-.4, 2.2, noise(15, 260, .9) + .6 * noise(4, 30, .5)) * (1 - polish) * (1 - show)        # the skin crumbles to powder
 
 # --- holes and lines
 pits, _ = spots(5200, 2.5, 11, 1.6)                     # air bubbles
@@ -175,25 +176,25 @@ line = np.maximum(crack, craze)
 # --- height, in millimeters
 sand = noise(1.5, 6, .1)
 rim = show * (1 - show) * 4                             # the cement is washed out around a stone
-height = .2 * sand * (1 - .5 * polish) * (1 - .6 * show) + .3 * noise(8, 60, .9) * (1 - .5 * polish)
+height = .2 * sand * (1 - .5 * polish) * (1 - .6 * show) + .14 * noise(8, 60, .9)
 height += bare * .3 * rock_h * (1 - .5 * polish) * (1 - show) + show * (.45 + .12 * tone) - rim * .4
 height -= chalk * (.2 + .12 * noise(2, 9, .3)) + pit * 1.6 + pop * 2.8 + line * 1.
 
 # --- colour: steps of lightness on a cold grey
 light = 3.5 * sand + 3. * noise(4, 30, .7) + 3.5 * noise(40, 260, 1.)
 light += (bare * 11 + 3) * rock_l * (1 - show) - bare * 4 + polish * 5 + chalk * 7
-light += show * (2 + 17 * np.tanh(tone * .9) + 5 * rock_l) - rim * 9
+light += show * (2 + 32 * np.tanh(tone * .9) + 6 * rock_l) - rim * 12
 light -= pit * 38 + pop * (26 + 14 * pop_tag) + line * 27
 light += 5 * np.clip(height - blur(height, 7), -1.2, 1.2)                # dust and shade in the low places
 light -= .85 * blur(light, 150)                         # large patches show the repeat: most of them go
-tint = show * np.clip(warm, -1.6, 1.6) * 3.2
+tint = show * np.clip(warm, -1.6, 1.6) * 3.
 colour = MEAN + light[..., None] * np.array([1., 1., .98]) + hue * (bare * (1 - show))[..., None]
 colour[..., 0] += tint
 colour[..., 2] -= tint
 colour += MEAN - colour.mean((0, 1))
 
 # --- roughness: trodden floor and stones shine a little, holes and powder do not
-rough = 222 - 42 * polish - 26 * show * (.5 + .5 * polish) + 16 * chalk + 6 * sand + 6 * noise(6, 50, .7)
+rough = 226 - 48 * polish - 30 * show * (.4 + .6 * polish) + 16 * chalk + 6 * sand + 6 * noise(6, 50, .7)
 rough += (242 - rough) * np.maximum(np.maximum(pit, pop), np.maximum(line, rim) * .7)
 rough -= .6 * (blur(rough, 170) - rough.mean())
 
