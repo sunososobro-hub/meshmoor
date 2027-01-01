@@ -23,7 +23,7 @@ def fit(m, name):
     """stretched to the box of the low-poly one; what is under the ground stays there"""
     lo, hi = (np.array(q, float) for q in BOX[name]); P = np.concatenate(m.P); a, b = P.min(0), P.max(0); k = (hi - lo) / (b - a); k[1] = hi[1] / b[1]
     for p in m.P: p[:, 0] = lo[0] + (p[:, 0] - a[0]) * k[0]; p[:, 2] = lo[2] + (p[:, 2] - a[2]) * k[2]; p[:, 1] *= k[1]
-    m.k = k; return m
+    m.k, m.raw = k, a; return m
 
 # ---------- parts ----------
 def tube(m, P, R, sides, pic, dark=1., v0=0., v1=1., light=None, flutter=0., cap=False):
@@ -131,7 +131,36 @@ def acacia(kind):
             g2 = 1. if near else 1.62; card(m, p - d * h * g2 * .42, d, side, h * g2, h * g2, cell, lambda x, up, s, f: nz(nz((x - cen) / ext) * .55 + nz((x - c) / k) * .50 + UP * .24), light, ph, 1, 0, 0, (.35, 1.), flip)
     return fit(m, 'acacia')
 
-KINDS = {'betel_palm': ('檳榔樹（寫實）', betel, True), 'rice_patch': ('水稻田塊（寫實）', rice, False), 'acacia': ('相思樹（寫實）', acacia, True)}
+# ---------- banana ----------
+PLANTS = [(0, 0, 2.05, 10, 1.92, .158), (.62, .34, 1.25, 6, 1.34, .112), (-.42, .50, .60, 4, .92, .074)]     # x, z, height of the stem, leaves, length of a leaf, half thickness: the same family as the low-poly one
+MID_OUT = ((0, 1), (0, 6), (0, 8), (0, 9), (1, 0), (1, 3), (2, 3))      # leaves the middle one goes without; those that reach the edge of the box stay
+def banana(kind):
+    """three plants of different age from one root: thick sheathed stems, great leaves one picture each, the young ones up, the old ones hanging and torn, dead ones against the stem, one bunch with its bud"""
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(8)
+    for i, (x, z, h, n, L, w) in enumerate(PLANTS):
+        foot = V(x, 0, z); top = foot * 1.10 + V(.03, h, 0); at = lambda y: foot + (top - foot) * (y / h); ys = ([-.10, .06, h * .5, h + .06], [-.10, .06, h + .04], [-.10, h])[i] if near else [-.10, h]; R = [w * (1.25, 1.12, .92, .52)[k] for k in ((0, 1, 2, 3), (0, 1, 3), (0, 3))[i]] if near else [w * 1.15, w * .55]
+        tube(m, [at(y) for y in ys], R, (8, 6, 5)[i] if near else (5, 4, 3)[i], 'pseudo', list(np.interp(ys, [-.1, .1, h * .7, h], [.50, .68, .84, .62])), v0=(.10, .26, .50)[i]); hub = top - UP * .04
+        a0 = i * 1.3 + .5; cen = hub + UP * L * .2
+        for k in range(n):
+            u = (k + .5) / n; a = a0 + k * 2.39996 + r.uniform(-.2, .2); l = L * r.uniform(.90, 1.06) * (1 - .12 * u * (i == 0)); e = 1.27 - .92 * u + r.uniform(-.06, .06); hang = (.92 + 1.15 * u) * r.uniform(.9, 1.1); ph, tone, flip = r.random(), r.uniform(.88, 1.10), r.random() < .5; torn = u > .30 + .25 * r.random(); tw = r.uniform(-.45, .45)
+            if not near and (i, k) in MID_OUT: continue
+            seg = (6, 5, 4)[i] if near else 2; M, sd, up = bow(hub - UP * .10 * u, a, e, l, seg, hang, tw, 1.5); T = np.linspace(0, 1, seg + 1); f = (.42 - .95 * u) * np.clip(T * 2.2, 0, 1) - .10 * T
+            light = lambda p, v, x: np.clip((.46 + .56 * min(1, np.linalg.norm(p - hub) / (L * .8)) ** .9) * tone * (.96 if x == 0 else 1) * (1 - .14 * u) * (.80 + .20 * np.clip(p[1] / 2., 0, 1)), .15, 1)
+            sheet(m, M, sd, up, [l * .33] * (seg + 1), 'banana_b' if torn else 'banana_a', lambda p, q, s, g: nz(q * .95 + s * (.28 if g < 0 else -.28) + nz(p - cen) * .30 + UP * .30), light, ph, lambda v, x: .05 + .45 * v + .25 * x, us=(0, .5, 1), fold=f, flip=flip)
+        if i < 2:                                      # dead leaves, folded down along the stem
+            for k in range((3, 1)[i] if near else (1, 0)[i]): a = a0 + 1.0 + k * 2.1; o = V(math.cos(a), 0, math.sin(a)); s = h * r.uniform(.50, .66); card(m, hub - UP * .10 + o * w * .5, nz(o * .24 - UP), np.cross(o, UP), s * .46, s, 'dry', lambda p, up, s, f: nz(o + UP * .25), lambda p, v, x: .72 - .10 * v, r.random(), 2 if near else 1, -.05, stiff=(.0, .30))
+        if i == 0:                                     # the shoot: the next leaf, still rolled up
+            M, sd, up = bow(hub - UP * .1, .8, 1.46, L * .60, 2 if near else 1, .18); sheet(m, M, sd, up, [.34] * len(M), 'banana_a', lambda p, up, s, f: nz(-up * .6 + s * .6 + UP * .4), lambda p, v, x: .98, .5, lambda v, x: .1 + .3 * v, fold=1.22)
+            d = V(math.cos(1.15), 0, math.sin(1.15)); S0 = [hub, hub + d * .30 + UP * .10, hub + d * .47 - UP * .18]; B = hub + d * .49
+            tube(m, S0 if near else [S0[0], S0[2]], [.042, .038, .032] if near else [.04, .03], 4 if near else 3, 'shaft', .70)
+            tube(m, [B - UP * y for y in ((.90, .70, .38, .15, .09) if near else (.90, .12))], (.075, .135, .165, .105, .02) if near else (.125, .14), 7 if near else 4, 'bunch', [.62, .80, .92, .86, .60] if near else [.72, .9])
+            tube(m, [B - UP * .86, B - UP * 1.12], [.016, .014], 3, 'shaft', .6) if near else None; tube(m, [B - UP * y for y in ((1.10, 1.22, 1.38) if near else (.90, 1.14, 1.38))], (.030, .062, .006) if near else (.010, .062, .006), 5 if near else 3, 'bud', .95)
+    if near: return fit(m, 'banana')
+    n = banana(''); m.k = n.k; lo = np.array(BOX['banana'][0]); raw = n.raw                                   # the same stretch as the near one, so that stems and leaves stay where they were
+    for p in m.P: p[:, 0] = lo[0] + (p[:, 0] - raw[0]) * n.k[0]; p[:, 2] = lo[2] + (p[:, 2] - raw[2]) * n.k[2]; p[:, 1] *= n.k[1]
+    return m
+
+KINDS = {'betel_palm': ('檳榔樹（寫實）', betel, True), 'rice_patch': ('水稻田塊（寫實）', rice, False), 'acacia': ('相思樹（寫實）', acacia, True), 'banana': ('香蕉叢（寫實）', banana, True)}
 
 # ---------- far ----------
 def far_cell(i, j): return (i * 4 + j) % (FAR_S // FAR), (i * 4 + j) // (FAR_S // FAR)

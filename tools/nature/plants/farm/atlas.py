@@ -184,7 +184,7 @@ def pseudo():
     c = c * (.62 + .38 * np.clip(v * 9, 0, 1))[..., None]; return c, np.ones((h, w)), np.dstack([nx, 0 * nx, 1 + 0 * nx])
 def bunch(seed=51):
     """hands of green fruit in tiers, each finger bent upwards; goes round a barrel"""
-    g = Page('bunch', seed); r = g.r; g.poly([(18, 30), (238, 30), (246, 250), (226, 486), (30, 486), (10, 250)], C(46, 56, 22), (0, 0, 1)); tiers = 7
+    g = Page('bunch', seed); r = g.r; g.poly([(0, 16), (256, 16), (256, 496), (0, 496)], C(46, 56, 22), (0, 0, 1)); tiers = 7
     for j in range(tiers - 1, -1, -1):                 # j = 0 hangs lowest
         y = 6 + j * 66; n = 7; wide = 120 - 16 * abs(j - 3) ** 1.2 * .4
         for i in list(range(0, n, 2)) + list(range(1, n, 2)):

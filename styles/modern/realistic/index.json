@@ -664,6 +664,21 @@
       5.13
      ],
      "parts": []
+    },
+    "banana": {
+     "zh": "香蕉叢（寫實）",
+     "file": "nature/farm/banana.glb",
+     "mid": "nature/farm/banana_mid.glb",
+     "far": "nature/farm/banana_far.glb",
+     "tris": 628,
+     "tris_mid": 160,
+     "tris_far": 48,
+     "size": [
+      3.26,
+      3.24,
+      2.99
+     ],
+     "parts": []
     }
    }
   },
