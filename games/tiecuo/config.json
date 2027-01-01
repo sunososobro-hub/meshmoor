@@ -266,7 +266,8 @@
 		"templeColumnRight": "styles/taiwan/realistic/temple/dragon_column_mid.glb",
 		"templeLionMale": "styles/taiwan/realistic/temple/stone_lion_male_mid.glb",
 		"templeLionFemale": "styles/taiwan/realistic/temple/stone_lion_female_mid.glb",
-		"templeLantern": "styles/taiwan/realistic/temple/stone_lantern_mid.glb"
+		"templeLantern": "styles/taiwan/realistic/temple/stone_lantern_mid.glb",
+		"wood_chip": "styles/modern/realistic/nature/driftwood.glb"
 	},
 	"notWired": [
 		"scooter_fallen",
@@ -667,7 +668,8 @@
 		"templeColumnRight": {"zh": "龍柱（右）", "group": "建物", "sub": "廟宇"},
 		"templeLionMale": {"zh": "石獅（公）", "group": "建物", "sub": "廟宇"},
 		"templeLionFemale": {"zh": "石獅（母）", "group": "建物", "sub": "廟宇"},
-		"templeLantern": {"zh": "石燈籠", "group": "建物", "sub": "廟宇"}
+		"templeLantern": {"zh": "石燈籠", "group": "建物", "sub": "廟宇"},
+		"wood_chip": {"zh": "木屑", "group": "建物", "sub": "門"}
 	},
 	"sounds": {
 		"car_start": {"file": "base/sfx/engine/car_start.wav", "zh": "小車・發動", "group": "音效", "sub": "開車"},
@@ -749,7 +751,9 @@
 		"bullet_head": {"file": "base/sfx/fight/bullet_head.wav", "zh": "子彈爆頭", "group": "音效", "sub": "槍"},
 		"body_drop_concrete": {"file": "base/sfx/fight/body_drop_concrete.wav", "zh": "倒在水泥地", "group": "音效", "sub": "殭屍"},
 		"door_creak": {"file": "base/sfx/doors/door_creak.wav", "zh": "開門", "group": "音效", "sub": "門"},
-		"glass_break": {"file": "base/sfx/doors/glass_break.wav", "zh": "玻璃打破", "group": "音效", "sub": "門"}
+		"glass_break": {"file": "base/sfx/doors/glass_break.wav", "zh": "玻璃打破", "group": "音效", "sub": "門"},
+		"floor_collapse": {"file": "base/sfx/steps/floor_collapse.wav", "zh": "木板撞破", "group": "音效", "sub": "門"},
+		"grunt_m_1": {"file": "base/sfx/scream/grunt_m_1.wav", "zh": "悶哼（男）", "group": "音效", "sub": "玩家"}
 	},
 	"assets": {
 		"roofGeneric1Diffuse": {"file": "base/textures/roof/generic1_c.webp", "zh": "一般一屋頂・顏色", "group": "貼圖", "sub": "屋頂"},
