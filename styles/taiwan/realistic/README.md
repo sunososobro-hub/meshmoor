@@ -31,11 +31,14 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 
 長案桌、八仙桌、神明燈、香爐、公媽牌位、牆上掛圖。1.69 × 2.18 × 0.84 m, base at y = 0, front +z; the back of the hanging (z = -0.41) goes on the wall. Uses the textures in `../../modern/realistic/tex/` (the painting is `altar_scroll_c.jpg`, drawn by code). CC0 1.0: `python3 tools/props/furniture/furniture.py altar_table`.
 
-## 綠蠵龜（`nature/green_turtle.glb`，佔位版）
+## 綠蠵龜（`nature/green_turtle.glb`）
 
-背甲約 1 公尺的成龜，含鰭寬 1.37 m、頭尾長 1.32 m。頭朝 +z、背朝 +y，原點在身體中間（和上面「底部在 y = 0」不同：游泳的東西）。一個網格、一個材質 `turtle_skin`、一張 512 底色圖，沒有骨架和動畫。近 5,000 三角形，遠 `_far` 1,500。
+成龜，背甲 1 公尺，含鰭寬 1.35 m、頭尾長 1.32 m。頭朝 +z、背朝 +y，原點在背甲中間（和上面「底部在 y = 0」不同：游泳的東西）。一個網格、一個材質 `turtle_skin`、一張底色圖（webp）。近 3,060 三角形、512 圖；遠 `_far` 967 三角形、384 圖。兩級同一副骨架、同樣的動作。`COLOR_0` 是烤好的遮蔽（灰階，乘在底色上）。
 
-來源：https://mint.gg/free-3d-models/green-sea-turtle （CC0 1.0，來源頁註明由 AI 產生），經 https://github.com/sabertoothlyon/aquarium-mint commit a0fc86c。這裡做的：減面、底色圖縮到 512、拿掉法線和 ORM 圖、縮到成龜大小。材質還沒做美術審查（`docs/pbr-gate.md`）。
+- 動作（都能循環，頭尾同姿勢）：`swim` 慢游 4 秒、`graze` 低頭吃海藻 6 秒（咬三口，嘴會開）、`breathe` 抬頭換氣 6 秒（2.1～3.3 秒張嘴）。位移只有原地小幅起伏，前進、下潛由遊戲移動整隻
+- 骨頭：`root` → `neck` → `head` → `jaw`；`root` → `tail`；`root` → `arm_l` → `hand_l` → `tip_l`（前鰭）；`root` → `leg_l` → `foot_l`（後鰭）；右邊是 `_r`。`_l` 是動物的左邊（+x）。靜止姿勢沒有旋轉，要自己轉就轉這些節點
+- 不用骨架也行：靜止姿勢鰭是攤開的，partmoor `shoal` 的 `createManta`（`rigid` 約 0.55）可以直接拍前鰭
+- 自製，CC0 1.0：`python3 tools/nature/sea/turtle.py`，再跑 `tools/bake.py`
 
 ## footage（手機亂拍的影片）
 
