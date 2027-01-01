@@ -627,6 +627,153 @@
    },
    "source": "tools/surfaces/railway.py; grain from ambientCG Concrete048",
    "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "station_ceiling_wood_01",
+   "class": "wood",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "plank ceiling, planks run up the picture, one tile = 2.4 x 2.4 m",
+   "textures": {
+    "base/textures/railway/station_ceiling_wood_1024_c.webp": "baseColor",
+    "base/textures/railway/station_ceiling_wood_1024_n.webp": "normal",
+    "base/textures/railway/station_ceiling_wood_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/station.py",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "station_wall_tile_01",
+   "class": "ceramic",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "10 cm glazed wall tiles, one tile = 1.6 x 1.6 m",
+   "textures": {
+    "base/textures/railway/station_wall_tile_1024_c.webp": "baseColor",
+    "base/textures/railway/station_wall_tile_1024_n.webp": "normal",
+    "base/textures/railway/station_wall_tile_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/station.py; grain from ambientCG Concrete048",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "station_wall_tile_red_01",
+   "class": "ceramic",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "station_wall_tile with a red band 1.0 to 1.2 m above the lower edge, same edges, one tile = 1.6 x 1.6 m",
+   "textures": {
+    "base/textures/railway/station_wall_tile_red_1024_c.webp": "baseColor",
+    "base/textures/railway/station_wall_tile_red_1024_n.webp": "normal",
+    "base/textures/railway/station_wall_tile_red_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/station.py; grain from ambientCG Concrete048",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "tactile_dots_01",
+   "class": "ceramic",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "yellow warning paving with domes, one tile = 1.2 x 0.6 m",
+   "textures": {
+    "base/textures/railway/tactile_dots_1024_c.webp": "baseColor",
+    "base/textures/railway/tactile_dots_1024_n.webp": "normal",
+    "base/textures/railway/tactile_dots_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/station.py; grain from ambientCG Concrete048",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "roof_orange_top_01",
+   "class": "metal",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "painted ribbed roof sheet, outer face, ribs run up the picture, one tile = 2.4 x 2.4 m",
+   "textures": {
+    "base/textures/railway/roof_orange_top_1024_c.webp": "baseColor",
+    "base/textures/railway/roof_orange_top_1024_n.webp": "normal",
+    "base/textures/railway/roof_orange_top_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/station.py",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "roof_orange_under_01",
+   "class": "metal",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "the same sheet from below, same UV as the outer face, one tile = 2.4 x 2.4 m",
+   "textures": {
+    "base/textures/railway/roof_orange_under_1024_c.webp": "baseColor",
+    "base/textures/railway/roof_orange_under_1024_n.webp": "normal",
+    "base/textures/railway/roof_orange_under_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/station.py",
+   "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "station_metal_panel_01",
+   "class": "metal",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 1024,
+   "use": "grey enamelled panels 0.6 x 1.2 m, one tile = 2.4 x 2.4 m",
+   "textures": {
+    "base/textures/railway/station_metal_panel_1024_c.webp": "baseColor",
+    "base/textures/railway/station_metal_panel_1024_n.webp": "normal",
+    "base/textures/railway/station_metal_panel_1024_orm.webp": "orm"
+   },
+   "source": "tools/surfaces/station.py",
+   "license": "CC0 1.0"
   }
  ]
 }
