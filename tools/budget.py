@@ -75,8 +75,10 @@ def disk(root):
 
 def commit(root, ref):
     def read(p):
-        r=subprocess.run(['git','-C',root,'show',f'{ref}:{p}'],capture_output=True)
-        return r.stdout if r.returncode==0 else None
+        # follows links as the disk does: nature/tex is one, and `git show` finds nothing behind it
+        out=subprocess.run(['git','-C',root,'cat-file','--batch','--follow-symlinks'],input=f'{ref}:{p}\n'.encode(),capture_output=True).stdout
+        head,_,data=out.partition(b'\n'); head=head.split()
+        return data[:int(head[2])] if len(head)==3 and head[1]==b'blob' else None
     return read
 
 def assets(root):

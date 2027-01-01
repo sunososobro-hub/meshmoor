@@ -1,5 +1,6 @@
 """python3 -m unittest discover -s tools -p 'test_*.py'   the size gate turns red when it should"""
-import contextlib, io, json, os, struct, tempfile, unittest, zlib
+import contextlib, io, json, os, struct, subprocess, tempfile, unittest, zlib
+from unittest import mock
 import budget
 
 def png(w,h):
@@ -41,5 +42,16 @@ class Gate(unittest.TestCase):
         self.book({'base':[0,4096,0,0,0,10**6]},{})
         code,out=self.run_gate()
         self.assertEqual(code,1); self.assertIn('超過類別上限 4096',out)
+    def test_base_copy_finds_textures_behind_a_link(self):
+        g=json.dumps({'images':[{'uri':'../tex/a.png'}]}).encode(); linked=struct.pack('<4sII',b'glTF',2,20+len(g))+struct.pack('<I4s',len(g),b'JSON')+g
+        os.makedirs(self.root+'/base/tex'); os.makedirs(self.root+'/base/nature/pots'); os.symlink('../tex',self.root+'/base/nature/tex')
+        self.write('base/tex/a.png',png(64,64)); self.write('base/nature/pots/a.glb',linked); self.book({},{})
+        git=lambda *a: subprocess.run(['git','-C',self.root,'-c','user.name=t','-c','user.email=t@t',*a],check=True,capture_output=True,text=True).stdout.strip()
+        git('init'); git('add','-A'); git('commit','-m','a')
+        with mock.patch.dict(os.environ,{'BASE':git('rev-parse','HEAD')}):
+            self.assertEqual(self.run_gate(),(0,'budget ok\n'))
+            self.write('base/tex/a.png',png(128,128))
+            code,out=self.run_gate()
+            self.assertEqual(code,1); self.assertIn('base/nature/pots/a.glb: 貼圖像素 4096 → 16384',out)
 
 if __name__=='__main__': unittest.main()
