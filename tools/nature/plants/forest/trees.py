@@ -117,6 +117,30 @@ def bush(kind, seed, R, H, n, cells, size, low=.1):
         if not near and keep > .42: continue
         light = lambda x: np.clip((.30 + .75 * np.clip(x[1] / H, 0, 1) ** .8 + .12 * q) * tint, .15, 1); g2 = 1. if near else 1.35; card(m, p, d, g.normal(0, 1, 3) * V(1, .2, 1), h * g2, h * g2, cells[g.integers(len(cells))], lambda x: nz((x - cen) / ext * V(.8, 1, .8) + UP * .45), light, ph, .2, .16, not near, g.random() < .5, stiff=.12)
     return m
+def thicket(kind, seed, lo, hi, mounds, n, size, cells):
+    """a wild shrub: a few mounds of different height grown into one. Shoots lie on the mounds like shingles, tips up and a little off the surface, so what is seen from outside is always their lit side;
+    under them a closed heart of the same leaves, dark, so no sky shows through, down to the ground (_mid: the heart carries the look, so it is lit). Stretched to the box lo..hi"""
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); B = [(V(.08, .30, -.06), V(.86, 1.02, .86))]
+    for i in range(mounds): a = i * 2.39996 + r.uniform(-.5, .5); q = r.uniform(.60, .74); k = r.uniform(.42, .56); B.append((V(math.cos(a) * q, r.uniform(.12, .58), math.sin(a) * q), V(k, k * r.uniform(.9, 1.15), k)))
+    C, K = np.array([b[0] for b in B]), np.array([b[1] for b in B]); deep = lambda p: np.linalg.norm((p - C) / K, axis=1).min()                # < 1: inside a mound
+    def skin(o, f=1.):                                # where a ray from the middle leaves the mounds
+        t = np.linspace(.1, 2.0, 80)[:, None]; P = V(0, .25, 0) + o * t; d = np.linalg.norm((P[:, None] - C) / K, axis=2).min(1); i = np.nonzero(d < 1)[0]; return V(0, .25, 0) + o * t[i[-1] if len(i) else 0] * f
+    sides = 8 if near else 6; rings = (-.75, .05, .62) if near else (-.7, .35); core = .87 if near else .95; X, N, U, I = [], [], [], []
+    for j, e in enumerate(rings):
+        for i in range(sides): a = 2 * math.pi * (i + .5 * (j % 2)) / sides; o = nz(V(math.cos(a), e, math.sin(a))); p = skin(o, core); p[1] = max(p[1], -.2) if j else -.24; X.append(p); N.append(nz(o + UP * .3)); U.append(uv('broad_a', .27 + .46 * (i % 2), (.30, .74)[j % 2]))
+    X.append(skin(UP, core)); N.append(UP); U.append(uv('broad_a', .5, .74 if near else .22)); glow = lambda p: .22 if near else .42 + .48 * np.clip(p[1] / 1.2, 0, 1)
+    for j in range(len(rings) - 1):
+        for i in range(sides): a, b, c, d = j * sides + i, j * sides + (i + 1) % sides, (j + 1) * sides + i, (j + 1) * sides + (i + 1) % sides; I += [(a, b, c), (b, d, c)] if j % 2 == 0 else [(a, b, d), (a, d, c)]
+    I += [(len(X) - 1, (len(rings) - 1) * sides + i, (len(rings) - 1) * sides + (i + 1) % sides) for i in range(sides)]; X = np.array(X)
+    m.add(X, N, U, [(.06, .5)] * len(X), np.array([glow(p) for p in X]), I)
+    for z in range(n):
+        g = np.random.default_rng((seed, z)); y = 1.0 - 1.22 * ((z + .5) / n) ** .95; a = z * 2.39996 + g.uniform(-.3, .3); w = math.sqrt(max(0, 1 - min(1, abs(y)) ** 2)); o = nz(V(math.cos(a) * w, y, math.sin(a) * w) + g.normal(0, .06, 3)); wild = near and z % 9 == 4; f = g.uniform(.96, 1.02) if wild else g.uniform(.86, .98) if near else g.uniform(.80, .90); p = skin(o, f)
+        c, k = (lambda i: (C[i], K[i]))(np.linalg.norm((p - C) / K, axis=1).argmin()); out = nz(nz((p - c) / k) + o * .7); tang = nz(UP - out * out[1] + np.cross(out, UP) * g.uniform(-.9, .9) + g.normal(0, .25, 3)); d = nz(tang + out * (g.uniform(.35, .7) if wild else g.uniform(-.05, .32))); side = np.cross(d, out); keep, flip, ph, tint = g.random(), g.random() < .5, g.random(), g.uniform(.84, 1.14)
+        h = size * g.uniform(.78, 1.16) * (.9 if wild else 1); g2 = 1. if near else 1.0
+        ball = lambda x: nz(nz((x - V(0, .2, 0)) / V(1, .9, 1)) * .6 + nz((x - c) / k) * .5 + UP * .28)
+        light = lambda x: np.clip((.16 + .86 * np.clip((deep(x) - .55) / .6, 0, 1) ** 1.1) * (.62 + .44 * np.clip((x[1] + .1) / 1.1, 0, 1)) * 1.12 * tint, .10, 1)
+        card(m, p - d * h * .5, d, side, h * .96, h, cells[g.integers(len(cells))], ball, light, ph, flat=True, flip=flip, stiff=.2)
+    P = np.concatenate(m.P); a, b = P.min(0), P.max(0); m.P = [V(*lo) + (p - a) / (b - a) * (V(*hi) - V(*lo)) for p in m.P]; return m
 def fronds(kind, seed, n, L, wide):
     """a rosette of arching fronds"""
     m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); seg = 5 if near else 2
@@ -156,7 +180,7 @@ KINDS = {
     'sapling_a': ('小樹', lambda k: broadleaf(k, 12, 5.2, .32, 1.25, 6, .56, .050, ('broad_b', 'small'), 260, .60, .1, .8), True),
     'sapling_b': ('小樹（細葉、歪）', lambda k: broadleaf(k, 44, 4.2, .28, 1.15, 5, .54, .042, ('narrow_a', 'shrub'), 230, .60, .24, .8), True),
     'bamboo_clump': ('竹叢', bamboo, True),
-    'shrub_wild': ('野生灌木', lambda k: bush(k, 5, 1.0, 1.35, 46, ('shrub', 'shrub', 'broad_a'), .95, .35), False),
+    'shrub_wild': ('野生灌木', lambda k: thicket(k, 5, (-1.356, -.3275, -1.294), (1.374, 1.457, 1.498), 6, 116 if k == '' else 25, .54 if k == '' else .80, ('small', 'broad_b', 'small', 'shrub')), False),
     'weed_flower': ('野花雜草', lambda k: bush(k, 7, .75, .75, 26, ('weed',), .72, .02), False),
     'fern_clump': ('蕨叢', lambda k: fronds(k, 3, 13, 1.0, .42), False),
     'giant_taro': ('姑婆芋', lambda k: taros(k, 4, 9, 1.15, .72), False),
@@ -166,19 +190,19 @@ def box(m):
     """(half width, height, middle x, middle z): the pictures turn about the middle of the crown, not about the foot of a leaning trunk"""
     P = np.concatenate(m.P); a, b = P.min(0), P.max(0); c = (a + b) / 2; r = np.hypot(P[:, 0] - c[0], P[:, 2] - c[2]).max() * 1.01; return float(r), float(b[1] * 1.005), float(c[0]), float(c[2])
 def far(i, name, tree):
-    """upright pictures through the middle, and one from above spread over the crown like a cap"""
-    near = KINDS[name][1](''); R, H, mx, mz = box(near); mid = V(mx, 0, mz); m = Mesh(); P = np.concatenate(near.P); leaf = np.concatenate(near.W)[:, 0] > .05; Q = P[leaf]; lo = float(np.percentile(Q[:, 1], 4)); cy = (lo + H) / 2; ry = (H - lo) / 2; e = 1.5 / FAR; ball = lambda x: nz(V((x[0] - mx) / R, max(0, (x[1] - cy) / ry), (x[2] - mz) / R) + UP * .45); nu, nv = (2, 3) if tree else (1, 1)
-    def grid(cell, f, nu, nv, sway):
+    """upright pictures through the middle, and one from above spread over the crown like a cap (shrub_wild: a smaller, higher one cut from the middle of its picture, so its edge does not stick out at the sides)"""
+    wild = name == 'shrub_wild'; near = KINDS[name][1](''); R, H, mx, mz = box(near); mid = V(mx, 0, mz); m = Mesh(); P = np.concatenate(near.P); leaf = np.concatenate(near.W)[:, 0] > .05; Q = P[leaf]; lo = float(np.percentile(Q[:, 1], 4)); cy = (lo + H) / 2; ry = (H - lo) / 2; e = 1.5 / FAR; ball = lambda x: nz(V((x[0] - mx) / R, max(0, (x[1] - cy) / ry), (x[2] - mz) / R) + UP * .45); nu, nv = (2, 3) if tree else (1, 1)
+    def grid(cell, f, nu, nv, sway, cut=1., face=0.):          # face: added to the normals, so that both halves of a flat picture are turned the same way
         X, N, U, W, I = [], [], [], [], []; cx, cyy = far_cell(i, cell); sc = FAR / FAR_S
         for b in range(nv + 1):
-            for a in range(nu + 1): u, v = a / nu, b / nv; x = f(u, v); X.append(x); N.append(ball(x)); U.append(((cx + e + (1 - 2 * e) * u) * sc, (cyy + 1 - e - (1 - 2 * e) * v) * sc)); W.append((max(.06, sway(x)), .5))
+            for a in range(nu + 1): u, v = a / nu, b / nv; u, v = .5 + (u - .5) * cut, .5 + (v - .5) * cut; x = f(u, v); X.append(x); N.append(ball(x) + face); U.append(((cx + e + (1 - 2 * e) * u) * sc, (cyy + 1 - e - (1 - 2 * e) * v) * sc)); W.append((max(.06, sway(x)), .5))
         for b in range(nv):
             for a in range(nu): q = b * (nu + 1) + a; I += [(q, q + 1, q + nu + 1), (q + 1, q + nu + 2, q + nu + 1)]
-        m.add(X, N, U, W, np.ones(len(X)), I)
+        m.add(X, N, U, W, np.full(len(X), .88 if wild else 1.), I)
     for k in range(3 if tree else 2):
-        a = math.pi * k / (3 if tree else 2); o = V(math.cos(a), 0, -math.sin(a)); grid(k, lambda u, v: mid + o * R * (2 * u - 1) + UP * H * v, nu, nv, lambda x: .5 * x[1] / H)
-    def cap(u, v): x, z = 2 * u - 1, 2 * v - 1; return V(mx + x * R, cy + ry * (.32 - .16 * min(1, x * x + z * z)) if tree else H * .55, mz - z * R)   # nearly flat: seen from the side it is a line, not an umbrella
-    grid(3, cap, *((3, 2) if tree else (1, 1)), lambda x: .5); return m
+        a = math.pi * k / (3 if tree else 2); o = V(math.cos(a), 0, -math.sin(a)); grid(k, lambda u, v: mid + o * R * (2 * u - 1) + UP * H * v, nu, nv, lambda x: .5 * x[1] / H, 1., V(-o[2], 0, o[0]) * .2 if wild else 0.)
+    def cap(u, v): x, z = 2 * u - 1, 2 * v - 1; return V(mx + x * R, cy + ry * (.32 - .16 * min(1, x * x + z * z)) if tree else H * (.70 if wild else .55), mz - z * R)   # nearly flat: seen from the side it is a line, not an umbrella
+    grid(3, cap, *((3, 2) if tree else (1, 1)), lambda x: .5, .62 if wild else 1.); return m
 
 def index():
     f = os.path.join(OUT, '../../index.json'); J = json.load(open(f, encoding='utf8')); it = J['categories']['nature']['items']
@@ -188,10 +212,11 @@ def index():
 if __name__ == '__main__':
     only = [a for a in sys.argv[1:] if a in KINDS]; J = {}
     for i, (name, (zh, make, tree)) in enumerate(KINDS.items()):
+        if 'far' in sys.argv and only and name not in only: continue
         if 'far' in sys.argv: f = far(i, name, tree); save(f, name + '_far', f'{OUT}/{name}_far.glb', True); print(name + '_far', f.tris()); continue
         if only and name not in only: continue
         a = make(''); save(a, name, f'{OUT}/{name}.glb'); b = make('_mid'); save(b, name + '_mid', f'{OUT}/{name}_mid.glb'); print(f'{name:15} near {a.tris():5} mid {b.tris():4} ', [round(float(v), 1) for v in np.ptp(np.concatenate(a.P), 0)])
-    if 'far' in sys.argv: index()
+    if 'far' in sys.argv: only or index()
     else:
         for i, (name, (zh, make, tree)) in enumerate(KINDS.items()): R, H, x, z = box(make('')); J[name] = dict(R=R, H=H, x=x, z=z, tree=tree, cells=[far_cell(i, j) for j in range(4)])
         json.dump(J, open('/tmp/forest_far.json', 'w'))
