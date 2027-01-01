@@ -85,7 +85,7 @@ def chair(m, x, z, turn):
     m.beam(P(-.17, .9, .175), P(.17, .9, .175), .04, DWOOD, .13)
 
 # ---- tiled street front: one-bay shop with a tall tiled parapet, after the realistic reference pictures (2026-12-26) ----
-TAN, TGROUT, RAW, STAIN, SHUT, INOX, INOXD, BLACKM = '#b7ad98', '#7d7566', '#a5a196', '#99958a', '#8f9396', '#b9bfc2', '#80878b', '#26282a'
+TAN, TGROUT, RAW, SHUT, INOX, INOXD, BLACKM = '#b7ad98', '#7d7566', '#a5a196', '#8f9396', '#b9bfc2', '#80878b', '#26282a'
 
 def quadz(m, a, b, c, d, col):                  # both faces
     m.quad(a, b, c, d, col); m.quad(b, a, d, c, col)
@@ -123,9 +123,6 @@ def tilehouse(m, inner='#8d8a82', top=4.95, side_open=()):
         m.box(a, -1, -2.4, b, top - .35, zo, RAW)                        # side wall, bare render
         if zo < 1.1: m.box(a, 2.85, zo, b, top - .35, 1.1, RAW); m.box(a, -1, zo, b, .1, 1.1, RAW)
         x = s * 3.45
-        for k, (z, y, w, h) in enumerate(((-2.0, .1, .5, 1.1), (-.7, 2.6, .7, 1.4), (.35, .1, .35, .7), (-1.5, 3.3, .3, 1.2))):   # damp stains
-            X = x + s * .004; p = [(X, y, z + w), (X, y, z), (X, y + h, z + w * .25), (X, y + h * .7, z + w)]
-            m.quad(*(p if s > 0 else p[::-1]), STAIN)
         a, b = sorted((s * 3.45, s * 2.85))
         m.box(a, -1, 1.1, b, 2.85, 1.6, TAN)                             # tiled pier
         tiles(m, a, .5, b, 2.85, 1.6, .2, .14, s + 2); sidetiles(m, x, 1.1, 1.6, .5, 2.85, s, .14, .25)

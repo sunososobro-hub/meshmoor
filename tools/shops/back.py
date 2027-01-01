@@ -58,13 +58,16 @@ class Face:
         f.box(u - r - .06, v - r - .06, u + r + .06, v + r + .06, .07, '#8f9396'); f.disc(u, v, r, .074, '#33373a')
         for dy in (-.13, 0, .13): f.rect(u - r * .8, v + dy - .018, u + r * .8, v + dy + .018, .082, '#8f9396')
 
-def backs(m, door, hood, mirror=1, extra=None, sides=('left', 'right')):
+def backs(m, door, hood, mirror=1, extra=None, sides=('left', 'right'), open_z=.7):
     b = Face(m, 'back'); s = mirror; b.foot(3.45)
     b.door(s * -2.0, door, hood); b.window(s * .25, 1.45, 1.15, .8); b.window(s * 2.3, 1.9, .7, .5, 3)
     b.meter(s * -.92, 1.15); b.pipe(s * 3.12, .12, 4.45); b.window(s * -.9, 3.2, .8, .55, 0); b.window(s * 1.5, 3.2, .8, .55, 0)
     if extra: extra(b, s)
     for side in sides:
         f = Face(m, side); zc = .85 if side == 'right' else -.85        # the middle of the closed rear part
-        f.rect(zc - 1.55, .1, zc + 1.55, .72, .006, DADO)
+        u0, u1 = zc - 1.55, zc + 1.55                                   # open_z: the wall is open in front of this z, stop there
+        if side == 'left': u1 = min(u1, open_z)
+        else: u0 = max(u0, -open_z)
+        f.rect(u0, .1, u1, .72, .006, DADO)
         f.window(zc + (.35 if side == 'left' else -.35), 3.2, .85, .55, 0)
         if side == 'left': f.pipe(zc - 1.2, .12, 4.45)
