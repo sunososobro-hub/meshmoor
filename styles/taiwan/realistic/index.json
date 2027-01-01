@@ -496,15 +496,20 @@
     "green_turtle": {
      "zh": "綠蠵龜",
      "file": "nature/green_turtle.glb",
-     "tris": 5000,
+     "tris": 3060,
      "size": [
-      1.37,
+      1.35,
       0.39,
       1.32
      ],
      "parts": [],
+     "clips": [
+      "swim",
+      "graze",
+      "breathe"
+     ],
      "far": "nature/green_turtle_far.glb",
-     "note": "佔位版：頭朝 +z、背朝 +y，原點在身體中間（游泳用，不是底部）。一個面、一張 512 底色圖，沒有骨架"
+     "note": "頭朝 +z、背朝 +y，原點在背甲中間（游泳用，不是底部）。一個網格、一個材質、15 根骨頭；不播動作也能直接當靜態網格用"
     }
    }
   },
