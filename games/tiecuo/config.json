@@ -447,6 +447,7 @@
 		"handsRideZombie": {"zh": "騎車的手（殭屍，第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
 		"handsRide": {"zh": "騎車的手（第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
 		"cockpitScooter": {"zh": "機車車頭（第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
+		"sportbike": {"zh": "大型重機車身", "group": "街道與車輛", "sub": "交通工具"},
 		"adColumn": {"zh": "廣告柱", "group": "街道與車輛", "sub": "路邊設施"},
 		"transmissionTower": {"zh": "電塔", "group": "街道與車輛", "sub": "路邊設施"},
 		"utilityPole": {"zh": "電線杆", "group": "街道與車輛", "sub": "路邊設施"},
