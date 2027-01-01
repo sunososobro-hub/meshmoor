@@ -46,6 +46,12 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 
 一個網格、一個材質、一張底色圖（近 512、遠 `_far` 256），`COLOR_0` 是烤好的遮蔽和深淺。近 990～3,300 三角形，給身邊幾公尺用；`_far` 140～270 三角形，給大量重複畫的用。要換顏色就整體染色，不另存檔。自製，CC0 1.0：`python3 tools/nature/sea/corals.py`，再跑 `tools/bake.py`。
 
+## 熱帶魚（`nature/fish_*.glb`）
+
+`fish_butterfly` 漂浮蝴蝶魚 18 cm、`fish_sergeant` 條紋豆娘魚（雀鯛科）16 cm、`fish_parrot` 綠鸚哥魚 32 cm、`fish_idol` 角蝶魚 20 cm。實際大小，公尺。鼻朝 +z、背朝 +y，原點在身體長度中間：直接給 partmoor `shoal` 的 `createShoal` 用，不用 `facing`。沒有骨架和動畫，擺尾由顯卡做。
+
+一個網格、一個雙面材質 `fish_skin`（鰭是單片）、一張底色圖（近 512、遠 `_far` 128），左右兩側共用。近約 400～460 三角形，`_far` 約 100～115。自製，CC0 1.0：`python3 tools/nature/sea/fish.py`，再跑 `tools/bake.py`。
+
 ## footage（手機亂拍的影片）
 
 直拍、低畫質的短影片，給遊戲裡的手機畫面用。看那個資料夾的 README。CC0 1.0，街道資料 © OpenStreetMap contributors。
