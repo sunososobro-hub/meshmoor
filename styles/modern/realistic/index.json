@@ -4722,6 +4722,30 @@
      ],
      "parts": [],
      "note": "舊輪胎加兩條鐵鍊；背面 z=0 貼在碼頭牆上"
+    },
+    "suspension_tower": {
+     "zh": "吊橋橋塔",
+     "file": "street/suspension_tower.glb",
+     "tris": 996,
+     "size": [
+      6.0,
+      21.12,
+      2.3
+     ],
+     "parts": [],
+     "note": "混凝土門形塔，兩柱中心相距 4 m、鞍座高 20 m，橋沿 z 穿過；遊戲可以拉寬拉高，纜繩放在 sockets 的 cable"
+    },
+    "steel_cable": {
+     "zh": "鋼纜（一段）",
+     "file": "street/steel_cable.glb",
+     "tris": 12,
+     "size": [
+      1.73,
+      1.0,
+      2.0
+     ],
+     "parts": [],
+     "note": "直立、半徑 1、高 1，兩端不封；照粗細和長度拉成主纜、吊索、斜纜（partmoor cables 的 rodMatrix）"
     }
    }
   }

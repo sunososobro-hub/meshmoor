@@ -475,6 +475,18 @@
      ],
      "parts": [],
      "note": "長案桌加八仙桌、神明燈、香爐、公媽牌位、牆上掛圖；背面 z=-0.41 貼牆"
+    },
+    "offering_table": {
+     "zh": "供桌",
+     "file": "furniture/offering_table.glb",
+     "tris": 420,
+     "size": [
+      1.75,
+      1.0025,
+      0.73
+     ],
+     "mid": "furniture/offering_table_mid.glb",
+     "far": "furniture/offering_table_far.glb"
     }
    }
   },
@@ -493,6 +505,141 @@
      "parts": [],
      "far": "nature/green_turtle_far.glb",
      "note": "佔位版：頭朝 +z、背朝 +y，原點在身體中間（游泳用，不是底部）。一個面、一張 512 底色圖，沒有骨架"
+    }
+   }
+  },
+  "temple_architecture": {
+   "zh": "廟宇建築零件",
+   "items": {
+    "mountain_gate_portal": {
+     "zh": "山門門架",
+     "file": "temple_architecture/mountain_gate_portal.glb",
+     "tris": 884,
+     "size": [
+      5.26,
+      4.39,
+      1.575
+     ],
+     "mid": "temple_architecture/mountain_gate_portal_mid.glb",
+     "far": "temple_architecture/mountain_gate_portal_far.glb"
+    },
+    "mountain_gate_roof": {
+     "zh": "山門燕尾瓦頂",
+     "file": "temple_architecture/mountain_gate_roof.glb",
+     "tris": 7664,
+     "size": [
+      5.8272,
+      1.8289,
+      3.4568
+     ],
+     "mid": "temple_architecture/mountain_gate_roof_mid.glb",
+     "far": "temple_architecture/mountain_gate_roof_far.glb"
+    },
+    "wing_window_wall": {
+     "zh": "護龍窗牆",
+     "file": "temple_architecture/wing_window_wall.glb",
+     "tris": 496,
+     "size": [
+      3.2,
+      3.42,
+      0.375
+     ],
+     "mid": "temple_architecture/wing_window_wall_mid.glb",
+     "far": "temple_architecture/wing_window_wall_far.glb"
+    }
+   }
+  },
+  "statues": {
+   "zh": "雕像",
+   "items": {
+    "ksitigarbha_statue": {
+     "zh": "地藏菩薩",
+     "file": "statues/ksitigarbha_statue.glb",
+     "tris": 5602,
+     "size": [
+      1.2444,
+      1.6003,
+      0.9457
+     ],
+     "mid": "statues/ksitigarbha_statue_mid.glb",
+     "far": "statues/ksitigarbha_statue_far.glb"
+    },
+    "manjusri_statue": {
+     "zh": "文殊菩薩",
+     "file": "statues/manjusri_statue.glb",
+     "tris": 6364,
+     "size": [
+      1.2261,
+      1.6003,
+      0.9318
+     ],
+     "mid": "statues/manjusri_statue_mid.glb",
+     "far": "statues/manjusri_statue_far.glb"
+    },
+    "samantabhadra_statue": {
+     "zh": "普賢菩薩",
+     "file": "statues/samantabhadra_statue.glb",
+     "tris": 6827,
+     "size": [
+      1.2261,
+      1.6003,
+      0.9318
+     ],
+     "mid": "statues/samantabhadra_statue_mid.glb",
+     "far": "statues/samantabhadra_statue_far.glb"
+    }
+   }
+  },
+  "ritual": {
+   "zh": "祭祀用品",
+   "items": {
+    "devotional_lamp_cell": {
+     "zh": "光明燈單格",
+     "file": "ritual/devotional_lamp_cell.glb",
+     "tris": 176,
+     "size": [
+      0.234,
+      0.3,
+      0.16
+     ],
+     "mid": "ritual/devotional_lamp_cell_mid.glb",
+     "far": "ritual/devotional_lamp_cell_far.glb"
+    },
+    "incense_bundle": {
+     "zh": "線香一把",
+     "file": "ritual/incense_bundle.glb",
+     "tris": 896,
+     "size": [
+      0.0249,
+      0.3,
+      0.0264
+     ],
+     "mid": "ritual/incense_bundle_mid.glb",
+     "far": "ritual/incense_bundle_far.glb"
+    },
+    "incense_stick": {
+     "zh": "線香單支",
+     "file": "ritual/incense_stick.glb",
+     "tris": 56,
+     "size": [
+      0.005,
+      0.3,
+      0.005
+     ],
+     "mid": "ritual/incense_stick_mid.glb",
+     "far": "ritual/incense_stick_far.glb"
+    },
+    "kneeling_cushion": {
+     "zh": "跪墊",
+     "file": "ritual/kneeling_cushion.glb",
+     "tris": 216,
+     "size": [
+      0.54,
+      0.14,
+      0.42
+     ],
+     "mid": "ritual/kneeling_cushion_mid.glb",
+     "far": "ritual/kneeling_cushion_far.glb"
     }
    }
   }

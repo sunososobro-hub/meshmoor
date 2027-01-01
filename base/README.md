@@ -36,6 +36,7 @@
 | `sfx/steps/step_{road,tile,soil}_{1..4}.wav`, `sfx/ambience/{street_loop,birds_insects_loop}.wav` | single footsteps, four versions per floor, 0.13 to 0.22 s; street rumble and birds with insects, 11.5 s each, repeat | synthesized by `tools/sounds/sfx_steps.py` (noise and tones, no samples); CC0 |
 | `sfx/fight/fight_{swing,thud,slash,fall,shot,empty,bitten}.wav` | close-fight and gun sounds, 0.1 to 1.1 s. Delays are built in: `thud` and `slash` hit 0.08 s in, `fall` 0.5 s in | same |
 | `sfx/doors/shutter_{roll,rattle}.wav` | a roll-up shutter going up or down (2.5 s, ends with a thud), and a locked one being shaken (0.45 s) | same |
+| `sfx/doors/door_{knock,thump}.wav` | knuckles on a thin steel door (three, a breath, one more, 1.45 s), and somebody throwing their whole weight against a locked wooden door (0.85 s); `tools/sounds/sfx_knock.py` | same |
 | `sfx/ambience/{wind_loop,air_loop}.wav`, `wind_gust.wav` | quiet wind and air, 3 s each, loop without a gap; one gust, 3.5 s | same |
 | `sfx/ambience/river_loop.wav` | shallow river over rocks, steady, 9 s, loops without a gap | sound taken from the owner's own AI-generated (Gemini) video; CC0 |
 | `sfx/steps/step_wood_{1..4}.wav`, `sfx/steps/floor_collapse.wav`, `sfx/doors/{door_creak,blinds_rattle}.wav`, `sfx/ambience/mask_breath.wav` | abandoned wooden house: footsteps on old boards with debris, floor breaking, old door, loose blinds, one breath in a gas mask; 0.4 to 1.8 s, one event per file | sound taken from the owner's own AI-generated (Gemini) video; CC0 |
