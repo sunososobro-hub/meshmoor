@@ -614,6 +614,32 @@
      "parts": [],
      "far": "nature/fish_idol_far.glb",
      "note": "體長 20 公分，背鰭長絲往後拖。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做"
+    },
+    "seagrass": {
+     "zh": "海草（泰來藻）",
+     "file": "nature/seagrass.glb",
+     "tris": 2024,
+     "size": [
+      0.98,
+      0.31,
+      0.93
+     ],
+     "parts": [],
+     "far": "nature/seagrass_far.glb",
+     "note": "一叢寬約 0.9 m、高 0.28。原點在海底中間，根往下 3 公分；葉片是雙面單片，不用去背圖"
+    },
+    "sargassum": {
+     "zh": "馬尾藻",
+     "file": "nature/sargassum.glb",
+     "tris": 1880,
+     "size": [
+      0.41,
+      0.5,
+      0.35
+     ],
+     "parts": [],
+     "far": "nature/sargassum_far.glb",
+     "note": "一叢高 0.47 m，有小氣囊。原點在海底中間，根往下 3 公分；葉片是雙面單片，不用去背圖"
     }
    }
   },
