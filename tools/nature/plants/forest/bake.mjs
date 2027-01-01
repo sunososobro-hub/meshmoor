@@ -1,13 +1,14 @@
 // Pictures of the near plants for their far copies: three sides and one from above each, all in one file, tex/forest_far_c.webp.
+//   (another set that keeps the same rules: put its folder's name behind, `bake.mjs farm`)
 //   THREE_DIR=<three@0.128> PLAYWRIGHT=<playwright> node tools/nature/plants/forest/bake.mjs      after tools/nature/plants/forest/trees.py, which leaves the sizes in /tmp/forest_far.json
 // Drawn without a sun: colour times how much light gets in there, the same two numbers the near plant carries, so near and far match under any light.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
-const require = createRequire(import.meta.url), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../..'), DIR = 'styles/modern/realistic/nature/forest', { chromium } = require(process.env.PLAYWRIGHT || 'playwright'), KINDS = JSON.parse(fs.readFileSync('/tmp/forest_far.json'));
+const require = createRequire(import.meta.url), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../../..'), SET = process.argv[2] || 'forest', SIZE = SET === 'forest' ? 2048 : 1024, DIR = `styles/modern/realistic/nature/${SET}`, { chromium } = require(process.env.PLAYWRIGHT || 'playwright'), KINDS = JSON.parse(fs.readFileSync(`/tmp/${SET}_far.json`));
 const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); if (u === '/') { r.writeHead(200, { 'content-type': 'text/html' }); return r.end('<!doctype html>') } fs.readFile(u.startsWith('/three/') ? path.join(process.env.THREE_DIR, u.slice(7)) : path.join(ROOT, u), (e, b) => { r.writeHead(e ? 404 : 200); r.end(b) }) }); await new Promise(y => srv.listen(0, '127.0.0.1', y));
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message));
 await p.goto(`http://127.0.0.1:${srv.address().port}/`); for (const f of ['build/three.min.js', 'examples/js/loaders/GLTFLoader.js']) await p.addScriptTag({ url: '/three/' + f });
-const out = await p.evaluate(async ({ KINDS, DIR }) => {
-  const N = 256, K = 4, S = 2048, R = new THREE.WebGLRenderer({ alpha: true, antialias: false, preserveDrawingBuffer: true, premultipliedAlpha: false }); R.setSize(N * K, N * K); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0, 0);
+const out = await p.evaluate(async ({ KINDS, DIR, SIZE }) => {
+  const N = 256, K = 4, S = SIZE, R = new THREE.WebGLRenderer({ alpha: true, antialias: false, preserveDrawingBuffer: true, premultipliedAlpha: false }); R.setSize(N * K, N * K); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0, 0);
   const col = new Float32Array(S * S * 4), c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = N * K; let sum = {};
   for (const [name, o] of Object.entries(KINDS)) {
     const m = (await new Promise((ok, no) => new THREE.GLTFLoader().load(`/${DIR}/${name}.glb`, ok, undefined, no))).scene, s = new THREE.Scene(); s.add(m); m.traverse(q => { if (q.isMesh) { q.frustumCulled = false; const t = q.material.map; t.anisotropy = 8; q.material = new THREE.MeshBasicMaterial({ map: t, vertexColors: true, alphaTest: .4, side: THREE.DoubleSide }) } });
@@ -25,6 +26,6 @@ const out = await p.evaluate(async ({ KINDS, DIR }) => {
   }
   const I = new Uint8Array(S * S * 4); for (let i = 0; i < S * S; i++) { for (let e = 0; e < 3; e++) I[i * 4 + e] = Math.round(255 * col[i * 4 + e] ** (1 / 2.2)); I[i * 4 + 3] = Math.round(255 * col[i * 4 + 3]) }
   let t = ''; for (let i = 0; i < I.length; i += 8192) t += String.fromCharCode(...I.subarray(i, i + 8192)); return { sum, b: btoa(t) };
-}, { KINDS, DIR });
-await b.close(); srv.close(); console.log('covers', JSON.stringify(out.sum)); fs.writeFileSync('/tmp/forest_far.rgba', Buffer.from(out.b, 'base64'));
-execFileSync('python3', ['-c', `import sys\nfrom PIL import Image\nim=Image.frombytes('RGBA',(2048,2048),open('/tmp/forest_far.rgba','rb').read());im.save(sys.argv[1],quality=88,method=6,exact=True)`, path.join(ROOT, DIR, 'tex/forest_far_c.webp')]);
+}, { KINDS, DIR, SIZE });
+await b.close(); srv.close(); console.log('covers', JSON.stringify(out.sum)); fs.writeFileSync('/tmp/' + SET + '_far.rgba', Buffer.from(out.b, 'base64'));
+execFileSync('python3', ['-c', `import sys\nfrom PIL import Image\nim=Image.frombytes('RGBA',(${SIZE},${SIZE}),open('/tmp/${SET}_far.rgba','rb').read());im.save(sys.argv[1],quality=88,method=6,exact=True)`, path.join(ROOT, DIR, `tex/${SET}_far_c.webp`)]);
