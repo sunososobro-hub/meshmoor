@@ -86,8 +86,20 @@ def stains(m, xs, y, z, base):
     """dirt that ran down a wall"""
     for i, x in enumerate(xs): h = .35 + .3 * ((i * 7) % 4) / 3; m.tri((x - .025, y, z), (x, y - h, z), (x + .035, y, z), base)
 
-def store(look):
-    m = Mesh(); plum = look is PLUM; main, dark, pale = look['main'], look['dark'], look['pale']
+def kept_window(m, x0, x1, stock):
+    """the same window of a shop that is looked after: whole glass, lit, `stock` of its shelves filled (0..1)"""
+    blk(m, x0, x1, .3, 2.6, 0, .02, '#6f8489')
+    for row, y in enumerate((.6, 1.08, 1.56, 2.04)):
+        blk(m, x0 + .15, x1 - .15, y - .04, y, .02, .03, '#d3d6d2')
+        for k in range(8):
+            if ((k * 5 + row * 3 + int(x0 > 0)) % 8 + .5) / 8 > stock: continue
+            x = x0 + .2 + k * .23; blk(m, x, x + .18, y, y + .2 + .06 * ((k + row) % 3), .02, .028, ('#b9574c', '#d9a441', '#4f7f8f', '#7f9a4c', '#e6dfcc')[(k * 3 + row) % 5])
+    for x in (x0, (x0 + x1) / 2, x1): blk(m, x - .035, x + .035, .3, 2.6, 0, .08, FRAME)
+    for y in (.3, 2.6): blk(m, x0 - .035, x1 + .035, y - .035, y + .035, 0, .08, FRAME)
+
+def store(look, stock=None):
+    """stock None: abandoned, as it has always been. 0..1: looked after, with so much of its goods (tools/shops/states.py)"""
+    m = Mesh(); plum = look is PLUM; kept = stock is not None; main, dark, pale = look['main'], look['dark'], look['pale']
     band = main if plum else pale
     blk(m, -4.3, 4.3, -1, .06, -4.2, 2.95, GROUND)
     # the house behind the glass, a coloured foot on both sides
@@ -99,17 +111,19 @@ def store(look):
     blk(m, 3.92, 3.95, 1.25, 2.35, -3.3, -2.3, FRAME); blk(m, 3.95, 3.96, 1.33, 2.27, -3.22, -2.38, GLASS)
     air(m, 3.92, 1.55, -1.1, side=True); blk(m, 3.92, 3.97, .06, 1.55, -.62, -.57, METAL)
     # the glass front; the sliding door in the middle, half open on the plum one, its shutter half down on the brick one
-    window(m, -3.3, -1.12, look, 'broken' if plum else 'shelves'); window(m, 1.12, 3.3, look, 'boards' if plum else 'broken')
-    blk(m, -1.08, 1.08, .06, 2.6, 0, .02, DEEP)
-    for x in (-1.05, -.55, -.03, .03, .55, 1.05) if not plum else (-1.05, -.95, -.45, .4, .55, 1.05): blk(m, x - .025, x + .025, .06, 2.6, 0, .09, FRAME)
+    if kept: kept_window(m, -3.3, -1.12, stock); kept_window(m, 1.12, 3.3, stock)
+    else: window(m, -3.3, -1.12, look, 'broken' if plum else 'shelves'); window(m, 1.12, 3.3, look, 'boards' if plum else 'broken')
+    blk(m, -1.08, 1.08, .06, 2.6, 0, .02, '#5f757b' if kept else DEEP)
+    for x in (-1.05, -.55, -.03, .03, .55, 1.05) if not plum or kept else (-1.05, -.95, -.45, .4, .55, 1.05): blk(m, x - .025, x + .025, .06, 2.6, 0, .09, FRAME)
     for y in (.1, 2.2, 2.6): blk(m, -1.08, 1.08, y - .03, y + .03, 0, .09, FRAME)
-    if plum: blk(m, -.42, .38, .13, 2.17, .02, .03, '#11181b')
+    if kept: pass
+    elif plum: blk(m, -.42, .38, .13, 2.17, .02, .03, '#11181b')
     else:
         for i in range(9): y = 1.35 + i * .14; blk(m, -1.06, 1.06, y, y + .12, .09, .115 + .01 * (i % 2), look['shutter'])
         blk(m, -1.08, 1.08, 1.29, 1.35, .08, .14, DARK)
     blk(m, -.95, .95, .06, .09, .15, .8, '#4e4f49')
     # torn notices on the end walls
-    for x in (-3.6, 3.6): blk(m, x - .17, x + .17, 1.25, 2.0, 0, .02, look['faded']); poly(m, [(x - .12, 1.5), (x + .12, 1.42), (x + .12, 1.92), (x - .12, 1.92)], .025, pale if plum else TRIM)
+    for x in (-3.6, 3.6) if not kept else (): blk(m, x - .17, x + .17, 1.25, 2.0, 0, .02, look['faded']); poly(m, [(x - .12, 1.5), (x + .12, 1.42), (x + .12, 1.92), (x - .12, 1.92)], .025, pale if plum else TRIM)
     # two columns that carry the porch
     for x in (-3.78, 3.78):
         blk(m, x - .2, x + .2, .06, 2.9, .7, 1.1, WALL); blk(m, x - .22, x + .22, .06, .75, .68, 1.12, main)
@@ -117,29 +131,35 @@ def store(look):
     # the porch with its sign. One panel of the sign is gone: the frame and the tubes behind it show, half of them dead
     z, y0, y1 = 1.15, 2.96, 3.84; h0, h1 = ((1.45, 2.75) if plum else (-2.9, -1.6))
     blk(m, -4.06, 4.06, 2.9, 3.9, 0, 1.0, band)
-    for a, b in ((-4.06, h0), (h1, 4.06)): blk(m, a, b, 2.9, 3.9, 1.0, z, band)
-    blk(m, h0, h1, 2.9, 3.9, 1.0, 1.01, HOLE)
-    for i in range(4): x = h0 + .2 + i * .3; blk(m, x, x + .06, 3.02, 3.78 if i != 2 else 3.4, 1.03, 1.08, LIT if i in (0,) else DEAD)
-    for x in (h0 + .02, (h0 + h1) / 2, h1 - .06): blk(m, x, x + .04, 2.9, 3.9, 1.01, 1.06, RUST)
+    if kept: blk(m, -4.06, 4.06, 2.9, 3.9, 1.0, z, band)
+    else:
+        for a, b in ((-4.06, h0), (h1, 4.06)): blk(m, a, b, 2.9, 3.9, 1.0, z, band)
+        blk(m, h0, h1, 2.9, 3.9, 1.0, 1.01, HOLE)
+        for i in range(4): x = h0 + .2 + i * .3; blk(m, x, x + .06, 3.02, 3.78 if i != 2 else 3.4, 1.03, 1.08, LIT if i in (0,) else DEAD)
+        for x in (h0 + .02, (h0 + h1) / 2, h1 - .06): blk(m, x, x + .04, 2.9, 3.9, 1.01, 1.06, RUST)
     for y in (2.9, 3.86): blk(m, -4.08, 4.08, y - .03, y + .03, 0, 1.17, dark if plum else TRIM)
     # the lost panel hangs by one corner
-    c, s, w = math.cos(-1.05), math.sin(-1.05), .62; ox, oy = (h1 - .1, 3.0) if not plum else (h0 + .1, 3.0); d = 1 if plum else -1
-    P = lambda u, v, dz: (ox + d * (u * c - v * s) * .9, oy + (u * s + v * c) * .9, 1.2 + dz)
-    f = [P(0, 0, 0), P(1.1, 0, .02), P(1.1, w, .06), P(0, w, .02)]; f = f if d > 0 else f[::-1]; m.quad(*f, band); m.quad(*f[::-1], DEAD)
-    g = [P(.3, .15, .03), P(.8, .15, .05), P(.8, .45, .07), P(.3, .45, .05)]; m.quad(*(g if d > 0 else g[::-1]), pale if plum else main)
+    if not kept:
+        c, s, w = math.cos(-1.05), math.sin(-1.05), .62; ox, oy = (h1 - .1, 3.0) if not plum else (h0 + .1, 3.0); d = 1 if plum else -1
+        P = lambda u, v, dz: (ox + d * (u * c - v * s) * .9, oy + (u * s + v * c) * .9, 1.2 + dz)
+        f = [P(0, 0, 0), P(1.1, 0, .02), P(1.1, w, .06), P(0, w, .02)]; f = f if d > 0 else f[::-1]; m.quad(*f, band); m.quad(*f[::-1], DEAD)
+        g = [P(.3, .15, .03), P(.8, .15, .05), P(.8, .45, .07), P(.3, .45, .05)]; m.quad(*(g if d > 0 else g[::-1]), pale if plum else main)
     # sign pattern left and right, the made-up mark in between
     fz = z + .006; mx = -.35 if plum else .55
     rect(m, mx - .62, y0, mx + .62, y1, fz, pale if plum else TRIM); mark(m, look, mx, 3.38, .36, fz + .004)
-    for a, b in ((-4.0, mx - .7 if plum else h0 - .04), (mx + .7, h0 - .05 if plum else 4.0)): pattern(m, look, a, b, y0 + .02, y1, fz)
-    pattern(m, look, h1 + .05, 4.0 if plum else mx - .7, y0 + .02, y1, fz)
+    if kept: pattern(m, look, -4.0, mx - .7, y0 + .02, y1, fz); pattern(m, look, mx + .7, 4.0, y0 + .02, y1, fz)
+    else:
+        for a, b in ((-4.0, mx - .7 if plum else h0 - .04), (mx + .7, h0 - .05 if plum else 4.0)): pattern(m, look, a, b, y0 + .02, y1, fz)
+        pattern(m, look, h1 + .05, 4.0 if plum else mx - .7, y0 + .02, y1, fz)
     stains(m, (-3.5, -2.2, -.9, .2, 1.1, 3.3) if plum else (-3.7, -3.2, -.8, 1.3, 2.4, 3.5), 3.83, fz + .009, look['dark'] if plum else GRIME)
     # lamps under the porch: two of four are dead, one of those dangles
     for i, x in enumerate((-2.6, -.9, .9, 2.6)):
-        if i == (3 if plum else 0): m.quad((x - .25, 2.84, .4), (x - .25, 2.84, .7), (x + .22, 2.5, .7), (x + .22, 2.5, .4), DEAD); m.quad((x + .22, 2.5, .4), (x + .22, 2.5, .7), (x - .25, 2.84, .7), (x - .25, 2.84, .4), DEAD)
-        else: blk(m, x - .25, x + .25, 2.84, 2.87, .4, .7, LIT if i % 2 == (1 if plum else 0) else DEAD)
+        if not kept and i == (3 if plum else 0): m.quad((x - .25, 2.84, .4), (x - .25, 2.84, .7), (x + .22, 2.5, .7), (x + .22, 2.5, .4), DEAD); m.quad((x + .22, 2.5, .4), (x + .22, 2.5, .7), (x - .25, 2.84, .7), (x - .25, 2.84, .4), DEAD)
+        else: blk(m, x - .25, x + .25, 2.84, 2.87, .4, .7, LIT if kept or i % 2 == (1 if plum else 0) else DEAD)
     # the upright sign at the left corner; the brick one has lost its face
     blk(m, -4.5, -4.12, 2.35, 4.12, .86, 1.14, dark if plum else main); blk(m, -4.14, -4.0, 3.0, 3.1, .94, 1.04, METAL)
-    if plum:
+    if kept: rect(m, -4.45, 2.45, -4.17, 4.02, 1.146, pale); mark(m, look, -4.31, 3.65, .12, 1.15)
+    elif plum:
         rect(m, -4.45, 2.45, -4.17, 4.02, 1.146, pale); mark(m, look, -4.31, 3.65, .12, 1.15); rect(m, -4.45, 2.45, -4.17, 2.9, 1.15, look['faded']); poly(m, [(-4.45, 2.9), (-4.17, 2.9), (-4.17, 3.2)], 1.15, HOLE)
     else:
         rect(m, -4.45, 2.45, -4.17, 4.02, 1.146, HOLE); rect(m, -4.4, 2.5, -4.36, 3.95, 1.15, DEAD); rect(m, -4.27, 2.5, -4.23, 3.4, 1.15, DEAD); poly(m, [(-4.45, 2.45), (-4.17, 2.45), (-4.17, 2.7), (-4.45, 2.95)], 1.155, pale)
@@ -149,14 +169,14 @@ def store(look):
     air(m, 2.5, 3.94, -2.6); air(m, -2.7, 3.94, -3.2); blk(m, -.5, .5, 3.94, 4.14, -2.4, -1.6, METAL)
     # light box on the pavement, a bin, dead plants
     blk(m, -3.75, -3.15, .06, .16, 1.45, 1.85, DARK); blk(m, -3.7, -3.2, .16, 1.45, 1.55, 1.75, dark); rect(m, -3.64, .3, -3.26, 1.36, 1.756, pale if plum else TRIM); mark(m, look, -3.45, 1.0, .14, 1.762)
-    poly(m, [(-3.64, .3), (-3.26, .3), (-3.26, .5), (-3.5, .66)], 1.762, HOLE)
+    if not kept: poly(m, [(-3.64, .3), (-3.26, .3), (-3.26, .5), (-3.5, .66)], 1.762, HOLE)
     blk(m, -2.95, -2.45, .06, .98, .18, .66, METAL); blk(m, -2.97, -2.43, .98, 1.06, .16, .68, FRAME); rect(m, -2.86, .72, -2.54, .86, .665, DARK)
-    for x, h in ((-1.72, .4), (-1.3, .28), (1.45, .34)): dead_plant(m, x, .4, h)
+    for x, h in ((-1.72, .4), (-1.3, .28), (1.45, .34)) if not kept else (): dead_plant(m, x, .4, h)
     # worn parking bays on both sides of the way in, one scooter left standing and one on its side
     for s in (-1, 1):
         for x in (1.15, 2.2, 3.25): blk(m, s * x - .03, s * x + .03, .06, .067, 1.35, 2.85 if x != 2.2 else 2.2, PAINT)
         a, b = sorted((s * 1.12, s * 3.28)); blk(m, a, b, .06, .067, 1.32, 1.38, PAINT)
-    scooter(m, 1.68, 2.05, look['scooter'], fallen=not plum); scooter(m, 2.73 if plum else 2.95, 2.05, METAL if plum else look['scooter'], fallen=plum)
+    scooter(m, 1.68, 2.05, look['scooter'], fallen=not plum and not kept); scooter(m, 2.73 if plum else 2.95, 2.05, METAL if plum else look['scooter'], fallen=plum and not kept)
     return m
 
 if __name__ == '__main__':
