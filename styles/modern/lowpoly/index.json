@@ -666,6 +666,152 @@
      ]
     }
    }
+  },
+  "street_fantasy": {
+   "zh": "街具（奇幻）",
+   "items": {
+    "fantasy_barrier": {
+     "zh": "奇幻護欄段 2 公尺",
+     "file": "street_fantasy/fantasy_barrier.glb",
+     "tris": 670,
+     "size": [
+      2.04,
+      1.1,
+      0.24
+     ],
+     "parts": [
+      "fantasy_barrier"
+     ],
+     "note": "每 2 公尺接一段，只帶左柱，最後放收尾柱",
+     "far": "street_fantasy/fantasy_barrier_far.glb"
+    },
+    "fantasy_barrier_end": {
+     "zh": "奇幻護欄收尾柱",
+     "file": "street_fantasy/fantasy_barrier_end.glb",
+     "tris": 82,
+     "size": [
+      0.24,
+      1.1,
+      0.24
+     ],
+     "parts": [
+      "fantasy_barrier_end"
+     ],
+     "note": "原點在柱心",
+     "far": "street_fantasy/fantasy_barrier_end_far.glb"
+    },
+    "fantasy_barrier_corner": {
+     "zh": "奇幻護欄圓弧轉角",
+     "file": "street_fantasy/fantasy_barrier_corner.glb",
+     "tris": 676,
+     "size": [
+      1.14,
+      1.1,
+      1.04
+     ],
+     "parts": [
+      "fantasy_barrier_corner"
+     ],
+     "note": "半徑 1 公尺轉 90 度，原點在自己的柱心",
+     "far": "street_fantasy/fantasy_barrier_corner_far.glb"
+    },
+    "fantasy_streetlight": {
+     "zh": "奇幻單臂燈籠路燈",
+     "file": "street_fantasy/fantasy_streetlight.glb",
+     "tris": 870,
+     "size": [
+      0.85,
+      8.0,
+      2.12
+     ],
+     "parts": [
+      "light",
+      "streetlight_head",
+      "streetlight_post"
+     ],
+     "note": "燈頭是獨立節點 streetlight_head，空節點 light 是放燈的位置",
+     "far": "street_fantasy/fantasy_streetlight_far.glb"
+    },
+    "fantasy_sign_post": {
+     "zh": "奇幻路牌支撐",
+     "file": "street_fantasy/fantasy_sign_post.glb",
+     "tris": 606,
+     "size": [
+      2.2,
+      3.5,
+      0.52
+     ],
+     "parts": [
+      "fantasy_sign_post",
+      "mount_left",
+      "mount_right"
+     ],
+     "note": "空節點 mount_left、mount_right 掛牌，牌寬 0.5 公尺內",
+     "far": "street_fantasy/fantasy_sign_post_far.glb"
+    },
+    "fantasy_name_sign": {
+     "zh": "奇幻空白街名牌",
+     "file": "street_fantasy/fantasy_name_sign.glb",
+     "tris": 540,
+     "size": [
+      1.09,
+      2.4,
+      1.09
+     ],
+     "parts": [
+      "face_a",
+      "face_b",
+      "fantasy_name_sign"
+     ],
+     "note": "face_a、face_b 兩塊牌面，材質 sign_face，UV 0 到 1，比例 40:9，正反都能讀",
+     "far": "street_fantasy/fantasy_name_sign_far.glb"
+    },
+    "fantasy_bollard": {
+     "zh": "奇幻護柱",
+     "file": "street_fantasy/fantasy_bollard.glb",
+     "tris": 376,
+     "size": [
+      0.67,
+      1.0,
+      0.46
+     ],
+     "parts": [
+      "fantasy_bollard"
+     ],
+     "note": "兩側有掛鍊勾",
+     "far": "street_fantasy/fantasy_bollard_far.glb"
+    },
+    "fantasy_tactile_bar": {
+     "zh": "奇幻導盲磚（條紋）",
+     "file": "street_fantasy/fantasy_tactile_bar.glb",
+     "tris": 74,
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "parts": [
+      "fantasy_tactile_bar"
+     ],
+     "note": "0.4 公尺見方，往下埋 4 公分",
+     "far": "street_fantasy/fantasy_tactile_bar_far.glb"
+    },
+    "fantasy_tactile_dot": {
+     "zh": "奇幻導盲磚（圓點）",
+     "file": "street_fantasy/fantasy_tactile_dot.glb",
+     "tris": 335,
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "parts": [
+      "fantasy_tactile_dot"
+     ],
+     "note": "0.4 公尺見方，往下埋 4 公分",
+     "far": "street_fantasy/fantasy_tactile_dot_far.glb"
+    }
+   }
   }
  }
 }

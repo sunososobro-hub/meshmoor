@@ -52,7 +52,7 @@ def post(k, x=0, y=0):
         A, B = [[V((x + a * h, y + b * h, z)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for h, z in ((h1, z1), (h2, z2))]
         for i in range(4): k.face((A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i]), c)
         if cap: k.face(B, c)
-    if k.far: sq(.115, 0, .11, .22, TEAL); sq(.088, .22, .088, .86, TEAL); sq(.108, .86, .108, .94, BRONZE); sq(.118, .97, .035, 1.1, PALE, True); return
+    if k.far: sq(.115, 0, .115, .20, TEAL); sq(.115, .20, .088, .235, PALE); sq(.088, .235, .088, .86, TEAL); sq(.088, .86, .118, .97, BRONZE); sq(.118, .97, .035, 1.1, PALE, True); return
     sq(.115, 0, .115, .20, TEAL); sq(.115, .20, .088, .235, PALE)
     sq(.082, .235, .082, .86, TEAL)
     for a, b in ((0, -1), (1, 0), (0, 1), (-1, 0)):          # raised bronze panel on each side
@@ -192,7 +192,7 @@ def bump(k, pts, inset):
     c = sum(pts, V()) / len(pts); up = V((0, 0, .05)); top = [V((c.x + (p.x - c.x) * inset[0], c.y + (p.y - c.y) * inset[1], 0)) + up for p in pts]; low = [p + V((0, 0, .04)) for p in pts]
     if not k.far:
         for i in range(len(pts)): j = (i + 1) % len(pts); k.face((low[i], low[j], top[j], top[i]), shade(CLAY, .85))
-    k.face(top if not k.far else [p - V((0, 0, .004)) for p in top], CLAY_HI)
+    k.face(top if not k.far else [p - V((0, 0, .006)) for p in top], CLAY_HI)
 def tactile_bar(k):
     slab(k)
     for i in range(4):
