@@ -80,13 +80,41 @@ def betel(kind):
         for k in range(2 if near else 1): card(m, p, nz(o * (.50 - .12 * k) - UP * .9), np.cross(o, UP) * (1 - k) + o * k, .52, .62, 'nuts', lambda p, up, s, f: nz(o + UP * .35), lambda p, v, x: .62 + .3 * v, .3 * i, 2 if near else 1, .18 * (1 - k), stiff=(.0, .12))
     return fit(m, 'betel_palm')
 
-KINDS = {'betel_palm': ('檳榔樹（寫實）', betel, True)}
+# ---------- rice ----------
+def rice(kind):
+    """a piece of paddy, 2 x 2 m from seed to seed: hills of rice in rows a little out of line, on a grid that goes on in the next piece, so no border shows.
+    Every hill is a few tufts that lean apart; what hangs over the edge of one piece fills the next"""
+    m, near = Mesh(), kind == ''; q = 6 if near else 4; z = 0; r = np.random.default_rng(12); top = .62
+    for i in range(q):
+        for j in range(q):
+            x, y = ((k + .5) / q * 2 - 1 for k in (i, j)); c = V(x + r.uniform(-.085, .085), 0, y + r.uniform(-.085, .085)); a0 = r.uniform(0, 6.28); tall = r.uniform(.86, 1.06); tone = r.uniform(.90, 1.10)
+            for k in range(3):
+                a = a0 + k * 2.094 + r.uniform(-.35, .35); o = V(math.cos(a), 0, math.sin(a)); ph, flip = r.random(), r.random() < .5; ears = r.random() < .34; h = top * tall * r.uniform(.90, 1.06); w = .60 if near else .86
+                if not near and k == 2 and (i + j) % 2: continue
+                light = lambda p, v, u: np.clip((.30 + .74 * v ** .8) * tone, .1, 1); normal = lambda p, up, s, f: nz(UP * .85 + o * .35 + (p - c) * V(1, 0, 1) * 1.2)
+                card(m, c - o * .03 - UP * .02, nz(UP + o * r.uniform(.14, .46)), np.cross(UP, o), w, h * 1.06, 'rice_b' if ears else 'rice_a', normal, light, ph, 2 if near else 1, r.uniform(.25, .60) if near else .16, stiff=(0., .55), flip=flip)
+    lo, hi = (np.array(b, float) for b in BOX['rice_patch']); P = np.concatenate(m.P); a, b = P.min(0), P.max(0); m.k = V(1, hi[1] / b[1], 1)       # only what hangs over the edge is drawn in: the hills keep their places, or a strip would stay bare between two pieces
+    for p in m.P:
+        p[:, 1] *= m.k[1]
+        for c in (0, 2): x, y = p[:, c].copy(), .93; p[:, c] = np.where(x > y, y + (x - y) * (hi[c] - y) / (b[c] - y), np.where(x < -y, -y + (x + y) * (lo[c] + y) / (a[c] + y), x))
+    return m
+def rice_far():
+    """rows of the near one's side pictures, two each way, and its picture from above"""
+    m = Mesh(); R, H, mx, mz = F.box(rice('')); e = 1.5 / FAR; i = ORDER.index('rice_patch'); sc = FAR / FAR_S
+    def quad(cell, f, n):
+        cx, cy = far_cell(i, cell); X = [f(u, v) for v in (0, 1) for u in (0, 1)]; m.add(X, [nz(n)] * 4, [((cx + e + (1 - 2 * e) * u) * sc, (cy + 1 - e - (1 - 2 * e) * v) * sc) for v in (0, 1) for u in (0, 1)], [(.06 + .4 * v, .5) for v in (0, 1) for u in (0, 1)], np.array([.62, .62, 1., 1.]) if cell < 3 else np.full(4, .88), [(0, 1, 3), (0, 3, 2)])
+    for k in (-.5, .5):
+        quad(0, lambda u, v: V(mx + R * (2 * u - 1), H * v, mz + k), UP + V(0, 0, .15)); quad(1, lambda u, v: V(mx + k, H * v, mz - R * (2 * u - 1)), UP + V(.15, 0, 0))
+    quad(3, lambda u, v: V(mx + R * (2 * u - 1), H * .60, mz - R * (2 * v - 1)), UP); return m
+
+KINDS = {'betel_palm': ('檳榔樹（寫實）', betel, True), 'rice_patch': ('水稻田塊（寫實）', rice, False)}
 
 # ---------- far ----------
 def far_cell(i, j): return (i * 4 + j) % (FAR_S // FAR), (i * 4 + j) // (FAR_S // FAR)
 ORDER = ['betel_palm', 'rice_patch', 'acacia', 'banana']
 def far(name):
     """the wood's own far tree (three upright pictures and one from above), with the farm's places in the picture"""
+    if name == 'rice_patch': return rice_far()
     F.KINDS[name] = (KINDS[name][0], KINDS[name][1], KINDS[name][2]); old = F.far_cell, F.FAR_S; F.far_cell, F.FAR_S = far_cell, FAR_S
     try: return F.far(ORDER.index(name), name, KINDS[name][2])
     finally: F.far_cell, F.FAR_S = old; del F.KINDS[name]

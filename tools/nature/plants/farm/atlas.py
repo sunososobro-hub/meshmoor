@@ -116,7 +116,7 @@ def rice(cell, seed, ears):
             s = (i + r.uniform(.1, .9)) / n * 2 - 1; L = H * r.uniform(.70, 1.0) * (1.06 - .12 * abs(s)); a = s * .34 + r.normal(0, .05); b = s * r.uniform(.3, 1.0) + r.normal(0, .18); M = arc((W / 2 + s * 62 + r.normal(0, 6), 1), a, L, 16, b * 1.25, r, .012)
             if r.random() < .22: k = int(r.integers(9, 13)); q = arc(M[k], math.copysign(2.3, b), L * (1 - k / 16) * .8, 16 - k, math.copysign(.5, b)); M[k:] = q
             M[:, 0] = np.clip(M[:, 0], 5, W - 5); M[:, 1] = np.clip(M[:, 1], 0, H - 5); T = np.linspace(0, 1, 17); w = r.uniform(5.2, 7.4) * np.clip(.55 + T * 2, 0, 1) * np.clip((1.0 - T) * 2.4, 0, 1) ** .8 + .35
-            k = r.random(); c = C(104, 134, 48) * r.uniform(.84, 1.16); c = C(150, 152, 66) * r.uniform(.9, 1.05) if k < .14 else c; g.blade(M, w, c * d, C(172, 164, 88) * d if r.random() < .5 else c * d * C(1.15, 1.1, .9), (1.16, .84), 1.38, .16, .46, .7)
+            k = r.random(); c = C(86, 124, 50) * r.uniform(.82, 1.18); c = C(146, 148, 68) * r.uniform(.9, 1.05) if k < .07 else c; g.blade(M, w, c * d, C(160, 154, 84) * d if r.random() < .28 else c * d * C(1.15, 1.1, .9), (1.16, .84), 1.38, .16, .46, .7)
         if z: 
             for i in range(ears): s = r.uniform(-.8, .8); ear(g, (W / 2 + s * 46, H * .30), s * .34, H * r.uniform(.44, .56), math.copysign(r.uniform(1.5, 2.3), s), d)
     return g.done()
