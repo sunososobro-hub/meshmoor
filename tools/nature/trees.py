@@ -157,7 +157,7 @@ def banyan(src, far=False):
     for k in range(8): a = k * math.pi / 4 + .2; z = k % 2; r = 3.75 - .2 * z; L.append(((math.sin(a) * r, 9.6 + 1.0 * z, math.cos(a) * r), (2.05, 1.5 + .35 * z, 2.05)))
     for k in range(5): a = k * 1.2566 + .6; L.append(((math.sin(a) * 2.6, 12.15 + .25 * (k % 2), math.cos(a) * 2.6), (2.1, 1.45, 2.1)))
     L += [((.5, 12.95, -.3), (2.3, 1.25, 2.2))]
-    T, V = leafed(rnd, L, 168 if far else 380, 1.34 if far else .98, (-5.27, 7.1, -5.31), (5.27, 14.93, 5.31))
+    T, V = leafed(rnd, L, 164 if far else 380, 1.34 if far else .98, (-5.27, 7.1, -5.31), (5.27, 14.93, 5.31))
     for i, t, N in T: h = np.mean(N, 0)[1] + (t[:, 1].mean() - 11) * .1; leaf[0 if h > .25 else 1].tri(t, N)      # three greens: light on top, dark below
     for i, t, N in V: h = N[2][1] + (t[:, 1].mean() - 11) * .1 + rnd.uniform(-.3, .3); leaf[2 if h > .42 else 0 if h > -.15 else 1].tri(t, N)
     for k in range(7):                                     # beards of air roots under the boughs, all ending above head height
