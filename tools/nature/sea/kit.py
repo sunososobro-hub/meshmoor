@@ -79,6 +79,34 @@ class Sheet:
         lu, lv = np.maximum(np.linalg.norm(gu, axis=-1), 2e-4), np.maximum(np.linalg.norm(gv, axis=-1), 2e-4)
         n = unit(np.stack([-np.gradient(H, axis=1) / lu, np.gradient(H, axis=0) / lv, np.ones_like(H)], -1)); normal[np.ix_(Y, X)] = n
 
+class Disc(Sheet):
+    """a surface that runs out from a middle: u goes round, v from the middle (0) to the edge (1); round in the picture too, so nothing is pinched in the middle"""
+    def spot(self, U, V):
+        x, y, w, h = self.box; a = U * 2 * np.pi; return np.stack([x + w * (.5 + .5 * V * np.sin(a)), y + h * (.5 + .5 * V * np.cos(a))], -1)
+    def grid(self, us, vs):
+        g = super().grid(us, vs); g['T'] = self.spot(g['u'], g['v']); return g
+    def draw(self, colour, normal, pad=5):
+        S = colour.shape[0]; x, y, w, h = [b * S for b in self.box]; X = np.arange(max(0, int(x) - pad), min(S, int(np.ceil(x + w)) + pad)); Y = np.arange(max(0, int(y) - pad), min(S, int(np.ceil(y + h)) + pad))
+        q, p = np.meshgrid((Y + .5 - y) / h * 2 - 1, (X + .5 - x) / w * 2 - 1, indexing='ij'); V = np.hypot(p, q); U = np.mod(np.arctan2(p, q) / (2 * np.pi), 1); P = self.at(U, np.minimum(V, 1))
+        gu, gv = np.gradient(P, axis=1), np.gradient(P, axis=0); N = unit(np.cross(gv, gu)) * np.sign(w); lu, lv = np.maximum(np.linalg.norm(gu, axis=-1), 3e-4), np.maximum(np.linalg.norm(gv, axis=-1), 3e-4); c, H = self.paint(P, N, U, V); ok = V < 1 + 2 * pad / abs(w)
+        n = unit(np.stack([-np.gradient(H, axis=1) / lu, np.gradient(H, axis=0) / lv, np.ones_like(H)], -1)); i = np.ix_(Y, X); colour[i] = np.where(ok[..., None], np.clip(c, 0, 1), colour[i]); normal[i] = np.where(ok[..., None], n, normal[i])
+
+def tube(path, radius, sides, box, span=(0, 1), tip=True, turn=0, sheet='tube'):
+    """a round stem through the points; radius: one per point; span: the part of the chart, along, it wears; tip: closed with a blunt end"""
+    Q, R = np.asarray(path, float), np.asarray(radius, float); D = unit(np.gradient(Q, axis=0)); t = unit(np.cross(D[0], [0, 0, 1] if abs(D[0][2]) < .9 else [1, 0, 0])); P, N = [], []; a = turn + np.linspace(0, 2 * np.pi, sides + 1); far = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; v = span[0] + (span[1] - span[0]) * far / far[-1]
+    for q, d, r in zip(Q, D, R):
+        t = unit(t - d * (t @ d)); b = np.cross(d, t); n = np.cos(a)[:, None] * t + np.sin(a)[:, None] * b; P.append(q + n * r); N.append(n)
+    if tip: P.append(np.repeat((Q[-1] + D[-1] * R[-1] * .9)[None], sides + 1, 0)); N.append(np.repeat(D[-1][None], sides + 1, 0)); v = np.r_[v, span[1]]
+    P, N = np.array(P), np.array(N); r, c = P.shape[:2]; x, y, w, h = box; U, V = np.meshgrid(np.linspace(0, 1, c), v); T = np.stack([x + U * w, y + V * h], -1); i = np.arange(r * c).reshape(r, c); a, b, d, f = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, 1:].ravel(), i[1:, :-1].ravel()
+    F = np.stack([a, b, d], 1); G = np.stack([a, d, f], 1); F = np.concatenate([F, G[: len(G) - (sides if tip else 0)]]); return dict(P=P.reshape(-1, 3), N=N.reshape(-1, 3), T=T.reshape(-1, 2), F=F, u=U.ravel(), v=V.ravel(), sheet=sheet)
+
+def maze(n, size, rng, rounds=60):
+    """a square picture 0..1 of winding walls about `size` pixels apart, as on a brain coral"""
+    from scipy.ndimage import gaussian_filter as g
+    x = rng.standard_normal((n, n)); s = size / 4.4
+    for _ in range(rounds): x = g(x, s) - g(x, s * 1.6); x = np.tanh(x / (x.std() + 1e-9) * 1.6)
+    return x * .5 + .5
+
 def mirrored(g):
     """the same piece on the other side"""
     k = np.array([-1, 1, 1]); return {**g, 'P': g['P'] * k, 'N': g['N'] * k, 'F': g['F'][:, ::-1], 'side': -1}
