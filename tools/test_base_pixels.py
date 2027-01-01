@@ -100,24 +100,32 @@ class Files(unittest.TestCase):
         self.assertEqual([T('base/textures/ground/mud_1024_c.webp'), T('phone/base/textures/ground/mud_1024_c.webp'), T('base/textures/skin/skin_old.jpg'), T('styles/modern/realistic/tex/pool_c.jpg'), T('base/textures/railway/viaduct_parapet_1024_c.webp')], ['xy', 'xy', '', '', 'x'])
         have = [p for p in pixel_check.budget.assets(pixel_check.ROOT) if p.startswith('base/textures/')]
         for k in (*rules['not_tiled'], *rules['one_way']): self.assertTrue(any(p.startswith(k) for p in have), f'{k} names nothing')
-    @unittest.skipIf(Image is None, 'needs pillow')
+    def plain(self):
+        """pictures as bare numbers, so the way to them is tested on a machine without pillow (the CI) too"""
+        was = pixel_check.decode; pixel_check.decode = lambda raw: np.load(io.BytesIO(raw)); self.addCleanup(setattr, pixel_check, 'decode', was)
+        return lambda a: (lambda b: (np.save(b, np.clip(a, 0, 255).astype(np.uint8)), b.getvalue())[1])(io.BytesIO())
     def test_pictures_in_and_beside_a_glb(self):
-        png = lambda a, kind='PNG', **k: (lambda b: (Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(b, kind, **k), b.getvalue())[1])(io.BytesIO())
+        png = self.plain()
         good, dead, up = png(rgb(noise())), png(one(90, 80, 70)), png(one(128, 128, 255))
         code, text = self.run_it(self.put('styles/ok.glb', model([good, up], {'baseColorTexture': 0, 'normalTexture': 1}))); self.assertEqual(code, 0, text); self.assertIn('法線全平', text)
         code, text = self.run_it(self.put('styles/dead.glb', model([dead], {'baseColorTexture': 0}))); self.assertEqual(code, 1, text); self.assertIn('styles/dead.glb#0', text)
-        for kind in ('JPEG', 'WEBP'):
-            self.put('styles/tex/x.img', png(one(90, 80, 70), kind)); code, text = self.run_it(self.put('styles/out.glb', model([], {'baseColorTexture': 0}, 'tex/x.img'))); self.assertEqual(code, 1, kind); self.assertIn('`styles/tex/x.img` baseColor', text)
+        self.put('styles/tex/x.img', dead); code, text = self.run_it(self.put('styles/out.glb', model([], {'baseColorTexture': 0}, 'tex/x.img'))); self.assertEqual(code, 1); self.assertIn('`styles/tex/x.img` baseColor', text)
         self.assertEqual(self.run_it('--dry-run', os.path.join(self.root, 'styles/dead.glb'))[0], 0)
         cut = png(rgb(noise())[:, :77]); self.assertEqual(self.run_it(self.put('styles/tex/wall_c.png', cut))[0], 0); code, text = self.run_it(self.put('base/textures/surface/wall_c.png', cut)); self.assertEqual(code, 1); self.assertIn('左右接縫', text)
-    @unittest.skipIf(Image is None, 'needs pillow')
     def test_only_what_changed(self):
-        png = lambda a: (lambda b: (Image.fromarray(a.astype(np.uint8)).save(b, 'PNG'), b.getvalue())[1])(io.BytesIO())
+        png = self.plain()
         git = lambda *a: subprocess.run(['git', '-C', self.root, '-c', 'user.name=t', '-c', 'user.email=t@t', *a], check=True, capture_output=True)
         old, new = png(one(90, 80, 70)), png(one(10, 20, 30)); self.put('styles/a.glb', model([old], {'baseColorTexture': 0})); git('init', '-q'); git('add', '.'); git('commit', '-qm', 'a')
         self.assertEqual(self.run_it('--changed', '--base', 'HEAD')[0], 0); self.put('styles/a.glb', model([old, old], {'baseColorTexture': 0, 'emissiveTexture': 1}))
         self.assertNotIn('90,80,70', self.run_it('--changed', '--base', 'HEAD')[1].split('## 全平／')[0]); self.put('styles/a.glb', model([old, new], {'baseColorTexture': 0, 'normalTexture': 1}))
         code, text = self.run_it('--changed', '--base', 'HEAD'); self.assertEqual(code, 1); self.assertIn('#1', text); self.assertNotIn('#0', text)
+    @unittest.skipIf(Image is None, 'needs pillow')
+    def test_every_format_in_use(self):
+        for kind, k in (('PNG', {}), ('JPEG', {}), ('WEBP', {}), ('WEBP', {'lossless': True})):
+            for a, want in ((one(90, 80, 70), 1), (rgb(noise()), 0)):
+                b = io.BytesIO(); Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(b, kind, **k); self.assertEqual(self.run_it(self.put('styles/x_c.png', b.getvalue()))[0], want, (kind, want))
+        for im in (Image.new('L', (64, 64), 9), Image.new('P', (64, 64)), Image.new('LA', (64, 64), (9, 255)), Image.new('I;16', (64, 64), 9999)):
+            b = io.BytesIO(); im.save(b, 'PNG'); self.assertEqual(self.run_it(self.put('styles/x_c.png', b.getvalue()))[0], 1, im.mode)
     @unittest.skipIf(Image is None, 'needs pillow')
     def test_real_surfaces_with_hard_edges_pass(self):
         self.root = pixel_check.ROOT
