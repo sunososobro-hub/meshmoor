@@ -4,7 +4,9 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), OUT = 'styles/modern/realistic/billboards', { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const N = 'styles/modern/realistic/nature/', T = 'styles/taiwan/lowpoly/nature/';
-const TREES = [['tree_broadleaf_tall', '高闊葉樹', N + 'tree_broadleaf_tall.glb'], ['tree_broadleaf_wide', '寬闊葉樹', N + 'tree_broadleaf_wide.glb'], ['cedar', '杉樹', T + 'cedar.glb'], ['banyan', '榕樹', T + 'banyan.glb'], ['court_tree', '庭院樹', T + 'court_tree.glb'], ['palm', '椰子樹', T + 'palm.glb'], ['acacia', '相思樹', T + 'acacia.glb'], ['betel_palm', '檳榔樹', T + 'betel_palm.glb']];
+const TREES = [['tree_broadleaf_tall', '高闊葉樹', N + 'tree_broadleaf_tall.glb'], ['tree_broadleaf_wide', '寬闊葉樹', N + 'tree_broadleaf_wide.glb'], ['cedar', '杉樹', T + 'cedar.glb'], ['banyan', '榕樹', T + 'banyan.glb'], ['court_tree', '庭院樹', T + 'court_tree.glb'], ['palm', '椰子樹', T + 'palm.glb'], ['acacia', '相思樹', T + 'acacia.glb'], ['betel_palm', '檳榔樹', T + 'betel_palm.glb'],
+  // the leafy ones of nature/farm/; those above stay for games that draw the simple models
+  ['farm_acacia', '相思樹（寫實）', N + 'farm/acacia.glb'], ['farm_betel_palm', '檳榔樹（寫實）', N + 'farm/betel_palm.glb']];
 const only = process.env.BILLBOARD_ONLY?.split(',').filter(Boolean);
 if (only && (!only.length || only.some(n => !TREES.some(t => t[0] === n)))) throw new Error('Unknown BILLBOARD_ONLY tree');
 const selected = only ? TREES.filter(t => only.includes(t[0])) : TREES;
@@ -24,7 +26,7 @@ for (const [name, zh, file] of selected) {
     let sum = [0, 0, 0], n = 0; for (let i = 0; i < S * S; i++) if (col.data[i * 4 + 3] > 200) { for (let c = 0; c < 3; c++) sum[c] += col.data[i * 4 + c]; n++ } spread(col, sum.map(q => q / n)); spread(nor, [128, 128, 255]);
     // Thin palm leaflets disappear in far mips. Extend the alpha edge by at most
     // one 512px texel, using the already padded colour/normal, not a new layer.
-    if (name === 'betel_palm') {
+    if (name.endsWith('betel_palm')) {
       const alpha = Uint8Array.from({ length: S * S }, (_, i) => col.data[i * 4 + 3]);
       for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
         let a = alpha[y * S + x];
