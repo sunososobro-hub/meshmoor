@@ -125,7 +125,21 @@ def fast_food():
     m.box(-2.85, y0, z, .05, y1, z + .14, '#4a4d4c'); zz = z + .145
     rect(m, -2.75, y0 + .1, -.05, y1 - .1, zz, SALM); rect(m, -2.75, y0 + .1, -.05, y0 + .55, zz + .002, TEALD); rect(m, -2.75, y0 + .55, -.05, y0 + .65, zz + .003, '#8fa79a')
     fries(m, -2.25, y0 + .38, 1.2, zz + .006); burger(m, -1.4, y0 + .32, 1.45, zz + .02); drink_cup(m, -.55, y0 + .35, 1.05, zz + .006)
+    fast_food_back(m)
     return m
+
+def fast_food_back(m):
+    """the back lane side (#378): door, barred windows, kitchen duct, meter, AC"""
+    from back import Face, DADO
+    f = Face(m, 'back'); f.P = lambda u, v, d: (-u, v, -2.5 - d)
+    f.rect(-3.25, .1, 3.25, .9, .006, DADO)
+    for y in (3.05, 5.8): f.box(-3.25, y, 3.25, y + .2, .05, BRICK)
+    f.door(-2.1, '#2f5f52', '#8a4a3c')
+    f.window(-.55, 1.4, 1.0, .8, 4)
+    for u in (-2.2, -.4): f.window(u, 3.9, 1.0, 1.05, 0)
+    f.ac(-1.3, 5.0); f.ac(.55, 3.45); f.meter(.55, 1.1)
+    f.box(1.35, 1.7, 2.35, 2.5, .2, '#8f9396'); f.pipe(1.85, 2.5, 6.0, '#b9bfc2', .17)
+    f.pipe(3.0, .12, 5.75)
 
 def drink_cup(m, x, y, s, z):
     poly(m, [(x - .2 * s, y), (x + .2 * s, y), (x + .28 * s, y + .8 * s), (x - .28 * s, y + .8 * s)], z, TEALD)

@@ -419,7 +419,7 @@
     "shop_tea": {
      "zh": "珍珠茶坊",
      "file": "buildings/shop_tea.glb",
-     "tris": 3798,
+     "tris": 4064,
      "size": [
       4.6,
       4.78,
@@ -2445,7 +2445,7 @@
     "fast_food_shop": {
      "zh": "速食店",
      "file": "shops/fast_food_shop.glb",
-     "tris": 3798,
+     "tris": 4064,
      "size": [
       7.2,
       9.75,
@@ -2611,7 +2611,7 @@
     "gas_station": {
      "zh": "加油站",
      "file": "shops/gas_station.glb",
-     "tris": 4428,
+     "tris": 4640,
      "size": [
       18.0,
       9.52,
