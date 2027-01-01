@@ -107,7 +107,7 @@ def gravel(count, small, large, power):
     u = rng.random(count)
     r = np.sort((small ** -power + u * (large ** -power - small ** -power)) ** (-1 / power) / 2 * MM)[::-1]
     at, taken = rng.random((count, 2)) * W, np.zeros((W, W), bool)
-    bend = noise(3, 16, .6)
+    bend = noise(4, 22, .9)
     inside, tone, hue = (np.zeros((W, W), np.float32) for _ in range(3))
     for (cy, cx), r0 in zip(at, r):
         if taken[int(cy), int(cx)]:
@@ -115,15 +115,15 @@ def gravel(count, small, large, power):
         k = int(r0 * 1.7 + 3)
         ys, xs = np.arange(int(cy) - k, int(cy) + k + 1), np.arange(int(cx) - k, int(cx) + k + 1)
         dy, dx = ys[:, None] - cy, xs[None] - cx
-        d = np.zeros((2 * k + 1, 2 * k + 1))            # a polygon of five to eight sides, longer one way
-        n, turn, long = rng.integers(5, 9), rng.random() * np.pi, rng.uniform(1, 1.55)
+        d = np.zeros((2 * k + 1, 2 * k + 1))            # a polygon of four to seven sides, longer one way
+        n, turn, long = rng.integers(4, 8), rng.random() * np.pi, rng.uniform(1, 1.8)
         px, py = (dx * np.cos(turn) + dy * np.sin(turn)) / long, dy * np.cos(turn) - dx * np.sin(turn)
         for i in range(n):
             a = (i + rng.uniform(-.28, .28)) * 2 * np.pi / n
             d = np.maximum(d, (px * np.cos(a) + py * np.sin(a)) / (r0 * rng.uniform(.72, 1.)))
-        d = .6 * d + .4 * np.hypot(px, py) / r0         # corners are worn round
+        d = .85 * d + .15 * np.hypot(px, py) / r0        # corners are worn round
         cell = np.ix_(ys % W, xs % W)
-        v = np.clip((1 - d + bend[cell] * .05) * r0 / (2.2 * MM), 0, 1)      # full 2.2 mm from the rim
+        v = np.clip((1 - d + bend[cell] * .09) * r0 / (2.2 * MM), 0, 1)      # full 2.2 mm from the rim
         if (taken[cell] & (v > 0)).any():
             continue
         on = v > 0
@@ -138,11 +138,13 @@ def hairlines(cell, width):
     n = int((METERS * 1000 / cell) ** 2)
     p = rng.random((n, 2)) * W
     y, x = np.mgrid[0:W, 0:W].astype(np.float32)
-    bend = cell * MM * .12
-    q = np.stack([(y + noise(cell / 6, cell * 1.5, 1.6) * bend) % W, (x + noise(cell / 6, cell * 1.5, 1.6) * bend) % W], -1)
+    way = [noise(cell / 2, cell * 2, 1.5) * cell * MM * .07 + noise(3, 24, 1.1) * MM * 1.1 for _ in range(2)]     # bent, and ragged along the grains
+    q = np.stack([(y + way[0]) % W, (x + way[1]) % W], -1)
     d, _ = cKDTree(p, boxsize=W).query(q.reshape(-1, 2), 2, workers=-1)
     gap = (d[:, 1] - d[:, 0]).reshape(W, W)
-    return (1 - smooth(width * MM * .5, width * MM * 1.6, gap)).astype(np.float32)
+    steep = np.hypot(np.roll(gap, -1, 0) - np.roll(gap, 1, 0), np.roll(gap, -1, 1) - np.roll(gap, 1, 1)) / 2
+    gap = gap / nd.maximum_filter(steep, 5, mode='wrap').clip(1.)                       # real distance: the same width everywhere
+    return (1 - smooth(width * MM * .25, width * MM * .8, gap)).astype(np.float32)
 
 
 # --- what the floor is made of
@@ -153,24 +155,24 @@ rock_l = np.tanh(rock_l * .62) / .62                    # the photograph has whi
 hue = rock - grey[..., None]
 hue = (hue - hue.mean((0, 1))) * .12                    # a trace of their colour is left
 
-stone, tone, warm = gravel(26000, 7, 40, 1.15)
+stone, tone, warm = gravel(26000, 6, 38, 1.45)
 
 # --- how far the cement is worn off. A stone shows when the wear at its place is deeper than the cement over it
-wear = .8 * noise(50, 380, .9) + .35 * noise(10, 60, .7)
+wear = .85 * noise(60, 420, .8) + .5 * noise(12, 90, .7)
 cover = np.clip(tone * .35 + warm * .45, -1.2, 1.2)     # some stones lie deeper than others
-show = stone * smooth(-.6, .1, wear - cover + .25 * noise(3, 14, .4) + .1)
+show = stone * smooth(-.35, .75, wear - cover + .3 * noise(3, 14, .4) + .05)
 bare = smooth(-.5, 1.1, wear + .7 * rock_h)             # sand out of the cement
 polish = smooth(-1.6, 2.2, noise(25, 420, .9) + .3 * wear + .5 * noise(3, 20, .4))           # trodden smooth, a little lighter
 chalk = smooth(-.4, 2.2, noise(15, 260, .9) + .6 * noise(4, 30, .5)) * (1 - polish) * (1 - show)        # the skin crumbles to powder
 
 # --- holes and lines
-pits, _ = spots(5200, 2.5, 11, 1.6)                     # air bubbles
-pops, pop_tag = spots(130, 10, 28, 1.9)                 # a stone has come out
+pits, _ = spots(6000, 3, 17, 1.7)                     # air bubbles
+pops, pop_tag = spots(150, 14, 38, 2.)                 # a stone has come out
 pit = smooth(.05, .5, pits)
 pop = smooth(.02, .45, pops)
-where = smooth(.2, 1.2, noise(150, 500, .9))
-crack = hairlines(210, 1.5) * where * smooth(-.7, .3, noise(20, 120, .8))
-craze = hairlines(45, 1.) * smooth(.7, 1.5, noise(90, 400, .9)) * .5
+where = smooth(-.3, .5, noise(200, 700, .9))
+crack = hairlines(300, 3.4) * where * (.25 + .75 * smooth(-1., .6, noise(15, 200, .9)))
+craze = hairlines(60, 2.) * smooth(.3, 1.4, noise(60, 400, .9)) * .5
 line = np.maximum(crack, craze)
 
 # --- height, in millimeters
@@ -183,8 +185,8 @@ height -= chalk * (.2 + .12 * noise(2, 9, .3)) + pit * 1.6 + pop * 2.8 + line * 
 # --- colour: steps of lightness on a cold grey
 light = 3.5 * sand + 3. * noise(4, 30, .7) + 3.5 * noise(40, 260, 1.)
 light += (bare * 11 + 3) * rock_l * (1 - show) - bare * 4 + polish * 5 + chalk * 7
-light += show * (2 + 32 * np.tanh(tone * .9) + 6 * rock_l) - rim * 12
-light -= pit * 38 + pop * (26 + 14 * pop_tag) + line * 27
+light += show * (2 + 27 * np.tanh(tone * .9) + 6 * rock_l) - rim * 12
+light -= pit * 50 + pop * (24 + 20 * pop_tag) + line * 30
 light += 5 * np.clip(height - blur(height, 7), -1.2, 1.2)                # dust and shade in the low places
 light -= .85 * blur(light, 150)                         # large patches show the repeat: most of them go
 tint = show * np.clip(warm, -1.6, 1.6) * 3.
