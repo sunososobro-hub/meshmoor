@@ -2194,6 +2194,26 @@
       ]
      },
      "tint_texture": "base/textures/surface/wall_tile_c.webp"
+    },
+    "window_trim_wide": {
+     "zh": "窗框凸邊（大窗）",
+     "file": "house_parts/windows/window_trim_wide.glb",
+     "tris": 120,
+     "size": [
+      2.62,
+      1.64,
+      0.21
+     ]
+    },
+    "window_trim_half": {
+     "zh": "窗框凸邊（小窗）",
+     "file": "house_parts/windows/window_trim_half.glb",
+     "tris": 96,
+     "size": [
+      1.42,
+      1.62,
+      0.21
+     ]
     }
    }
   },
