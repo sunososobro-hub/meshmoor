@@ -4,20 +4,20 @@ origin on the ground in the middle of the footprint.
                        the rim of its flat top is at exactly 4.0 m, so the next storey stands on it. Node sign_door is a small blank plate (whole 0..1 UV, material sign_face)
   tong_lau_stair       2.9 x 4.5 x 4.0 m, two flights of 1.4 m: 22 risers of 0.182, treads 0.28. Up the right lane (+x) to a landing at 2.36 m, back down the left lane (-x) to a slab at 4.0 m.
                        Behind a ground floor: put it 4.85 m further back and its top slab meets the roof rim
-  tong_lau_sidewalk, tong_lau_stair_pad   optional slabs, their top is the model's zero: lift everything 0.15 m when you use them on bare ground
+  tong_lau_sidewalk, tong_lau_stair_pad   optional slabs, their top is the model's zero: lift everything 0.15 m when you use them on bare ground. The sidewalk repeats every 6 m too
 Each one has a _far version (LOD1).
   python3 tools/buildings/tong_lau.py [name ...]      (needs `pip install bpy`), then tools/bake.py on the output"""
-import bpy, os, random, sys
+import bpy, math, os, random, sys
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from street_shops import Side, Set, SHELF, V, block, flat, hx, jitter, material, occlude, pipe, ring_beam, room, shade, sides, special, sweep
-PLASTER, PAINT, SLATE, BRICK = hx('d8ceb6'), hx('9fbb9b'), hx('77897f'), hx('a9583f')
+PLASTER, PAINT, SLATE, BRICK = hx('d8ceb6'), hx('9fbb9b'), hx('77897f'), hx('a05f4a')
 GATE, GATE_D, ROLL, IRON, PIPE = hx('3f6d60'), hx('2c4a44'), hx('62798a'), hx('566670'), hx('77827f')
 CONC, CONC_D, DARK = hx('bab4a5'), hx('98938a'), hx('343a3b')
 
-# ---- ground floor: body x +-2.93, columns at the front corners
-HW, YF, YB, YW, EAVE, TOP = 2.93, -2.53, 2.53, -.4, 3.77, 4.0
+# ---- ground floor: body x +-3, so neighbours close up; columns at the front corners
+HW, YF, YB, YW, EAVE, TOP = 3.0, -2.53, 2.53, -.4, 3.77, 4.0
 SHOP, LOUVRE, DOOR = (-2.1, 0, 1.1, 2.9), (-2.0, 2.98, 1.0, 3.34), (1.5, 0, 2.4, 2.5)
 def bricks(s, u0, u1, z1, o=.012):
     """bare brick at the foot of a pier, ragged on top"""
@@ -36,14 +36,15 @@ def painted(s, u0, u1, z1, line, step=.5, drop=.28):
         s.k.face((p(a, 0), p(b, 0), p(b, Z[i + 1]), p(a, Z[i])), PLASTER); s.k.face((p(a, Z[i]), p(b, Z[i + 1]), p(b, z1), p(a, z1)), PAINT)
 def patch(s, u, z, w, h, c, o=.012):
     """a place where the plaster came off"""
-    if not s.k.far: s.k.face([s.p(u + a * w * random.uniform(.8, 1.1), z + b * h * random.uniform(.8, 1.1), o) for a, b in ((-.5, -.2), (-.15, -.5), (.35, -.42), (.5, .05), (.2, .5), (-.3, .36))], c)
+    if s.k.far: return
+    n = 9; r = [random.uniform(.62, 1.1) for _ in range(n)]; s.k.face([s.p(u + w / 2 * q * math.cos(i * math.tau / n), z + h / 2 * q * math.sin(i * math.tau / n), o) for i, q in enumerate(r)], c)
 def column(k, x, y):
     h = .23; block(k, x - h, y - h, 0, x + h, y + h, 3.05, PLASTER); block(k, x - h - .03, y - h - .03, 0, x + h + .03, y + h + .03, .5, SLATE, shade(SLATE, 1.15))
     block(k, x - h, y - h, 3.05, x + h, y + h, 3.32, PAINT)
     if k.far: block(k, x - h - .05, y - h - .05, 3.04, x + h + .05, y + h + .05, 3.24, BRICK); return
     block(k, x - h - .025, y - h - .025, 3.0, x + h + .025, y + h + .025, 3.08, shade(BRICK, .85), None, True); block(k, x - h - .055, y - h - .055, 3.08, x + h + .055, y + h + .055, 3.24, BRICK, shade(BRICK, 1.2), True)
     for s in (Side(k, (x, y - h, 0), (1, 0, 0)), Side(k, (x + h, y, 0), (0, 1, 0)), Side(k, (x - h, y, 0), (0, -1, 0))): patch(s, random.uniform(-.06, .06), random.uniform(.9, 2.3), .2, .5, shade(PLASTER, .86))
-def junction(k, s, u, z): s.box(u - .1, z, u + .1, z + .3, 0, .13, PIPE); k.far or s.box(u - .075, z + .04, u + .075, z + .26, .13, .145, shade(PIPE, 1.2))
+def junction(k, s, u, z): s.box(u - .1, z, u + .1, z + .3, 0, .11, PIPE); k.far or s.box(u - .075, z + .04, u + .075, z + .26, .11, .12, shade(PIPE, 1.2))
 
 def ground(k):
     F, R, B, L = sides(k, HW, YW, YB)
@@ -120,7 +121,7 @@ def ground(k):
 
 def sidewalk(k):
     """kerbed pavement: the street edge slopes down"""
-    x, y, yk, h = 3.6, 3.1, -3.35, .15; q = lambda *a: V(a); c = shade(CONC, .82); nx, ny = (1, 1) if k.far else (8, 7); g = .01
+    x, y, yk, h = 3.0, 3.1, -3.35, .15; q = lambda *a: V(a); c = shade(CONC, .82); nx, ny = (1, 1) if k.far else (7, 7); g = .01
     k.face((q(-x, yk - .18, -h), q(x, yk - .18, -h), q(x, yk - .1, -.03), q(-x, yk - .1, -.03)), shade(CONC_D, .8)); k.face((q(-x, yk - .1, -.03), q(x, yk - .1, -.03), q(x, yk, -.004), q(-x, yk, -.004)), CONC_D)
     k.face((q(x, y, -h), q(-x, y, -h), q(-x, y, -.004), q(x, y, -.004)), shade(c, .8)); flat(k, -x, yk, x, y, -.004, c)
     for s in (-1, 1): P = (q(s * x, yk - .18, -h), q(s * x, y, -h), q(s * x, y, -.004), q(s * x, yk, -.004), q(s * x, yk - .1, -.03)); k.face(P[::s], shade(c, .8))
@@ -141,9 +142,10 @@ def flight(k, x0, x1, y0, d, z0, n, waist, zmin):
         if d < 0: P = P[::-1]
         k.face([R.p(*p) for p in P], c); k.face([L.p(-a, b) for a, b in P[::-1]], c)
     def under(t0, t1): P = [V((x0, Y(t0), low(t0))), V((x0, Y(t1), low(t1))), V((x1, Y(t1), low(t1))), V((x1, Y(t0), low(t0)))]; k.face(P[::d], shade(CONC_D, .9))
-    W = Side(k, (0, 0, 0), (d, 0, 0)); u = sorted((x0 * d, x1 * d)); knee = (zmin - z0 + waist) / PITCH; run = (n - 1) * GO
+    u = sorted((x0 * d, x1 * d)); knee = (zmin - z0 + waist) / PITCH; run = (n - 1) * GO
     if k.far:                                                    # a ramp through the middle of the steps
         m = RISE * .6; k.face([V((a, Y(t), z0 + PITCH * t + (m if t else RISE * .5))) for a, t in ((u[0] * d, 0), (u[1] * d, 0), (u[1] * d, run), (u[0] * d, run))], CONC)
+        k.face([V((a, Y(0), b)) for a, b in ((u[0] * d, low(0)), (u[1] * d, low(0)), (u[1] * d, z0 + RISE * .5), (u[0] * d, z0 + RISE * .5))], CONC_D)
         ts = [0, run] if knee <= 0 else [0, knee, run]; cheek(ts, (z0 + RISE * .5, z0 + PITCH * run + m), CONC_D); [under(a, b) for a, b in zip(ts, ts[1:]) if low(b) > zmin]; return
     for i in range(n):
         t, z = i * GO, z0 + i * RISE; f = Side(k, (0, Y(t), 0), (d, 0, 0)); f.rect(u[0], z, u[1], z + RISE, shade(jitter(CONC_D, .05), 1.06))
