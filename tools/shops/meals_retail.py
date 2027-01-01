@@ -247,7 +247,7 @@ def retail():
     for zz in (-.7, .05): m.box(3.45, 2.14, zz - .03, 3.8, 2.2, zz + .03, FRAME)
     m.box(-.6, .1, f, 1.1, .16, f + .5, '#a9a498')
     from back import backs
-    backs(m, '#2f7f7a', '#dfb647', -1, lambda b, s: b.ac(-1.35, 2.5), sides=('left',))
+    backs(m, '#2f7f7a', '#dfb647', -1, lambda b, s: b.ac(-1.35, 2.5), sides=('left',), open_z=.25)
     return m
 
 SHOPS = [(fast_food, 'fast_food_shop', '速食店', {'vehicles/scooter': [[-2.3, .11, 2.55, 90]]}),
