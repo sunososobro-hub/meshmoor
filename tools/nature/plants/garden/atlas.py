@@ -139,6 +139,50 @@ def pine_top(seed=133):
         for i in range(n): a = 2 * math.pi * (i + r.random()) / n; l = (118, 108, 78)[z] * r.uniform(.78, 1.); d = (.5, .78, 1.)[z]; lit = .5 + .5 * (math.sin(a) * -.45 + math.cos(a) * .8); M = arc((128, 128), a, l, 4, r.uniform(-.25, .25)); D = C(math.cos(a), -math.sin(a)); w = np.array([1.3, 1.5, 1.4, 1.0, .3])[:, None]; c = C(72, 102, 52) * (.76 + .42 * lit) * r.uniform(.85, 1.15) * d; g.poly(np.r_[M - D * w, (M + D * w)[::-1]], c, (D[0] * .6, D[1] * .6, 1)); g.poly(np.r_[M - D * w, M[::-1]], c * 1.2, (-D[0] * .5, -D[1] * .5, 1))
     g.ball((128, 128), 7, C(172, 146, 96)); return g.done()
 
+# ---------- cypress ----------
+def cord(g, M, w, col, tip):
+    """a green twig: small scales pressed to it, left and right in turn, paler towards the end"""
+    M = np.asarray(M, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(M, axis=0), axis=1))]; n = max(3, int(s[-1] / 5.2)); X = np.c_[np.interp(np.linspace(0, s[-1], n + 1), s, M[:, 0]), np.interp(np.linspace(0, s[-1], n + 1), s, M[:, 1])]
+    for i in range(n):
+        t = i / n; d = X[i + 1] - X[i]; d /= np.linalg.norm(d) + 1e-9; q = C(d[1], -d[0]); ww = w * (1.05 - .45 * t); c = col * (1 - t) + tip * t
+        for sg in (-1, 1): k = (1.12 if (q * sg) @ C(-.6, .8) > 0 else .80) * g.r.uniform(.92, 1.08); e = X[i] + d * 7.4 + q * sg * ww * 1.15; g.poly([X[i] - q * sg * ww * .2, X[i] + q * sg * ww * .95, e, X[i] + d * 6], c * k, (q[0] * sg * .7, q[1] * sg * .7, 1)); g.poly([X[i] + d * 4 + q * sg * ww * .5, e, X[i] + d * 5.4], c * k * 1.3, (q[0] * sg * .7, q[1] * sg * .7, 1))
+def cypress(cell, seed, n):
+    """a flat fan of scale-leaved twigs, branch on branch on branch, all reaching up"""
+    g = Page(cell, seed); r = g.r; W = 512; base = C(66, 92, 52); fresh = C(132, 150, 78)
+    for z in range(3):
+        d = (.42, .70, 1.)[z]; main = arc((W / 2 + r.uniform(-14, 14), 0), r.uniform(-.08, .08), W * (.78, .82, .84)[z], 14, r.uniform(-.2, .2), r, .03); B = []
+        for i in range(n):
+            t = .05 + .86 * (i + r.uniform(.1, .9)) / n; sg = 1 if (i + z) % 2 else -1; p = main[0] + 0; x = t * 14; k = min(13, int(x)); p = main[k] + (main[k + 1] - main[k]) * (x - k); l = W * .44 * math.sin(math.pi * min(1, .32 + .62 * t)) ** 1.1 * r.uniform(.78, 1.10); B.append((arc(p, sg * r.uniform(.72, 1.0) * (1.05 - .35 * t), l, 8, -sg * r.uniform(.25, .65), r, .03), sg, l))
+        r.shuffle(B)
+        for M, sg, l in B + [(main[6:], 0, W * .45)]:
+            for q in M[2:]: g.shade(q - C(0, 7), l * .17 + 9, .34)
+            lush = r.uniform(.80, 1.20)
+            g.stick(M[:5], 2.6, 1.6, C(104, 88, 58) * d); m = max(4, int(l / 15)); tw = []
+            for j in range(m):
+                t = .12 + .84 * j / m; x = t * (len(M) - 1); k = min(len(M) - 2, int(x)); p = M[k] + (M[k + 1] - M[k]) * (x - k); q = M[k + 1] - M[k]; a = math.atan2(q[0], q[1]); s2 = 1 if j % 2 else -1; l2 = l * .36 * math.sin(math.pi * min(1, .34 + .60 * t)) * r.uniform(.8, 1.15) + 8; N = arc(p, a + s2 * r.uniform(.45, .72), l2, 5, -s2 * r.uniform(.1, .5)); tw.append(N)
+                if l2 > 30: tw += [arc(N[1], math.atan2(*(N[2] - N[1])) - s3 * .6, l2 * r.uniform(.40, .58), 3, s3 * .2) for s3 in (-1, 1)] + [arc(N[3], math.atan2(*(N[3] - N[2])) + s2 * .5, l2 * r.uniform(.25, .38), 3, -s2 * .2)]
+            for N in tw + [M]:
+                if N[:, 0].min() < 6 or N[:, 0].max() > W - 6 or N[:, 1].max() > W - 8: continue
+                k = r.uniform(.88, 1.12) * d * lush; cord(g, N, 3.3, base * k * .86, (base * .38 + fresh * .62) * k * 1.06)
+    return g.done()
+
+# ---------- round tree ----------
+def glossy(cell, seed, twigs):
+    """a branch end with thick, dark, shining leaves, each on its own stalk, left and right in turn; the youngest pale and upright at the tips"""
+    g = Page(cell, seed); r = g.r; W = 512; base = C(62, 92, 42)
+    for z in range(3):
+        d = (.42, .72, 1.)[z]; main = arc((W / 2 + r.uniform(-12, 12), 0), r.uniform(-.12, .12), W * (.70, .74, .76)[z], 10, r.uniform(-.3, .3), r, .04); T = [(main, 1.)]
+        for i in range(twigs): k = 1 + int(i * 8 / twigs); sg = 1 if (i + z) % 2 else -1; T.append((arc(main[k], sg * r.uniform(.7, 1.25), W * r.uniform(.24, .40) * (1.08 - .05 * k), 6, -sg * r.uniform(0, .7), r, .06), .6))
+        L = []
+        for M, w in T:
+            g.stick(M, 4.0 * w, 1.6 * w, C(110, 102, 78) * d); D = np.linalg.norm(np.diff(M, axis=0), axis=1).sum(); n = max(4, int(D / 21))
+            for i in range(1, n + 1): t = i / n; x = t * (len(M) - 1); k = min(len(M) - 2, int(x)); q = M[k + 1] - M[k]; L.append((M[k] + q * (x - k), math.atan2(q[0], q[1]), 1 if i % 2 else -1, t))
+        L.sort(key=lambda q: q[3] + r.uniform(-.3, .3))
+        for p, a, sg, t in L:
+            new = r.random() < (.10 + .45 * (t > .8)); aa = a + sg * r.uniform(.5, 1.25) * (1.1 - .5 * t); aa += .25 * math.sin(aa); l = r.uniform(70, 94) * (.72 if new else 1); c = base * r.uniform(.84, 1.18); c = c * .35 + C(146, 168, 74) * .65 if new else c; s = p + C(math.sin(aa), math.cos(aa)) * 9; g.stick([p, (p + s) / 2, s], 1.3, 1.1, C(122, 130, 70) * d); g.shade(s + C(math.sin(aa), math.cos(aa)) * l * .5 - C(0, 5), l * .36, .26)
+            g.leaf(s, aa, l, l * r.uniform(.215, .255), c * d, -sg * r.uniform(-.2, .6), (1., r.uniform(.45, 1.)) if r.random() < .5 else (r.uniform(.45, 1.), 1.), .98, .20 if not new else .10, 5, 1.05, .80, 1.45)
+    return g.done()
+
 # ---------- bark ----------
 def bark(kind):
     x0, x1 = STRIP[kind]; w = x1 - x0 + 8; h = S; i = list(STRIP).index(kind) * 10 + 300; mix = lambda c, k, o: c * (1 - k[..., None]) + C(*o) * k[..., None]
@@ -156,11 +200,13 @@ def bark(kind):
                 if np.abs(X).min() > 60: continue
                 Y = (yy + wy - py + h / 2) % h - h / 2; d = np.hypot(X, Y * .60); new = d < d1; d2 = np.where(new, d1, np.minimum(d2, d)); who = np.where(new, j, who); d1 = np.where(new, d, d1)
         crack = np.clip((d2 - d1) / 6.5, 0, 1) ** .7; tone = r.uniform(.78, 1.16, n)[who]; fl = (r.random(n)[who] < .30) * 1.; a = wave(h, w, .8, i + 5, 4, 70); hgt = .15 + .62 * crack + .24 * (a - .5) + .12 * (tone - 1); col = C(128, 104, 86) * (tone * (.72 + .50 * a))[..., None]; col = mix(col, fl * .45 * crack, (142, 100, 76)); col = col * (.34 + .66 * crack)[..., None]
+    elif kind == 'cypress':                             # long shreds, grey outside, red-brown between
+        a, b, l = wave(h, w, .95, i, 3, 40), wave(h, w, .55, i + 1, 4, 40), wave(h, w, .3, i + 2, 1, 10); hgt = np.clip(.62 * a + .48 * b - .05, 0, 1) ** 1.15; col = C(132, 108, 88) * (.36 + .92 * hgt)[..., None]; col = mix(col, np.clip((hgt - .5) * 2.4, 0, 1) * .55, (150, 138, 122)); col = mix(col, np.clip((l - .66) * 5, 0, 1) * .35, (120, 126, 92)); hgt = hgt * 1.1
     else: return x0 - 4, np.full((h, w, 3), 110.), np.dstack([np.zeros((h, w)), np.zeros((h, w)), np.ones((h, w))])
     gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5; return x0 - 4, col, np.dstack([-gx, gy, np.ones_like(gx)])
 
 SOLID = ()
-def draw(): return {'shrub_mat': shrub_mat, 'shrub_tip': shrub_tip, 'cherry_a': lambda: cherry('cherry_a', 111, 5), 'cherry_b': lambda: cherry('cherry_b', 112, 7), 'pine_a': lambda: pine('pine_a', 131, 7), 'pine_b': lambda: pine('pine_b', 132, 9), 'pine_top': pine_top}
+def draw(): return {'shrub_mat': shrub_mat, 'shrub_tip': shrub_tip, 'cherry_a': lambda: cherry('cherry_a', 111, 5), 'cherry_b': lambda: cherry('cherry_b', 112, 7), 'pine_a': lambda: pine('pine_a', 131, 7), 'pine_b': lambda: pine('pine_b', 132, 9), 'pine_top': pine_top, 'court_a': lambda: cypress('court_a', 141, 8), 'court_b': lambda: cypress('court_b', 142, 10), 'round_a': lambda: glossy('round_a', 151, 6), 'round_b': lambda: glossy('round_b', 152, 8)}
 def main(out):
     c = np.zeros((S, S, 3), np.float32); c[:] = (84, 104, 48); a = np.zeros((S, S), np.float32); n = np.zeros((S, S, 3), np.float32); n[..., 2] = 1
     for k in STRIP: x, col, nor = bark(k); c[:, x:x + col.shape[1]] = col; n[:, x:x + col.shape[1]] = nor; a[:, x:x + col.shape[1]] = 1

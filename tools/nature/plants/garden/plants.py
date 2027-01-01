@@ -107,17 +107,62 @@ def pine_tree(kind):
     return m
 def pine(kind): return fit(pine_tree(kind), 'pine', fit(pine_tree(''), 'pine') if kind else None)
 
+# ---------- cypress ----------
+def court(kind):
+    """a slender spire: a shredded trunk bare to above a man's head, and round it flat fans of green that all stand up, in flames of unequal length, dark in between"""
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(41); top, low = 10.1, 2.15; TR = np.array([V(0, -.25, 0), V(0, .10, 0), V(.03, 1.1, .02), V(-.03, 2.6, .03), V(.03, 5.2, -.03), V(0, top - .5, 0)]); lathe(m, near, TR, [.34, .235, .185, .155, .10, .015], 'cypress', 8, (0, 2, 5), [.62, .78, .90, .62, .40, .4])
+    prof = lambda t: 1.80 * (1 - t) ** .78 * min(1, .42 + 3.6 * t); mid = lambda y: V(np.interp(y, TR[:, 1], TR[:, 0]), y, np.interp(y, TR[:, 1], TR[:, 2])); z = 0
+    flames = 46; n = 8
+    for i in range(flames):                              # one bough each: it leaves the trunk, turns up, and carries its fans along
+        t = ((i + .5) / flames) ** 1.12; a = i * 2.39996 + r.uniform(-.25, .25); o = V(math.cos(a), 0, math.sin(a)); s = V(-o[2], 0, o[0]); R0 = prof(t) * r.uniform(.84, 1.10); y = low + (top - low) * t; L = (1.55 - .75 * t) * r.uniform(.85, 1.15); foot = mid(y) + o * .05
+        if near and i < 24 and i % 2 == 0: tube(m, [foot - UP * .15, mid(y) + o * R0 * .62 + UP * .10], [.030, .012], 3, 'cypress', [.5, .35], i * .3)
+        k = (9 if i < 30 else 6) if near else (2 if i < 30 else 1)
+        for j in range(k):
+            z += 1; g = np.random.default_rng((41, z)); u = (j + .5) / k; deep = near and j < 1 + (i < 20); q = (.30 if deep else .64 + .27 * g.random()) if near else .74; b = a + (0 if deep else g.uniform(-.55, .55)); oo = V(math.cos(b), 0, math.sin(b)); rise = L * (u - .42) * .95 if near else L * (u - .5) * .7; base = mid(y) + oo * R0 * q * (1 - .22 * max(0, u - .4)) + UP * rise; d = nz(UP * 1.0 + oo * g.uniform(.06, .62) * (1 - .45 * t) + g.normal(0, .09, 3)); H = (1.10 - .34 * t) * g.uniform(.82, 1.14) * (1 if near else 1.75); turn = g.normal(0, .62); sd = np.cross(d, oo); sd = nz(sd * math.cos(turn) + np.cross(d, sd) * math.sin(turn)); flip, ph, tint, pick = g.random() < .5, g.random(), g.uniform(.90, 1.10), g.random()
+            over = np.linalg.norm((base - mid(base[1])) * V(1, 0, 1)) + H * (.40 * abs(sd @ oo) + .30 * max(0, d @ oo)) - 1.06 * prof(np.clip((base[1] - low) / (top - low), .04, .93)); base = base - oo * max(0, over)      # no fan sticks out alone
+            ax = lambda p: p * V(1, 0, 1); e = lambda p: np.linalg.norm(ax(p - mid(p[1]))) / max(.35, prof(np.clip((p[1] - low) / (top - low), 0, .93)))
+            light = lambda p, v, x: np.clip((.30 + .68 * min(1.1, e(p)) ** 1.3) * (.66 + .36 * v) * (.84 + .18 * np.clip((p[1] - low) / (top - low), 0, 1)) * 1.20 * tint, .12, 1)
+            card(m, base - d * H * .5, d, sd, H * .84, H, 'court_a' if pick < .5 else 'court_b', lambda p, up, s, f: nz(nz(ax(p - mid(p[1])) + oo * .15) * .9 + UP * .42), light, ph, stiff=(.08, .42), flip=flip)
+    for j in range(3 if near else 1): a = j * 2.1; card(m, V(0, top - .75, 0), UP, V(math.cos(a), 0, math.sin(a)), .62, 1.15, 'court_a', lambda p, up, s, f: nz(UP + p * V(1, 0, 1)), lambda p, v, x: .98, .5, stiff=(.2, .5))
+    return m
+def court_tree(kind): return fit(court(kind), 'court_tree', fit(court(''), 'court_tree') if kind else None)
+
+# ---------- round tree ----------
+def round_(kind):
+    """low and wide, shade over a bench: a short fluted trunk that divides at the height of a man's chest, a full round head of thick shining leaves in billows, a few air roots hanging from the limbs"""
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(52); TR = np.array([V(0, -.22, 0), V(0, .06, 0), V(.03, .45, .03), V(-.02, 1.02, 0)]); lathe(m, near, TR, [.33, .215, .165, .185], 'smooth', 8, (0, 2, 3), [.62, .80, .88, .66]); S = []
+    BIL = [(.0, .05, 3.28, .86), (.30, .92, 2.86, .78), (1.52, .96, 2.96, .80), (2.72, .94, 2.80, .78), (3.95, .96, 2.98, .80), (5.15, .92, 2.84, .78), (.92, 1.14, 2.06, .68), (2.15, 1.10, 2.02, .66), (3.35, 1.16, 2.08, .68), (4.55, 1.12, 2.00, .66), (5.78, 1.14, 2.08, .68)]          # towards, how far out, how high, size
+    B = [(V(math.cos(a) * q, y, math.sin(a) * q) + r.normal(0, .05, 3), k) for a, q, y, k in BIL]; z = 0
+    for i, (c, k) in enumerate(B):                        # limbs to the upper billows, thinner ones on to the lower
+        o = nz(c * V(1, 0, 1) + V(.01, 0, 0)); p = V(-.02, .92, 0)
+        if 0 < i < 6: q = p + (c - p) * .46 + o * .12 - UP * .05; tube(m, [p - UP * .12 + o * .05, q, c] if near else [p - UP * .12, c], [.105, .070, .022] if near else [.10, .03], 4 if near else 3, 'smooth', [.66, .62, .45] if near else [.66, .5], i * .5); S.append(q)
+        elif i > 5 and near: q = S[i - 6]; tube(m, [q, c], [.05, .014], 3, 'smooth', [.60, .45], i * .5)
+    for i in range(5 if near else 0): q = S[i] * V(.90, .97, .90); l = r.uniform(.45, 1.05); tube(m, [q, q + V(.05, -l * .55, .03), q + V(.02, -l, .0)], [.015, .011, .004], 3, 'smooth', [.5, .66, .74], i * .9)     # air roots, still short of the ground
+    C, K = np.array([b[0] for b in B]), np.array([b[1] for b in B]); deep = lambda p, i: np.delete(np.linalg.norm((p - C) / K[:, None] / V(1, .86, 1), axis=1), i).min(); cen, ext = V(0, 2.35, 0), V(1.85, 1.75, 1.85)
+    for i, (c, k) in enumerate(B):
+        n = round((430 if near else 100) * k ** 2 / (K ** 2).sum())
+        for s in range(n):
+            z += 1; g = np.random.default_rng((52, z)); y = 1 - 1.66 * (s + .5) / n; a = s * 2.39996 + i; w = math.sqrt(max(0, 1 - y * y)); o = nz(V(math.cos(a) * w, y, math.sin(a) * w) + g.normal(0, .10, 3)); p = c + o * k * V(1, .86, 1) * g.uniform(.74, .98); dd = deep(p, i); flip, ph, tint, pick, turn, lift = g.random() < .5, g.random(), g.uniform(.88, 1.10), g.random(), g.uniform(-1.1, 1.1), g.uniform(-.05, .75)
+            if dd < .86: continue
+            up = UP if y > -.25 else nz(UP * .2 + o * V(1, 0, 1)); tang = nz(up - o * (up @ o) + np.cross(o, UP) * turn + V(.01, 0, .02)); d = nz(tang + o * lift); H = (.66 if near else 1.12) * g.uniform(.82, 1.14)
+            light = lambda p, v, x: np.clip((.40 + .58 * min(1.08, np.linalg.norm((p - cen) / ext)) ** 1.6) * min(1, .55 + .45 * (dd - .86) / .35) * (.74 + .28 * v) * (.72 + .30 * np.clip((p[1] - 1.1) / 1.8, 0, 1)) * 1.26 * tint, .12, 1)
+            card(m, p - d * H * .46, d, np.cross(d, o), H, H, 'round_a' if pick < .5 else 'round_b', lambda p, up, s, f: nz(nz((p - cen) / ext) * .6 + nz(p - c) * .5 + UP * .30), light, ph, stiff=(.15, .75), flip=flip)
+    return m
+def tree_round(kind): return fit(round_(kind), 'tree_round', fit(round_(''), 'tree_round') if kind else None)
+
 # name: Chinese name, how to make it, is it a tree, does it stand in for a low-poly one (and where that is)
-KINDS = {'shrub_round': ('矮樹叢（寫實）', shrub_round, False), 'cherry_tree': ('櫻花（寫實）', cherry_tree, True), 'pine': ('松樹（寫實）', pine, True)}
+KINDS = {'shrub_round': ('矮樹叢（寫實）', shrub_round, False), 'cherry_tree': ('櫻花（寫實）', cherry_tree, True), 'pine': ('松樹（寫實）', pine, True), 'court_tree': ('庭院樹（柏，寫實）', court_tree, True), 'tree_round': ('圓樹（寫實）', tree_round, True)}
 ORDER = ['shrub_round', 'cherry_tree', 'pine', 'court_tree', 'tree_round', 'shell_ginger', 'hibiscus']
 
 # ---------- far ----------
+CAP = {'pine': 1.75, 'court_tree': 4.4}                 # a spire wears its picture from above where it is widest; higher up it would be a brim
 def far_cell(i, j): return (i * 4 + j) % (FAR_S // FAR), (i * 4 + j) // (FAR_S // FAR)
 def far(name):
     """the wood's own far plant, with the garden's places in the picture"""
     F.KINDS[name] = KINDS[name][:3]; old = F.far_cell, F.FAR_S; F.far_cell, F.FAR_S = far_cell, FAR_S
     try:
         m = F.far(ORDER.index(name), name, KINDS[name][2])
+        if name in CAP: m.P[-1][:, 1] += CAP[name] - m.P[-1][:, 1].mean()
         for u in m.U: u[:, 1] *= 2                     # the lower half of the square is not kept
         return m
     finally: F.far_cell, F.FAR_S = old; del F.KINDS[name]

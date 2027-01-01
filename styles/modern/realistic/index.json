@@ -724,6 +724,36 @@
       3.09
      ],
      "parts": []
+    },
+    "court_tree": {
+     "zh": "庭院樹（柏，寫實）",
+     "file": "nature/garden/court_tree.glb",
+     "mid": "nature/garden/court_tree_mid.glb",
+     "far": "nature/garden/court_tree_far.glb",
+     "tris": 890,
+     "tris_mid": 174,
+     "tris_far": 48,
+     "size": [
+      4.08,
+      10.5,
+      3.92
+     ],
+     "parts": []
+    },
+    "tree_round": {
+     "zh": "圓樹（寫實）",
+     "file": "nature/garden/tree_round.glb",
+     "mid": "nature/garden/tree_round_mid.glb",
+     "far": "nature/garden/tree_round_far.glb",
+     "tris": 848,
+     "tris_mid": 196,
+     "tris_far": 48,
+     "size": [
+      3.24,
+      4.22,
+      3.8
+     ],
+     "parts": []
     }
    }
   },
