@@ -9,13 +9,14 @@
   bollard          1 m, with two hooks for a chain along X
   tactile_bar, tactile_dot   0.4 x 0.4 m paving, 5 cm thick: the top 1 cm is the relief, so sink it 4 cm to lie flush. Bars run along Y
 Each one has a _far version (LOD1).
+Files are street_fantasy/fantasy_<name>.glb.
   python3 tools/props/street/street_fantasy.py [name ...]      (needs `pip install bpy`), then tools/bake.py on the output"""
 import bpy, math, os, sys
 from mathutils import Vector
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'buildings'))
 from bamboo_scaffold import Kit, SHELF, material
 
-TEAL, PALE, BRONZE, IRON = (.055, .165, .160), (.120, .290, .265), (.330, .165, .060), (.050, .068, .082)
+TEAL, PALE, BRONZE, IRON = (.045, .135, .130), (.095, .225, .205), (.290, .140, .048), (.050, .068, .082)
 GLOW, CREAM, CLAY, CLAY_HI = (1, .50, .12), (.74, .68, .54), (.52, .285, .055), (.68, .40, .095)
 shade = lambda c, v: tuple(x * v for x in c)
 V = Vector
@@ -51,7 +52,7 @@ def post(k, x=0, y=0):
         A, B = [[V((x + a * h, y + b * h, z)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] for h, z in ((h1, z1), (h2, z2))]
         for i in range(4): k.face((A[i], A[(i + 1) % 4], B[(i + 1) % 4], B[i]), c)
         if cap: k.face(B, c)
-    if k.far: sq(.105, 0, .085, 1.0, TEAL); sq(.115, 1.0, .03, 1.1, PALE, True); return
+    if k.far: sq(.115, 0, .11, .22, TEAL); sq(.088, .22, .088, .86, TEAL); sq(.108, .86, .108, .94, BRONZE); sq(.118, .97, .035, 1.1, PALE, True); return
     sq(.115, 0, .115, .20, TEAL); sq(.115, .20, .088, .235, PALE)
     sq(.082, .235, .082, .86, TEAL)
     for a, b in ((0, -1), (1, 0), (0, 1), (-1, 0)):          # raised bronze panel on each side
@@ -75,11 +76,11 @@ def panel(k, at, length, cells, steps=1):
             iron([(c, .16), (c, .97)], .022); continue
         if i: iron([(a0 + i * w, .16), (a0 + i * w, .83)], .011)
         if i % 2 == 0:                                          # lens with a curl on top
-            for s in (-1, 1): iron([(c, .17), (c + s * w * .34, .36), (c + s * w * .34, .60), (c, .82)])
+            for s in (-1, 1): iron([(c, .17), (c + s * w * .27, .32), (c + s * w * .37, .50), (c + s * w * .27, .68), (c, .82)])
             iron([(c, .40), (c + w * .14, .49), (c, .58), (c - w * .14, .49), (c, .40)], .010)
         else:                                                   # two scrolls back to back
-            for s in (-1, 1): iron([(c + s * (u), z) for u, z in ((w * .08, .17), (w * .10, .50), (w * .2, .70), (w * .36, .70), (w * .34, .58))])
-        iron(arc((c, .905), .052, .052, 90, 450, 5), .010)
+            for s in (-1, 1): iron([(c + s * (u), z) for u, z in ((w * .07, .17), (w * .08, .46), (w * .13, .62), (w * .24, .71), (w * .36, .69), (w * .38, .60), (w * .29, .56))])
+        iron(arc((c, .905), .054, .054, 90, 450, 6), .010)
 
 def barrier(k):
     post(k, -1); panel(k, lambda s, z: V((s - 1, 0, z)), 2.0, 5 if not k.far else 6)
@@ -137,7 +138,7 @@ def glass(k, n, r1, z1, r2, z2):
 
 def sign_post(k):
     n = 5 if k.far else 8
-    if k.far: lathe(k, [(.28, 0), (.26, .22), (.17, .32), (.12, 1.1), (.06, 1.2), (.05, 2.98)], [IRON, IRON, IRON, BRONZE, TEAL], n, top=False)
+    if k.far: lathe(k, [(.28, 0), (.26, .22), (.17, .32), (.12, 1.1), (.06, 1.2), (.05, 2.98)], [TEAL, BRONZE, IRON, BRONZE, TEAL], n, top=False)
     else:
         lathe(k, [(.28, 0), (.28, .17), (.235, .24), (.235, .30), (.19, .35), (.13, .95), (.165, 1.0), (.165, 1.07), (.085, 1.15), (.085, 1.21), (.062, 1.25), (.055, 2.52), (.085, 2.55), (.085, 2.62), (.055, 2.65), (.055, 2.93), (.10, 2.98), (.10, 3.05), (.05, 3.1)],
               [TEAL, PALE, IRON, BRONZE, IRON, IRON, PALE, IRON, BRONZE, BRONZE, TEAL, BRONZE, BRONZE, BRONZE, TEAL, BRONZE, BRONZE, BRONZE], n)
@@ -180,8 +181,7 @@ def bollard(k):
           [TEAL, PALE, BRONZE, BRONZE, TEAL, BRONZE, BRONZE, BRONZE, TEAL, PALE, BRONZE, BRONZE, BRONZE, BRONZE], 8)
     for s in (-1, 1):
         k.tube((s * .13, 0, .60), (s * .185, 0, .60), .042, .034, BRONZE, 6)
-        sweep(k, [(s * u, 0, z) for u, z in ((.18, .60), (.225, .595), (.25, .54))], .018, IRON, 4)
-        sweep(k, [(s * u, 0, z) for u, z in arc((.265, .485), .048, .048, 100, 380, 6)], .014, IRON, 4, caps=True)
+        sweep(k, [(s * u, 0, z) for u, z in ((.17, .60), (.225, .595), (.25, .55), (.235, .49), (.25, .44), (.29, .425), (.325, .45), (.33, .50))], [.02, .02, .018, .017, .017, .016, .015, .010], IRON, 4, caps=True)
 
 # ---- paving
 def slab(k):
