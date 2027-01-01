@@ -1,0 +1,888 @@
+{
+  "timing": {
+    "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+    "api": "OpenGL ES 3.2 Mesa 25.0.7-2+deb13u1",
+    "viewport": [
+      960,
+      432
+    ],
+    "warmup": 24,
+    "frames_per_block": 24,
+    "ab_ba_fps": [
+      [
+        126.434,
+        128.613
+      ],
+      [
+        124.347,
+        125.074
+      ],
+      [
+        105.61,
+        111.925
+      ],
+      [
+        111.921,
+        129.25
+      ],
+      [
+        128.931,
+        120.25
+      ],
+      [
+        126.14,
+        123.158
+      ],
+      [
+        127.636,
+        133.028
+      ],
+      [
+        115.373,
+        128.415
+      ],
+      [
+        125.071,
+        124.196
+      ],
+      [
+        128.121,
+        123.644
+      ],
+      [
+        120.062,
+        133.146
+      ],
+      [
+        129.925,
+        130.268
+      ],
+      [
+        130.669,
+        131.986
+      ],
+      [
+        124.214,
+        128.525
+      ],
+      [
+        124.661,
+        132.129
+      ],
+      [
+        125.875,
+        121.197
+      ],
+      [
+        132.091,
+        128.487
+      ],
+      [
+        123.421,
+        126.618
+      ],
+      [
+        128.036,
+        129.961
+      ],
+      [
+        114.764,
+        112.636
+      ],
+      [
+        110.637,
+        120.829
+      ],
+      [
+        101.227,
+        119.584
+      ],
+      [
+        99.338,
+        111.036
+      ],
+      [
+        120.435,
+        123.026
+      ],
+      [
+        65.036,
+        121.997
+      ],
+      [
+        84.084,
+        115.157
+      ],
+      [
+        109.049,
+        49.738
+      ],
+      [
+        93.798,
+        98.528
+      ],
+      [
+        113.057,
+        98.037
+      ],
+      [
+        114.73,
+        125.202
+      ],
+      [
+        72.245,
+        38.174
+      ],
+      [
+        46.487,
+        81.214
+      ],
+      [
+        87.002,
+        133.111
+      ],
+      [
+        54.787,
+        127.792
+      ],
+      [
+        71.719,
+        79.599
+      ],
+      [
+        113.913,
+        72.237
+      ],
+      [
+        127.184,
+        104.393
+      ],
+      [
+        128.471,
+        133.895
+      ],
+      [
+        133.407,
+        127.333
+      ],
+      [
+        123.992,
+        135.255
+      ],
+      [
+        134.157,
+        134.953
+      ],
+      [
+        122.683,
+        132.052
+      ],
+      [
+        138.677,
+        131.409
+      ],
+      [
+        128.616,
+        114.199
+      ],
+      [
+        127.252,
+        125.57
+      ],
+      [
+        131.521,
+        131.718
+      ],
+      [
+        135.765,
+        123.554
+      ],
+      [
+        118.769,
+        127.491
+      ],
+      [
+        137.272,
+        137.502
+      ],
+      [
+        125.256,
+        139.017
+      ],
+      [
+        121.373,
+        129.89
+      ],
+      [
+        127.528,
+        126.476
+      ],
+      [
+        121.43,
+        135.476
+      ],
+      [
+        127.911,
+        137.587
+      ],
+      [
+        132.867,
+        137.925
+      ],
+      [
+        127.808,
+        130.453
+      ],
+      [
+        131.509,
+        132.572
+      ],
+      [
+        139.1,
+        136.641
+      ],
+      [
+        131.021,
+        129.041
+      ],
+      [
+        124.51,
+        141.029
+      ],
+      [
+        125.998,
+        123.013
+      ],
+      [
+        102.972,
+        120.628
+      ],
+      [
+        105.348,
+        94.94
+      ],
+      [
+        91.944,
+        74.073
+      ]
+    ],
+    "fps": [
+      111.058,
+      113.633
+    ],
+    "p95_ms": [
+      11.598,
+      11.686
+    ],
+    "median_paired_percent": 1.896,
+    "wins": 41,
+    "p10_p90_delta_percent": [
+      -10.81,
+      16.647
+    ]
+  },
+  "angles": [
+    [
+      0,
+      10
+    ],
+    [
+      32,
+      21
+    ],
+    [
+      90,
+      10
+    ],
+    [
+      150,
+      25
+    ],
+    [
+      -55,
+      -18
+    ]
+  ],
+  "models": {
+    "styles/taiwan/lowpoly/buildings/house_tin.glb": {
+      "status": "candidate",
+      "draws": [
+        7,
+        5
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        }
+      ],
+      "triangles": [
+        652,
+        652
+      ],
+      "vertices": [
+        1198,
+        1198
+      ],
+      "file_bytes": [
+        38572,
+        37224
+      ],
+      "geometry_bytes": [
+        32664,
+        32664
+      ],
+      "image_bytes": [
+        0,
+        0
+      ],
+      "materials": [
+        7,
+        5
+      ]
+    },
+    "styles/taiwan/lowpoly/buildings/pavilion.glb": {
+      "status": "candidate",
+      "draws": [
+        10,
+        8
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.008737,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.004509,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.003845,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.002325,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.005697,
+          "max_delta": 1
+        }
+      ],
+      "triangles": [
+        10268,
+        10268
+      ],
+      "vertices": [
+        12428,
+        12404
+      ],
+      "file_bytes": [
+        400860,
+        392680
+      ],
+      "geometry_bytes": [
+        376856,
+        376280
+      ],
+      "image_bytes": [
+        14464,
+        8327
+      ],
+      "materials": [
+        10,
+        8
+      ]
+    },
+    "styles/taiwan/lowpoly/buildings/shop_noodle_2f.glb": {
+      "status": "candidate",
+      "draws": [
+        9,
+        9
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        }
+      ],
+      "triangles": [
+        3668,
+        3668
+      ],
+      "vertices": [
+        5607,
+        5607
+      ],
+      "file_bytes": [
+        273636,
+        262644
+      ],
+      "geometry_bytes": [
+        238320,
+        238320
+      ],
+      "image_bytes": [
+        26068,
+        15073
+      ],
+      "materials": [
+        7,
+        7
+      ]
+    },
+    "styles/taiwan/lowpoly/handheld/bowl.glb": {
+      "status": "candidate",
+      "draws": [
+        8,
+        1
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.105763,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.111804,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.105221,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0394,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.030542,
+          "max_delta": 1
+        }
+      ],
+      "triangles": [
+        391,
+        391
+      ],
+      "vertices": [
+        555,
+        555
+      ],
+      "file_bytes": [
+        22412,
+        17128
+      ],
+      "geometry_bytes": [
+        15666,
+        15666
+      ],
+      "image_bytes": [
+        0,
+        0
+      ],
+      "materials": [
+        8,
+        1
+      ]
+    },
+    "styles/taiwan/lowpoly/lighting/hex_lantern_post.glb": {
+      "status": "original",
+      "draws": [
+        4,
+        4
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        }
+      ],
+      "triangles": [
+        2426,
+        2426
+      ],
+      "vertices": [
+        3375,
+        3375
+      ],
+      "file_bytes": [
+        68808,
+        68808
+      ],
+      "geometry_bytes": [
+        65181,
+        65181
+      ],
+      "image_bytes": [
+        0,
+        0
+      ],
+      "materials": [
+        4,
+        4
+      ]
+    },
+    "styles/taiwan/lowpoly/nature/cherry_tree.glb": {
+      "status": "candidate",
+      "draws": [
+        5,
+        2
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.044728,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.043991,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.046709,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.058764,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.036742,
+          "max_delta": 1
+        }
+      ],
+      "triangles": [
+        1769,
+        1769
+      ],
+      "vertices": [
+        1779,
+        1779
+      ],
+      "file_bytes": [
+        57824,
+        55512
+      ],
+      "geometry_bytes": [
+        53310,
+        53310
+      ],
+      "image_bytes": [
+        0,
+        0
+      ],
+      "materials": [
+        5,
+        2
+      ]
+    },
+    "styles/taiwan/lowpoly/outdoor/bench_stone.glb": {
+      "status": "candidate",
+      "draws": [
+        2,
+        2
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        }
+      ],
+      "triangles": [
+        504,
+        504
+      ],
+      "vertices": [
+        772,
+        772
+      ],
+      "file_bytes": [
+        41828,
+        37588
+      ],
+      "geometry_bytes": [
+        27728,
+        27728
+      ],
+      "image_bytes": [
+        11596,
+        7354
+      ],
+      "materials": [
+        2,
+        2
+      ]
+    },
+    "styles/taiwan/lowpoly/outdoor/table_wood.glb": {
+      "status": "candidate",
+      "draws": [
+        2,
+        2
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        }
+      ],
+      "triangles": [
+        372,
+        372
+      ],
+      "vertices": [
+        664,
+        664
+      ],
+      "file_bytes": [
+        16904,
+        16296
+      ],
+      "geometry_bytes": [
+        13728,
+        13728
+      ],
+      "image_bytes": [
+        992,
+        384
+      ],
+      "materials": [
+        2,
+        2
+      ]
+    },
+    "styles/taiwan/lowpoly/temple/jinlu_furnace.glb": {
+      "status": "candidate",
+      "draws": [
+        12,
+        5
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.070908,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.053592,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.096038,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.030328,
+          "max_delta": 1
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.02614,
+          "max_delta": 1
+        }
+      ],
+      "triangles": [
+        2510,
+        2510
+      ],
+      "vertices": [
+        5693,
+        4683
+      ],
+      "file_bytes": [
+        189280,
+        164076
+      ],
+      "geometry_bytes": [
+        150504,
+        139968
+      ],
+      "image_bytes": [
+        27640,
+        18393
+      ],
+      "materials": [
+        12,
+        5
+      ]
+    },
+    "styles/taiwan/lowpoly/vehicles/scooter.glb": {
+      "status": "original",
+      "draws": [
+        2,
+        2
+      ],
+      "views": [
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        },
+        {
+          "mask_delta": 0,
+          "mae": 0.0,
+          "max_delta": 0
+        }
+      ],
+      "triangles": [
+        1157,
+        1157
+      ],
+      "vertices": [
+        1432,
+        1432
+      ],
+      "file_bytes": [
+        55396,
+        55396
+      ],
+      "geometry_bytes": [
+        46820,
+        46820
+      ],
+      "image_bytes": [
+        0,
+        0
+      ],
+      "materials": [
+        2,
+        2
+      ]
+    }
+  }
+}

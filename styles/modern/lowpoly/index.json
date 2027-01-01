@@ -1,0 +1,1019 @@
+{
+ "units": "metres",
+ "front": "+z",
+ "categories": {
+  "sports_gear": {
+   "zh": "球具",
+   "items": {
+    "bat": {
+     "zh": "球棒",
+     "file": "sports_gear/bat.glb",
+     "tris": 288,
+     "size": [
+      0.068,
+      0.855,
+      0.068
+     ],
+     "parts": [
+      "bat"
+     ]
+    },
+    "glove": {
+     "zh": "手套",
+     "file": "sports_gear/glove.glb",
+     "tris": 1112,
+     "size": [
+      0.062,
+      0.246,
+      0.173
+     ],
+     "parts": [
+      "leather",
+      "web"
+     ]
+    },
+    "ball": {
+     "zh": "球",
+     "file": "sports_gear/ball.glb",
+     "tris": 376,
+     "size": [
+      0.084,
+      0.084,
+      0.084
+     ],
+     "parts": [
+      "ball"
+     ]
+    },
+    "mask": {
+     "zh": "捕手與主審面罩",
+     "file": "sports_gear/mask.glb",
+     "tris": 396,
+     "size": [
+      0.235,
+      0.186,
+      0.081
+     ],
+     "parts": [
+      "bars",
+      "pads"
+     ]
+    }
+   }
+  },
+  "ballpark/simple": {
+   "zh": "球場（一般）",
+   "items": {
+    "foulpole": {
+     "zh": "全壘打標竿",
+     "file": "ballpark/simple/foulpole.glb",
+     "tris": 32,
+     "size": [
+      0.36,
+      18,
+      0.36
+     ],
+     "parts": [
+      "pole"
+     ]
+    },
+    "tower": {
+     "zh": "燈塔",
+     "file": "ballpark/simple/tower.glb",
+     "tris": 1080,
+     "size": [
+      9,
+      46,
+      1.6
+     ],
+     "parts": [
+      "mast",
+      "lamp"
+     ]
+    },
+    "scoreboard": {
+     "zh": "記分板外殼",
+     "file": "ballpark/simple/scoreboard.glb",
+     "tris": 568,
+     "size": [
+      27,
+      13,
+      1
+     ],
+     "parts": [
+      "housing",
+      "leg"
+     ]
+    },
+    "dugout_home": {
+     "zh": "主隊休息區",
+     "file": "ballpark/simple/dugout_home.glb",
+     "tris": 893,
+     "size": [
+      14.34,
+      2.45,
+      2.07
+     ],
+     "parts": [
+      "shell"
+     ]
+    },
+    "dugout_road": {
+     "zh": "客隊休息區",
+     "file": "ballpark/simple/dugout_road.glb",
+     "tris": 893,
+     "size": [
+      14.34,
+      2.45,
+      2.07
+     ],
+     "parts": [
+      "shell"
+     ]
+    },
+    "ondeck": {
+     "zh": "打擊準備區",
+     "file": "ballpark/simple/ondeck.glb",
+     "tris": 190,
+     "size": [
+      1.524,
+      0.018,
+      1.524
+     ],
+     "parts": [
+      "mat",
+      "ring"
+     ]
+    },
+    "batterseye": {
+     "zh": "中外野黑幕",
+     "file": "ballpark/simple/batterseye.glb",
+     "tris": 448,
+     "size": [
+      32.005,
+      19.5,
+      1.049
+     ],
+     "parts": [
+      "screen"
+     ]
+    },
+    "mound": {
+     "zh": "投手丘",
+     "file": "ballpark/simple/mound.glb",
+     "tris": 850,
+     "size": [
+      5.475,
+      0.261,
+      5.475
+     ],
+     "parts": [
+      "mound"
+     ]
+    }
+   }
+  },
+  "ballpark/detailed": {
+   "zh": "球場（最高畫質）",
+   "items": {
+    "homeDugout": {
+     "zh": "主隊休息區",
+     "file": "ballpark/detailed/homeDugout.glb",
+     "tris": 2796,
+     "size": [
+      14.34,
+      5.78,
+      2.05
+     ],
+     "parts": "g0 to g109"
+    },
+    "roadDugout": {
+     "zh": "客隊休息區",
+     "file": "ballpark/detailed/roadDugout.glb",
+     "tris": 3452,
+     "size": [
+      14.34,
+      5.78,
+      2.05
+     ],
+     "parts": "g0 to g126"
+    },
+    "bases": {
+     "zh": "壘包、本壘板、投手板",
+     "file": "ballpark/detailed/bases.glb",
+     "tris": 33052,
+     "size": [
+      39.848,
+      0.682,
+      39.804
+     ],
+     "parts": "g0 to g12"
+    },
+    "homeBullpen": {
+     "zh": "主隊牛棚",
+     "file": "ballpark/detailed/homeBullpen.glb",
+     "tris": 33674,
+     "size": [
+      89.7,
+      7.4,
+      18.5
+     ],
+     "parts": "g0 to g54"
+    },
+    "roadBullpen": {
+     "zh": "客隊牛棚",
+     "file": "ballpark/detailed/roadBullpen.glb",
+     "tris": 33674,
+     "size": [
+      89.7,
+      7.4,
+      18.5
+     ],
+     "parts": "g0 to g54"
+    },
+    "homeWell": {
+     "zh": "主隊側攝影坑",
+     "file": "ballpark/detailed/homeWell.glb",
+     "tris": 5820,
+     "size": [
+      2.57,
+      2.4,
+      1.62
+     ],
+     "parts": "g0 to g106"
+    },
+    "roadWell": {
+     "zh": "客隊側攝影坑",
+     "file": "ballpark/detailed/roadWell.glb",
+     "tris": 5820,
+     "size": [
+      2.57,
+      2.4,
+      1.62
+     ],
+     "parts": "g0 to g106"
+    },
+    "homeOnDeck": {
+     "zh": "主隊打擊準備區",
+     "file": "ballpark/detailed/homeOnDeck.glb",
+     "tris": 3860,
+     "size": [
+      2.6,
+      0.19,
+      2.6
+     ],
+     "parts": "g0 to g18"
+    },
+    "roadOnDeck": {
+     "zh": "客隊打擊準備區",
+     "file": "ballpark/detailed/roadOnDeck.glb",
+     "tris": 4340,
+     "size": [
+      2.6,
+      0.19,
+      2.6
+     ],
+     "parts": "g0 to g19"
+    },
+    "batterseye": {
+     "zh": "中外野黑幕",
+     "file": "ballpark/detailed/batterseye.glb",
+     "tris": 2656,
+     "size": [
+      32.047,
+      29.25,
+      123.36
+     ],
+     "parts": "g0 to g9"
+    }
+   }
+  },
+  "weapons": {
+   "zh": "隨身武器",
+   "items": {
+    "cleaver": {
+     "zh": "菜刀",
+     "file": "weapons/cleaver.glb",
+     "tris": 72,
+     "size": [
+      0.036,
+      0.31,
+      0.108
+     ],
+     "parts": [
+      "cleaver"
+     ]
+    },
+    "stick": {
+     "zh": "棍子",
+     "file": "weapons/stick.glb",
+     "tris": 56,
+     "size": [
+      0.039,
+      0.95,
+      0.039
+     ],
+     "parts": [
+      "stick"
+     ]
+    },
+    "pistol": {
+     "zh": "手槍",
+     "file": "weapons/pistol.glb",
+     "tris": 108,
+     "size": [
+      0.029,
+      0.136,
+      0.186
+     ],
+     "parts": [
+      "pistol"
+     ]
+    }
+   }
+  },
+  "construction": {
+   "zh": "工地",
+   "items": {
+    "bamboo_scaffold_bay": {
+     "zh": "竹棚跨段",
+     "file": "construction/bamboo_scaffold_bay.glb",
+     "tris": 1416,
+     "size": [
+      1.66,
+      2.08,
+      1.12
+     ],
+     "parts": [
+      "bamboo_scaffold_bay"
+     ]
+    },
+    "bamboo_scaffold_end": {
+     "zh": "竹棚收尾柱",
+     "file": "construction/bamboo_scaffold_end.glb",
+     "tris": 448,
+     "size": [
+      0.17,
+      2.08,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_end"
+     ]
+    },
+    "bamboo_scaffold_corner": {
+     "zh": "竹棚轉角",
+     "file": "construction/bamboo_scaffold_corner.glb",
+     "tris": 1152,
+     "size": [
+      1.09,
+      2.08,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_corner"
+     ]
+    },
+    "bamboo_scaffold_top": {
+     "zh": "竹棚頂部",
+     "file": "construction/bamboo_scaffold_top.glb",
+     "tris": 872,
+     "size": [
+      1.66,
+      1.1,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_top"
+     ]
+    },
+    "bamboo_scaffold_top_end": {
+     "zh": "竹棚頂部收尾",
+     "file": "construction/bamboo_scaffold_top_end.glb",
+     "tris": 280,
+     "size": [
+      0.14,
+      1.1,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_top_end"
+     ]
+    },
+    "bamboo_scaffold_top_corner": {
+     "zh": "竹棚頂部轉角",
+     "file": "construction/bamboo_scaffold_top_corner.glb",
+     "tris": 832,
+     "size": [
+      1.09,
+      1.1,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_top_corner"
+     ]
+    },
+    "bamboo_scaffold_brace": {
+     "zh": "竹棚斜撐",
+     "file": "construction/bamboo_scaffold_brace.glb",
+     "tris": 240,
+     "size": [
+      0.26,
+      1.94,
+      1.29
+     ],
+     "parts": [
+      "bamboo_scaffold_brace"
+     ]
+    },
+    "bamboo_scaffold_deck": {
+     "zh": "竹棚踏板",
+     "file": "construction/bamboo_scaffold_deck.glb",
+     "tris": 60,
+     "size": [
+      1.5,
+      0.07,
+      0.69
+     ],
+     "parts": [
+      "bamboo_scaffold_deck"
+     ]
+    },
+    "bamboo_scaffold_net": {
+     "zh": "竹棚綠網",
+     "file": "construction/bamboo_scaffold_net.glb",
+     "tris": 540,
+     "size": [
+      1.6,
+      2.05,
+      0.16
+     ],
+     "parts": [
+      "bamboo_scaffold_net"
+     ]
+    },
+    "bamboo_scaffold_net_corner": {
+     "zh": "竹棚綠網轉角",
+     "file": "construction/bamboo_scaffold_net_corner.glb",
+     "tris": 920,
+     "size": [
+      1.23,
+      2.05,
+      1.22
+     ],
+     "parts": [
+      "bamboo_scaffold_net_corner"
+     ]
+    },
+    "site_bamboo_bundle": {
+     "zh": "竹竿捆",
+     "file": "construction/site_bamboo_bundle.glb",
+     "tris": 1068,
+     "size": [
+      3.11,
+      0.32,
+      0.62
+     ],
+     "parts": [
+      "site_bamboo_bundle"
+     ]
+    },
+    "site_cement_bags": {
+     "zh": "水泥包棧板",
+     "file": "construction/site_cement_bags.glb",
+     "tris": 1304,
+     "size": [
+      1.2,
+      0.6,
+      0.95
+     ],
+     "parts": [
+      "site_cement_bags"
+     ]
+    },
+    "site_brick_stack": {
+     "zh": "磚堆",
+     "file": "construction/site_brick_stack.glb",
+     "tris": 1248,
+     "size": [
+      0.87,
+      0.55,
+      0.48
+     ],
+     "parts": [
+      "site_brick_stack"
+     ]
+    },
+    "site_wheelbarrow": {
+     "zh": "獨輪車",
+     "file": "construction/site_wheelbarrow.glb",
+     "tris": 596,
+     "size": [
+      0.62,
+      0.68,
+      1.57
+     ],
+     "parts": [
+      "site_wheelbarrow"
+     ]
+    },
+    "site_water_barrier": {
+     "zh": "水馬護欄",
+     "file": "construction/site_water_barrier.glb",
+     "tris": 292,
+     "size": [
+      1.23,
+      0.88,
+      0.48
+     ],
+     "parts": [
+      "site_water_barrier"
+     ]
+    },
+    "site_mixer": {
+     "zh": "小型攪拌機",
+     "file": "construction/site_mixer.glb",
+     "tris": 1208,
+     "size": [
+      0.98,
+      1.24,
+      1.04
+     ],
+     "parts": [
+      "site_mixer"
+     ]
+    },
+    "site_rebar": {
+     "zh": "鋼筋捆",
+     "file": "construction/site_rebar.glb",
+     "tris": 500,
+     "size": [
+      3.18,
+      0.22,
+      0.5
+     ],
+     "parts": [
+      "site_rebar"
+     ]
+    },
+    "site_rubble_skip": {
+     "zh": "廢料斗",
+     "file": "construction/site_rubble_skip.glb",
+     "tris": 382,
+     "size": [
+      1.99,
+      1.3,
+      1.44
+     ],
+     "parts": [
+      "site_rubble_skip"
+     ]
+    },
+    "site_plywood_stack": {
+     "zh": "夾板堆",
+     "file": "construction/site_plywood_stack.glb",
+     "tris": 144,
+     "size": [
+      2.52,
+      0.34,
+      1.4
+     ],
+     "parts": [
+      "site_plywood_stack"
+     ]
+    }
+   }
+  },
+  "construction_fantasy": {
+   "zh": "工地（奇幻）",
+   "items": {
+    "bamboo_scaffold_fantasy_bay": {
+     "zh": "奇幻竹棚跨段",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_bay.glb",
+     "tris": 1524,
+     "size": [
+      1.79,
+      2.08,
+      1.33
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_bay"
+     ]
+    },
+    "bamboo_scaffold_fantasy_end": {
+     "zh": "奇幻竹棚收尾柱",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_end.glb",
+     "tris": 460,
+     "size": [
+      0.42,
+      2.08,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_end"
+     ]
+    },
+    "bamboo_scaffold_fantasy_corner": {
+     "zh": "奇幻竹棚轉角",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_corner.glb",
+     "tris": 1248,
+     "size": [
+      1.16,
+      2.08,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_corner"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top": {
+     "zh": "奇幻竹棚頂部",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top.glb",
+     "tris": 962,
+     "size": [
+      1.79,
+      1.25,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top_end": {
+     "zh": "奇幻竹棚頂部收尾",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top_end.glb",
+     "tris": 356,
+     "size": [
+      0.14,
+      1.25,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top_end"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top_corner": {
+     "zh": "奇幻竹棚頂部轉角",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top_corner.glb",
+     "tris": 916,
+     "size": [
+      1.09,
+      1.34,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top_corner"
+     ]
+    }
+   }
+  },
+  "street_fantasy": {
+   "zh": "街具（奇幻）",
+   "items": {
+    "fantasy_barrier": {
+     "zh": "奇幻護欄段 2 公尺",
+     "file": "street_fantasy/fantasy_barrier.glb",
+     "tris": 670,
+     "size": [
+      2.04,
+      1.1,
+      0.24
+     ],
+     "parts": [
+      "fantasy_barrier"
+     ],
+     "note": "每 2 公尺接一段，只帶左柱，最後放收尾柱",
+     "far": "street_fantasy/fantasy_barrier_far.glb"
+    },
+    "fantasy_barrier_end": {
+     "zh": "奇幻護欄收尾柱",
+     "file": "street_fantasy/fantasy_barrier_end.glb",
+     "tris": 82,
+     "size": [
+      0.24,
+      1.1,
+      0.24
+     ],
+     "parts": [
+      "fantasy_barrier_end"
+     ],
+     "note": "原點在柱心",
+     "far": "street_fantasy/fantasy_barrier_end_far.glb"
+    },
+    "fantasy_barrier_corner": {
+     "zh": "奇幻護欄圓弧轉角",
+     "file": "street_fantasy/fantasy_barrier_corner.glb",
+     "tris": 676,
+     "size": [
+      1.14,
+      1.1,
+      1.04
+     ],
+     "parts": [
+      "fantasy_barrier_corner"
+     ],
+     "note": "半徑 1 公尺轉 90 度，原點在自己的柱心",
+     "far": "street_fantasy/fantasy_barrier_corner_far.glb"
+    },
+    "fantasy_streetlight": {
+     "zh": "奇幻單臂燈籠路燈",
+     "file": "street_fantasy/fantasy_streetlight.glb",
+     "tris": 870,
+     "size": [
+      0.85,
+      8.0,
+      2.12
+     ],
+     "parts": [
+      "light",
+      "streetlight_head",
+      "streetlight_post"
+     ],
+     "note": "燈頭是獨立節點 streetlight_head，空節點 light 是放燈的位置",
+     "far": "street_fantasy/fantasy_streetlight_far.glb"
+    },
+    "fantasy_sign_post": {
+     "zh": "奇幻路牌支撐",
+     "file": "street_fantasy/fantasy_sign_post.glb",
+     "tris": 606,
+     "size": [
+      2.2,
+      3.5,
+      0.52
+     ],
+     "parts": [
+      "fantasy_sign_post",
+      "mount_left",
+      "mount_right"
+     ],
+     "note": "空節點 mount_left、mount_right 掛牌，牌寬 0.5 公尺內",
+     "far": "street_fantasy/fantasy_sign_post_far.glb"
+    },
+    "fantasy_name_sign": {
+     "zh": "奇幻空白街名牌",
+     "file": "street_fantasy/fantasy_name_sign.glb",
+     "tris": 540,
+     "size": [
+      1.09,
+      2.4,
+      1.09
+     ],
+     "parts": [
+      "face_a",
+      "face_b",
+      "fantasy_name_sign"
+     ],
+     "note": "face_a、face_b 兩塊牌面，材質 sign_face，UV 0 到 1，比例 40:9，正反都能讀",
+     "far": "street_fantasy/fantasy_name_sign_far.glb"
+    },
+    "fantasy_bollard": {
+     "zh": "奇幻護柱",
+     "file": "street_fantasy/fantasy_bollard.glb",
+     "tris": 376,
+     "size": [
+      0.67,
+      1.0,
+      0.46
+     ],
+     "parts": [
+      "fantasy_bollard"
+     ],
+     "note": "兩側有掛鍊勾",
+     "far": "street_fantasy/fantasy_bollard_far.glb"
+    },
+    "fantasy_tactile_bar": {
+     "zh": "奇幻導盲磚（條紋）",
+     "file": "street_fantasy/fantasy_tactile_bar.glb",
+     "tris": 74,
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "parts": [
+      "fantasy_tactile_bar"
+     ],
+     "note": "0.4 公尺見方，往下埋 4 公分",
+     "far": "street_fantasy/fantasy_tactile_bar_far.glb"
+    },
+    "fantasy_tactile_dot": {
+     "zh": "奇幻導盲磚（圓點）",
+     "file": "street_fantasy/fantasy_tactile_dot.glb",
+     "tris": 335,
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "parts": [
+      "fantasy_tactile_dot"
+     ],
+     "note": "0.4 公尺見方，往下埋 4 公分",
+     "far": "street_fantasy/fantasy_tactile_dot_far.glb"
+    }
+   }
+  },
+  "shops": {
+   "zh": "街店（港台共用骨架）",
+   "items": {
+    "shop_milktea_shell": {
+     "zh": "奶茶店骨架",
+     "file": "shops/shop_milktea_shell.glb",
+     "tris": 284,
+     "size": [
+      4.65,
+      3.3,
+      3.72
+     ],
+     "parts": [
+      "shop_milktea_shell"
+     ],
+     "note": "港台共用，再疊一件外裝（shop_milktea_hk 或 shop_milktea_tw），同一個擺放點",
+     "far": "shops/shop_milktea_shell_far.glb"
+    },
+    "shop_milktea_hk": {
+     "zh": "奶茶店外裝（港版）",
+     "file": "shops/shop_milktea_hk.glb",
+     "tris": 2400,
+     "size": [
+      5.73,
+      4.28,
+      3.99
+     ],
+     "parts": [
+      "menu_boards",
+      "shop_milktea_hk",
+      "sign_roof",
+      "sign_side"
+     ],
+     "note": "疊在 shop_milktea_shell 上；sign_roof、sign_side 空白招牌，menu_boards 空白餐牌，UV 0 到 1",
+     "far": "shops/shop_milktea_hk_far.glb"
+    },
+    "shop_milktea_tw": {
+     "zh": "奶茶店外裝（台版）",
+     "file": "shops/shop_milktea_tw.glb",
+     "tris": 2011,
+     "size": [
+      5.76,
+      4.28,
+      4.48
+     ],
+     "parts": [
+      "menu_board",
+      "shop_milktea_tw",
+      "sign_roof",
+      "sign_side"
+     ],
+     "note": "疊在 shop_milktea_shell 上；sign_roof、sign_side 空白招牌，menu_board 空白餐牌，UV 0 到 1",
+     "far": "shops/shop_milktea_tw_far.glb"
+    },
+    "shop_milktea_sidewalk": {
+     "zh": "奶茶店人行道",
+     "file": "shops/shop_milktea_sidewalk.glb",
+     "tris": 70,
+     "size": [
+      5.5,
+      0.12,
+      4.7
+     ],
+     "parts": [
+      "shop_milktea_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_milktea_sidewalk_far.glb"
+    },
+    "shop_burger_shell": {
+     "zh": "美式速食店骨架",
+     "file": "shops/shop_burger_shell.glb",
+     "tris": 2409,
+     "size": [
+      6.65,
+      8.29,
+      8.86
+     ],
+     "parts": [
+      "glass",
+      "menu_boards",
+      "shop_burger_shell"
+     ],
+     "note": "港台共用，再疊一件外裝（shop_burger_hk 或 shop_burger_tw，女兒牆在外裝）；glass 是唯一透明件，menu_boards 是空白燈箱菜單",
+     "far": "shops/shop_burger_shell_far.glb"
+    },
+    "shop_burger_hk": {
+     "zh": "美式速食店外裝（港版）",
+     "file": "shops/shop_burger_hk.glb",
+     "tris": 854,
+     "size": [
+      6.97,
+      8.16,
+      13.45
+     ],
+     "parts": [
+      "shop_burger_hk",
+      "sign_a",
+      "sign_b"
+     ],
+     "note": "疊在 shop_burger_shell 上；sign_a、sign_b 兩塊空白橫招牌伸向馬路 4.9 公尺",
+     "far": "shops/shop_burger_hk_far.glb"
+    },
+    "shop_burger_tw": {
+     "zh": "美式速食店外裝（台版）",
+     "file": "shops/shop_burger_tw.glb",
+     "tris": 1444,
+     "size": [
+      6.79,
+      7.5,
+      10.05
+     ],
+     "parts": [
+      "shop_burger_tw",
+      "sign_a"
+     ],
+     "note": "疊在 shop_burger_shell 上；sign_a 空白直招牌，遮雨棚柱子離牆 1.4 公尺",
+     "far": "shops/shop_burger_tw_far.glb"
+    },
+    "shop_burger_sidewalk": {
+     "zh": "美式速食店人行道",
+     "file": "shops/shop_burger_sidewalk.glb",
+     "tris": 106,
+     "size": [
+      7.8,
+      0.12,
+      10.6
+     ],
+     "parts": [
+      "shop_burger_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_burger_sidewalk_far.glb"
+    }
+   }
+  },
+  "buildings": {
+   "zh": "唐樓與樓梯",
+   "items": {
+    "tong_lau_ground": {
+     "zh": "唐樓地面層",
+     "file": "buildings/tong_lau_ground.glb",
+     "tris": 1912,
+     "size": [
+      6.22,
+      4.0,
+      5.53
+     ],
+     "parts": [
+      "sign_door",
+      "tong_lau_ground"
+     ],
+     "note": "騎樓深 2.2 公尺，沿 x 每 6 公尺接一間；屋頂邊緣正好 4.0 公尺，可再往上疊；sign_door 是梯口空白小門牌，UV 0 到 1",
+     "far": "buildings/tong_lau_ground_far.glb"
+    },
+    "tong_lau_sidewalk": {
+     "zh": "唐樓人行道",
+     "file": "buildings/tong_lau_sidewalk.glb",
+     "tris": 132,
+     "size": [
+      6.0,
+      0.16,
+      6.63
+     ],
+     "parts": [
+      "tong_lau_sidewalk"
+     ],
+     "note": "可不用，一樣每 6 公尺接一塊；上緣是地面層的地面，用在平地時一起抬高 0.15 公尺",
+     "far": "buildings/tong_lau_sidewalk_far.glb"
+    },
+    "tong_lau_stair": {
+     "zh": "獨立純樓梯",
+     "file": "buildings/tong_lau_stair.glb",
+     "tris": 1101,
+     "size": [
+      2.91,
+      4.98,
+      4.51
+     ],
+     "parts": [
+      "tong_lau_stair"
+     ],
+     "note": "右側往後上到平台，左側折返到 4.0 公尺樓板；22 級，級高 0.182、踏面 0.28，淨寬 1.4；放在唐樓後方 4.85 公尺，樓板接屋頂邊緣",
+     "far": "buildings/tong_lau_stair_far.glb"
+    },
+    "tong_lau_stair_pad": {
+     "zh": "樓梯底板",
+     "file": "buildings/tong_lau_stair_pad.glb",
+     "tris": 34,
+     "size": [
+      4.1,
+      0.15,
+      5.7
+     ],
+     "parts": [
+      "tong_lau_stair_pad"
+     ],
+     "note": "可不用；上緣是樓梯的地面，用在平地時一起抬高 0.15 公尺",
+     "far": "buildings/tong_lau_stair_pad_far.glb"
+    }
+   }
+  }
+ }
+}
