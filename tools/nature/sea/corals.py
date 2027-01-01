@@ -110,7 +110,7 @@ def soft(far):
 
 KINDS = {'coral_table': (table, 'coral_table', .75), 'coral_branch': (branch, 'coral_branch', .75), 'coral_brain': (brain, 'coral_brain', .85), 'coral_soft': (soft, 'coral_soft', .80)}
 def main():
-    a = sys.argv[1:]; out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'styles/taiwan/realistic/nature'); os.makedirs(out, exist_ok=True)
+    a = sys.argv[1:]; out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'styles/modern/realistic/nature/sea'); os.makedirs(out, exist_ok=True)
     for name in [n for n in KINDS if n in a] or KINDS:
         make, mat, rough = KINDS[name]
         for far in (False, True):

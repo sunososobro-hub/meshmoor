@@ -6,7 +6,8 @@ from base import glb
 OUT, W, SHELF = sys.argv[1:4]
 ZH = dict(vehicles=('交通工具', dict(offroad_body='越野車車身', offroad_wheel='越野車輪子', offroad_roof_rack='車頂架', offroad_cockpit='越野車駕駛艙', pickup_body='雙排座皮卡車身')),
           props=('手持物', dict(crate_tool='工具箱', duffel_bag='行李袋', radio_mobile='車用無線電', tow_rope='拖車繩')),
-          nature=('植物石頭', dict(slate_boulder='板岩大石', slate_slab='板岩石板', slate_shard='板岩碎石', slate_bank='石灘', slate_cliff='板岩崖壁', driftwood='漂流木', forest_slope='遠看的林坡', tree_broadleaf_tall='闊葉樹（高）', tree_broadleaf_wide='闊葉樹（矮寬）', shrub_broadleaf='灌木', silvergrass='芒草')))
+          nature=('植物石頭與動物', dict(slate_boulder='板岩大石', slate_slab='板岩石板', slate_shard='板岩碎石', slate_bank='石灘', slate_cliff='板岩崖壁', driftwood='漂流木', forest_slope='遠看的林坡', tree_broadleaf_tall='闊葉樹（高）', tree_broadleaf_wide='闊葉樹（矮寬）', shrub_broadleaf='灌木', silvergrass='芒草')))
+PLANTS = ('tree_broadleaf_tall', 'tree_broadleaf_wide', 'shrub_broadleaf', 'silvergrass')        # nature/forest/; the other nature pieces are in nature/valley/
 def mend(f):
     """simplified copies can hold slivers without a normal: drop the empty triangles, give the rest their face normal"""
     j, data = glb.load(f); b = bytearray(data); bad = 0
@@ -37,9 +38,9 @@ for c, (zh, items) in ZH.items():
     cats.setdefault(c, dict(zh=zh, items={}))
     if c == 'nature': cats[c]['zh'] = zh
     for n, z in items.items():
-        e = dict(zh=z, file=f'{c}/{n}.glb'); i = info[n]
+        d = c if c != 'nature' else 'nature/forest' if n in PLANTS else 'nature/valley'; e = dict(zh=z, file=f'{d}/{n}.glb'); i = info[n]
         for s in ('mid', 'far'):
-            if os.path.exists(f'{OUT}/{c}/{n}_{s}.glb'): e[s] = f'{c}/{n}_{s}.glb'
-        e.update({k: i[k] for k in ('tris', 'tris_mid', 'tris_far', 'size') if i.get(k)}); e['parts'] = list(i.get('pivots') or {}); e.update({'pivots': i['pivots']} if i.get('pivots') else {}); cats[c]['items'][n] = e
-for f in glob.glob(OUT + '/*/*.glb'): mend(f); shrink(f)
+            if os.path.exists(f'{OUT}/{d}/{n}_{s}.glb'): e[s] = f'{d}/{n}_{s}.glb'
+        e.update({k: i[k] for k in ('tris', 'tris_mid', 'tris_far', 'size') if i.get(k)}); e['parts'] = list(i.get('pivots') or {}); e.update({'pivots': i['pivots']} if i.get('pivots') else {}); e.update({'tags': t} if (t := cats[c]['items'].get(n, {}).get('tags')) else {}); cats[c]['items'][n] = e
+for f in glob.glob(OUT + '/*/*.glb') + glob.glob(OUT + '/nature/*/*.glb'): mend(f); shrink(f)
 open(SHELF + '/index.json', 'w', encoding='utf8').write(json.dumps(J, ensure_ascii=False, indent=1) + '\n')

@@ -104,7 +104,7 @@ def build(K, far):
 
 def main():
     from PIL import Image
-    a = sys.argv[1:]; out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'styles/taiwan/realistic/nature'); os.makedirs(out, exist_ok=True)
+    a = sys.argv[1:]; out = a[a.index('--out') + 1] if '--out' in a else os.path.join(ROOT, 'styles/modern/realistic/nature/sea'); os.makedirs(out, exist_ok=True)
     for name in [n for n in KINDS if n in a] or KINDS:
         K = KINDS[name]; c = picture(K)
         if os.environ.get('SHOW'): Image.fromarray((c * 255).astype(np.uint8)).save(f"{os.environ['SHOW']}/{name}.png")

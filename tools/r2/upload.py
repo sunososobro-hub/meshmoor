@@ -38,9 +38,12 @@ def files_of(commit):
         out[path] = sha + (ext if ext[1:].isalnum() and len(ext) <= 9 else '')
     out.update(phone_of(commit, out))
     here = list(out)
-    for new, old in MOVED:
-        for path in here:
-            if path.startswith(new) if new.endswith('/') else path.split(PHONE)[0] == new: out.setdefault(old + path[len(new):], out[path])
+    while here:                                  # again for the names just added: a file moved twice keeps both older names
+        have = set(out)
+        for new, old in MOVED:
+            for path in here:
+                if path.startswith(new) if new.endswith('/') else path.split(PHONE)[0] == new: out.setdefault(old + path[len(new):], out[path])
+        here = [p for p in out if p not in have]
     return out
 
 def list_of(commit, files):

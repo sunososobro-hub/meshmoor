@@ -287,7 +287,7 @@ def save(path, ps, colour, normal):
 
 def main():
     from PIL import Image
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'styles/taiwan/realistic/nature'); os.makedirs(out, exist_ok=True)
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'styles/modern/realistic/nature/sea'); os.makedirs(out, exist_ok=True)
     colour = np.tile(rgb('#8a7a4a'), (S, S, 1)); normal = np.tile([0, 0, 1.], (S, S, 1))
     for s in (BELLY, SHELL, HEAD, JAW, EYES, ARM, LEG, TAIL): s.draw(colour, normal)
     colour = np.clip(colour * (1 + 1.1 * (normal[..., 1:2] * .7 + normal[..., 0:1] * .3)), 0, 1)     # there is no normal map (size gate): the relief is lit from above in the picture

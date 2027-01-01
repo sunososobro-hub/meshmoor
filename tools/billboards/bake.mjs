@@ -4,7 +4,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), OUT = 'styles/modern/realistic/billboards', { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const N = 'styles/modern/realistic/nature/', T = 'styles/taiwan/lowpoly/nature/';
-const TREES = [['tree_broadleaf_tall', '高闊葉樹', N + 'tree_broadleaf_tall.glb'], ['tree_broadleaf_wide', '寬闊葉樹', N + 'tree_broadleaf_wide.glb'], ['cedar', '杉樹', T + 'cedar.glb'], ['banyan', '榕樹', T + 'banyan.glb'], ['court_tree', '庭院樹', T + 'court_tree.glb'], ['palm', '椰子樹', T + 'palm.glb'], ['acacia', '相思樹', T + 'acacia.glb'], ['betel_palm', '檳榔樹', T + 'betel_palm.glb'],
+const TREES = [['tree_broadleaf_tall', '高闊葉樹', N + 'forest/tree_broadleaf_tall.glb'], ['tree_broadleaf_wide', '寬闊葉樹', N + 'forest/tree_broadleaf_wide.glb'], ['cedar', '杉樹', T + 'cedar.glb'], ['banyan', '榕樹', T + 'banyan.glb'], ['court_tree', '庭院樹', T + 'court_tree.glb'], ['palm', '椰子樹', T + 'palm.glb'], ['acacia', '相思樹', T + 'acacia.glb'], ['betel_palm', '檳榔樹', T + 'betel_palm.glb'],
   // the leafy ones of nature/farm/; those above stay for games that draw the simple models
   ['farm_acacia', '相思樹（寫實）', N + 'farm/acacia.glb'], ['farm_betel_palm', '檳榔樹（寫實）', N + 'farm/betel_palm.glb']];
 const only = process.env.BILLBOARD_ONLY?.split(',').filter(Boolean);

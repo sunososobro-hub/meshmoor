@@ -94,5 +94,5 @@ def round_planter(m):
 if __name__ == '__main__':
     idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8'))
     for n in sys.argv[1:] or ['planter_tree', 'round_planter']:
-        m = Planter(n); globals()[n](m); tri, size = m.save(os.path.join(ROOT, 'nature', n + '.glb')); I['categories']['nature']['items'][n].update(tris=tri, size=size); print(n, tri, size, os.path.getsize(os.path.join(ROOT, 'nature', n + '.glb')))
+        m = Planter(n); globals()[n](m); tri, size = m.save(os.path.join(ROOT, 'nature/pots', n + '.glb')); I['categories']['nature']['items'][n].update(tris=tri, size=size); print(n, tri, size, os.path.getsize(os.path.join(ROOT, 'nature/pots', n + '.glb')))
     json.dump(I, open(idx, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
