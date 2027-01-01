@@ -15,7 +15,7 @@ from bamboo_scaffold import SHELF, material
 from street_fantasy import Set, lathe, sweep, shade
 V = Vector
 def hx(s): return tuple((v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for v in (int(s[i:i + 2], 16) / 255 for i in (0, 2, 4)))
-WALL, WALL_IN, CONC, ROOF, STEEL, DARK, WHITE = hx('d8cfb8'), hx('a39a78'), hx('a9a59b'), hx('9b9a94'), hx('9aa0a0'), hx('3b4144'), hx('dcdcd4')
+WALL, WALL_IN, CONC, ROOF, STEEL, DARK, WHITE = hx('d8cfb8'), hx('cbbf98'), hx('a9a59b'), hx('9b9a94'), hx('9aa0a0'), hx('3b4144'), hx('dcdcd4')
 CREAM, RED, GLASS, FRAME = hx('e6d2a6'), hx('a8483a'), hx('4b6070'), hx('5c6468')
 GREEN, GREEN_D, LEAF = hx('3f7f62'), hx('2f5f4a'), hx('4f8a3f')
 WOOD, WOOD_D, WOOD_L = hx('a86f42'), hx('7c4e2d'), hx('c08a58')
@@ -208,8 +208,8 @@ def milktea_hk(k):
     for u in (-T_HW + .06, T_HW - .06): brace(k, F, u, 2.88, .85, .55)
     side_awning(k, R, lambda s, a, b, hi, lo: [s.corrugated(a, b, hi, lo, GREEN), brace(k, s, a + .03, lo[0], lo[1], .3), brace(k, s, b - .03, lo[0], lo[1], .3)])
     mosaic = [hx(c) for c in ('a9c7a0', '8fb68c', 'bcd2b0', '7ba37c', 'c9d9bd', '9cbf98')]; tile = lambda i, j: random.choice(mosaic)
-    for a, b in ((-T_HW, -1.8), (1.8, T_HW)): F.tiles(a, 0, b, 1.0, .15, tile)
-    R.tiles(T_YF, 0, T_YB, .95, .19, tile); L.tiles(-T_YB, 0, -T_YF, .95, .30, tile)
+    for a, b in ((-T_HW - .015, -1.8), (1.8, T_HW + .015)): F.tiles(a, 0, b, 1.0, .15, tile)
+    R.tiles(T_YF - .015, 0, T_YB, .95, .19, tile); L.tiles(-T_YB, 0, -T_YF + .015, .95, .30, tile)
     # counter with its return along the side window
     c0, y = -.42, T_YF + .10; C = Side(k, (0, y, 0), (1, 0, 0)); C.tiles(c0, 0, 1.8, .90, .15, tile, .0, False)
     Side(k, (c0, 0, 0), (0, -1, 0)).rect(-(y + .55), 0, -y, .90, mosaic[1]); block(k, c0 - .05, y - .05, .90, 1.80, y + .6, .95, hx('b9b6ab'), hx('cfccc0'), True)
@@ -256,8 +256,8 @@ def milktea_tw(k):
     F.striped(-T_HW + .05, T_HW - .05, [(3.24, .02), (2.92, .88)], stripes, .165, .17)
     for u in (-T_HW + .08, T_HW - .08): brace(k, F, u, 2.88, .85, .55)
     side_awning(k, R, lambda s, a, b, hi, lo: [s.striped(a, b, [hi, lo], stripes, .16, .09), brace(k, s, a + .03, lo[0], lo[1], .3), brace(k, s, b - .03, lo[0], lo[1], .3)])
-    for a, b in ((-T_HW, -1.8), (1.8, T_HW)): F.planks(a, 0, b, .95, WOOD)
-    R.planks(T_YF, 0, T_YB, .92, WOOD); L.planks(-T_YB, 0, -T_YF, .92, WOOD, .3); R.box(T_YF, .92, T_YB, .97, 0, .05, WOOD_D); L.box(-T_YB, .92, -T_YF, .97, 0, .05, WOOD_D)
+    for a, b in ((-T_HW - .02, -1.8), (1.8, T_HW + .02)): F.planks(a, 0, b, .95, WOOD)
+    R.planks(T_YF - .02, 0, T_YB, .92, WOOD); L.planks(-T_YB, 0, -T_YF + .02, .92, WOOD, .3); R.box(T_YF, .92, T_YB, .97, 0, .05, WOOD_D); L.box(-T_YB, .92, -T_YF, .97, 0, .05, WOOD_D)
     S = Side(k, (T_HW - .02, 0, 0), (0, 1, 0)); S.planks(T_YB + .01, 0, T_BACK, 1.33, WOOD)
     # counter closes the whole opening; the left part is a little higher
     y = T_YF + .06; C = Side(k, (0, y, 0), (1, 0, 0)); C.planks(-1.8, 0, -.5, 1.05, WOOD, .15, 0); C.planks(-.5, 0, 1.8, .90, WOOD, .15, 0)
@@ -318,7 +318,7 @@ def burger_shell(k):
     for h in up: window(k, F, h, 4)
     for h in ur: window(k, R, h, 2)
     for h in ub: window(k, B, h, 2)
-    for z, t, d in ((B_1 - .12, .24, .12), (B_2 - .04, .24, .14)): ring_beam(k, -B_HW - d, B_YF - d, B_HW + d, B_YB + d, z, z + t, d + .25, RED, shade(RED, 1.2))
+    for z, t, d in ((B_1 - .12, .24, .12), (B_2 - .04, .24, .14)): ring_beam(k, -B_HW - d, B_YF - d, B_HW + d, B_YB + d, z, z + t, d + .12, RED, shade(RED, 1.2))
     flat(k, -B_HW + .1, B_YF + .1, B_HW - .1, B_YB - .1, B_2 + .06, ROOF)
     # roof hut
     block(k, .55, .3, B_2, 2.15, 2.1, 8.15, CREAM); block(k, .45, .2, 8.15, 2.25, 2.2, 8.29, shade(CONC, .9), CONC, True); H = Side(k, (0, .3, 0), (1, 0, 0)); H.rect(.80, B_2 + .06, 1.55, 8.0, FRAME, .01)
@@ -348,28 +348,28 @@ def burger_shell(k):
         for i in range(1 if k.far else 3): zz = z0 + .14 + i * .19; F.rect(a + .14, zz, b - .14, zz + (.48 if k.far else .10), RED if not k.far else shade(RED, 1.6), g)
     burger(k, F, 0, 3.62, 1.32, 1.02, 0, .22)
     # inside: counter and a row of light boxes
-    x0, x1, y0, y1 = -2.8, 2.8, B_YF + .2, -.9; inw = hx('d9c193')
-    room(k, x0, y0, x1, y1, .01, 3.1, inw, hx('b7a98c'), hx('8f8a7c')); flat(k, B_DOOR[0], B_YF, B_DOOR[2], y0, .01, hx('8f8878'))
+    x0, x1, y0, y1 = -2.8, 2.8, B_YF + .2, -.9; inw = hx('f0dcae')
+    room(k, x0, y0, x1, y1, .01, 3.1, inw, hx('d2c4a6'), hx('c9c3b2')); flat(k, B_DOOR[0], B_YF, B_DOOR[2], y0, .01, hx('8f8878'))
     Side(k, (0, y0, 0), (-1, 0, 0)).wall(x0, .01, x1, 3.1, [(-h[2], h[1], -h[0], h[3]) for h in (*B_WIN, B_DOOR)], shade(inw, .7))
     if not k.far:
         n = 8
         for i in range(n):
             for j in range(4):
                 if (i + j) % 2: flat(k, x0 + 5.6 * i / n, y0 + 1.75 * j / 4, x0 + 5.6 * (i + 1) / n, y0 + 1.75 * (j + 1) / 4, .014, hx('7c3c33'))
-    cy = -2.25; C = Side(k, (0, cy, 0), (1, 0, 0))
+    cy = -2.6; C = Side(k, (0, cy, 0), (1, 0, 0))
     block(k, -2.1, cy, 0, 2.1, cy + .6, 1.0, shade(RED, 1.15)); block(k, -2.16, cy - .06, 1.0, 2.16, cy + .66, 1.06, STEEL, WHITE, True); checker(C, -2.1, .30, 2.1, .72, .21, .01)
     for u in (-1.2, 1.2) if k.far else (-1.35, 0, 1.35):
         block(k, u - .17, cy + .2, 1.06, u + .17, cy + .45, 1.16, DARK); block(k, u - .19, cy + .24, 1.16, u + .19, cy + .30, 1.45, DARK, None, True)
-    M = Side(k, (0, -1.75, 0), (1, 0, 0)); M.box(-2.3, 2.02, 2.3, 2.62, -.12, 0, DARK, '')
+    M = Side(k, (0, -2.25, 0), (1, 0, 0)); M.box(-2.3, 1.92, 2.3, 2.52, -.12, 0, DARK, '')
     def menus():
-        for i in range(5): u = -2.25 + i * .91; M.sheet(u, 2.06, u + .86, 2.58, .01)
+        for i in range(5): u = -2.25 + i * .91; M.sheet(u, 1.96, u + .86, 2.48, .01)
     k.split('menu_boards', (0, 0, 0), menus, 'menu_face')
     if not k.far:
-        for u in (-1.9, 1.9): M.box(u - .02, 2.62, u + .02, 3.1, -.08, -.04, DARK, 'td')
+        for u in (-1.9, 1.9): M.box(u - .02, 2.52, u + .02, 3.1, -.08, -.04, DARK, 'td')
         K = Side(k, (0, y1, 0), (1, 0, 0)); K.box(-.7, .9, .9, 1.7, 0, .06, STEEL); K.rect(-.62, 1.0, .82, 1.62, hx('4a4038'), .065); block(k, -2.4, y1 - .45, 0, -1.0, y1, 1.9, STEEL); block(k, 1.2, y1 - .45, 0, 2.5, y1, 1.5, STEEL)
         for x in (-2.0, 1.95):                                  # tables behind the windows
-            lathe(k, [(.18, 0), (.03, .04), (.03, .72)], [DARK, STEEL], 6, (x, -3.35), False); block(k, x - .33, -3.65, .72, x + .33, -3.05, .76, CHECK[1], None, True)
-            for s in (-1, 1): lathe(k, [(.03, 0), (.03, .42), (.17, .44), (.17, .50)], [STEEL, RED, RED], 7, (x + s * .55, -3.35))
+            lathe(k, [(.18, 0), (.03, .04), (.03, .72)], [DARK, STEEL], 6, (x, -3.42), False); block(k, x - .33, -3.72, .72, x + .33, -3.12, .76, CHECK[1], None, True)
+            for s in (-1, 1): lathe(k, [(.03, 0), (.03, .42), (.17, .44), (.17, .50)], [STEEL, RED, RED], 7, (x + s * .55, -3.42))
     # services on the right wall
     aircon(k, R, .95, 2.62, .8, .6); aircon(k, R, -1.35, 4.0, .85, .62); aircon(k, R, -1.35, 5.1, .8, .58)
     R.box(2.75, 2.5, 3.15, 2.95, 0, .14, STEEL); R.box(.65, 0, 1.45, 1.35, .04, .5, hx('6f8a8c'), 'b')
@@ -387,9 +387,9 @@ def truss(k, s, u0, z0, u1, z1, r=.03):
 def burger_hk(k):
     F, R, B, L = sides(k, B_HW, B_YF, B_YB); mint = [hx(c) for c in ('8fb8a4', '7faa95', '9cc3b0', '88b39d')]; tile = lambda i, j: mint[0] if k.far else random.choice(mint)
     ring_beam(k, -B_HW, B_YF, B_HW, B_YB, B_2 + .2, B_TOP - .1, .18, CREAM); ring_beam(k, -B_HW - .05, B_YF - .05, B_HW + .05, B_YB + .05, B_TOP - .1, B_TOP, .28, shade(CREAM, 1.08))
-    for a, b in ((-B_HW, -2.49), (2.49, B_HW)): F.tiles(a, 0, b, 3.3, .26, tile)
+    for a, b in ((-B_HW, -2.49), (2.49, B_HW + .015)): F.tiles(a, 0, b, 3.3, .26, tile)
     F.tiles(-.81, 0, -.75, 2.45, .3, tile, .015, False); F.tiles(.75, 0, .81, 2.45, .3, tile, .015, False)
-    R.tiles(B_YF, 0, -3.72, 3.3, .26, tile); R.tiles(-1.28, 0, -1.0, 3.3, .28, tile); checker(R, -3.7, .12, -1.3, .78); R.box(-3.74, .78, -1.26, .83, 0, .07, shade(RED, 1.1))
+    R.tiles(B_YF - .015, 0, -3.72, 3.3, .26, tile); R.tiles(-1.28, 0, -1.0, 3.3, .28, tile); checker(R, -3.7, .12, -1.3, .78); R.box(-3.74, .78, -1.26, .83, 0, .07, shade(RED, 1.1))
     st = [GREEN, hx('efe4c8')]; arc = [(3.28, .02), (3.22, .42), (3.02, .75), (2.70, .92)] if not k.far else [(3.28, .02), (3.1, .6), (2.70, .92)]
     F.striped(-2.95, 2.95, arc, st, .655, .17); R.striped(-3.95, -1.05, arc, st, .58, .17)
     # two boards over the street, hung from the left corner
@@ -420,7 +420,7 @@ def burger_tw(k):
     # canopy on posts
     o = 1.45; st = [hx('efe0ba'), hx('dcc593')]
     F.striped(-2.98, 2.98, [(3.26, .02), (2.82, o)], st, .33, .16)
-    for u in (-2.86, 2.86): block(k, u - .035, B_YF - o + .03, 0, u + .035, B_YF - o + .10, 2.86, STEEL); sweep(k, [F.p(u, 3.2, 0), F.p(u, 2.78, o - .06)], .025, STEEL, 3, (1, 0, 0))
+    for u in (-2.86, 2.86): block(k, u - .035, B_YF - o + .03, 0, u + .035, B_YF - o + .10, 2.78, STEEL); sweep(k, [F.p(u, 3.2, 0), F.p(u, 2.78, o - .06)], .025, STEEL, 3, (1, 0, 0))
     F.box(-2.9, 2.74, 2.9, 2.80, o - .1, o - .04, STEEL, '')
     for a, b in ((-B_HW, -2.49), (2.49, B_HW)): F.tiles(a, 0, b, 1.0, .25, lambda i, j: shade(hx('c9a987'), 1 + .1 * ((i * 3 + j * 5) % 4 - 1.5)))
     # roller shutter on the side
@@ -451,13 +451,13 @@ def occlude(bm, solid, strength=.5, reach=1.1, rays=24):
             p = l.vert.co; p = p + (c - p) * min(.25, .05 / max(1e-6, (c - p).length)) + f.normal * .006; s = 0
             for d in D:
                 h = solid.ray_cast(p, d, reach)
-                if h[0] is not None: s += 1 - h[3] / reach
+                if h[0] is not None and not (h[3] < .1 and h[1].dot(d) > 0): s += 1 - h[3] / reach     # a start inside a sill or frame does not count
             v = 1 - strength * s / rays; l[col] = (*[x * v for x in l[col][:3]], 1)
 def special(n):
     m = material(n, False); m.node_tree.links.clear(); b = m.node_tree.nodes['Principled BSDF']; out = next(x for x in m.node_tree.nodes if x.type == 'OUTPUT_MATERIAL'); m.node_tree.links.new(b.outputs[0], out.inputs[0]); b.inputs['Roughness'].default_value = .5
     b.inputs['Base Color'].default_value = (*{'sign_face': BOARD, 'menu_face': MENU, 'glass': hx('7f9aa6')}[n], 1)
-    if n == 'menu_face': b.inputs['Emission Color'].default_value = (*MENU, 1); b.inputs['Emission Strength'].default_value = .6
-    if n == 'glass': b.inputs['Alpha'].default_value = .22; b.inputs['Roughness'].default_value = .1; m.surface_render_method = 'BLENDED'
+    if n == 'menu_face': b.inputs['Emission Color'].default_value = (*MENU, 1); b.inputs['Emission Strength'].default_value = 1
+    if n == 'glass': b.inputs['Alpha'].default_value = .14; b.inputs['Roughness'].default_value = .1; m.surface_render_method = 'BLENDED'
     return m
 
 def draw(f, far): random.seed(7); k = Set(far); f(k); return k
