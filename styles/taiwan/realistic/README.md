@@ -52,6 +52,12 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 
 一個網格、一個雙面材質 `fish_skin`（鰭是單片）、一張底色圖（近 512、遠 `_far` 128），左右兩側共用。近約 400～460 三角形，`_far` 約 100～115。自製，CC0 1.0：`python3 tools/nature/sea/fish.py`，再跑 `tools/bake.py`。
 
+## 海草與海藻（`nature/seagrass.glb`、`nature/sargassum.glb`）
+
+`seagrass` 泰來藻一叢（寬約 0.9 m、高 0.28），海龜吃的那種；`sargassum` 馬尾藻一叢（高 0.47 m，有小氣囊）。實際大小，公尺；原點在海底中間，根往下 3 公分。
+
+葉片是真的三角形，不用去背圖，沒有透明排序問題；材質雙面。`COLOR_0` 根部最暗。近約 1,900～2,000 三角形，`_far` 約 250。要隨水流擺動，照頂點高度 y 推即可（y = 0 不動）。自製，CC0 1.0：`python3 tools/nature/sea/seagrass.py`，再跑 `tools/bake.py`。
+
 ## footage（手機亂拍的影片）
 
 直拍、低畫質的短影片，給遊戲裡的手機畫面用。看那個資料夾的 README。CC0 1.0，街道資料 © OpenStreetMap contributors。
