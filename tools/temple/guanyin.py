@@ -51,9 +51,13 @@ def torso(p):
 def neck(p): return cap(p, (0, .95, -.185), (0, 1.11, -.142), .094, .086)
 def arm(p, s, a=.078, b=.050):
     S, E, W = ARM[s]; return smin(cap(p, S, E, a, a * .86), cap(p, E, W, a * .86, b), .03)
+def shin(p, over): return cap(p, (-.43, .178, .12), (.085, .268, .252), .114, .060) if over else cap(p, (.43, .168, .12), (-.20, .105, .290), .112, .076)
+def crossing(p):
+    """> 0 on the leg that lies on top, in metres from the line where its skirt ends on the leg below; -1 away from there"""
+    x, y, z = p.T; w = (shin(p, 0) - shin(p, 1)) * .7 + .004 * np.sin(x * 55); return np.where((x > -.40) & (x < .16) & (z > .14), w, -1)
 def legs(p):
     d = [cap(p, (s * .13, .185, -.17), (s * .420, .178, .09), .130, .122) for s in SIDES]
-    return join(.045, *d, cap(p, (-.43, .178, .12), (.085, .268, .252), .114, .060), cap(p, (.43, .168, .12), (-.20, .105, .290), .112, .076), ell(p, (0, .15, .02), (.30, .13, .22)))
+    return join(.045, *d, shin(p, 1), shin(p, 0), ell(p, (0, .15, .02), (.30, .13, .22)))
 
 # ---------------------------------------------------------------- garments
 def lap(p):
@@ -69,12 +73,12 @@ def skirt(p):
     th = np.arctan2(x, np.maximum(.52 - y, .05)); f2 = .017 * fold(th / .125 + .4 * noise(q, .2)) * (1 - side)
     # hem: waves that run out on the seat
     hem = step(.085, .015, y); th2 = np.arctan2(x, z + .05); w = fold(th2 / .21 + .9 * noise(q, .33), .35); f = (f1 + f2) * (1 - .55 * hem) + .020 * w * hem * step(-.25, -.05, z)
-    out[near] = d[near] - f + .010; return np.maximum(out, -p[:, 1])
+    c = crossing(q); out[near] = d[near] - f - .013 * step(0, .007, c) * step(-.40, -.30, x) * step(.16, .10, x) + .010; return np.maximum(out, -p[:, 1])
 
 NY = np.array([-.1, .30, .36, .42, .50, .60, .70, .80, .90, .98, 1.03, 1.10, 1.16, 1.7], np.float32); NW = np.array([.40, .40, .34, .185, .112, .108, .112, .118, .120, .112, .116, .140, .30, .40], np.float32)
 def opening(p):
     """> 0 where the white robe covers: everything but a long slit from the crown to the lap; the number is the distance from its hem"""
-    x, y, z = p.T; w = np.interp(y, NY, NW) + .006 * np.sin(y * 31); back = np.interp(y, [-.1, .20, .30, .42, .55, 1.0, 1.08, 1.16, 1.30, 1.44, 1.56, 1.7], [-.13, -.11, -.05, -.19, -.20, -.20, -.16, -.160, -.172, -.190, -.170, -.14]).astype(np.float32)
+    x, y, z = p.T; w = np.interp(y, NY, NW) + .006 * np.sin(y * 31); back = np.interp(y, [-.1, .20, .30, .42, .55, 1.0, 1.08, 1.16, 1.30, 1.37, 1.44, 1.56, 1.7], [-.13, -.11, -.05, -.19, -.20, -.20, -.16, -.160, -.168, -.147, -.147, -.158, -.14]).astype(np.float32)
     low = step(.42, .30, y); back = back + low * (.035 * np.sin(np.abs(x) * 42 + 1)); return smax((np.abs(x) - w) * .95, (back - z) * .95, .03)
 def hood(p): return join(.06, ell(p, (0, 1.320, -.185), (.186, .215, .175)), ell(p, (0, 1.470, -.175), (.104, .130, .108)), ell(p, (0, 1.12, -.205), (.185, .22, .135)))
 def drop(p): return ell(p, (0, .18, -.215), (.375, .46, .215))
@@ -247,10 +251,10 @@ def sow(v, n, gap, seed=3):
 def sown(p, F, r):
     T, C, U, W = F; i = T.query(p)[1]; q = p - C[i]; return flower((q * U[i]).sum(1) + 5, (q * W[i]).sum(1) + 4, 10, r) * (np.linalg.norm(q, axis=1) < r * 1.5)
 def scroll(s, v, half):
-    """lozenges and dots along a border, v from its middle"""
-    x = (s / .060 % 1 - .5) * .060; return np.maximum(step(1.15, .85, np.abs(x) / .014 + np.abs(v) / (half * .95)), step(.0052, .0032, np.hypot(np.abs(x) - .030, v)))
+    """gilt studs along a border, v from its middle"""
+    x = (s / .046 % 1 - .5) * .046; return step(.0090, .0062, np.hypot(x * .8, v))
 def border(C, g, o, s, width, ground):
-    """a hem: coloured band, a gold line on either side, lozenges between"""
+    """a hem: coloured band, a gold line on either side, studs between"""
     inside = (o < width) & (o > -.02); C = np.where(inside[:, None], ground, C); g = np.where(inside, 0, g); line = np.maximum(step(.0070, .0052, np.abs(o - .0045)), step(.0052, .0036, np.abs(o - width + .003))); return C, np.maximum(g, np.maximum(line, scroll(s, o - width * .52, width * .30) * inside))
 def make_paint(which, FLOWERS):
     def paint(k, p, n, ao, e):
@@ -262,7 +266,7 @@ def make_paint(which, FLOWERS):
             for s in SIDES: E_, W_ = V(*ARM[s][1]), V(*ARM[s][2]); r = along(p, E_, W_); cuff = np.minimum(cuff, np.where((r[1] < .105) & (r[0] > .45), np.abs(.93 - r[0]) * length(W_ - E_), 9))
             C, g = border(C, g, np.where(o > .036, cuff, 9), y - x, .026, BLUE); foot = np.where((o > .036) & (z < 0), y, 9); C, g = border(C, g, foot, across, .034, BLUE); C = np.where(inner[:, None], LINING, C); g = np.where(inner, 0, g)
         elif k == 'skirt':
-            C = full(VERMILION); g = sown(p, FLOWERS['skirt'], .027); hem = y - .004 - .005 * np.sin(across * 40); C = np.where((hem < .040)[:, None], GREEN, C); g = np.where(hem < .046, step(.0075, .0055, np.abs(hem - .040)), g)
+            C = full(VERMILION); g = sown(p, FLOWERS['skirt'], .027); hem = y - .004 - .005 * np.sin(across * 40); C = np.where((hem < .040)[:, None], GREEN, C); g = np.where(hem < .046, step(.0075, .0055, np.abs(hem - .040)), g); over = crossing(p); on = (over > 0) & (over < .030) & (hem > .046); C = np.where(on[:, None], GREEN, C); g = np.where(on | ((over > 0) & (over < .036)), np.maximum(step(.0062, .0044, np.abs(over - .005)), step(.0055, .0038, np.abs(over - .030))), g)
         elif k == 'under':
             edge = (.795 + .30 * (x + .02)) - y; C = full(GREEN); g = sown(p, FLOWERS['under'], .0185) * (edge > .03); C, g = border(C, g, edge, x, .027, VERMILION)
         elif k == 'ribbons':
@@ -295,7 +299,7 @@ def make_paint(which, FLOWERS):
 
 # ---------------------------------------------------------------- build
 NAME = 'guanyin_seated'
-LEVELS = {'': (dict(face=1280, hair=360, crown=760, robe=1790, skirt=1180, under=200, sash=80, ribbons=260, ankle=40, hand=330, forearms=40, vase=210, foot=210), (640, 512, 256), (82, 84, 80), 1), '_mid': (dict(face=420, hair=150, crown=300, robe=560, skirt=430, under=90, sash=40, ribbons=110, ankle=20, hand=120, forearms=16, vase=90, foot=60), (320, 256, 128), (80, 82, 78), 2), '_far': (dict(face=130, hair=60, crown=90, robe=200, skirt=150, under=36, sash=16, ribbons=40, ankle=0, hand=30, forearms=0, vase=36, foot=22), (160, 128, 64), (78, 80, 76), 4)}
+LEVELS = {'': (dict(face=1280, hair=360, crown=760, robe=1790, skirt=1180, under=200, sash=80, ribbons=260, ankle=40, hand=330, forearms=40, vase=210, foot=210), (640, 512, 256), (82, 78, 78), 1), '_mid': (dict(face=420, hair=150, crown=300, robe=560, skirt=430, under=90, sash=40, ribbons=110, ankle=20, hand=120, forearms=16, vase=90, foot=60), (384, 256, 128), (82, 82, 78), 2), '_far': (dict(face=190, hair=70, crown=110, robe=250, skirt=170, under=70, sash=20, ribbons=44, ankle=0, hand=30, forearms=0, vase=36, foot=22), (192, 128, 64), (82, 80, 76), 4)}
 def sculpt(h):
     P, F, parts = person(); G = head_grid(P, F, parts); J, S = jewels(); beads, which = make_beads(J)
     box = {'skirt': (skirt, (-.62, -.01, -.5), (.62, .42, .5), h), 'robe': (robe, (-.55, -.01, -.5), (.55, 1.64, .25), h), 'under': (under, (-.26, .30, -.22), (.24, .98, 0), h * .7), 'sash': (sash, (-.24, .38, -.22), (.24, .56, .02), h * .6), 'ribbons': (ribbons, (-.2, -.01, 0), (.2, .5, .52), h * .6), 'face': (make_face(G), (-.155, .66, -.34), (.155, 1.49, .06), h * .5), 'hair': (make_hair(G), (-.16, 1.13, -.36), (.16, 1.62, .04), h * .5), 'crown': (crown, (-.24, 1.31, -.34), (.24, 1.62, .12), h * .4),
