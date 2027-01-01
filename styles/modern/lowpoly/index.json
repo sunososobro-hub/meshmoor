@@ -948,6 +948,72 @@
      "far": "shops/shop_burger_sidewalk_far.glb"
     }
    }
+  },
+  "buildings": {
+   "zh": "唐樓與樓梯",
+   "items": {
+    "tong_lau_ground": {
+     "zh": "唐樓地面層",
+     "file": "buildings/tong_lau_ground.glb",
+     "tris": 1912,
+     "size": [
+      6.22,
+      4.0,
+      5.53
+     ],
+     "parts": [
+      "sign_door",
+      "tong_lau_ground"
+     ],
+     "note": "騎樓深 2.2 公尺，沿 x 每 6 公尺接一間；屋頂邊緣正好 4.0 公尺，可再往上疊；sign_door 是梯口空白小門牌，UV 0 到 1",
+     "far": "buildings/tong_lau_ground_far.glb"
+    },
+    "tong_lau_sidewalk": {
+     "zh": "唐樓人行道",
+     "file": "buildings/tong_lau_sidewalk.glb",
+     "tris": 132,
+     "size": [
+      6.0,
+      0.16,
+      6.63
+     ],
+     "parts": [
+      "tong_lau_sidewalk"
+     ],
+     "note": "可不用，一樣每 6 公尺接一塊；上緣是地面層的地面，用在平地時一起抬高 0.15 公尺",
+     "far": "buildings/tong_lau_sidewalk_far.glb"
+    },
+    "tong_lau_stair": {
+     "zh": "獨立純樓梯",
+     "file": "buildings/tong_lau_stair.glb",
+     "tris": 1101,
+     "size": [
+      2.91,
+      4.98,
+      4.51
+     ],
+     "parts": [
+      "tong_lau_stair"
+     ],
+     "note": "右側往後上到平台，左側折返到 4.0 公尺樓板；22 級，級高 0.182、踏面 0.28，淨寬 1.4；放在唐樓後方 4.85 公尺，樓板接屋頂邊緣",
+     "far": "buildings/tong_lau_stair_far.glb"
+    },
+    "tong_lau_stair_pad": {
+     "zh": "樓梯底板",
+     "file": "buildings/tong_lau_stair_pad.glb",
+     "tris": 34,
+     "size": [
+      4.1,
+      0.15,
+      5.7
+     ],
+     "parts": [
+      "tong_lau_stair_pad"
+     ],
+     "note": "可不用；上緣是樓梯的地面，用在平地時一起抬高 0.15 公尺",
+     "far": "buildings/tong_lau_stair_pad_far.glb"
+    }
+   }
   }
  }
 }
