@@ -1,0 +1,231 @@
+"""Old outdoor concrete ground (quays, yards, breakwater tops): cold grey, worn down to its sand and stones, with pits, pop-outs and hairline cracks.
+
+Writes base/textures/terrain/concrete_aged_{c,n,mask}.webp at 512 px and concrete_aged_1024_{c,n,mask}.webp, seamless. One tile = 3 x 3 m.
+c = colour (sRGB), n = normal (OpenGL, +Y up), mask: R = roughness, G = metalness (0), B = tint amount (0), as terrain/concrete_*.
+No big stains, cracks or puddles: they would show the repeat. Such weathering is for the shader of the game.
+The sand comes from surface/concrete_pebble_1024 (ambientCG Concrete049, CC0), turned and laid over itself so that it does not repeat inside the tile;
+stones, cement, wear, pits and cracks are by code.
+  python3 tools/surfaces/concrete_aged.py [folder]      needs pillow, numpy and scipy
+Fixed seed, so a rerun gives the same pictures."""
+import os
+import sys
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+from scipy.spatial import cKDTree
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from base import pixels
+
+METERS = 3.
+W = 2048                                                # worked out at this size, px
+MM = W / (METERS * 1000)                                # px in a millimeter
+MEAN = np.array([141., 144., 145.])                     # cold grey, as light as terrain/concrete
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+SRC = os.path.join(ROOT, 'base/textures/surface/concrete_pebble_1024_')
+rng = np.random.default_rng(5390)
+FREQ = np.hypot(np.fft.fftfreq(W)[:, None], np.fft.rfftfreq(W)[None]) * W       # waves per tile
+
+
+def smooth(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def noise(small, large, slope=1.):
+    """Wrapping noise with features from `small` to `large` millimeters, mean 0, deviation 1"""
+    lo, hi = METERS * 1000 / large, METERS * 1000 / small
+    f = np.maximum(FREQ, 1e-6)
+    gain = f ** -slope * np.exp(-(f / hi) ** 2) * (1 - np.exp(-(f / lo) ** 2))
+    a = np.fft.irfft2(np.fft.rfft2(rng.standard_normal((W, W))) * gain, s=(W, W))
+    return ((a - a.mean()) / a.std()).astype(np.float32)
+
+
+def blur(a, mm):
+    return nd.gaussian_filter(a, mm * MM, mode='wrap')
+
+
+def load(end):
+    return np.asarray(Image.open(SRC + end + '.webp').convert('RGB')).astype(np.float32)
+
+
+def height_of(normal):
+    """The heights a normal map was made of (Frankot and Chellappa), mean 0, deviation 1"""
+    v = normal / 127.5 - 1
+    gx, gy = -v[..., 0] / v[..., 2].clip(.2), v[..., 1] / v[..., 2].clip(.2)      # rows go down, green goes up
+    n = len(v)
+    u, w = np.meshgrid(np.fft.fftfreq(n), np.fft.fftfreq(n))
+    d = u * u + w * w
+    d[0, 0] = 1
+    h = np.fft.ifft2((-1j * u * np.fft.fft2(gx) - 1j * w * np.fft.fft2(gy)) / (2 * np.pi * d)).real
+    h -= nd.gaussian_filter(h, 24, mode='wrap')
+    return (h / h.std()).astype(np.float32)
+
+
+def sands():
+    """Colour and height of a floor that is all sand and grit. The picture covers 1.5 m; four copies, each turned another way, take turns"""
+    c = load('c')
+    a = np.concatenate([c, height_of(load('n'))[..., None]], 2)
+    best, out = None, None
+    for turn in range(4):
+        one = np.rot90(a, turn)
+        if turn % 2:
+            one = one[:, ::-1]
+        one = np.roll(np.tile(one, (2, 2, 1)), rng.integers(0, W, 2), (0, 1))
+        wins = noise(25, 400, 1.2)                      # who lies on top: ragged patches, edges fall between the grains
+        wins = wins + .5 * one[..., 3]
+        if best is None:
+            best, out = wins, one.copy()
+        else:
+            out = np.where((wins > best)[..., None], one, out)
+            best = np.maximum(wins, best)
+    return out[..., :3], out[..., 3]
+
+
+def spots(count, small, large, power):
+    """(depth 0..1 from rim to middle, one random number per spot) of round, slightly ragged holes, sizes in millimeters, many small and few large"""
+    u = rng.random(count)
+    r = (small ** -power + u * (large ** -power - small ** -power)) ** (-1 / power) / 2 * MM
+    at = rng.random((count, 2)) * W
+    bend = noise(3, 25, .8)
+    out, tag = np.zeros((W, W), np.float32), np.zeros((W, W), np.float32)
+    for (cy, cx), r0, t in zip(at, r, rng.random(count)):
+        k = int(r0 * 1.8 + 3)
+        ys, xs = np.arange(int(cy) - k, int(cy) + k + 1), np.arange(int(cx) - k, int(cx) + k + 1)
+        dy, dx = ys[:, None] - cy, xs[None] - cx
+        ang, sq = t * np.pi, .75 + .25 * t              # not quite round
+        d = np.hypot(dx * np.cos(ang) + dy * np.sin(ang), (dy * np.cos(ang) - dx * np.sin(ang)) / sq) / r0
+        cell = np.ix_(ys % W, xs % W)
+        v = np.clip(1 - d + bend[cell] * .16, 0, 1)
+        new = v > out[cell]
+        out[cell] = np.where(new, v, out[cell])
+        tag[cell] = np.where(new, t, tag[cell])
+    return out, tag
+
+
+def gravel(count, small, large, power):
+    """Stones cast into the floor, cut by wear, sizes in millimeters: (how far inside a stone 0..1, its lightness, its hue), stones do not overlap"""
+    u = rng.random(count)
+    r = np.sort((small ** -power + u * (large ** -power - small ** -power)) ** (-1 / power) / 2 * MM)[::-1]
+    at, taken = rng.random((count, 2)) * W, np.zeros((W, W), bool)
+    bend = noise(3, 16, .6)
+    inside, tone, hue = (np.zeros((W, W), np.float32) for _ in range(3))
+    for (cy, cx), r0 in zip(at, r):
+        if taken[int(cy), int(cx)]:
+            continue
+        k = int(r0 * 1.7 + 3)
+        ys, xs = np.arange(int(cy) - k, int(cy) + k + 1), np.arange(int(cx) - k, int(cx) + k + 1)
+        dy, dx = ys[:, None] - cy, xs[None] - cx
+        d = np.zeros((2 * k + 1, 2 * k + 1))            # a polygon of five to eight sides, longer one way
+        n, turn, long = rng.integers(5, 9), rng.random() * np.pi, rng.uniform(1, 1.55)
+        px, py = (dx * np.cos(turn) + dy * np.sin(turn)) / long, dy * np.cos(turn) - dx * np.sin(turn)
+        for i in range(n):
+            a = (i + rng.uniform(-.28, .28)) * 2 * np.pi / n
+            d = np.maximum(d, (px * np.cos(a) + py * np.sin(a)) / (r0 * rng.uniform(.72, 1.)))
+        d = .6 * d + .4 * np.hypot(px, py) / r0         # corners are worn round
+        cell = np.ix_(ys % W, xs % W)
+        v = np.clip((1 - d + bend[cell] * .05) * r0 / (2.2 * MM), 0, 1)      # full 2.2 mm from the rim
+        if (taken[cell] & (v > 0)).any():
+            continue
+        on = v > 0
+        taken[cell] |= on
+        for target, x in ((inside, v), (tone, rng.standard_normal()), (hue, rng.standard_normal())):
+            target[cell] = np.where(on, x, target[cell])
+    return inside, tone, hue
+
+
+def hairlines(cell, width):
+    """Lines between cells of about `cell` millimeters, bent, `width` millimeters wide: 1 on the line"""
+    n = int((METERS * 1000 / cell) ** 2)
+    p = rng.random((n, 2)) * W
+    y, x = np.mgrid[0:W, 0:W].astype(np.float32)
+    bend = cell * MM * .16
+    q = np.stack([(y + noise(8, cell * 1.5, 1.3) * bend) % W, (x + noise(8, cell * 1.5, 1.3) * bend) % W], -1)
+    d, _ = cKDTree(p, boxsize=W).query(q.reshape(-1, 2), 2, workers=-1)
+    gap = (d[:, 1] - d[:, 0]).reshape(W, W)
+    return (1 - smooth(width * MM * .5, width * MM * 1.6, gap)).astype(np.float32)
+
+
+# --- what the floor is made of
+rock, rock_h = sands()
+grey = rock.mean(2)
+rock_l = (grey - grey.mean()) / grey.std()
+rock_l = np.tanh(rock_l * .62) / .62                    # the photograph has white and black stones, this floor does not
+hue = (rock - grey[..., None]) * .12                    # a trace of their colour is left
+
+stone, tone, warm = gravel(15000, 6, 30, 1.5)
+
+# --- how far the cement is worn off. A stone shows when the wear at its place is deeper than the cement over it
+wear = .8 * noise(50, 380, .9) + .35 * noise(10, 60, .7)
+cover = np.clip(tone * .35 + warm * .45, -1.2, 1.2)     # some stones lie deeper than others
+show = stone * smooth(-.5, .35, wear - cover + .25 * noise(3, 14, .4) + .1)
+bare = smooth(-.5, 1.1, wear + .7 * rock_h)             # sand out of the cement
+polish = smooth(-.2, 1.6, noise(60, 420, 1.1) + .35 * wear)           # trodden smooth, a little lighter
+chalk = smooth(.3, 1.8, noise(30, 260, 1.) + .5 * noise(4, 30, .5)) * (1 - polish) * (1 - show)        # the skin crumbles to powder
+
+# --- holes and lines
+pits, _ = spots(5200, 2.5, 11, 1.6)                     # air bubbles
+pops, pop_tag = spots(130, 10, 28, 1.9)                 # a stone has come out
+pit = smooth(.05, .5, pits)
+pop = smooth(.02, .45, pops)
+where = smooth(.2, 1.2, noise(150, 500, .9))
+crack = hairlines(210, 1.5) * where * smooth(-.7, .3, noise(20, 120, .8))
+craze = hairlines(45, 1.) * smooth(.7, 1.5, noise(90, 400, .9)) * .5
+line = np.maximum(crack, craze)
+
+# --- height, in millimeters
+sand = noise(1.5, 6, .1)
+rim = show * (1 - show) * 4                             # the cement is washed out around a stone
+height = .2 * sand * (1 - .5 * polish) * (1 - .6 * show) + .3 * noise(8, 60, .9) * (1 - .5 * polish)
+height += bare * .3 * rock_h * (1 - .5 * polish) * (1 - show) + show * (.45 + .12 * tone) - rim * .4
+height -= chalk * (.2 + .12 * noise(2, 9, .3)) + pit * 1.6 + pop * 2.8 + line * 1.
+
+# --- colour: steps of lightness on a cold grey
+light = 3.5 * sand + 3. * noise(4, 30, .7) + 3.5 * noise(40, 260, 1.)
+light += (bare * 11 + 3) * rock_l * (1 - show) - bare * 4 + polish * 5 + chalk * 7
+light += show * (2 + 17 * np.tanh(tone * .9) + 5 * rock_l) - rim * 9
+light -= pit * 38 + pop * (26 + 14 * pop_tag) + line * 27
+light += 5 * np.clip(height - blur(height, 7), -1.2, 1.2)                # dust and shade in the low places
+light -= .85 * blur(light, 150)                         # large patches show the repeat: most of them go
+tint = show * np.clip(warm, -1.6, 1.6) * 3.2
+colour = MEAN + light[..., None] * np.array([1., 1., .98]) + hue * (bare * (1 - show))[..., None]
+colour[..., 0] += tint
+colour[..., 2] -= tint
+colour += MEAN - colour.mean((0, 1))
+
+# --- roughness: trodden floor and stones shine a little, holes and powder do not
+rough = 222 - 42 * polish - 26 * show * (.5 + .5 * polish) + 16 * chalk + 6 * sand + 6 * noise(6, 50, .7)
+rough += (242 - rough) * np.maximum(np.maximum(pit, pop), np.maximum(line, rim) * .7)
+rough -= .6 * (blur(rough, 170) - rough.mean())
+
+
+def shrink(a, n):
+    """wraps, unlike a resize by Pillow"""
+    k = W // n
+    a = nd.gaussian_filter(a, (k * .34, k * .34) + (0,) * (a.ndim - 2), mode='wrap')
+    return a.reshape(n, k, n, k, *a.shape[2:]).mean((1, 3))
+
+
+def normal_map(h, n, strength):
+    """from millimeters of height; slopes are averaged, so the small picture is as bumpy as the large one"""
+    gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2 * MM * strength
+    gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / 2 * MM * strength
+    v = shrink(np.stack([-gx, gy, np.ones_like(h)], 2), n)
+    return v / np.linalg.norm(v, axis=2, keepdims=True) * 127.5 + 127.5
+
+
+def save(a, name, quality, role):
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'base/textures/terrain')
+    a = np.clip(a, 0, 255)
+    pixels.require(a, role, wrap='xy', name=name)       # stops before a picture with a seam is on disk
+    os.makedirs(out, exist_ok=True)
+    Image.fromarray(np.round(a).astype(np.uint8)).save(os.path.join(out, name), method=6, exact=True, quality=quality)
+    print(f'{name}: mean {a.mean((0, 1)).round(1)} deviation {a.std((0, 1)).round(1)}, {os.path.getsize(os.path.join(out, name)) / 1000:.0f} KB')
+
+
+for size, name, sharpen in ((512, 'concrete_aged', .5), (1024, 'concrete_aged_1024', .25)):
+    c = shrink(colour, size)
+    c += sharpen * (c - nd.gaussian_filter(c, (1, 1, 0), mode='wrap'))        # what shrinking takes away
+    save(c, name + '_c.webp', 88, 'baseColor')
+    save(normal_map(height, size, 1.), name + '_n.webp', 92, 'normal')
+    r = shrink(rough, size)
+    save(np.stack([r, r * 0, r * 0], 2), name + '_mask.webp', 88, 'data')
