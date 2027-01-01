@@ -102,24 +102,43 @@ def charts(v, f, least=.30):
     who = np.zeros(m, int)
     for i, (a, q) in enumerate(mem.items()): who[q] = i
     return who, [unit(total[a]) for a in mem]
+def cover(P, w, h):
+    """cells of a grid that the triangles P (n,3,2; in cells) touch"""
+    M = np.zeros((h, w), bool)
+    for t in P:
+        lo = np.maximum(np.floor(t.min(0) - .5).astype(int), 0); hi = np.minimum(np.ceil(t.max(0) + .5).astype(int), (w, h)); y, x = np.mgrid[lo[1]:hi[1], lo[0]:hi[0]]; c = np.stack([x + .5, y + .5], -1); ok = np.ones(x.shape, bool); d = (t[1, 0] - t[0, 0]) * (t[2, 1] - t[0, 1]) - (t[1, 1] - t[0, 1]) * (t[2, 0] - t[0, 0]); s = 1 if d >= 0 else -1
+        for i in range(3): e = t[(i + 1) % 3] - t[i]; ok &= s * (e[0] * (c[..., 1] - t[i, 1]) - e[1] * (c[..., 0] - t[i, 0])) >= -.75 * (abs(e[0]) + abs(e[1]))
+        M[lo[1]:hi[1], lo[0]:hi[0]] |= ok
+    return M
+def pack(shapes, size, cell=2):
+    """shapes: flat pieces, [(uv, faces)] in texels at scale 1 -> scale, placed uv; biggest first, lowest free spot, quarter turns allowed"""
+    from scipy.fft import rfft2, irfft2, next_fast_len
+    G = size // cell; L = next_fast_len(2 * G); area = sum(np.abs((u[f[:, 1], 0] - u[f[:, 0], 0]) * (u[f[:, 2], 1] - u[f[:, 0], 1]) - (u[f[:, 1], 1] - u[f[:, 0], 1]) * (u[f[:, 2], 0] - u[f[:, 0], 0])).sum() / 2 for u, f in shapes); order = np.argsort([-np.ptp(u, 0).max() for u, _ in shapes]); k = (size * size * .80 / area) ** .5
+    while True:
+        O = np.zeros((G, G)); out = [None] * len(shapes)
+        for i in order:
+            u, f = shapes[i]; FO = rfft2(O, (L, L)); best = None
+            for r in range(4):
+                c, s = ((1, 0), (0, 1), (-1, 0), (0, -1))[r]; q = np.stack([c * u[:, 0] - s * u[:, 1], s * u[:, 0] + c * u[:, 1]], -1) * k / cell; q = q - q.min(0) + .5; w, h = np.ceil(q.max(0) + .5).astype(int)
+                if w > G or h > G: continue
+                M = cover(q[f], w, h); C = irfft2(FO * np.conj(rfft2(M, (L, L))), (L, L))[:G - h + 1, :G - w + 1]; y, x = np.nonzero(C < .5)
+                if not len(y): continue
+                j = np.argmin((y + h) * 1000 + x); v = (y[j] + h) * 1000 + x[j]
+                if best is None or v < best[0]: best = (v, y[j], x[j], M, q)
+            if best is None: break
+            _, y, x, M, q = best; O[y:y + M.shape[0], x:x + M.shape[1]] += M; out[i] = (q + [x, y]) * cell
+        else: return k, out
+        k *= .975
 def unwrap(low, weight, size):
     """one atlas; weight(part, face centres, face normals) -> texel density"""
-    import xatlas
     S = []
     for k, (v, f) in low.items():
         n = normals(v, f); c = v[f].mean(1); fn = unit(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]])); w = weight(k, c, fn); who, axes = charts(v, f)
         for i, ax in enumerate(axes):
-            g = f[who == i]; u, ff = np.unique(g, return_inverse=True); x = unit(np.cross([0, 1, .01] if abs(ax[1]) < .9 else [1, 0, 0], ax)); uv = np.stack([v[u] @ x, v[u] @ np.cross(ax, x)], -1)
+            g = f[who == i]; u, ff = np.unique(g, return_inverse=True); x = unit(np.cross([0, 1, .01] if abs(ax[1]) < .9 else [1, 0, 0], ax)); uv = np.stack([v[u] @ x, -(v[u] @ np.cross(ax, x))], -1)
             cr = np.cross(v[g[:, 1]] - v[g[:, 0]], v[g[:, 2]] - v[g[:, 0]]); area = np.linalg.norm(cr, axis=1) + 1e-12; S.append((k, v[u], n[u], ff.reshape(-1, 3), uv * np.average(w[who == i], weights=area) * (area.sum() / np.maximum(np.abs(cr @ ax).sum(), 1e-12)) ** .5))        # slopes get back the texels the projection took
-    po = xatlas.PackOptions(); po.resolution = size; po.padding = 2; po.bruteForce = size <= 700; po.bilinear = True; po.rotate_charts = True; lo, hi, best = 20., 1500., None
-    for _ in range(9):                                       # the densest packing that still fits one page
-        m = (lo * hi) ** .5; po.texels_per_unit = m; A = xatlas.Atlas()
-        for k, v, n, f, uv in S: A.add_uv_mesh((uv - uv.min(0)).astype(np.float32), f.astype(np.uint32))
-        A.generate(xatlas.ChartOptions(), po)
-        if A.atlas_count == 1 and A.width <= size and A.height <= size: best = (m, [A[i] for i in range(len(S))], A.width, A.height); lo = m
-        else: hi = m
-    m, M, w, h = best; V, N, U, F, K, o = [], [], [], [], [], 0
-    for (k, v, n, _, _), (vm, ff, uv) in zip(S, M): V.append(v[vm]); N.append(n[vm]); U.append(uv * [w, h] / size); F.append(ff.astype(int) + o); K += [k] * len(ff); o += len(vm)
+    m, P = pack([(s[4], s[3]) for s in S], size); V, N, U, F, K, o = [], [], [], [], [], 0
+    for (k, v, n, f, _), uv in zip(S, P): V.append(v); N.append(n); U.append(uv / size); F.append(f + o); K += [k] * len(f); o += len(v)
     return np.concatenate(V), np.concatenate(N), np.concatenate(U), np.concatenate(F), np.array(K), m
 
 def raster(U, F, size):

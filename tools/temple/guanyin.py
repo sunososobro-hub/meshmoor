@@ -121,7 +121,7 @@ def ankle(p):
 # ---------------------------------------------------------------- face, hair, crown
 def make_face(G):
     def face(p):
-        q = head_space(p); ax = np.abs(q[:, 0]); q[:, 1] -= .0034 * np.exp(-((ax - .023) / .009) ** 2 - ((q[:, 1] - 1.4405) / .011) ** 2) * (q[:, 2] > .07); x, y, z = q.T; d = G(q); m = np.stack([ax, y, z], -1)
+        q = head_space(p); ax = np.abs(q[:, 0]); q[:, 1] -= .0042 * np.exp(-((ax - .023) / .009) ** 2 - ((q[:, 1] - 1.4405) / .011) ** 2) * (q[:, 2] > .07); x, y, z = q.T; d = G(q); m = np.stack([ax, y, z], -1)
         d = smin(d, ell(m, (.032, 1.470, .088), (.031, .036, .035)), .030); d = smin(d, ell(q, (0, 1.418, .098), (.026, .018, .024)), .022)           # full cheeks and chin
         d = smin(d, ell(q, (0, 1.566, .060), (.062, .050, .062)), .020)                                                                             # a wide smooth brow
         # eyes almost shut: a lid like a bud, one long curved line under it
@@ -143,7 +143,7 @@ def hairline(q):
 def make_hair(G):
     def hair(p):
         q = head_space(p); x, y, z = q.T; ax = np.abs(x); e = hairline(q); d = smin(G(q), ell(q, (0, 1.566, .060), (.062, .050, .062)), .02); th = np.arctan2(ax, z - .02)
-        lock = fold((th * 1.0 + 9 * (y - 1.57)) / .135, .3); d = d - .0085 * np.sqrt(step(0, .012, e)) - .0035 * lock * step(0, .012, e); d = smax(d, -e, .003); bun = ell(q, (0, 1.680, .012), (.036, .050, .036)) - .003 * fold((np.arctan2(x, z - .012) + 30 * (y - 1.68)) / .5)
+        lock = fold((th * 1.0 + 9 * (y - 1.57)) / .135, .3); d = d - .0120 * np.sqrt(step(0, .016, e)) - .0035 * lock * step(0, .012, e); d = smax(d, -e, .003); bun = ell(q, (0, 1.680, .012), (.036, .050, .036)) - .003 * fold((np.arctan2(x, z - .012) + 30 * (y - 1.68)) / .5)
         return smin(d, bun, .012) * HEAD['s'] * .9
     return hair
 CROWN = dict(c=V(0, 1.352, -.152), rx=.148, rz=.158, lean=.11)
@@ -234,29 +234,37 @@ rgb = lambda *c: to_linear(np.array(c, float) / 255)
 IVORY, BLUE, LINING, VERMILION, GREEN, AZURE, SKIN, LIP, INK, HAIR = rgb(226, 212, 184), rgb(34, 72, 92), rgb(98, 140, 134), rgb(158, 42, 30), rgb(34, 102, 78), rgb(38, 78, 118), rgb(226, 180, 146), rgb(168, 58, 46), rgb(44, 34, 32), rgb(26, 30, 42)
 GOLD, BOLE, SMOKE, CORAL, JADE, GLAZE, LEAF = rgb(222, 166, 70), rgb(116, 38, 24), rgb(70, 52, 38), rgb(188, 48, 34), rgb(66, 138, 100), rgb(190, 210, 198), rgb(70, 112, 50)
 def mix(a, b, t): t = np.asarray(t)[..., None]; return a * (1 - t) + b * t
-def flower(u, v, gap, r=.026):
+def flower(u, v, gap, r):
     """small gilt flowers, every other row shifted: 0..1"""
     j = np.floor(v / gap / .8); u = u + gap * .5 * (j % 2); x = (u / gap % 1 - .5) * gap; y = (v / gap / .8 % 1 - .5) * gap * .8; a = np.arctan2(y, x); q = np.hypot(x, y); petal = r * (.62 + .38 * np.abs(np.cos(3 * a))); return np.maximum(step(0, -.0022, q - petal) * step(.0045, .0065, q), step(.0036, .0020, q))
+def sow(v, n, gap, seed=3):
+    """spots about gap apart all over a cloth, each with its own flat frame, so a flower is never stretched or cut by a fold"""
+    from scipy.spatial import cKDTree
+    o = np.random.default_rng(seed).permutation(len(v))[:60000]; T = cKDTree(v[o]); free = np.ones(len(o), bool); C = []
+    for i in range(len(o)):
+        if free[i]: C.append(o[i]); free[T.query_ball_point(v[o[i]], gap)] = False
+    C = np.array(C); T = cKDTree(v); N = np.array([n[T.query_ball_point(c, .030)].mean(0) for c in v[C]]); N /= np.linalg.norm(N, axis=1)[:, None]; U = np.cross([0, 1, .02], N); U /= np.linalg.norm(U, axis=1)[:, None]; return cKDTree(v[C]), v[C], U, np.cross(N, U)
+def sown(p, F, r):
+    T, C, U, W = F; i = T.query(p)[1]; q = p - C[i]; return flower((q * U[i]).sum(1) + 5, (q * W[i]).sum(1) + 4, 10, r) * (np.linalg.norm(q, axis=1) < r * 1.5)
 def scroll(s, v, half):
     """lozenges and dots along a border, v from its middle"""
     x = (s / .060 % 1 - .5) * .060; return np.maximum(step(1.15, .85, np.abs(x) / .014 + np.abs(v) / (half * .95)), step(.0052, .0032, np.hypot(np.abs(x) - .030, v)))
 def border(C, g, o, s, width, ground):
     """a hem: coloured band, a gold line on either side, lozenges between"""
     inside = (o < width) & (o > -.02); C = np.where(inside[:, None], ground, C); g = np.where(inside, 0, g); line = np.maximum(step(.0070, .0052, np.abs(o - .0045)), step(.0052, .0036, np.abs(o - width + .003))); return C, np.maximum(g, np.maximum(line, scroll(s, o - width * .52, width * .30) * inside))
-def make_paint(which):
+def make_paint(which, FLOWERS):
     def paint(k, p, n, ao, e):
-        x, y, z = p.T; ax = np.abs(x); m = len(p); g = np.zeros(m); rough = np.full(m, .74); grain = noise(p * V(1, .12, 1), .0035); blot = fbm(p, .09); fine = noise(p, .012); soot = .5; f = np.abs(n[:, 2]) > np.abs(n[:, 0]); u = np.where(f, x, z); across = p[:, 0] * .0 + np.arctan2(x, z + .12) * .33
+        x, y, z = p.T; ax = np.abs(x); m = len(p); g = np.zeros(m); rough = np.full(m, .74); soot = .5; grain = noise(p * V(1, .12, 1), .0035); blot = fbm(p, .09); fine = noise(p, .012); f = np.abs(n[:, 2]) > np.abs(n[:, 0]); u = np.where(f, x, z); across = p[:, 0] * .0 + np.arctan2(x, z + .12) * .33
         full = lambda c: np.broadcast_to(c, (m, 3)).copy()
         if k == 'robe':
-            C = full(IVORY); o = opening(p); g = flower(across + .02, y, .145, .029); inner = (o < .004) | ((n[:, 2] > .55) & (y > 1.02) & (o < .03) & (z < -.15) & (ax < .15)); C, g = border(C, g, o, y + .5 * z, .036, BLUE)
+            C = full(IVORY); soot = .90; o = opening(p); g = sown(p, FLOWERS['robe'], .029); inner = (o < .004) | ((n[:, 2] > .55) & (y > 1.02) & (o < .03) & (z < -.15) & (ax < .15)); C, g = border(C, g, o, y + .5 * z, .036, BLUE)
             cuff = np.full(m, 9.)
-            for s in SIDES:
-                S_, E_, W_ = [V(*q) for q in ARM[s]]; w = E_ + .84 * (W_ - E_); B = V(-.285, .262, .095) if s < 0 else V(.275, .300, .135); d = along(p, w, B)[1]; r = along(p, E_, W_); ring = np.maximum(.93 - r[0], 0) * length(W_ - E_); ring = np.where(r[1] < .10, ring, 9); cuff = np.minimum(cuff, np.minimum(ring, np.maximum(d - .037, 0) * 1.5))
+            for s in SIDES: E_, W_ = V(*ARM[s][1]), V(*ARM[s][2]); r = along(p, E_, W_); cuff = np.minimum(cuff, np.where((r[1] < .105) & (r[0] > .45), np.abs(.93 - r[0]) * length(W_ - E_), 9))
             C, g = border(C, g, np.where(o > .036, cuff, 9), y - x, .026, BLUE); foot = np.where((o > .036) & (z < 0), y, 9); C, g = border(C, g, foot, across, .034, BLUE); C = np.where(inner[:, None], LINING, C); g = np.where(inner, 0, g)
         elif k == 'skirt':
-            C = full(VERMILION); g = flower(across * 1.15, y * .8 + .75 * np.minimum(z, .3) * step(.3, .7, n[:, 1]), .125, .025); C, g = border(C, g, y - .004 - .006 * np.sin(across * 40), across, .044, GREEN)
+            C = full(VERMILION); g = sown(p, FLOWERS['skirt'], .027); hem = y - .004 - .005 * np.sin(across * 40); C = np.where((hem < .040)[:, None], GREEN, C); g = np.where(hem < .046, step(.0075, .0055, np.abs(hem - .040)), g)
         elif k == 'under':
-            edge = (.795 + .30 * (x + .02)) - y; C = full(GREEN); g = flower(x, y, .080, .0175) * (edge > .03); C, g = border(C, g, edge, x, .027, VERMILION)
+            edge = (.795 + .30 * (x + .02)) - y; C = full(GREEN); g = sown(p, FLOWERS['under'], .0185) * (edge > .03); C, g = border(C, g, edge, x, .027, VERMILION)
         elif k == 'ribbons':
             C = full(AZURE); cx = x - np.sign(x) * (.072 + .060 * step(.20, .0, y) - .050 * step(.34, .47, y)) - .010 * np.sin(y * 26 + np.sign(x)); w = np.interp(y, [0, .3, .45], [.040, .032, .022]); o = w - np.abs(cx); g = np.maximum(step(.0070, .0055, np.abs(o - .006)), flower(cx + .030, y, .060, .0145) * (o > .012))
         elif k == 'sash': C = full(VERMILION); c = .485 - .9 * x * x; g = np.maximum(step(.0125, .010, np.abs(np.abs(y - c) - .026)), flower(x, y - c + .0245, .049, .012)) * 1.
@@ -266,7 +274,7 @@ def make_paint(which):
                 q = head_space(p); qx, qy, qz = np.abs(q[:, 0]), q[:, 1], q[:, 2]; fr = step(.055, .085, qz); blush = np.exp(-((qx - .040) / .018) ** 2 - ((qy - 1.478) / .016) ** 2) * fr; C = mix(C, rgb(206, 112, 88), .38 * blush)
                 t = np.clip((qx - .0125) / .0400, 0, 1); ly = 1.5045 - .0045 * np.sin(np.pi * t) + .0030 * t; ly = np.where(qx > .052, ly + .25 * (qx - .052), ly); lash = step(.0019, .0010, np.abs(qy - ly)) * step(.0095, .0125, qx) * step(.0585, .0540, qx) * fr; lid = step(.0105, .0085, np.hypot((qx - .0325) * .5, qy - 1.5120)); C = mix(C, rgb(236, 198, 168), .5 * lid * fr)
                 by = 1.5305 + .0125 * np.sin(np.pi * np.clip((qx - .004) / .060, 0, 1) ** .8); bw = .0023 * step(.004, .016, qx) * step(.066, .044, qx); brow = step(bw + .0006, bw - .0004, np.abs(qy - by)) * step(.006, .010, qx) * step(.064, .058, qx) * step(.03, .05, qz)
-                my = 1.4395 + .0032 * np.exp(-((qx - .023) / .009) ** 2); lw = np.clip(1 - (qx / .0225) ** 2, 0, 1); up, lo = .0102 * lw ** .8 * (1 - .16 * np.exp(-(qx / .004) ** 2)), .0100 * lw ** .7; d = qy - my; lip = step(-.0008, .0008, np.where(d > 0, up - d, lo + d)) * (qx < .0225) * fr; C = mix(C, LIP, .88 * lip); C = mix(C, INK, .75 * step(.0010, .0004, np.abs(d)) * (qx < .021) * fr); C = mix(C, INK, np.maximum(lash, .82 * brow))
+                my = 1.4395 + .0040 * np.exp(-((qx - .023) / .009) ** 2); lw = np.clip(1 - (qx / .0225) ** 2, 0, 1); up, lo = .0102 * lw ** .8 * (1 - .16 * np.exp(-(qx / .004) ** 2)), .0100 * lw ** .7; d = qy - my; lip = step(-.0008, .0008, np.where(d > 0, up - d, lo + d)) * (qx < .0225) * fr; C = mix(C, LIP, .88 * lip); C = mix(C, INK, .75 * step(.0010, .0004, np.abs(d)) * (qx < .021) * fr); C = mix(C, INK, np.maximum(lash, .82 * brow))
                 urna = np.hypot(q[:, 0], qy - 1.5475); g = step(.0052, .0042, urna) * fr; C = mix(C, LIP, step(.0070, .0060, urna) * fr)
             elif k.startswith('hand'): C = mix(C, rgb(206, 120, 94), .25 * step(.0, .6, -e))
         elif k == 'hair': C = full(HAIR); C = mix(C, rgb(64, 78, 100), .5 * step(.1, .8, e)); rough[:] = .6; soot = .2
@@ -279,7 +287,7 @@ def make_paint(which):
         elif k == 'vase': C = mix(full(GLAZE), rgb(150, 182, 172), step(-.2, .6, blot)); h = y - VASE[1]; g = np.maximum(step(.0055, .0035, np.abs(h - .184)), np.maximum(step(.008, .006, np.abs(h - .244)), step(.008, .005, np.abs(h - .005)))); g = np.maximum(g, flower(np.arctan2(x - VASE[0], z - VASE[2]) * .068, h - .066, .061, .016) * (h > .07) * (h < .130)); rough[:] = .22; soot = .15
         elif k == 'willow': C = mix(full(LEAF), rgb(128, 158, 78), step(-.6, .8, fine)); rough[:] = .6; soot = .1
         # age: leaf rubbed through to the red ground on what sticks out, colour thin on ridges, smoke and dust in the valleys
-        cloth = k in ('robe', 'skirt', 'under', 'ribbons', 'sash'); rub = step(.55, 1.15, fine * .6 + blot * .5 + .30 * np.clip(e, -1, 1.5)) * (.75 if cloth or g.mean() > .5 else .3); leaf = mix(mix(GOLD, rgb(246, 204, 116), step(-.5, .9, fine)), BOLE, rub); C = mix(C, leaf, g) if k not in ('face',) else mix(C, GOLD, g)
+        cloth = k in ('robe', 'skirt', 'under', 'ribbons', 'sash'); rub = step(.55, 1.15, fine * .6 + blot * .5 + .30 * np.clip(e, -1, 1.5)) * (.75 if g.mean() > .5 else .35); leaf = mix(mix(GOLD, rgb(246, 204, 116), step(-.5, .9, fine)), BOLE, rub); C = mix(C, leaf, g) if k not in ('face',) else mix(C, GOLD, g)
         C = C * (1 + .035 * grain + .05 * blot)[:, None]; C = mix(C, C * 1.22 + .012, .45 * step(.15, 1.1, e) * (1 - g) * cloth); chip = step(.92, 1.10, fbm(p + 5, .030) + .22 * np.clip(e, 0, 1.5)) * cloth * (1 - g); C = mix(C, rgb(132, 96, 64), .8 * chip)
         valley = np.clip(step(.05, 1.2, -e) * .70 + step(.80, .15, ao) * .75, 0, 1); C = mix(C, C * .28 + SMOKE * .10, valley * (soot + .25 * g)); dust = step(.5, .95, n[:, 1]) * step(-.4, .8, blot) * (.16 if cloth else .05); C = mix(C, rgb(168, 152, 128), dust)
         gg = g * (1 - rub); return np.clip(C, 0, 1), np.clip(rough * (1 - gg) + (.36 + .10 * fine) * gg + .10 * valley, .15, 1), .72 * gg
@@ -324,16 +332,18 @@ def density(k, c, n):
     return w
 def main(argv):
     import pickle, statue_bake as B
-    cache = argv[0]; draft = '--draft' in argv; os.makedirs(cache, exist_ok=True); h = .005 if draft else .0026; store = f'{cache}/hi_{h}.pkl'
+    cache = argv[0]; draft = '--draft' in argv; os.makedirs(cache, exist_ok=True); h = .005 if draft else .0026; store = f'{cache}/hi_{h}.pkl'        # the carving alone: delete it after changing a shape
     if not os.path.exists(store): hi, S, J, _ = sculpt(h); pickle.dump((hi, S, J), open(store, 'wb'))
-    hi, S, J = pickle.load(open(store, 'rb')); which = make_beads(J)[1]; paint = make_paint(which)
+    hi, S, J = pickle.load(open(store, 'rb')); which = make_beads(J)[1]
     for k, (v, f) in hi.items():
         if k not in ('willow',) and np.einsum('ij,ij->', v[f[:, 0]], np.cross(v[f[:, 1]], v[f[:, 2]])) < 0: hi[k] = (v, f[:, ::-1])
     hi = {k: B.tidy(np.asarray(v, np.float64), np.asarray(f, np.int64)[~(v[f][:, :, 1] < .003).all(1)]) for k, (v, f) in hi.items()};      # nothing is seen from under the seat
     o = np.cumsum([0] + [len(v) for v, _ in hi.values()]); scene = B.Scene(np.concatenate([v for v, _ in hi.values()]), np.concatenate([f + a for (_, f), a in zip(hi.values(), o)]))
+    body = [k for k in hi if k not in ('beads', 'willow', 'vase', 'bangles')]; body = B.Scene(np.concatenate([hi[k][0] for k in body]), np.concatenate([hi[k][1] + a for k, a in zip(body, np.cumsum([0] + [len(hi[k][0]) for k in body]))]))      # what hides the rest: not the jewels, one sees past them
+    paint = make_paint(which, {k: sow(hi[k][0], B.normals(*hi[k]), g) for k, g in (('robe', .125), ('skirt', .112), ('under', .072))})
     for tag, (n, sizes, quality, lod) in LEVELS.items():
         if '--near' in argv and tag: break
-        n = {**n, **{f'hand{s}': n['hand'] for s in SIDES}}; use = {k: v for k, v in hi.items() if n.get(k, 1)}; ready = {'willow': leaves(lod), 'beads': jewel_strips(S, J, lod), 'bangles': bangle_rings(lod)}; low = B.lower(use, n, ready, scene); print(tag or 'near', {k: len(f) for k, (_, f) in low.items()}); geo, pics = B.bake(use, low, paint, density, sizes, scene, over=2 if not draft else 1)
+        n = {**n, **{f'hand{s}': n['hand'] for s in SIDES}}; use = {k: v for k, v in hi.items() if n.get(k, 1)}; ready = {'willow': leaves(lod), 'beads': jewel_strips(S, J, lod), 'bangles': bangle_rings(lod)}; low = B.lower(use, n, ready, body); print(tag or 'near', {k: len(f) for k, (_, f) in low.items()}); geo, pics = B.bake(use, low, paint, density, sizes, scene, over=2 if not draft else 1)
         y = geo[0][:, 1]; geo[0][:, 1] = np.maximum(y, 0); out = os.path.join(ROOT, 'styles/taiwan/realistic/statues' if '--out' not in argv else argv[argv.index('--out') + 1], NAME + tag + '.glb'); B.write(out, NAME, geo, pics, quality, {'surface_id': 'painted_gilt_wood', 'surface_mode': 'PBR', 'source': 'tools/temple/guanyin.py'}); print(out, os.path.getsize(out))
 
 if __name__ == '__main__': main(sys.argv[1:])
