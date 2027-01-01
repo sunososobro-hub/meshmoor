@@ -132,11 +132,10 @@ def rebar(k):
         loft(k, [[Vector((x + d, y, z)) for y, z in P] for d in (-.008, .008)], STEEL, False)
 
 def rubble_skip(k):
-    zs = lambda r, lean: [Vector((v.x, v.y, v.z)) for v in r]
     out = [rect(.72, .52, .10), rect(.95, .60, .86)]; inn = [rect(.91, .56, .86), rect(.80, .53, .5)]
     loft(k, [*out, *inn], [YELLOW, shade(YELLOW, 1.2), shade(YELLOW, .5)])
     for y in (-.62, .62): k.box((0, y, .84), (1.96, .05, .07), shade(YELLOW, .8))
-    for x in (-.97, .97): k.box((x, 0, .84), (.05, 1.29, .07), shade(YELLOW, .8))
+    for x in (-.97, .97): k.box((x, 0, .84), (.05, 1.19, .07), shade(YELLOW, .8))
     for s in (-1, 1):
         for x in (-.5, 0, .5):
             k.face([(x - .035, s * .532, .10), (x + .035, s * .532, .10), (x + .04, s * .622, .81), (x - .04, s * .622, .81)], shade(YELLOW, .62))

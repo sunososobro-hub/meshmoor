@@ -360,6 +360,310 @@
      "parts": [
       "bamboo_scaffold_end"
      ]
+    },
+    "bamboo_scaffold_corner": {
+     "zh": "竹棚轉角",
+     "file": "construction/bamboo_scaffold_corner.glb",
+     "tris": 1152,
+     "size": [
+      1.09,
+      2.08,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_corner"
+     ]
+    },
+    "bamboo_scaffold_top": {
+     "zh": "竹棚頂部",
+     "file": "construction/bamboo_scaffold_top.glb",
+     "tris": 872,
+     "size": [
+      1.66,
+      1.1,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_top"
+     ]
+    },
+    "bamboo_scaffold_top_end": {
+     "zh": "竹棚頂部收尾",
+     "file": "construction/bamboo_scaffold_top_end.glb",
+     "tris": 280,
+     "size": [
+      0.14,
+      1.1,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_top_end"
+     ]
+    },
+    "bamboo_scaffold_top_corner": {
+     "zh": "竹棚頂部轉角",
+     "file": "construction/bamboo_scaffold_top_corner.glb",
+     "tris": 832,
+     "size": [
+      1.09,
+      1.1,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_top_corner"
+     ]
+    },
+    "bamboo_scaffold_brace": {
+     "zh": "竹棚斜撐",
+     "file": "construction/bamboo_scaffold_brace.glb",
+     "tris": 240,
+     "size": [
+      0.26,
+      1.94,
+      1.29
+     ],
+     "parts": [
+      "bamboo_scaffold_brace"
+     ]
+    },
+    "bamboo_scaffold_deck": {
+     "zh": "竹棚踏板",
+     "file": "construction/bamboo_scaffold_deck.glb",
+     "tris": 60,
+     "size": [
+      1.5,
+      0.07,
+      0.69
+     ],
+     "parts": [
+      "bamboo_scaffold_deck"
+     ]
+    },
+    "bamboo_scaffold_net": {
+     "zh": "竹棚綠網",
+     "file": "construction/bamboo_scaffold_net.glb",
+     "tris": 540,
+     "size": [
+      1.6,
+      2.05,
+      0.16
+     ],
+     "parts": [
+      "bamboo_scaffold_net"
+     ]
+    },
+    "bamboo_scaffold_net_corner": {
+     "zh": "竹棚綠網轉角",
+     "file": "construction/bamboo_scaffold_net_corner.glb",
+     "tris": 920,
+     "size": [
+      1.23,
+      2.05,
+      1.22
+     ],
+     "parts": [
+      "bamboo_scaffold_net_corner"
+     ]
+    },
+    "site_bamboo_bundle": {
+     "zh": "竹竿捆",
+     "file": "construction/site_bamboo_bundle.glb",
+     "tris": 1068,
+     "size": [
+      3.11,
+      0.32,
+      0.62
+     ],
+     "parts": [
+      "site_bamboo_bundle"
+     ]
+    },
+    "site_cement_bags": {
+     "zh": "水泥包棧板",
+     "file": "construction/site_cement_bags.glb",
+     "tris": 1304,
+     "size": [
+      1.2,
+      0.6,
+      0.95
+     ],
+     "parts": [
+      "site_cement_bags"
+     ]
+    },
+    "site_brick_stack": {
+     "zh": "磚堆",
+     "file": "construction/site_brick_stack.glb",
+     "tris": 1248,
+     "size": [
+      0.87,
+      0.55,
+      0.48
+     ],
+     "parts": [
+      "site_brick_stack"
+     ]
+    },
+    "site_wheelbarrow": {
+     "zh": "獨輪車",
+     "file": "construction/site_wheelbarrow.glb",
+     "tris": 596,
+     "size": [
+      0.62,
+      0.68,
+      1.57
+     ],
+     "parts": [
+      "site_wheelbarrow"
+     ]
+    },
+    "site_water_barrier": {
+     "zh": "水馬護欄",
+     "file": "construction/site_water_barrier.glb",
+     "tris": 292,
+     "size": [
+      1.23,
+      0.88,
+      0.48
+     ],
+     "parts": [
+      "site_water_barrier"
+     ]
+    },
+    "site_mixer": {
+     "zh": "小型攪拌機",
+     "file": "construction/site_mixer.glb",
+     "tris": 1208,
+     "size": [
+      0.98,
+      1.24,
+      1.04
+     ],
+     "parts": [
+      "site_mixer"
+     ]
+    },
+    "site_rebar": {
+     "zh": "鋼筋捆",
+     "file": "construction/site_rebar.glb",
+     "tris": 500,
+     "size": [
+      3.18,
+      0.22,
+      0.5
+     ],
+     "parts": [
+      "site_rebar"
+     ]
+    },
+    "site_rubble_skip": {
+     "zh": "廢料斗",
+     "file": "construction/site_rubble_skip.glb",
+     "tris": 382,
+     "size": [
+      1.99,
+      1.3,
+      1.44
+     ],
+     "parts": [
+      "site_rubble_skip"
+     ]
+    },
+    "site_plywood_stack": {
+     "zh": "夾板堆",
+     "file": "construction/site_plywood_stack.glb",
+     "tris": 144,
+     "size": [
+      2.52,
+      0.34,
+      1.4
+     ],
+     "parts": [
+      "site_plywood_stack"
+     ]
+    }
+   }
+  },
+  "construction_fantasy": {
+   "zh": "工地（奇幻）",
+   "items": {
+    "bamboo_scaffold_fantasy_bay": {
+     "zh": "奇幻竹棚跨段",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_bay.glb",
+     "tris": 1524,
+     "size": [
+      1.79,
+      2.08,
+      1.33
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_bay"
+     ]
+    },
+    "bamboo_scaffold_fantasy_end": {
+     "zh": "奇幻竹棚收尾柱",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_end.glb",
+     "tris": 460,
+     "size": [
+      0.42,
+      2.08,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_end"
+     ]
+    },
+    "bamboo_scaffold_fantasy_corner": {
+     "zh": "奇幻竹棚轉角",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_corner.glb",
+     "tris": 1248,
+     "size": [
+      1.16,
+      2.08,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_corner"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top": {
+     "zh": "奇幻竹棚頂部",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top.glb",
+     "tris": 962,
+     "size": [
+      1.79,
+      1.25,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top_end": {
+     "zh": "奇幻竹棚頂部收尾",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top_end.glb",
+     "tris": 356,
+     "size": [
+      0.14,
+      1.25,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top_end"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top_corner": {
+     "zh": "奇幻竹棚頂部轉角",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top_corner.glb",
+     "tris": 916,
+     "size": [
+      1.09,
+      1.34,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top_corner"
+     ]
     }
    }
   }
