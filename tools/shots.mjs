@@ -1,6 +1,7 @@
 // Photograph every model: docs/shots/<shelf>.webp, shown on the front page. Run after adding models:
 //   python3 -c "import sys,json;sys.path.insert(0,'tools');import tree;json.dump(tree.shelves(),open('/tmp/shelves.json','w'))" && node tools/shots.mjs /tmp/shelves.json [shelf id]
 // Needs playwright, sharp or Chrome's own webp, and three@0.128 (THREE_DIR=<folder of the npm package>).
+// A webp is at most 16383 pixels high: a shelf that would be higher is drawn a little smaller.
 // The canvas is opaque: on a transparent one cut-out hair blended with the page and black beards came out white. One beard is shown per soldier; the files carry four.
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), THREE_DIR = process.env.THREE_DIR, [LIST, ONLY] = process.argv.slice(2), COLS = 8, CELL = 150;
@@ -11,10 +12,10 @@ fs.mkdirSync(path.join(ROOT, 'docs/shots'), { recursive: true });
 for (const S of JSON.parse(fs.readFileSync(LIST)).filter(s => !ONLY || s.id === ONLY)) {
   const p = await b.newPage(); await p.goto(`http://127.0.0.1:${srv.address().port}/`); for (const f of ['build/three.min.js', 'examples/js/loaders/GLTFLoader.js']) await p.addScriptTag({ url: '/three/' + f });
   const res = await p.evaluate(async ({ S, COLS, CELL }) => {
-    const K = 2, N = CELL * K, R = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true }); R.setSize(N, N); R.outputEncoding = THREE.sRGBEncoding; const L = new THREE.GLTFLoader(), bad = [];
+    const HEAD = 40, LAB = 26, rows = S.kinds.map(k => Math.ceil(k[1].length / COLS)), H = rows.reduce((a, n) => a + HEAD + n * (CELL + LAB), 12), K = Math.min(2, 16383 / H), N = Math.round(CELL * K), R = new THREE.WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: true }); R.setSize(N, N); R.outputEncoding = THREE.sRGBEncoding; const L = new THREE.GLTFLoader(), bad = [];
     const si = new THREE.Vector4(), sw = new THREE.Vector4(), out = new THREE.Vector3(), t = new THREE.Vector3(), M = new THREE.Matrix4(), SCALE = { Int8Array: 127, Uint8Array: 255, Int16Array: 32767, Uint16Array: 65535 };
     const at = (A, j, v, raw) => { v.fromBufferAttribute(A, j); const n = A.normalized !== undefined ? A.normalized : A.data && A.data.normalized, k = SCALE[(A.array || A.data.array).constructor.name]; if (n && k && !raw) v.multiplyScalar(1 / k); return v };
-    const HEAD = 40, LAB = 26, rows = S.kinds.map(k => Math.ceil(k[1].length / COLS)), H = rows.reduce((a, n) => a + HEAD + n * (CELL + LAB), 12), c = document.createElement('canvas'), g = c.getContext('2d'); c.width = COLS * CELL * K; c.height = H * K; g.scale(K, K); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); let y = 0;
+    const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = COLS * CELL * K; c.height = Math.floor(H * K); g.scale(K, K); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); let y = 0;
     for (const [i, [kind, items]] of S.kinds.entries()) {
       g.fillStyle = '#0b7a4b'; g.fillRect(0, y + 8, COLS * CELL, 28); g.fillStyle = '#fff'; g.font = '800 17px "Noto Sans CJK TC","Noto Sans TC",sans-serif'; g.textAlign = 'left'; g.fillText(`${kind}　${items.length}`, 10, y + 28); y += HEAD;
       for (const [n, [name, file]] of items.entries()) { const x = n % COLS * CELL, yy = y + Math.floor(n / COLS) * (CELL + LAB);
