@@ -812,6 +812,142 @@
      "far": "street_fantasy/fantasy_tactile_dot_far.glb"
     }
    }
+  },
+  "shops": {
+   "zh": "街店（港台共用骨架）",
+   "items": {
+    "shop_milktea_shell": {
+     "zh": "奶茶店骨架",
+     "file": "shops/shop_milktea_shell.glb",
+     "tris": 284,
+     "size": [
+      4.65,
+      3.3,
+      3.72
+     ],
+     "parts": [
+      "shop_milktea_shell"
+     ],
+     "note": "港台共用，再疊一件外裝（shop_milktea_hk 或 shop_milktea_tw），同一個擺放點",
+     "far": "shops/shop_milktea_shell_far.glb"
+    },
+    "shop_milktea_hk": {
+     "zh": "奶茶店外裝（港版）",
+     "file": "shops/shop_milktea_hk.glb",
+     "tris": 2400,
+     "size": [
+      5.73,
+      4.28,
+      3.99
+     ],
+     "parts": [
+      "menu_boards",
+      "shop_milktea_hk",
+      "sign_roof",
+      "sign_side"
+     ],
+     "note": "疊在 shop_milktea_shell 上；sign_roof、sign_side 空白招牌，menu_boards 空白餐牌，UV 0 到 1",
+     "far": "shops/shop_milktea_hk_far.glb"
+    },
+    "shop_milktea_tw": {
+     "zh": "奶茶店外裝（台版）",
+     "file": "shops/shop_milktea_tw.glb",
+     "tris": 2011,
+     "size": [
+      5.76,
+      4.28,
+      4.48
+     ],
+     "parts": [
+      "menu_board",
+      "shop_milktea_tw",
+      "sign_roof",
+      "sign_side"
+     ],
+     "note": "疊在 shop_milktea_shell 上；sign_roof、sign_side 空白招牌，menu_board 空白餐牌，UV 0 到 1",
+     "far": "shops/shop_milktea_tw_far.glb"
+    },
+    "shop_milktea_sidewalk": {
+     "zh": "奶茶店人行道",
+     "file": "shops/shop_milktea_sidewalk.glb",
+     "tris": 70,
+     "size": [
+      5.5,
+      0.12,
+      4.7
+     ],
+     "parts": [
+      "shop_milktea_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_milktea_sidewalk_far.glb"
+    },
+    "shop_burger_shell": {
+     "zh": "美式速食店骨架",
+     "file": "shops/shop_burger_shell.glb",
+     "tris": 2409,
+     "size": [
+      6.65,
+      8.29,
+      8.86
+     ],
+     "parts": [
+      "glass",
+      "menu_boards",
+      "shop_burger_shell"
+     ],
+     "note": "港台共用，再疊一件外裝（shop_burger_hk 或 shop_burger_tw，女兒牆在外裝）；glass 是唯一透明件，menu_boards 是空白燈箱菜單",
+     "far": "shops/shop_burger_shell_far.glb"
+    },
+    "shop_burger_hk": {
+     "zh": "美式速食店外裝（港版）",
+     "file": "shops/shop_burger_hk.glb",
+     "tris": 854,
+     "size": [
+      6.97,
+      8.16,
+      13.45
+     ],
+     "parts": [
+      "shop_burger_hk",
+      "sign_a",
+      "sign_b"
+     ],
+     "note": "疊在 shop_burger_shell 上；sign_a、sign_b 兩塊空白橫招牌伸向馬路 4.9 公尺",
+     "far": "shops/shop_burger_hk_far.glb"
+    },
+    "shop_burger_tw": {
+     "zh": "美式速食店外裝（台版）",
+     "file": "shops/shop_burger_tw.glb",
+     "tris": 1444,
+     "size": [
+      6.79,
+      7.5,
+      10.05
+     ],
+     "parts": [
+      "shop_burger_tw",
+      "sign_a"
+     ],
+     "note": "疊在 shop_burger_shell 上；sign_a 空白直招牌，遮雨棚柱子離牆 1.4 公尺",
+     "far": "shops/shop_burger_tw_far.glb"
+    },
+    "shop_burger_sidewalk": {
+     "zh": "美式速食店人行道",
+     "file": "shops/shop_burger_sidewalk.glb",
+     "tris": 106,
+     "size": [
+      7.8,
+      0.12,
+      10.6
+     ],
+     "parts": [
+      "shop_burger_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_burger_sidewalk_far.glb"
+    }
+   }
   }
  }
 }
