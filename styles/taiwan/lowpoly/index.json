@@ -2166,6 +2166,34 @@
       2.56,
       0.2
      ]
+    },
+    "balcony": {
+     "zh": "陽台（單獨掛）",
+     "file": "house_parts/walls/balcony.glb",
+     "tris": 738,
+     "size": [
+      3.0,
+      2.52,
+      1.26
+     ],
+     "sockets": {
+      "door_balcony": [
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "ac": [
+       [
+        -1.35,
+        0.33999999999999997,
+        0.54,
+        90
+       ]
+      ]
+     },
+     "tint_texture": "base/textures/surface/wall_tile_c.webp"
     }
    }
   },
