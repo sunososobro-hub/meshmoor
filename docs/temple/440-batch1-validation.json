@@ -1,0 +1,1344 @@
+{
+  "issue": 440,
+  "batch": 1,
+  "units": "metres",
+  "front": "+z",
+  "budget_cap": [
+    7800,
+    740000,
+    3,
+    3,
+    0,
+    450000
+  ],
+  "models": {
+    "hall_plinth": {
+      "hall_plinth.glb": {
+        "metrics": {
+          "tris": 308,
+          "pixels": 131072,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 42876
+        },
+        "bounds_min": [
+          -5.0544,
+          0.0,
+          -3.6864
+        ],
+        "bounds_max": [
+          5.0544,
+          0.3888,
+          4.3272
+        ],
+        "size": [
+          10.109,
+          0.389,
+          8.014
+        ],
+        "slots": [
+          {
+            "name": "stone",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "436bdb1e1079aebac443ab3ae4782bbdebaad002178291769506b00fca1c6fa1"
+      },
+      "hall_plinth_mid.glb": {
+        "metrics": {
+          "tris": 308,
+          "pixels": 32768,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 25380
+        },
+        "bounds_min": [
+          -5.0544,
+          0.0,
+          -3.6864
+        ],
+        "bounds_max": [
+          5.0544,
+          0.3888,
+          4.3272
+        ],
+        "size": [
+          10.109,
+          0.389,
+          8.014
+        ],
+        "slots": [
+          {
+            "name": "stone.001",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "d7441f0c4ef6719a335ee06e11706411022a30d9246a79b232feeb3508ecb1c1"
+      },
+      "hall_plinth_far.glb": {
+        "metrics": {
+          "tris": 308,
+          "pixels": 8192,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 21544
+        },
+        "bounds_min": [
+          -5.0544,
+          0.0,
+          -3.6864
+        ],
+        "bounds_max": [
+          5.0544,
+          0.3888,
+          4.3272
+        ],
+        "size": [
+          10.109,
+          0.389,
+          8.014
+        ],
+        "slots": [
+          {
+            "name": "stone.002",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "38e246f76c6863ebcc1c01542e9306f8cb0082ec901223617ad3c0206453f22b"
+      }
+    },
+    "hall_wall": {
+      "hall_wall.glb": {
+        "metrics": {
+          "tris": 268,
+          "pixels": 458752,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 140560
+        },
+        "bounds_min": [
+          -1.656,
+          0.0,
+          -0.1764
+        ],
+        "bounds_max": [
+          1.656,
+          4.68,
+          0.1908
+        ],
+        "size": [
+          3.312,
+          4.68,
+          0.367
+        ],
+        "slots": [
+          {
+            "name": "stone",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "brick",
+            "surface_id": "brick_tile_wall",
+            "source_color": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "037018ad19fe1f92b3f563967143c66ec8eeed49d47103b7207a63378303c941"
+      },
+      "hall_wall_mid.glb": {
+        "metrics": {
+          "tris": 244,
+          "pixels": 65536,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 30192
+        },
+        "bounds_min": [
+          -1.656,
+          0.0,
+          -0.1764
+        ],
+        "bounds_max": [
+          1.656,
+          4.68,
+          0.1764
+        ],
+        "size": [
+          3.312,
+          4.68,
+          0.353
+        ],
+        "slots": [
+          {
+            "name": "stone.001",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "brick.001",
+            "surface_id": "brick_tile_wall",
+            "source_color": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "dbf16377f5120b5b40eeca20b5625a1ee7b530e51fdebb8684f4424e2931d975"
+      },
+      "hall_wall_far.glb": {
+        "metrics": {
+          "tris": 244,
+          "pixels": 16384,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 21680
+        },
+        "bounds_min": [
+          -1.656,
+          0.0,
+          -0.1764
+        ],
+        "bounds_max": [
+          1.656,
+          4.68,
+          0.1764
+        ],
+        "size": [
+          3.312,
+          4.68,
+          0.353
+        ],
+        "slots": [
+          {
+            "name": "stone.002",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "brick.002",
+            "surface_id": "brick_tile_wall",
+            "source_color": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "0cbd40aeb4c5efd52a360365bcdb177ecd3f57fe4b112cbc930c2399c7dc68fd"
+      }
+    },
+    "hall_portal": {
+      "hall_portal.glb": {
+        "metrics": {
+          "tris": 1884,
+          "pixels": 393216,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 139536
+        },
+        "bounds_min": [
+          -1.638,
+          0.0,
+          -0.8396
+        ],
+        "bounds_max": [
+          1.638,
+          4.5396,
+          0.2844
+        ],
+        "size": [
+          3.276,
+          4.54,
+          1.124
+        ],
+        "slots": [
+          {
+            "name": "stone",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "gold",
+            "surface_id": "metal_smooth",
+            "source_color": "base/textures/surface/metal_smooth_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.46,
+            "metallic": 0.8,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "45404a676dcaf98bfd2fa19fc0335f21e0be83d919c5d9ab9db501dfedf1fb36"
+      },
+      "hall_portal_mid.glb": {
+        "metrics": {
+          "tris": 1836,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 110232
+        },
+        "bounds_min": [
+          -1.638,
+          0.0,
+          -0.8396
+        ],
+        "bounds_max": [
+          1.638,
+          4.5396,
+          0.2844
+        ],
+        "size": [
+          3.276,
+          4.54,
+          1.124
+        ],
+        "slots": [
+          {
+            "name": "stone.001",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "gold.001",
+            "surface_id": "metal_smooth",
+            "source_color": "base/textures/surface/metal_smooth_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.46,
+            "metallic": 0.8,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "db33dc7bb5906d9463b1fcedb641884c1dc4ed33f65e38f134206adc5c511e8c"
+      },
+      "hall_portal_far.glb": {
+        "metrics": {
+          "tris": 144,
+          "pixels": 16384,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 15276
+        },
+        "bounds_min": [
+          -1.638,
+          0.0,
+          -0.8463
+        ],
+        "bounds_max": [
+          1.638,
+          4.5396,
+          0.2556
+        ],
+        "size": [
+          3.276,
+          4.54,
+          1.102
+        ],
+        "slots": [
+          {
+            "name": "stone.002",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.82,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "0be13c640416ed37a2c6acee0f08b03f6a5393d66236be37367d86303a92c0cc"
+      }
+    },
+    "hall_eave_bracket": {
+      "hall_eave_bracket.glb": {
+        "metrics": {
+          "tris": 688,
+          "pixels": 262144,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 58504
+        },
+        "bounds_min": [
+          -0.5004,
+          0.0,
+          -0.2279
+        ],
+        "bounds_max": [
+          0.5004,
+          0.8028,
+          0.6887
+        ],
+        "size": [
+          1.001,
+          0.803,
+          0.917
+        ],
+        "slots": [
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "gold",
+            "surface_id": "metal_smooth",
+            "source_color": "base/textures/surface/metal_smooth_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.46,
+            "metallic": 0.8,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "c9ea7720f33cbba753400ecc32499424e589451cbdb2650ce4c03327f32d77aa"
+      },
+      "hall_eave_bracket_mid.glb": {
+        "metrics": {
+          "tris": 688,
+          "pixels": 65536,
+          "materials": 2,
+          "draws": 2,
+          "alpha": 0,
+          "bytes": 48080
+        },
+        "bounds_min": [
+          -0.5004,
+          0.0,
+          -0.2279
+        ],
+        "bounds_max": [
+          0.5004,
+          0.8028,
+          0.6887
+        ],
+        "size": [
+          1.001,
+          0.803,
+          0.917
+        ],
+        "slots": [
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "gold.001",
+            "surface_id": "metal_smooth",
+            "source_color": "base/textures/surface/metal_smooth_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.46,
+            "metallic": 0.8,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "dfaa9d1a533e40057e02f0f99202fa8022b5fd6aaf61e0e035f81444f622bedf"
+      },
+      "hall_eave_bracket_far.glb": {
+        "metrics": {
+          "tris": 616,
+          "pixels": 8192,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 38484
+        },
+        "bounds_min": [
+          -0.5004,
+          0.0,
+          -0.2279
+        ],
+        "bounds_max": [
+          0.5004,
+          0.8028,
+          0.6887
+        ],
+        "size": [
+          1.001,
+          0.803,
+          0.917
+        ],
+        "slots": [
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "35df7ca33dc3bface13a5ac914c21983056e61efe82df81f0118077bea4ace6b"
+      }
+    },
+    "hall_roof": {
+      "hall_roof.glb": {
+        "metrics": {
+          "tris": 7664,
+          "pixels": 589824,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 299856
+        },
+        "bounds_min": [
+          -5.5205,
+          0.0,
+          -4.2912
+        ],
+        "bounds_max": [
+          5.5205,
+          3.0623,
+          4.2912
+        ],
+        "size": [
+          11.041,
+          3.062,
+          8.582
+        ],
+        "slots": [
+          {
+            "name": "tile",
+            "surface_id": "clay",
+            "source_color": "base/textures/surface/clay_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "redwood",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "brick",
+            "surface_id": "brick_tile_wall",
+            "source_color": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "4206685f91a99c7e7adbb1d67ee531ed981831dbf65875f262d830f6836b2301"
+      },
+      "hall_roof_mid.glb": {
+        "metrics": {
+          "tris": 6046,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 154336
+        },
+        "bounds_min": [
+          -5.5205,
+          0.0,
+          -4.2912
+        ],
+        "bounds_max": [
+          5.5205,
+          3.0605,
+          4.2912
+        ],
+        "size": [
+          11.041,
+          3.061,
+          8.582
+        ],
+        "slots": [
+          {
+            "name": "tile.001",
+            "surface_id": "clay",
+            "source_color": "base/textures/surface/clay_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "redwood.001",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "brick.001",
+            "surface_id": "brick_tile_wall",
+            "source_color": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "dbe292117f70fd0df62293a919c67ba1e056cc8e0b7350b8f0a8b2ec5f57847f"
+      },
+      "hall_roof_far.glb": {
+        "metrics": {
+          "tris": 3068,
+          "pixels": 24576,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 82632
+        },
+        "bounds_min": [
+          -5.5198,
+          0.0,
+          -4.2912
+        ],
+        "bounds_max": [
+          5.5198,
+          3.0605,
+          4.2912
+        ],
+        "size": [
+          11.04,
+          3.061,
+          8.582
+        ],
+        "slots": [
+          {
+            "name": "tile.002",
+            "surface_id": "clay",
+            "source_color": "base/textures/surface/clay_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "redwood.002",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.67,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "brick.002",
+            "surface_id": "brick_tile_wall",
+            "source_color": "base/textures/facade/brick_tile_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.86,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "eeb9080602e18ef811d296c4eaa67901f9ae07567e8de0f5fcc462fe4712b74f"
+      }
+    },
+    "hall_round_column": {
+      "hall_round_column.glb": {
+        "metrics": {
+          "tris": 356,
+          "pixels": 131072,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 32912
+        },
+        "bounds_min": [
+          -0.2592,
+          0.0,
+          -0.2592
+        ],
+        "bounds_max": [
+          0.2592,
+          3.8088,
+          0.2592
+        ],
+        "size": [
+          0.518,
+          3.809,
+          0.518
+        ],
+        "slots": [
+          {
+            "name": "granite",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.76,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "ad60c6c67ad633b9913b5c4f591a9f5570c8418739d5e2d641cf1e2cdf1bb498"
+      },
+      "hall_round_column_mid.glb": {
+        "metrics": {
+          "tris": 212,
+          "pixels": 32768,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 13128
+        },
+        "bounds_min": [
+          -0.2592,
+          0.0,
+          -0.2592
+        ],
+        "bounds_max": [
+          0.2592,
+          3.8088,
+          0.2592
+        ],
+        "size": [
+          0.518,
+          3.809,
+          0.518
+        ],
+        "slots": [
+          {
+            "name": "granite.001",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.76,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "04b149942c917a5525c038344504dfe75c0353f8d55386dd878a65ecb321532c"
+      },
+      "hall_round_column_far.glb": {
+        "metrics": {
+          "tris": 140,
+          "pixels": 8192,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 6604
+        },
+        "bounds_min": [
+          -0.2592,
+          0.0,
+          -0.2592
+        ],
+        "bounds_max": [
+          0.2592,
+          3.8088,
+          0.2592
+        ],
+        "size": [
+          0.518,
+          3.809,
+          0.518
+        ],
+        "slots": [
+          {
+            "name": "granite.002",
+            "surface_id": "granite_wall",
+            "source_color": "base/textures/facade/granite_wall_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.76,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "16a765a2767d4407c738437dcd8187aab3da6204680a1c78d6f5c01634e5b73c"
+      }
+    },
+    "guanyin_statue": {
+      "guanyin_statue.glb": {
+        "metrics": {
+          "tris": 6372,
+          "pixels": 393216,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 166416
+        },
+        "bounds_min": [
+          -0.6003,
+          -0.0003,
+          -0.4651
+        ],
+        "bounds_max": [
+          0.6259,
+          1.6,
+          0.4667
+        ],
+        "size": [
+          1.226,
+          1.6,
+          0.932
+        ],
+        "slots": [
+          {
+            "name": "robe",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.68,
+            "metallic": 0.23,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "gilt",
+            "surface_id": "gilded_wood",
+            "source_color": "base/textures/surface/metal_smooth_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.57,
+            "metallic": 0.43,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "darkwood",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.66,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "2a4f7ca8cc2633c9955ecf2b6106009e40cdbc3a5b8d9ada65c9c629b4e7f317"
+      },
+      "guanyin_statue_mid.glb": {
+        "metrics": {
+          "tris": 3514,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 91112
+        },
+        "bounds_min": [
+          -0.6003,
+          -0.0007,
+          -0.4584
+        ],
+        "bounds_max": [
+          0.5934,
+          1.6,
+          0.4569
+        ],
+        "size": [
+          1.194,
+          1.601,
+          0.915
+        ],
+        "slots": [
+          {
+            "name": "robe.001",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.68,
+            "metallic": 0.23,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "gilt.001",
+            "surface_id": "gilded_wood",
+            "source_color": "base/textures/surface/metal_smooth_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.57,
+            "metallic": 0.43,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "darkwood.001",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.66,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "460929504d7d5c87a57c4019c42863226d3ad845d94e6e0626e0f641df14c413"
+      },
+      "guanyin_statue_far.glb": {
+        "metrics": {
+          "tris": 1416,
+          "pixels": 24576,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 43776
+        },
+        "bounds_min": [
+          -0.6059,
+          -0.0009,
+          -0.4646
+        ],
+        "bounds_max": [
+          0.5772,
+          1.5997,
+          0.4463
+        ],
+        "size": [
+          1.183,
+          1.601,
+          0.911
+        ],
+        "slots": [
+          {
+            "name": "robe.002",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.68,
+            "metallic": 0.23,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "gilt.002",
+            "surface_id": "gilded_wood",
+            "source_color": "base/textures/surface/metal_smooth_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.57,
+            "metallic": 0.43,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "darkwood.002",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.66,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "870a53bd630587d30ecb8a799368910a291f3212278420cf1d45d596e4abbb7b"
+      }
+    },
+    "fortune_stick_cup": {
+      "fortune_stick_cup.glb": {
+        "metrics": {
+          "tris": 3032,
+          "pixels": 393216,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 134392
+        },
+        "bounds_min": [
+          -0.084,
+          0.0031,
+          -0.084
+        ],
+        "bounds_max": [
+          0.0849,
+          0.3998,
+          0.084
+        ],
+        "size": [
+          0.169,
+          0.397,
+          0.168
+        ],
+        "slots": [
+          {
+            "name": "cupwood",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.76,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "rope",
+            "surface_id": "fabric_plain",
+            "source_color": "base/textures/surface/fabric_plain_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.88,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "bamboo",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.64,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "8ec11e198b8c5eb8081cfedd29e6a7aba2a2a143a9284e2f536a422b272621c9"
+      },
+      "fortune_stick_cup_mid.glb": {
+        "metrics": {
+          "tris": 872,
+          "pixels": 98304,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 35944
+        },
+        "bounds_min": [
+          -0.0842,
+          0.0031,
+          -0.0842
+        ],
+        "bounds_max": [
+          0.0841,
+          0.4,
+          0.0842
+        ],
+        "size": [
+          0.168,
+          0.397,
+          0.168
+        ],
+        "slots": [
+          {
+            "name": "cupwood.001",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.76,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "rope.001",
+            "surface_id": "fabric_plain",
+            "source_color": "base/textures/surface/fabric_plain_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.88,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "bamboo.001",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.64,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "c4f9eb1bc863fc15a100f76b56aadbbc3aea60c732a0f0739486a1d865018e1a"
+      },
+      "fortune_stick_cup_far.glb": {
+        "metrics": {
+          "tris": 704,
+          "pixels": 24576,
+          "materials": 3,
+          "draws": 3,
+          "alpha": 0,
+          "bytes": 23800
+        },
+        "bounds_min": [
+          -0.0852,
+          0.0031,
+          -0.0852
+        ],
+        "bounds_max": [
+          0.0852,
+          0.4,
+          0.0852
+        ],
+        "size": [
+          0.17,
+          0.397,
+          0.17
+        ],
+        "slots": [
+          {
+            "name": "cupwood.002",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.76,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "rope.002",
+            "surface_id": "fabric_plain",
+            "source_color": "base/textures/surface/fabric_plain_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.88,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          },
+          {
+            "name": "bamboo.002",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.64,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "872bf4499ccc96e0dd90903a9ba9aefbb3671726f4a948cc4cf762cd873527a2"
+      }
+    },
+    "moon_blocks": {
+      "moon_blocks.glb": {
+        "metrics": {
+          "tris": 648,
+          "pixels": 131072,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 25108
+        },
+        "bounds_min": [
+          -0.0666,
+          0.0,
+          -0.0494
+        ],
+        "bounds_max": [
+          0.0664,
+          0.02,
+          0.0111
+        ],
+        "size": [
+          0.133,
+          0.02,
+          0.061
+        ],
+        "slots": [
+          {
+            "name": "redcup",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.64,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "892bfa76663ddefd58063a611ca0af1c7d537afe94e6f6f19053322a057534ff"
+      },
+      "moon_blocks_mid.glb": {
+        "metrics": {
+          "tris": 320,
+          "pixels": 32768,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 11908
+        },
+        "bounds_min": [
+          -0.0666,
+          0.0,
+          -0.0495
+        ],
+        "bounds_max": [
+          0.0664,
+          0.02,
+          0.0111
+        ],
+        "size": [
+          0.133,
+          0.02,
+          0.061
+        ],
+        "slots": [
+          {
+            "name": "redcup.001",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.64,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "c0af436e302bf3021c8c7afebbde54332b4233aa26b3e6c6ab3da6fcd43c5c10"
+      },
+      "moon_blocks_far.glb": {
+        "metrics": {
+          "tris": 168,
+          "pixels": 8192,
+          "materials": 1,
+          "draws": 1,
+          "alpha": 0,
+          "bytes": 6812
+        },
+        "bounds_min": [
+          -0.0666,
+          0.0,
+          -0.0491
+        ],
+        "bounds_max": [
+          0.0664,
+          0.02,
+          0.0111
+        ],
+        "size": [
+          0.133,
+          0.02,
+          0.06
+        ],
+        "slots": [
+          {
+            "name": "redcup.002",
+            "surface_id": "wood_raw",
+            "source_color": "base/textures/surface/wood_raw_1024_c.webp",
+            "texture_mode": "PBR",
+            "roughness": 0.64,
+            "metallic": 0,
+            "status": "PASS_STRUCTURAL",
+            "art_review": "pending"
+          }
+        ],
+        "sha256": "c18d00e249fb8ed68ca858b8955f96c94af792bdb3881b926b11dc9be2f08fc9"
+      }
+    }
+  },
+  "notes": [
+    "Structural PASS is local: textures, UV, normals, roughness and metallic are present; visual review remains pending; no claim of runtime/registry CI enforcement.",
+    "Gilded wood uses metal_smooth color-derived gold patina with wood_raw normal; colored surface classification represents the coating over wood. Rope band uses existing fabric_plain color+normal as plant fiber approximation."
+  ]
+}

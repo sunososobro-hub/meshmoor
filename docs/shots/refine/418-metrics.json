@@ -1,0 +1,556 @@
+{
+  "acacia": [
+    {
+      "deg": 0,
+      "px": 180,
+      "back": false,
+      "old": {
+        "pixels": 6037,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 7624,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.774,
+      "quadPixels": 32400,
+      "passedAlphaPixels": 7624,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 19962,
+        "maskDiff": 11
+      }
+    },
+    {
+      "deg": 45,
+      "px": 180,
+      "back": false,
+      "old": {
+        "pixels": 6097,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 5976,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.701,
+      "quadPixels": 45966,
+      "passedAlphaPixels": 10786,
+      "overlapPixels": 4810,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 28300,
+        "maskDiff": 22
+      }
+    },
+    {
+      "deg": 90,
+      "px": 180,
+      "back": false,
+      "old": {
+        "pixels": 6111,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 7624,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.705,
+      "quadPixels": 32400,
+      "passedAlphaPixels": 7624,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 20042,
+        "maskDiff": 11
+      }
+    },
+    {
+      "deg": 0,
+      "px": 72,
+      "back": false,
+      "old": {
+        "pixels": 990,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 1215,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.785,
+      "quadPixels": 5184,
+      "passedAlphaPixels": 1215,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 3270,
+        "maskDiff": 3
+      }
+    },
+    {
+      "deg": 45,
+      "px": 72,
+      "back": false,
+      "old": {
+        "pixels": 995,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 944,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.699,
+      "quadPixels": 7480,
+      "passedAlphaPixels": 1726,
+      "overlapPixels": 782,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 4559,
+        "maskDiff": 6
+      }
+    },
+    {
+      "deg": 90,
+      "px": 72,
+      "back": false,
+      "old": {
+        "pixels": 1002,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 1215,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.715,
+      "quadPixels": 5184,
+      "passedAlphaPixels": 1215,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 3231,
+        "maskDiff": 3
+      }
+    },
+    {
+      "deg": 0,
+      "px": 48,
+      "back": false,
+      "old": {
+        "pixels": 450,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 542,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.807,
+      "quadPixels": 2304,
+      "passedAlphaPixels": 542,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 1429,
+        "maskDiff": 2
+      }
+    },
+    {
+      "deg": 45,
+      "px": 48,
+      "back": false,
+      "old": {
+        "pixels": 455,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 408,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.729,
+      "quadPixels": 3268,
+      "passedAlphaPixels": 752,
+      "overlapPixels": 344,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 2064,
+        "maskDiff": 4
+      }
+    },
+    {
+      "deg": 90,
+      "px": 48,
+      "back": false,
+      "old": {
+        "pixels": 460,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 542,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.728,
+      "quadPixels": 2304,
+      "passedAlphaPixels": 542,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 1430,
+        "maskDiff": 2
+      }
+    },
+    {
+      "deg": 45,
+      "px": 72,
+      "back": true,
+      "old": {
+        "pixels": 995,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 944,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.699,
+      "quadPixels": 7480,
+      "passedAlphaPixels": 1726,
+      "overlapPixels": 782,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 4559,
+        "maskDiff": 6
+      }
+    },
+    {
+      "deg": 45,
+      "px": 180,
+      "back": true,
+      "old": {
+        "pixels": 6097,
+        "triangles": 227,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 5976,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.701,
+      "quadPixels": 45966,
+      "passedAlphaPixels": 10786,
+      "overlapPixels": 4810,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 28300,
+        "maskDiff": 22
+      }
+    }
+  ],
+  "betel_palm": [
+    {
+      "deg": 0,
+      "px": 180,
+      "back": false,
+      "old": {
+        "pixels": 1572,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 1994,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.569,
+      "quadPixels": 32400,
+      "passedAlphaPixels": 1994,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 7115,
+        "maskDiff": 8
+      }
+    },
+    {
+      "deg": 45,
+      "px": 180,
+      "back": false,
+      "old": {
+        "pixels": 1484,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 1902,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.469,
+      "quadPixels": 45966,
+      "passedAlphaPixels": 2812,
+      "overlapPixels": 910,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 10318,
+        "maskDiff": 6
+      }
+    },
+    {
+      "deg": 90,
+      "px": 180,
+      "back": false,
+      "old": {
+        "pixels": 1525,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 1994,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.385,
+      "quadPixels": 32400,
+      "passedAlphaPixels": 1994,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 7115,
+        "maskDiff": 8
+      }
+    },
+    {
+      "deg": 0,
+      "px": 72,
+      "back": false,
+      "old": {
+        "pixels": 263,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 294,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.605,
+      "quadPixels": 5184,
+      "passedAlphaPixels": 294,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 1195,
+        "maskDiff": 0
+      }
+    },
+    {
+      "deg": 45,
+      "px": 72,
+      "back": false,
+      "old": {
+        "pixels": 283,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 308,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.555,
+      "quadPixels": 7480,
+      "passedAlphaPixels": 440,
+      "overlapPixels": 132,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 1677,
+        "maskDiff": 2
+      }
+    },
+    {
+      "deg": 90,
+      "px": 72,
+      "back": false,
+      "old": {
+        "pixels": 279,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 294,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.436,
+      "quadPixels": 5184,
+      "passedAlphaPixels": 294,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 1196,
+        "maskDiff": 0
+      }
+    },
+    {
+      "deg": 0,
+      "px": 48,
+      "back": false,
+      "old": {
+        "pixels": 131,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 140,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.585,
+      "quadPixels": 2304,
+      "passedAlphaPixels": 140,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 543,
+        "maskDiff": 3
+      }
+    },
+    {
+      "deg": 45,
+      "px": 48,
+      "back": false,
+      "old": {
+        "pixels": 131,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 144,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.478,
+      "quadPixels": 3268,
+      "passedAlphaPixels": 196,
+      "overlapPixels": 52,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 752,
+        "maskDiff": 2
+      }
+    },
+    {
+      "deg": 90,
+      "px": 48,
+      "back": false,
+      "old": {
+        "pixels": 149,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 140,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.403,
+      "quadPixels": 2304,
+      "passedAlphaPixels": 140,
+      "overlapPixels": 0,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 543,
+        "maskDiff": 3
+      }
+    },
+    {
+      "deg": 45,
+      "px": 72,
+      "back": true,
+      "old": {
+        "pixels": 283,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 308,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.555,
+      "quadPixels": 7480,
+      "passedAlphaPixels": 440,
+      "overlapPixels": 132,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 1677,
+        "maskDiff": 2
+      }
+    },
+    {
+      "deg": 45,
+      "px": 180,
+      "back": true,
+      "old": {
+        "pixels": 1484,
+        "triangles": 196,
+        "calls": 1
+      },
+      "new": {
+        "pixels": 1902,
+        "triangles": 4,
+        "calls": 1
+      },
+      "iou": 0.469,
+      "quadPixels": 45966,
+      "passedAlphaPixels": 2812,
+      "overlapPixels": 910,
+      "trimmed": {
+        "triangles": 8,
+        "calls": 1,
+        "quadPixels": 10318,
+        "maskDiff": 6
+      }
+    }
+  ]
+}
