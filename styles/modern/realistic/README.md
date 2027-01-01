@@ -162,3 +162,20 @@ CC0 1.0, original work, all made by code.
 ## Ruined-city street pieces
 
 `street/`, `vehicles/wrecks/` and two things in `props/` (military backpack, arm bandage). Metres, front +z; `fire_escape` has its back at z = 0, its drop ladder ends 0.9 m above y = 0; `pole_fallen` starts at its stump (origin) and runs towards +x; `litter_*` are patches meant to be repeated and turned. One shared picture, `tex/debris_c.jpg` (16 tiles), with tint and soft shadow in `COLOR_0`. All made by code: `python3 tools/props/street/apocalypse.py [name ...]` (needs numpy, scipy, pillow); `vehicles/wrecks/sedan_wrecked.glb` is our `sedan_body_mid` crumpled and rusted by `python3 tools/vehicles/wrecks/wreck.py`. No text, no logo.
+
+## 車站零件（5）：月台門、紅橫樑、八角窗、長椅、資訊牌外框
+
+蓋車站裡面用的，配 `base/textures/railway/` 的車站材質（天花板、牆磚、導盲磚、橘浪板、灰金屬板；一張鋪多大看 [`base/README.md`](../../../base/README.md)）。都有 `_mid`、`_far`，節點名三級相同。沒有業者標誌、沒有文字。公尺，底在 y = 0，+z 是乘客那一側，x 沿著月台。
+
+| 檔 | 尺寸（寬 × 高 × 深） | 接法 |
+|---|---|---|
+| `fittings/platform_gate` | 4.00 × 1.34 × 0.19 | 每 4 m 放一段，左右直接相接，兩段的半根柱子合成一根。滑門 `gate_L` 沿 x 移 -0.92、`gate_R` 移 +0.92 是全開，門洞淨寬 1.84。底座深 0.18，離月台邊留 7 cm 以上 |
+| `interiors/structure/station_beam_red` | 4.00 × 0.45 × 0.17 | 每 4 m 一段。兩面中間各有 3.86 × 0.35 m 的平面可以貼字。換色改材質 `PaintRed` 的顏色 |
+| `fittings/window_octagon` | 1.20 × 1.20 × 0.16 | 牆上開對邊 1.12 m 的八角洞（平的一邊朝下），洞中心在零件底往上 0.60 m；牆厚中心放 z = 0，牆厚 12 cm 剛好夾住 |
+| `furniture/leisure/platform_bench` | 1.80 × 0.85 × 0.51 | 椅背在 -z，離牆 30 cm 以上 |
+| `fittings/info_board_frame` | 1.48 × 2.15 × 0.32 | `face_front`、`face_back` 是空白牌面，1.19 × 1.24 m，UV 是整張 0..1，換材質 `InfoFace` 的貼圖就能放內容 |
+
+- 材質：`EnamelSteel`（烤漆，顏色在 `COLOR_0`）、`PaintRed`、`InfoFace`、`Glass`（透明，只有係數）、`WoodRaw`（長椅木條，縮小的 `surface/wood_raw`，ambientCG Wood096，CC0）。前四種是平滑表面，不用貼圖。`COLOR_0` 也含淡淡的遮蔽。
+- 遠近：`_mid` 大約 12 m 外，`_far` 大約 35 m 外（推測值，遊戲裡未實測）。
+- 擺起來的樣子：[示意月台](../../../docs/shots/refine/522-platform.jpg)、[三級比較](../../../docs/shots/refine/522-parts.jpg)。
+- 自製，CC0 1.0：`python3 tools/props/fittings/station.py`（會順便烘焙並寫進 `index.json`）。
