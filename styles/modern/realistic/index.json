@@ -619,6 +619,21 @@
      ],
      "parts": [],
      "note": "樹幹直，最低的葉子離地 2.55 公尺；材質 Forest，和山林樹共用一張圖"
+    },
+    "betel_palm": {
+     "zh": "檳榔樹（寫實）",
+     "file": "nature/farm/betel_palm.glb",
+     "mid": "nature/farm/betel_palm_mid.glb",
+     "far": "nature/farm/betel_palm_far.glb",
+     "tris": 748,
+     "tris_mid": 186,
+     "tris_far": 48,
+     "size": [
+      4.05,
+      9.85,
+      3.98
+     ],
+     "parts": []
     }
    }
   },

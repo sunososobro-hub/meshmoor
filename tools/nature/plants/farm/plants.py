@@ -1,0 +1,106 @@
+"""Betel palm, rice, acacia and banana as they look, made to be drawn by the thousand.
+  python3 tools/nature/plants/farm/atlas.py && python3 tools/nature/plants/farm/plants.py [names] && THREE_DIR=<three package> node tools/nature/plants/forest/bake.mjs farm && python3 tools/nature/plants/farm/plants.py far [names]      then tools/bake.py on the files and tools/catalog.py --update
+Same rules as the wood in ../forest/trees.py (vertex fields, _mid, _far, which side is the front), so a game draws them with the same code; the picture is another one: materials `Farm` and `FarmFar`.
+Every kind fills the outer box of its low-poly namesake in styles/taiwan/lowpoly/nature (BOX), so it can take its place."""
+import importlib.util, json, math, os, sys
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+def _load(name, *p): s = importlib.util.spec_from_file_location(name, os.path.join(HERE, *p)); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+A = _load('farm_atlas', 'atlas.py'); sys.path.insert(0, os.path.join(HERE, '..', 'forest'))
+import trees as F                                       # the wood: mesh, paths, and how a file is written
+from trees import Mesh, V, UP, nz, path
+uv, OUT, S = A.uv, A.OUT, A.S
+FAR, FAR_S = 256, 1024
+BOX = {'betel_palm': ((-2.058, 0, -1.963), (1.991, 9.848, 2.012)), 'rice_patch': ((-1.086, 0, -1.150), (1.108, .650, 1.128)), 'acacia': ((-2.776, -.046, -2.507), (2.676, 7.327, 2.620)), 'banana': ((-1.546, 0, -1.446), (1.718, 3.238, 1.542))}
+
+def save(m, name, far=False):
+    """written by the wood's own writer, then pointed at the farm's pictures"""
+    f = f'{OUT}/{name}.glb'; F.save(m, name, f, far); d = open(f, 'rb').read(); n = int.from_bytes(d[12:16], 'little'); j = json.loads(d[20:20 + n]); b = d[28 + n:]
+    for i in j['images']: i['uri'] = i['uri'].replace('forest_', 'farm_')
+    for q in j['materials']: q['name'] = q['name'].replace('Forest', 'Farm')
+    j['asset']['generator'] = 'meshmoor farm'; F.save_glb(f, j, b[:j['buffers'][0]['byteLength']])
+def fit(m, name):
+    """stretched to the box of the low-poly one; what is under the ground stays there"""
+    lo, hi = (np.array(q, float) for q in BOX[name]); P = np.concatenate(m.P); a, b = P.min(0), P.max(0); k = (hi - lo) / (b - a); k[1] = hi[1] / b[1]
+    for p in m.P: p[:, 0] = lo[0] + (p[:, 0] - a[0]) * k[0]; p[:, 2] = lo[2] + (p[:, 2] - a[2]) * k[2]; p[:, 1] *= k[1]
+    m.k = k; return m
+
+# ---------- parts ----------
+def tube(m, P, R, sides, pic, dark=1., v0=0., v1=1., light=None, flutter=0., cap=False):
+    """a round stem. pic = a strip (repeats, 6.4 m a turn) or a cell (v0..v1 of it along the stem); goes round there and back, so there is no seam"""
+    P = np.asarray(P, float); n = len(P); R = np.broadcast_to(R, n); f = None; L = v0; X, N, U, W, C, I = [], [], [], [], [], []; D = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    for i in range(n):
+        d = nz(P[min(i + 1, n - 1)] - P[max(i - 1, 0)]); f = nz(np.cross(d, V(.3, .1, 1))) if f is None else nz(f - d * (f @ d)); s = np.cross(d, f)
+        for k in range(sides + 1):
+            a = 2 * math.pi * k / sides; q = f * math.cos(a) + s * math.sin(a); u = 1 - abs(1 - 2 * k / sides); X.append(P[i] + q * R[i]); N.append(q); W.append((flutter, .5)); c = dark[i] if np.ndim(dark) else dark; C.append(c)
+            if pic in A.STRIP: x0, x1 = A.STRIP[pic]; U.append(((x0 + (x1 - x0) * u) / S, v0 + D[i] / 6.4))
+            else: U.append(uv(pic, u, v0 + (v1 - v0) * D[i] / D[-1]))
+    q = sides + 1
+    for i in range(n - 1):
+        for k in range(sides): a = i * q + k; I += [(a, a + 1, a + q), (a + 1, a + q + 1, a + q)]
+    m.add(X, N, U, W, np.array(C), I)
+def sheet(m, M, side, up, W, cell, normal, light, phase, stiff, us=(0, .5, 1), fold=.0, vs=None, flip=False, uspan=(0, 1)):
+    """a long leaf along the points M: side, up = its directions at every point, W = its width there, fold = how far the edges hang (-) or stand up (+), as a share of half the width"""
+    n = len(M); vs = np.linspace(0, 1, n) if vs is None else vs; X, N, U, T, C = [], [], [], [], []; fold = np.broadcast_to(fold, n)
+    for i in range(n):
+        for u in us:
+            x = (u - .5) * 2; c = math.cos(fold[i]); s = math.sin(fold[i]); p = M[i] + side[i] * x * W[i] / 2 * c + up[i] * abs(x) * W[i] / 2 * s; X.append(p); N.append(nz(normal(p, up[i], side[i] * np.sign(x), fold[i]))); uu = uspan[0] + (uspan[1] - uspan[0]) * (1 - u if flip else u); U.append(uv(cell, uu, vs[i])); T.append((stiff(vs[i], abs(x)), phase)); C.append(light(p, vs[i], abs(x)))
+    c = len(us); m.add(X, N, U, T, np.array(C), [t for k in range(n - 1) for x in range(c - 1) for q in [k * c + x] for t in ((q, q + 1, q + c), (q + 1, q + c + 1, q + c))])
+def bow(p, a, e, L, n, hang, twist=0., grow=1.6):
+    """the line of a leaf that starts at p towards a (round) and e (up), and bows down by hang over its length. Returns points, sides, ups"""
+    o = V(math.cos(a), 0, math.sin(a)); M, E = [np.array(p, float)], [e]
+    for i in range(n): t = (i + .5) / n; ee = e - hang * t ** grow; M.append(M[-1] + (o * math.cos(ee) + UP * math.sin(ee)) * L / n); E.append(e - hang * ((i + 1) / n) ** grow)
+    M = np.array(M); s0 = V(-math.sin(a), 0, math.cos(a)); sd, up = [], []
+    for i, ee in enumerate(E): u = -o * math.sin(ee) + UP * math.cos(ee); w = twist * i / n; sd.append(s0 * math.cos(w) + u * math.sin(w)); up.append(u * math.cos(w) - s0 * math.sin(w))
+    return M, np.array(sd), np.array(up)
+def card(m, p, d, side, w, h, cell, normal, light, phase, rows=1, bend=0., fold=0., stiff=(.2, 1.), flip=False, wide=False):
+    """a small picture standing on p along d, bowed over by bend"""
+    side = nz(side - d * (side @ d)); up = np.cross(side, d); M, sd, u2 = [], [], []
+    for i in range(rows + 1): t = i / rows; M.append(p + d * h * (t - .18 * abs(bend) * t * t) - up * h * bend * t * t); u2.append(nz(up + d * 2 * bend * t)); sd.append(side)
+    sheet(m, np.array(M), sd, u2, [w] * (rows + 1), cell, normal, light, phase, lambda v, x: stiff[0] + (stiff[1] - stiff[0]) * v, (0, .5, 1) if wide else (0, 1), fold, flip=flip)
+
+# ---------- betel palm ----------
+def betel(kind):
+    """a slim ringed trunk, a green sleeve, and a small crown of great feathers that stand up when young and hang when old"""
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(3); lean = lambda y: V(.05 * math.sin(y * .42), 0, .05 * math.sin(y * .33 + 1)) - V(0, 0, .05 * math.sin(1)); ST, SH = 7.05, 7.95
+    ys = [-.18, .12, .6, 2.4, 4.6, ST] if near else [-.18, .5, ST]; R = np.interp(ys, [-.2, .12, .6, 2.4, 7.05], [.170, .135, .108, .098, .080]); tube(m, [lean(y) + UP * y for y in ys], R, 10 if near else 5, 'betel', [.62, .80, .95, .98, .92, .66] if near else [.66, .92, .72])
+    ys = [ST - .02, ST + .10, ST + .5, SH + .08] if near else [ST, ST + .2, SH + .05]; tube(m, [lean(y) + UP * y for y in ys], [.088, .116, .098, .056] if near else [.092, .112, .058], 8 if near else 4, 'shaft', [.74, .94, .86, .55] if near else [.85, .9, .6])
+    hub = lean(SH) + UP * SH; n = 13 if near else 12; cen = hub + UP * .1
+    def light(tone, old): return lambda p, v, x: np.clip((.40 + .62 * min(1, np.linalg.norm(p - hub) / 1.5) ** .85) * tone * (1 - .16 * old) * (1 if x else .97), .15, 1)
+    def normal(p, up, s, f): return nz(up * .9 + s * .30 + nz(p - cen + UP * .25) * .5 + UP * .2)
+    for i in range(n):
+        u = (i + .5) / n; a = i * 2.39996 + r.uniform(-.16, .16); L = 2.30 * r.uniform(.93, 1.05) * (1 - .10 * abs(u - .45)); e = 1.44 - 1.28 * u ** .9 + r.uniform(-.06, .06); hang = (.95 + .75 * u) * r.uniform(.92, 1.1); ph, tone, tw = r.random(), r.uniform(.90, 1.08), r.uniform(-.55, .55); cell = ('frond_a', 'frond_b')[i % 2]; fl = r.random() < .5
+        seg = 6 if near else 3; M, sd, up = bow(hub - UP * (.02 + .10 * u), a, e, L, seg, hang, tw, 1.35); T = np.linspace(0, 1, seg + 1); wide = L * .44; fold = -.18 - .55 * T - .25 * u if near else -.35 - .3 * T
+        sheet(m, M, sd, up, [wide] * (seg + 1), cell, normal, light(tone, u), ph, lambda v, x: .08 + .55 * v + .30 * x, fold=fold, flip=fl)
+        if near:                                       # leaflets do not lie in one plane: a second, narrower row that stands up in a V
+            q = slice(1, None); sheet(m, M[q], sd[q], up[q], [wide * .80] * seg, ('frond_b', 'frond_a')[i % 2], lambda p, up, s, f: nz(up * .8 - s * .35 + nz(p - cen) * .4 + UP * .3), light(tone * 1.06, u), ph, lambda v, x: .08 + .55 * v + .30 * x, fold=.42 - .40 * T[1:], vs=T[1:], flip=not fl)
+    M, sd, up = bow(hub - UP * .05, 1.0, 1.50, 1.75, 2 if near else 1, .12); sheet(m, M, sd, up, [.16] * len(M), 'frond_a', normal, lambda p, v, x: .95, .5, lambda v, x: .1 + .4 * v, us=(0, 1), uspan=(.36, .64))           # the spear: the next leaf, still closed
+    for i in range(3 if near else 2):                   # fruit under the sleeve
+        a = .6 + i * 2.2; o = V(math.cos(a), 0, math.sin(a)); p = lean(ST) + UP * (ST - .01) + o * .07
+        for k in range(2 if near else 1): card(m, p, nz(o * (.50 - .12 * k) - UP * .9), np.cross(o, UP) * (1 - k) + o * k, .52, .62, 'nuts', lambda p, up, s, f: nz(o + UP * .35), lambda p, v, x: .62 + .3 * v, .3 * i, 2 if near else 1, .18 * (1 - k), stiff=(.0, .12))
+    return fit(m, 'betel_palm')
+
+KINDS = {'betel_palm': ('檳榔樹（寫實）', betel, True)}
+
+# ---------- far ----------
+def far_cell(i, j): return (i * 4 + j) % (FAR_S // FAR), (i * 4 + j) // (FAR_S // FAR)
+ORDER = ['betel_palm', 'rice_patch', 'acacia', 'banana']
+def far(name):
+    """the wood's own far tree (three upright pictures and one from above), with the farm's places in the picture"""
+    F.KINDS[name] = (KINDS[name][0], KINDS[name][1], KINDS[name][2]); old = F.far_cell, F.FAR_S; F.far_cell, F.FAR_S = far_cell, FAR_S
+    try: return F.far(ORDER.index(name), name, KINDS[name][2])
+    finally: F.far_cell, F.FAR_S = old; del F.KINDS[name]
+def index():
+    f = os.path.join(OUT, '../../index.json'); J = json.load(open(f, encoding='utf8')); it = J['categories']['nature']['items']
+    for name, (zh, make, tree) in KINDS.items():
+        a, b, c = make(''), make('_mid'), far(name); P = np.concatenate(a.P); it[name] = dict(zh=zh, file=f'nature/farm/{name}.glb', mid=f'nature/farm/{name}_mid.glb', far=f'nature/farm/{name}_far.glb', tris=a.tris(), tris_mid=b.tris(), tris_far=c.tris(), size=[round(float(v), 2) for v in np.ptp(np.maximum(P, [-99, 0, -99]), 0)], parts=[])
+    open(f, 'w', encoding='utf8').write(json.dumps(J, ensure_ascii=False, indent=1) + '\n')
+if __name__ == '__main__':
+    only = [a for a in sys.argv[1:] if a in KINDS] or list(KINDS); J = {}
+    for name in only:
+        if 'far' in sys.argv: f = far(name); save(f, name + '_far', True); print(name + '_far', f.tris()); continue
+        a, b = KINDS[name][1](''), KINDS[name][1]('_mid'); save(a, name); save(b, name + '_mid'); P = np.concatenate(a.P); print(f'{name:12} near {a.tris():5} mid {b.tris():4}  stretched {a.k.round(2)} {b.k.round(2)}  box {P.min(0).round(2)} {P.max(0).round(2)}')
+    if 'far' in sys.argv: index()
+    else:
+        for name, (zh, make, tree) in KINDS.items(): R, H, x, z = F.box(make('')); J[name] = dict(R=R, H=H, x=x, z=z, tree=tree, cells=[far_cell(ORDER.index(name), j) for j in range(4)])
+        json.dump(J, open('/tmp/farm_far.json', 'w'))
