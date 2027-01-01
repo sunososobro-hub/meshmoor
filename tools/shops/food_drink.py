@@ -85,7 +85,7 @@ def chair(m, x, z, turn):
     m.beam(P(-.17, .9, .175), P(.17, .9, .175), .04, DWOOD, .13)
 
 # ---- tiled street front: one-bay shop with a tall tiled parapet, after the realistic reference pictures (2026-12-26) ----
-TAN, TGROUT, RAW, STAIN, SHUT, INOX, INOXD, BLACKM = '#b7ad98', '#7d7566', '#a5a196', '#99958a', '#8f9396', '#b9bfc2', '#80878b', '#26282a'
+TAN, TGROUT, RAW, SHUT, INOX, INOXD, BLACKM = '#b7ad98', '#7d7566', '#a5a196', '#8f9396', '#b9bfc2', '#80878b', '#26282a'
 
 def quadz(m, a, b, c, d, col):                  # both faces
     m.quad(a, b, c, d, col); m.quad(b, a, d, c, col)
@@ -123,9 +123,6 @@ def tilehouse(m, inner='#8d8a82', top=4.95, side_open=()):
         m.box(a, -1, -2.4, b, top - .35, zo, RAW)                        # side wall, bare render
         if zo < 1.1: m.box(a, 2.85, zo, b, top - .35, 1.1, RAW); m.box(a, -1, zo, b, .1, 1.1, RAW)
         x = s * 3.45
-        for k, (z, y, w, h) in enumerate(((-2.0, .1, .5, 1.1), (-.7, 2.6, .7, 1.4), (.35, .1, .35, .7), (-1.5, 3.3, .3, 1.2))):   # damp stains
-            X = x + s * .004; p = [(X, y, z + w), (X, y, z), (X, y + h, z + w * .25), (X, y + h * .7, z + w)]
-            m.quad(*(p if s > 0 else p[::-1]), STAIN)
         a, b = sorted((s * 3.45, s * 2.85))
         m.box(a, -1, 1.1, b, 2.85, 1.6, TAN)                             # tiled pier
         tiles(m, a, .5, b, 2.85, 1.6, .2, .14, s + 2); sidetiles(m, x, 1.1, 1.6, .5, 2.85, s, .14, .25)
@@ -215,6 +212,8 @@ def drink():
     for k in range(9): x = -2.85 + k * .46; m.rod((x, 1.75, -2.22), (x, 2.02, -2.22), .08, ('#e3d3ae', '#8a5a36', '#d9a13b')[k % 3], k=7)
     m.box(-3.0, 1.71, -2.38, 1.05, 1.75, -2.12, INOXD)
     lamps(m, (-1.6, .6), -.4)
+    from back import backs
+    backs(m, '#377aab', '#3ba3b4', extra=lambda b, s: b.ac(1.3, 2.46))
     return m
 
 def breakfast():
@@ -260,6 +259,8 @@ def breakfast():
     for k in range(10): x = -2.8 + k * .36; m.box(x, 1.9, -2.32, x + .24, 2.05 + .08 * (k % 3), -2.16, (PAPER, '#d9a35c', INOX)[k % 3])
     m.box(2.55, .1, -1.2, 3.15, 1.6, -.5, '#d5d8d8'); rect(m, 2.6, .9, 3.1, .93, -.495, INOXD)
     lamps(m, (-.4, 1.6), -.2)
+    from back import backs
+    backs(m, '#a85b3c', '#cb4a31', -1, lambda b, s: b.vent(-1.35, 2.62))
     return m
 
 def bush(m, x, z, r, h, seed):
@@ -324,6 +325,8 @@ def coffee():
     m.rod((1.35, .11, 2.3), (1.35, .14, 2.3), .2, BLACKM, k=10); m.rod((1.35, .14, 2.3), (1.35, .78, 2.3), .035, BLACKM, k=6); m.rod((1.35, .78, 2.3), (1.35, .82, 2.3), .36, WOOD, k=14)
     m.rod((1.35, .82, 2.3), (1.35, .94, 2.3), .07, '#a85b3c', k=8); m.ball((1.35, 1.0, 2.3), .09, LEAF, 6, 4, 1., .5, 2)
     chair(m, .65, 2.3, -math.pi / 2); chair(m, 2.05, 2.3, math.pi / 2)
+    from back import backs
+    backs(m, '#4f6b45', '#8a4a2c', extra=lambda b, s: b.ac(1.3, 2.46), sides=('left',))
     return m
 
 SHOPS = [(drink, 'drink_shop', '飲料店', {'vehicles/scooter': [[2.55, .11, 2.25, 75]]}),

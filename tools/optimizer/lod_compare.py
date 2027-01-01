@@ -22,12 +22,31 @@ SAMPLES = {
 MODELS = {f'styles/taiwan/lowpoly/{k}.glb': v for k, v in SAMPLES.items()}
 
 
-def compare(out, three, chrome, rounds, frames):
-    report = json.loads((out / 'lod.json').read_text())
+AUDIT_MODELS = {
+    **{p: n for p, n in MODELS.items() if n in ('醫院', '工廠', '塔式起重機', '高壓電塔', '龍柱', '水塔')},
+    'styles/taiwan/lowpoly/homes/highrise_apartment.glb': '高樓公寓',
+    'styles/taiwan/lowpoly/street/traffic_light.glb': '紅綠燈',
+    'styles/three-kingdoms/lowpoly/siege/ladder_cart.glb': '雲梯車',
+    'styles/modern/realistic/apparitions/drowned_1.glb': '溺屍',
+}
+
+
+def compare(out, three, chrome, rounds, frames, audit=False):
+    report = json.loads((out / ('audit.json' if audit else 'lod.json')).read_text())
     sources, models = {}, []
-    for i, (path, name) in enumerate(MODELS.items()):
+    for i, (path, name) in enumerate((AUDIT_MODELS if audit else MODELS).items()):
         row = report[path]
         urls = [f'/{i}-{j}.glb' for j in range(3)]
+        if audit:
+            sources[urls[0]] = Path(path)
+            tris = [row['near']['draw_triangles']]
+            for url, name_key in zip(urls[1:], ('mid', 'far')):
+                if row[name_key]['status'] != 'accepted':
+                    raise ValueError(f'{path} has no accepted {name_key}')
+                sources[url] = out / 'accepted' / (path[:-4] + '_' + name_key + '.glb')
+                tris.append(row[name_key]['metrics']['draw_triangles'])
+            models.append(dict(name=name, path=path, urls=urls, tris=tris))
+            continue
         for url, suffix in zip(urls, ('', '_mid', '_far')):
             sources[url] = out / (path[:-4] + suffix + '.glb')
         if sources[urls[0]].read_bytes() != Path(path).read_bytes():
@@ -35,7 +54,7 @@ def compare(out, three, chrome, rounds, frames):
         models.append(dict(name=name, path=path, urls=urls,
                            tris=[row[k]['triangles'] for k in ('near', 'mid', 'far')]))
     data = render(three, chrome, sources, Path(__file__).with_suffix('.js'),
-                  dict(models=models, rounds=rounds, frames=frames))
+                  dict(models=models, rounds=rounds, frames=frames, audit=audit))
     for key in ('sheet', 'preview'):
         (out / f'{key}.jpg').write_bytes(base64.b64decode(data.pop(key)))
     for path, item in data['models'].items():
@@ -57,6 +76,7 @@ if __name__ == '__main__':
     parser.add_argument('--chrome', required=True)
     parser.add_argument('--rounds', type=int, default=10, help='0 for images only')
     parser.add_argument('--frames', type=int, default=20)
+    parser.add_argument('--audit', action='store_true', help='benchmark the initial A4 batch')
     parser.add_argument('out', type=Path)
     args = parser.parse_args()
-    compare(args.out, args.three, args.chrome, args.rounds, args.frames)
+    compare(args.out, args.three, args.chrome, args.rounds, args.frames, args.audit)

@@ -1024,6 +1024,16 @@
       0.25,
       2.35
      ]
+    },
+    "delivery_box": {
+     "zh": "外送箱（裝在機車後面）",
+     "file": "vehicles/delivery_box.glb",
+     "tris": 144,
+     "size": [
+      0.47,
+      0.51,
+      0.49
+     ]
     }
    }
   },
@@ -1079,7 +1089,11 @@
      "zh": "石腳長椅",
      "file": "outdoor/bench_stone.glb",
      "tris": 504,
-     "size": [1.5, 0.89, 0.43],
+     "size": [
+      1.5,
+      0.89,
+      0.43
+     ],
      "mid": "outdoor/bench_stone_mid.glb"
     },
     "folding_chair": {
@@ -1169,13 +1183,21 @@
      "zh": "帳篷",
      "file": "outdoor/tent.glb",
      "tris": 367,
-     "size": [2.46, 1.64, 2.18]
+     "size": [
+      2.46,
+      1.64,
+      2.18
+     ]
     },
     "tent_large": {
      "zh": "大帳篷",
      "file": "outdoor/tent_large.glb",
      "tris": 550,
-     "size": [2.65, 1.7, 2.45]
+     "size": [
+      2.65,
+      1.7,
+      2.45
+     ]
     }
    }
   },
@@ -1430,11 +1452,11 @@
     "shrub_cluster": {
      "zh": "矮樹叢",
      "file": "street/shrub_cluster.glb",
-     "tris": 581,
+     "tris": 870,
      "size": [
       7.63,
       2.09,
-      6.0
+      5.99
      ]
     },
     "store_shell": {
@@ -1460,11 +1482,11 @@
     "street_lamp": {
      "zh": "路燈",
      "file": "street/street_lamp.glb",
-     "tris": 256,
+     "tris": 395,
      "size": [
       0.52,
-      8.64,
-      2.38
+      8.73,
+      2.46
      ]
     },
     "transformer_box": {
@@ -1500,7 +1522,7 @@
     "store_front_plum": {
      "zh": "便利商店（深紫）",
      "file": "street/store_front_plum.glb",
-     "tris": 2389,
+     "tris": 2306,
      "size": [
       8.8,
       5.54,
@@ -2169,6 +2191,26 @@
       2.3,
       0.19
      ]
+    },
+    "door_sill_stone": {
+     "zh": "大門門檻（石階）",
+     "file": "doors/door_sill_stone.glb",
+     "tris": 30,
+     "size": [
+      1.4,
+      0.05,
+      0.2
+     ]
+    },
+    "door_sill_steel": {
+     "zh": "大門門檻（鐵檻）",
+     "file": "doors/door_sill_steel.glb",
+     "tris": 30,
+     "size": [
+      1.4,
+      0.03,
+      0.2
+     ]
     }
    }
   },
@@ -2343,7 +2385,7 @@
     "drink_shop": {
      "zh": "飲料店",
      "file": "shops/drink_shop.glb",
-     "tris": 3317,
+     "tris": 3579,
      "size": [
       7.2,
       6.2,
@@ -2363,7 +2405,7 @@
     "breakfast_shop": {
      "zh": "早餐店",
      "file": "shops/breakfast_shop.glb",
-     "tris": 3571,
+     "tris": 3825,
      "size": [
       7.2,
       6.2,
@@ -2435,7 +2477,7 @@
     "coffee_shop": {
      "zh": "咖啡店",
      "file": "shops/coffee_shop.glb",
-     "tris": 4806,
+     "tris": 5052,
      "size": [
       7.6,
       6.46,
@@ -2465,7 +2507,7 @@
     "hot_pot_eatery": {
      "zh": "小吃火鍋店",
      "file": "shops/hot_pot_eatery.glb",
-     "tris": 5124,
+     "tris": 5362,
      "size": [
       7.26,
       6.2,
@@ -2571,7 +2613,7 @@
     "retail_shop": {
      "zh": "零售門市",
      "file": "shops/retail_shop.glb",
-     "tris": 3328,
+     "tris": 3574,
      "size": [
       7.49,
       6.6,
@@ -2616,6 +2658,116 @@
       18.0,
       9.52,
       14.0
+     ]
+    },
+    "supermarket_low": {
+     "zh": "超市（快賣完）",
+     "file": "shops/supermarket_low.glb",
+     "tris": 5778,
+     "size": [
+      13.4,
+      7.26,
+      9.3
+     ]
+    },
+    "supermarket_empty": {
+     "zh": "超市（架上空的）",
+     "file": "shops/supermarket_empty.glb",
+     "tris": 5166,
+     "size": [
+      13.4,
+      7.26,
+      9.3
+     ]
+    },
+    "convenience_plum": {
+     "zh": "便利商店（深紫，營業中）",
+     "file": "shops/convenience_plum.glb",
+     "tris": 2568,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_plum_low": {
+     "zh": "便利商店（深紫，快賣完）",
+     "file": "shops/convenience_plum_low.glb",
+     "tris": 2088,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_plum_empty": {
+     "zh": "便利商店（深紫，架上空的）",
+     "file": "shops/convenience_plum_empty.glb",
+     "tris": 1800,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_brick": {
+     "zh": "便利商店（磚紅，營業中）",
+     "file": "shops/convenience_brick.glb",
+     "tris": 2471,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_brick_low": {
+     "zh": "便利商店（磚紅，快賣完）",
+     "file": "shops/convenience_brick_low.glb",
+     "tris": 1991,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_brick_empty": {
+     "zh": "便利商店（磚紅，架上空的）",
+     "file": "shops/convenience_brick_empty.glb",
+     "tris": 1703,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "shop_shutter": {
+     "zh": "店面鐵捲門（一片）",
+     "file": "shops/shop_shutter.glb",
+     "tris": 232,
+     "size": [
+      1.3,
+      3.05,
+      0.07
+     ]
+    },
+    "shop_shutter_pried": {
+     "zh": "店面鐵捲門（被撬開，一片）",
+     "file": "shops/shop_shutter_pried.glb",
+     "tris": 720,
+     "size": [
+      1.3,
+      3.0,
+      0.65
+     ]
+    },
+    "shop_notice": {
+     "zh": "今日公休告示",
+     "file": "shops/shop_notice.glb",
+     "tris": 340,
+     "size": [
+      0.68,
+      0.88,
+      0.01
      ]
     }
    }
