@@ -2,6 +2,11 @@
 	"credit": {"name": "@alonsohsu", "url": "https://www.threads.com/@alonsohsu"},
 	"ground": {},
 	"models": {
+		"trainHead": "styles/modern/realistic/vehicles/rail/metro_head.glb",
+		"trainMiddle": "styles/modern/realistic/vehicles/rail/metro_middle.glb",
+		"trainGangway": "styles/modern/realistic/vehicles/rail/metro_gangway.glb",
+		"trainHeadCabin": "styles/modern/realistic/vehicles/rail/metro_head_cabin.glb",
+		"trainMiddleCabin": "styles/modern/realistic/vehicles/rail/metro_middle_cabin.glb",
 		"cockpitCar": "styles/modern/realistic/vehicles/offroad_cockpit.glb",
 		"adColumn": "styles/taiwan/lowpoly/street/ad_pillar.glb",
 		"transmissionTower": "styles/taiwan/lowpoly/street/transmission_tower.glb",
@@ -420,6 +425,11 @@
 	},
 	"groups": ["人物", "武器與手持", "建物", "街道與車輛", "自然", "家具", "貼圖", "介面與字型", "音效"],
 	"info": {
+		"trainHead": {"zh": "電車車頭", "group": "街道與車輛", "sub": "交通工具"},
+		"trainMiddle": {"zh": "電車中間節", "group": "街道與車輛", "sub": "交通工具"},
+		"trainGangway": {"zh": "電車連通道", "group": "街道與車輛", "sub": "交通工具"},
+		"trainHeadCabin": {"zh": "電車車內（車頭）", "group": "街道與車輛", "sub": "交通工具"},
+		"trainMiddleCabin": {"zh": "電車車內（中間節）", "group": "街道與車輛", "sub": "交通工具"},
 		"cockpitCar": {"zh": "汽車駕駛座內裝", "group": "街道與車輛", "sub": "交通工具"},
 		"handsRideZombie": {"zh": "騎車的手（殭屍，第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
 		"handsRide": {"zh": "騎車的手（第一人稱）", "group": "街道與車輛", "sub": "交通工具"},
@@ -782,6 +792,12 @@
 		"wood_chip": {"zh": "木屑", "group": "建物", "sub": "門"}
 	},
 	"sounds": {
+		"rail_roll_loop": {"file": "base/sfx/vehicle/rail_roll_loop.wav", "zh": "電車・滾動", "group": "音效", "sub": "電車"},
+		"rail_motor_loop": {"file": "base/sfx/vehicle/rail_motor_loop.wav", "zh": "電車・馬達", "group": "音效", "sub": "電車"},
+		"rail_brake_loop": {"file": "base/sfx/vehicle/rail_brake_loop.wav", "zh": "電車・煞車", "group": "音效", "sub": "電車"},
+		"rail_clack": {"file": "base/sfx/vehicle/rail_clack.wav", "zh": "電車・過岔軌", "group": "音效", "sub": "電車"},
+		"rail_door_open": {"file": "base/sfx/vehicle/rail_door_open.wav", "zh": "電車・開門", "group": "音效", "sub": "電車"},
+		"rail_door_close": {"file": "base/sfx/vehicle/rail_door_close.wav", "zh": "電車・關門", "group": "音效", "sub": "電車"},
 		"car_start": {"file": "base/sfx/engine/car_start.wav", "zh": "小車・發動", "group": "音效", "sub": "開車"},
 		"car_idle_loop": {"file": "base/sfx/engine/car_idle_loop.wav", "zh": "小車・怠速", "group": "音效", "sub": "開車"},
 		"car_drive_loop": {"file": "base/sfx/engine/car_drive_loop.wav", "zh": "小車・高轉", "group": "音效", "sub": "開車"},
