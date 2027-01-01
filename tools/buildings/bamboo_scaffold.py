@@ -151,34 +151,43 @@ def part_deck(k):
     for i, c in enumerate(WOOD): k.box((.004 * (i - 1), (i - 1) * .235, .05), (1.49, .225, .036), c)
     for x in (-.6, .6): k.box((x, 0, .016), (.07, .66, .032), WOOD[1])
 
-def sheet(k, pts, normal):
-    """two lapped strips of net along a polyline, lashed top and bottom; the sag is nil at the ends so neighbours meet"""
-    for z0, z1 in ((.06, 1.0), (1.05, 2.0)):
-        rows, n = 1 if k.far else 5, len(pts) - 1
-        P = [[Vector((*pts[j], z0 + (z1 - z0) * i / rows)) + normal[j] * (0 if k.far else .035 * math.sin(math.pi * i / rows) * (1 + .6 * math.sin(j * 2.1 + i * 1.3 + z0 * 4)) * math.sin(math.pi * j / n) ** .5)
-              for j in range(n + 1)] for i in range(rows + 1)]
+def sheet(k, pts, out, mitre=None):
+    """two strips of net along a straight line, held by bamboo battens outside; folds are nil at both ends so neighbours meet.
+    mitre = index of the end that turns a building corner: its bulge follows the diagonal, so both faces share the edge"""
+    out = Vector(out); n = len(pts) - 1; along = (Vector((*pts[-1], 0)) - Vector((*pts[0], 0))).normalized(); size = (Vector(pts[-1]) - Vector(pts[0])).length
+    for z0, z1 in ((.03, 1.01), (1.04, 2.02)):
+        rows = 1 if k.far else 4; V, C = [], []
+        for i in range(rows + 1):
+            t = i / rows; row = []; C.append([])
+            for j in range(n + 1):
+                u = j / n; fold = 0 if k.far else math.sin(u * size * 21 + z0 * 2 + t * .9) * .6 + math.sin(u * size * 9.5 - t * 1.4 + z0 * 5) * .5
+                fold *= math.sin(math.pi * u) ** .4 if 0 < u < 1 else 0
+                bulge = .035 * math.sin(math.pi * t); q = Vector((*pts[j], z0 + (z1 - z0) * t)) + out * (.03 * fold * (.35 + math.sin(math.pi * t)) + bulge)
+                if mitre == j: q += along * (bulge if j else -bulge)
+                row.append(k.bm.verts.new(q))
+                C[-1].append([v * (1 + .3 * fold) * (.9 + .2 * t) for v in NET])
+            V.append(row)
         for i in range(rows):
             for j in range(n):
-                q = .86 + .28 * ((j * 7 + i * 5) % 4) / 3
-                c = [v * q for v in NET]
-                k.face((P[i][j], P[i][j + 1], P[i + 1][j + 1]), c); k.face((P[i][j], P[i + 1][j + 1], P[i + 1][j]), c)
-        if k.far: continue
-        for i, z in ((0, z0), (rows, z1)):                       # folded hem with eyelet ties
-            for j in range(n):
-                a, b = P[i][j] + normal[j] * .006, P[i][j + 1] + normal[j + 1] * .006; h = Vector((0, 0, .028))
-                k.face((a - h * (i > 0), b - h * (i > 0), b + h * (i == 0), a + h * (i == 0)), [v * .55 for v in NET])
-            for j in range(1, n, 2): k.box(P[i][j] + Vector((0, 0, .02 if i else -.02)), (.02, .02, .07), k.pal['tie'])
+                f = k.bm.faces.new((V[i][j], V[i][j + 1], V[i + 1][j + 1], V[i + 1][j])); f.smooth = True
+                for l, c in zip(f.loops, (C[i][j], C[i][j + 1], C[i + 1][j + 1], C[i + 1][j])): l[k.col] = (*c, 1)
+    p = lambda u, z, d: Vector((*pts[0], z)) + along * u + out * d
+    for z in (.09, 1.025, 1.95):
+        if not k.far or z == 1.025: k.pole(p(-.05, z, .065), p(size + .05, z, .065), R_BAR * .8, 2)
+    for u in (0,) if k.far else (0, size / 2):
+        k.pole(p(u, 0, .11), p(u, 2.05, .11), R_BAR * .85, 3)
+        for z in (.09, 1.025, 1.95): k.tie(p(u, z, .11), (0, 0, 1), R_BAR)
 
 def part_net(k):
-    n = 1 if k.far else 8
-    sheet(k, [(xl + W * j / n, -NET_Y) for j in range(n + 1)], [Vector((0, -1, 0))] * (n + 1))
+    n = 1 if k.far else 14
+    sheet(k, [(xl + W * j / n, -NET_Y) for j in range(n + 1)], (0, -1, 0))
 
 def part_net_corner(k):
-    c, e, n = D / 2, NET_Y, 1 if k.far else 5
-    sheet(k, [(-c + (e + c) * j / n, -e) for j in range(n + 1)], [Vector((0, -1, 0))] * (n + 1))
-    sheet(k, [(e, -e + (e + c) * j / n) for j in range(n + 1)], [Vector((1, 0, 0))] * (n + 1))
+    c, e, n = D / 2, NET_Y, 1 if k.far else 9
+    sheet(k, [(-c + (e + c) * j / n, -e) for j in range(n + 1)], (0, -1, 0), n)
+    sheet(k, [(e, -e + (e + c) * j / n) for j in range(n + 1)], (1, 0, 0), 0)
 
-PINK, GOLD, SKY, LAMP, LEAF = (.75, .06, .25), (.85, .45, .04), (.06, .40, .55), (1, .42, .08), (.10, .50, .07)
+PINK, GOLD, SKY, LAMP, LEAF = (.75, .06, .25), (.85, .45, .04), (.06, .40, .55), (1, .42, .08), (.38, .72, .08)
 
 def charm(k, name):
     """what makes it a fairy-tale street: lanterns, pennants, living leaves. All inside the plain part's plan except the 0.2 m in front"""
@@ -196,8 +205,8 @@ def charm(k, name):
         if k.far: return
         p = Vector(p)
         for i in range(n):
-            a = -math.pi / 2 + (i - (n - 1) / 2) * .9; d = Vector((math.cos(a), math.sin(a), .55)); s = Vector((-math.sin(a), math.cos(a), 0)) * .028
-            k.face((p, p + d * .09 + s, p + d * .2 - Vector((0, 0, .03)), p + d * .09 - s), LEAF)
+            a = -math.pi / 2 + (i - (n - 1) / 2) * .9; d = Vector((math.cos(a), math.sin(a), .55)); s = Vector((-math.sin(a), math.cos(a), 0)) * .042
+            k.face((p, p + d * .11 + s, p + d * .27 - Vector((0, 0, .04)), p + d * .11 - s), LEAF)
     c, y = D / 2, yf - .13
     if name == 'bay':
         lantern(0, y, LEVELS[3]); pennants((xl, y, LEVELS[2]), (xr, y, LEVELS[2]), 8)
