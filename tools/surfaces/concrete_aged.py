@@ -136,14 +136,18 @@ def gravel(count, small, large, power):
 def hairlines(cell, width):
     """Lines between cells of about `cell` millimeters, bent, `width` millimeters wide: 1 on the line"""
     n = int((METERS * 1000 / cell) ** 2)
-    p = rng.random((n, 2)) * W
+    p = np.zeros((0, 2))
+    for one in rng.random((n, 2)) * W:                  # two cells side by side would make one thick line
+        away = np.abs(p - one)
+        if not len(p) or np.hypot(*np.minimum(away, W - away).T).min() > .5 * cell * MM:
+            p = np.append(p, one[None], 0)
     y, x = np.mgrid[0:W, 0:W].astype(np.float32)
     way = [noise(cell / 2, cell * 2, 1.5) * cell * MM * .07 + noise(3, 24, 1.1) * MM * 1.1 for _ in range(2)]     # bent, and ragged along the grains
     q = np.stack([(y + way[0]) % W, (x + way[1]) % W], -1)
     d, _ = cKDTree(p, boxsize=W).query(q.reshape(-1, 2), 2, workers=-1)
     gap = (d[:, 1] - d[:, 0]).reshape(W, W)
     steep = np.hypot(np.roll(gap, -1, 0) - np.roll(gap, 1, 0), np.roll(gap, -1, 1) - np.roll(gap, 1, 1)) / 2
-    gap = gap / nd.maximum_filter(steep, 5, mode='wrap').clip(1.)                       # real distance: the same width everywhere
+    gap = gap / nd.maximum_filter(steep, 5, mode='wrap').clip(.3)                      # real distance: the same width everywhere
     return (1 - smooth(width * MM * .25, width * MM * .8, gap)).astype(np.float32)
 
 
@@ -189,7 +193,9 @@ light += show * (2 + 27 * np.tanh(tone * .9) + 6 * rock_l) - rim * 12
 light -= pit * 50 + pop * (24 + 20 * pop_tag) + line * 30
 light += 5 * np.clip(height - blur(height, 7), -1.2, 1.2)                # dust and shade in the low places
 light -= .85 * blur(light, 150)                         # large patches show the repeat: most of them go
-tint = show * np.clip(warm, -1.6, 1.6) * 3.
+band = blur(light, 26)                                  # and no spot may stand out so much that the eye finds it again
+light -= band - np.clip(band, band.mean() - 2.2 * band.std(), band.mean() + 2.2 * band.std())
+tint = show * np.clip(warm, -.8, 1.6) * 3.
 colour = MEAN + light[..., None] * np.array([1., 1., .98]) + hue * (bare * (1 - show))[..., None]
 colour[..., 0] += tint
 colour[..., 2] -= tint
@@ -209,7 +215,7 @@ def shrink(a, n):
 
 
 def normal_map(h, n, strength):
-    """from millimeters of height; slopes are averaged, so the small picture is as bumpy as the large one"""
+    """from millimeters of height, times `strength`; slopes are averaged, so the small picture is as bumpy as the large one"""
     gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / 2 * MM * strength
     gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / 2 * MM * strength
     v = shrink(np.stack([-gx, gy, np.ones_like(h)], 2), n)
@@ -229,6 +235,6 @@ for size, name, sharpen in ((512, 'concrete_aged', .5), (1024, 'concrete_aged_10
     c = shrink(colour, size)
     c += sharpen * (c - nd.gaussian_filter(c, (1, 1, 0), mode='wrap'))        # what shrinking takes away
     save(c, name + '_c.webp', 88, 'baseColor')
-    save(normal_map(height, size, 1.), name + '_n.webp', 92, 'normal')
+    save(normal_map(height, size, 1.25), name + '_n.webp', 92, 'normal')
     r = shrink(rough, size)
     save(np.stack([r, r * 0, r * 0], 2), name + '_mask.webp', 88, 'data')
