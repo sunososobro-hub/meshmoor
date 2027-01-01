@@ -50,6 +50,7 @@
 | `sfx/doors/shutter_{roll,rattle}.wav` | a roll-up shutter going up or down (2.5 s, ends with a thud), and a locked one being shaken (0.45 s) | same |
 | `sfx/doors/door_{knock,thump}.wav` | knuckles on a thin steel door (three, a breath, one more, 1.45 s), and somebody throwing their whole weight against a locked wooden door (0.85 s); `tools/sounds/sfx_knock.py` | same |
 | `sfx/ambience/garbage_truck_tune.wav`, `sfx/vehicle/ambulance_siren.wav` | the chime of the garbage truck in Taiwan (first bars of "Für Elise", Beethoven 1810, public domain; 9.6 s) and the two-tone siren of an ambulance (1.8 s), both repeat; `tools/sounds/sfx_street.py` | same |
+| `sfx/vehicle/rail_{roll_loop,motor_loop,brake_loop,clack,door_open,door_close}.wav` | an electric train: wheels on rails (4 s), hum of the motors at 174.61 Hz to be played faster for a higher note (2 s), brakes (2 s), one axle over a switch (0.3 s), doors (1.9 and 3 s), `_loop` files repeat; `tools/sounds/sfx_rail.py`. Checked by waveform and spectrum, nobody has listened to them | same |
 | `sfx/ambience/temple_bell.wav` | 廟鐘（一聲）: one stroke of a big temple bell, low (112 Hz), 6 s, dies away by itself, mono; `tools/sounds/sfx_bell.py`. Checked by waveform and spectrum, nobody has listened to it | same |
 | `sfx/ambience/{wind_loop,air_loop}.wav`, `wind_gust.wav` | quiet wind and air, 3 s each, loop without a gap; one gust, 3.5 s | same |
 | `sfx/ambience/river_loop.wav` | shallow river over rocks, steady, 9 s, loops without a gap | sound taken from the owner's own AI-generated (Gemini) video; CC0 |
