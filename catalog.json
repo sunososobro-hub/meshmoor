@@ -1,0 +1,86 @@
+{
+ "about": "Inventory of the model factory: every shelf, its folder, look, licence and size. ref = the last commit that changed the shelf. Games do not read this file; they load from R2 by the commit in games/<game>/version.json (docs/r2-plan.md).",
+ "repo": "sunososobro-hub/meshmoor",
+ "url": "https://cdn.jsdelivr.net/gh/sunososobro-hub/meshmoor@{ref}/{path}/{file}",
+ "shelves": {
+  "base": {
+   "name_zh": "通用貼圖",
+   "look": "textures for any style",
+   "path": "base",
+   "ref": "3a02cd7b9e165ade1e4beae50e8ad5a694670dae",
+   "license": "CC0 1.0",
+   "credit": "",
+   "list": "README.md",
+   "size_mb": 69.3,
+   "models": 0
+  },
+  "three-kingdoms-lowpoly": {
+   "name_zh": "三國低模",
+   "look": "stylised low-poly, 3rd century China",
+   "path": "styles/three-kingdoms/lowpoly",
+   "ref": "7aaf20bc170d3149aea22f58d4ae3709a55d1ac3",
+   "license": "CC0 1.0",
+   "credit": "",
+   "list": "manifest.json",
+   "size_mb": 30.8,
+   "models": 210
+  },
+  "three-kingdoms-realistic": {
+   "name_zh": "三國寫實",
+   "look": "realistic, textured, 3rd century China",
+   "path": "styles/three-kingdoms/realistic",
+   "ref": "7aaf20bc170d3149aea22f58d4ae3709a55d1ac3",
+   "license": "CC0 1.0",
+   "credit": "",
+   "size_mb": 26.1,
+   "models": 80
+  },
+  "taiwan-lowpoly": {
+   "name_zh": "台灣低模",
+   "look": "low-poly, Taiwanese old street and temple",
+   "path": "styles/taiwan/lowpoly",
+   "ref": "5d7416e2de1b8a297afb948da6371209e7cd91a9",
+   "license": "CC0 1.0",
+   "credit": "",
+   "list": "index.json",
+   "size_mb": 41.8,
+   "models": 571
+  },
+  "taiwan-realistic": {
+   "name_zh": "台灣寫實",
+   "look": "textured stone and bronze, temple",
+   "path": "styles/taiwan/realistic",
+   "ref": "dadc0b8212b46e1bb4996154a163d397ad5dae4a",
+   "license": "CC0 1.0",
+   "credit": "",
+   "list": "index.json",
+   "size_mb": 127.0,
+   "models": 140
+  },
+  "modern-lowpoly": {
+   "name_zh": "現代低模",
+   "look": "low-poly, baseball gear and ballpark",
+   "path": "styles/modern/lowpoly",
+   "ref": "70787d0947491e9e65b67c6ecedbf2865a81c9a1",
+   "license": "CC0 1.0",
+   "credit": "",
+   "list": "index.json",
+   "size_mb": 5.8,
+   "models": 106
+  },
+  "modern-realistic": {
+   "name_zh": "現代寫實",
+   "look": "realistic, present day",
+   "path": "styles/modern/realistic",
+   "ref": "09be3f91ed9df694daf2fe55f5a7e578b76c8b41",
+   "license": "CC0 1.0",
+   "credit": "",
+   "list": "README.md",
+   "needs": [
+    "base"
+   ],
+   "size_mb": 221.6,
+   "models": 613
+  }
+ }
+}
