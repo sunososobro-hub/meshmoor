@@ -50,6 +50,9 @@ def rrect(a0, a1, v0, v1, r=.10, n=5):
 def grow(poly, d):
     """the same outline, d further out (the corners must run anticlockwise)"""
     e = np.roll(poly, -1, 0) - poly; n = np.stack([e[:, 1], -e[:, 0]], 1); n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12; m = n + np.roll(n, 1, 0); m /= (m * n).sum(1, keepdims=True); return poly + m * d
+def dense(poly, step):
+    """more points along the outline: on a curved sheet a long straight edge would cut the corner. Not where the nose meets the side: both must have the same corners there"""
+    return np.concatenate([a + (b - a) * np.arange(k := 1 if abs(a[0]) > HALF - 1e-6 and a[0] == b[0] else max(1, math.ceil(np.linalg.norm(b - a) / step)))[:, None] / k for a, b in zip(poly, np.roll(poly, -1, 0))])
 def inside(p, poly):
     x, y = p[:, :1], p[:, 1:]; a, b = poly, np.roll(poly, -1, 0); c = (a[:, 1] > y) != (b[:, 1] > y)
     with np.errstate(divide='ignore', invalid='ignore'): return ((c & (x < (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / (b[:, 1] - a[:, 1]) + a[:, 0])).sum(1) % 2) == 1
@@ -60,6 +63,8 @@ def skin(us, vs, shapes, base):
     for poly, _ in shapes:
         k = len(pts); n = len(poly); pts += [*map(tuple, poly)]; edges += [(k + i, k + (i + 1) % n) for i in range(n)]
     P, _, F, *_ = delaunay_2d_cdt([Vector(p) for p in pts], edges, [], 0, 1e-5); P = np.array([tuple(p) for p in P]); F = np.array([list(f) for f in F])
+    for k, ends in enumerate((us, vs)):                                          # the cutter works in single precision: put the rim back exactly where it was
+        for t in ends: P[np.abs(P[:, k] - t) < 2e-5, k] = t
     a, b, c = (P[F[:, i]] for i in range(3)); area = (b - a)[:, 0] * (c - a)[:, 1] - (b - a)[:, 1] * (c - a)[:, 0]; F = F[np.abs(area) > 2e-7]; F[area[np.abs(area) > 2e-7] < 0] = F[area[np.abs(area) > 2e-7] < 0][:, ::-1]
     m = P[F].mean(1); ok = (m[:, 0] > us[0]) & (m[:, 0] < us[-1]) & (m[:, 1] > vs[0]) & (m[:, 1] < vs[-1]); F, m = F[ok], m[ok]; tag = np.zeros(len(F), int)
     for i, (poly, _) in enumerate(shapes): tag[inside(m, poly)] = i + 1
@@ -77,7 +82,7 @@ class Car(Parts):
         for tag, (q, G) in cut.items():
             if tag in skip or (only and tag not in only): continue
             e = 2e-3; lo, hi = F.box; A = lambda da, dv: F(np.clip(q[:, 0] + da, lo[0], hi[0]), np.clip(q[:, 1] + dv, lo[1], hi[1]))
-            N = unit(np.cross(A(e, 0) - A(-e, 0), A(0, e) - A(0, -e))) * F.side; P = F(q[:, 0], q[:, 1]) + N * out * lift; g = np.cross(P[G[:, 1]] - P[G[:, 0]], P[G[:, 2]] - P[G[:, 0]]); turn = (g * N[G].sum(1)).sum(1) * out < 0
+            M = np.cross(A(e, 0) - A(-e, 0), A(0, e) - A(0, -e)); M[np.linalg.norm(M, axis=1) < 1e-8] = [0, F.side, 0]; N = unit(M) * F.side; P = F(q[:, 0], q[:, 1]) + N * out * lift; g = np.cross(P[G[:, 1]] - P[G[:, 0]], P[G[:, 2]] - P[G[:, 0]]); turn = (g * N[G].sum(1)).sum(1) * out < 0
             G = np.where(turn[:, None], G[:, ::-1], G); ok = np.linalg.norm(g, axis=1) > 1e-7; c, mat = look[tag]; self.add(P, G[ok], COL[c] if isinstance(c, str) else c, node=node, mat=mat, N=N * out)
     def reveal(self, F, poly, d0, d1, colour, mat, node='body', out=1):
         """the thickness of the wall round a hole, from d0 to d1 metres along the surface's own normal (+ is outward)"""
@@ -124,7 +129,7 @@ def body(side, z0, z1, round_ends=(1, 1)):
     return Surface(f, ((z0, SKIRT), (z1, VTOP)), -side)
 # the nose: every height has its own plan, a soft arch from one side to the other
 _front = curve([.40, .82, 1.25, 1.8, 3.2, 3.42, 3.60, 3.70, CROWN], [11.60, 11.70, 11.75, 11.67, 11.10, 10.90, 10.55, 10.15, 9.5])
-_a = np.linspace(-np.pi / 2, np.pi / 2, 1601); _arch = lambda a: (np.sign(a) * np.abs(np.sin(a)) ** (2 / 2.7), np.maximum(np.cos(a), 0) ** (2 / 6)); _ax, _az = _arch(_a); _as = np.r_[0, np.cumsum(np.hypot(np.diff(_ax * W), np.diff(_az * 2.9)))]; HALF = _as[-1] / 2
+_a = np.linspace(-np.pi / 2, np.pi / 2, 1601); _arch = lambda a: (np.sign(a) * np.abs(np.sin(a)) ** (2 / 2.7), np.where(np.cos(a) < 1e-9, 0, np.abs(np.cos(a))) ** (2 / 6)); _ax, _az = _arch(_a); _as = np.r_[0, np.cumsum(np.hypot(np.diff(_ax * W), np.diff(_az * 2.9)))]; HALF = _as[-1] / 2
 def nose(inset=0):
     """a runs from the right side (-HALF) over the middle (0) to the left (+HALF), in metres"""
     def f(a, v):
@@ -146,6 +151,7 @@ def nose_shapes(level):
     n = {NEAR: 6, MID: 3, FAR: 0}[level]; a0, a1 = at_z(11.0, 1.9), at_z(9.02)
     side = lambda s: np.array([(s * p[0], p[1]) for p in rrect(a0 + .09, a1, 1.84, 3.10, .13, n)][::s])
     return rrect(-a0 + .045, a0 - .045, 1.80, 3.20, .16, n), [side(1), side(-1)], rrect(-a1 - .07, a1 + .07, 1.74, 3.27, .19, n)
+ROOF = [np.array(t) for t in ((.06, .12, .18, .25, .33, .45, .57, .70, .85, 1), (.12, .25, .45, .7, 1), (.25, .6, 1))]      # steps along the bend of the roof, by level
 def pick(level, *v): return v[level]
 def grid(a, b, step): return np.linspace(a, b, max(2, int(round((b - a) / step)) + 1))
 
@@ -161,14 +167,13 @@ def shell(K, head):
     lv = K.level; n = pick(lv, 5, 3, 0); z1 = NOSE if head else L; step = pick(lv, .74, 2.4, 6)
     glass = [('GlassOut', 1, 0), ('GlassIn', -1, 0)] if lv == NEAR else [('GlassDark', 1, 0)]
     look = {'cream': ('cream', 'TrainPaint'), 'green': ('green', 'TrainPaint'), 'orange': ('orange', 'TrainPaint'), 'groove': ('dark', 'TrainPaint'), 'gasket': ('rubber', 'TrainPaint'), 'black': ('black', 'TrainPaint'), 'roof': ('roof', 'TrainPaint')}
-    vs = np.r_[SKIRT, .97, 1.30, 1.84, 2.45, 3.06, SPRING, SPRING + (VTOP - SPRING) * np.array(pick(lv, (.06, .12, .18, .25, .33, .45, .70, 1), (.12, .25, .45, 1), (.25, 1)))]
-    if lv == FAR: vs = np.r_[SKIRT, SPRING, vs[-2:]]
+    vs = np.r_[pick(lv, (SKIRT, .97, 1.30, 1.84, 2.15, 2.45, 2.75, 3.06), (SKIRT, 1.30, 1.84, 2.45), (SKIRT, 1.30, 2.0)), SPRING, SPRING + (VTOP - SPRING) * ROOF[lv]]
     stripes = lambda a, b: [(rrect(a, b, y0, y1, 0, 0), t) for y0, y1, t in STRIPES]
     for side in (-1, 1):
         ends = (1, 0 if head else 1) if lv < FAR else (0, 0); F = body(side, -L, z1, ends); us = grid(-L, z1, step)
         if lv == NEAR: us = np.unique(np.r_[us[(us > -L + .15) & (us < (z1 - .15 if not head else 99))], [-L + t for t in (0, .012, .04, .09)], [] if head else [L - t for t in (0, .012, .04, .09)]])
         S = stripes(-L, z1)
-        if lv == NEAR: S += [(rrect(c + s * 1.02 - .005, c + s * 1.02 + .005, SKIRT, SPRING, 0, 0), 'groove') for c in DOORS for s in (-1, 1)] + [(rrect(-L, z1, SPRING - .006, SPRING + .004, 0, 0), 'groove')]
+        if lv == NEAR: S += [(rrect(c + s * 1.02 - .005, c + s * 1.02 + .005, SKIRT, SPRING, 0, 0), 'groove') for c in DOORS for s in (-1, 1)] + [(rrect(-L, z1, SPRING - .009, SPRING, 0, 0), 'groove')]
         wins = [rrect(a, b, W0, W1, .13, n) for a, b in windows(head)]
         if lv < FAR: S += [(grow(w, .028), 'gasket') for w in wins]
         S += [(w, 'glass') for w in wins]
@@ -176,11 +181,12 @@ def shell(K, head):
             d = rrect(c - DOOR, c + DOOR, D0, D1, .05, pick(lv, 2, 0, 0))
             if lv < FAR: S.append((grow(d, .022), 'gasket'))
             S.append((d, None))
-        cut = skin(us, vs, S, 'cream'); K.sheet(F, cut, look, skip=('glass',))
+        K.sheet(F, skin(np.unique(np.r_[us, [x for p, t in S if t == 'groove' for x in p[:, 0]]]), vs[vs >= SPRING], [], 'cream'), look)        # the roof by itself: its steps are long and narrow and must stay a plain grid
+        cut = skin(us, vs[vs <= SPRING], S, 'cream'); K.sheet(F, cut, look, skip=('glass',))
         for mat, out, lift in glass: K.sheet(F, cut, {'glass': ((1, 1, 1), mat)}, out=out, lift=-.004 * out, only=('glass',))
         for c in DOORS:
             d = rrect(c - DOOR, c + DOOR, D0, D1, .05, pick(lv, 2, 0, 0))
-            if lv < FAR: K.reveal(F, d, 0, -(W - IN), 'dark', 'TrainPaint')
+            if lv < FAR: K.reveal(F, d, 0, -.062, 'dark', 'TrainPaint'); K.box(*sorted((side * IN, side * (W - .066))), D0 - .04, FLOOR - .03, c - DOOR - .03, c + DOOR + .03, COL['dark'], mat='TrainPaint', bevel=0, skip='yY')      # sill behind the leaves
         # the leaves: two to a doorway; all that move the same way on one side are one node
         for s in (-1, 1):
             node = f"doors_{'left' if side > 0 else 'right'}_{'f' if s > 0 else 'r'}"
@@ -199,7 +205,7 @@ def shell(K, head):
                         x0, x1 = sorted((side * Xi, side * Xo)); e = [(x0, D0 + .01, zz), (x1, D0 + .01, zz), (x1, D1 - .01, zz), (x0, D1 - .01, zz)]; K.quad(*(e if q > 0 else e[::-1]), COL['rubber'], node=node, mat='TrainPaint')
     # end walls with the way through
     for e in ((-1,) if head else (-1, 1)):
-        v = np.r_[SKIRT, SPRING, SPRING + (VTOP - SPRING) * np.array(pick(lv, (.06, .12, .18, .25, .33, .45, .70, 1), (.12, .25, .45, 1), (.25, 1)))]; x, y = prof(v); k = .055 if lv < FAR else 0; x = x - k * np.minimum(1, x / .5); y = y - k * np.clip((v - SPRING) / .3, 0, 1); O = np.array([*zip(x, y), *zip(-x[-2::-1], y[-2::-1])])
+        v = np.r_[SKIRT, .97, SPRING, SPRING + (VTOP - SPRING) * ROOF[lv]]; x, y = prof(v); k = .055 if lv < FAR else 0; x = x - k * np.minimum(1, x / .5); y = y - k * np.clip((v - SPRING) / .3, 0, 1); O = np.array([*zip(x, y), *zip(-x[-2::-1], y[-2::-1])])
         cut = skin(np.array([-1.7, 1.7]), np.array([.7, 3.9]), [(O, 'end'), (rrect(-GANG, GANG, FLOOR, G1, .12, pick(lv, 4, 2, 0)), None)], None); K.sheet(plane(e * L, e), cut, {'end': ('trim', 'TrainPaint')})
         if lv == NEAR:
             for s in (-1, 1): K.tube([(s * 1.30, 1.2, e * (L - .01)), (s * 1.30, 1.25, e * (L + .05)), (s * 1.30, 2.55, e * (L + .05)), (s * 1.30, 2.6, e * (L - .01))], .014, 6, COL['steel'], 'TrainPaint', caps=False)
@@ -229,14 +235,12 @@ def shell(K, head):
 
 def front(K):
     """the nose: one curved sheet, cut by the same kind of outlines"""
-    lv = K.level; F = nose(); wind, sides, mask = nose_shapes(lv); na = pick(lv, 38, 18, 8); v = np.r_[SKIRT, .97, 1.30, 1.84, 2.15, 2.45, 2.75, 3.06, SPRING, SPRING + (VTOP - SPRING) * np.array(pick(lv, (.06, .12, .18, .25, .33, .45, .57, .70, .85, 1), (.12, .25, .45, .7, 1), (.25, 1)))]
-    if lv == MID: v = np.r_[SKIRT, 1.3, 1.84, 2.45, v[8:]]
-    if lv == FAR: v = np.r_[SKIRT, 1.3, 2.0, SPRING, v[-2:]]
+    lv = K.level; F = nose(); wind, sides, mask = nose_shapes(lv); na = pick(lv, 38, 18, 8); v = np.r_[pick(lv, (SKIRT, .97, 1.30, 1.84, 2.15, 2.45, 2.75, 3.06), (SKIRT, 1.30, 1.84, 2.45), (SKIRT, 1.30, 2.0)), SPRING, SPRING + (VTOP - SPRING) * ROOF[lv]]      # the same heights as the sides, or the joint shows
     lamp = [np.array([(s * p[0], p[1]) for p in rrect(at_z(11.45, 1.55), at_z(11.0, 1.55), 1.50, 1.615, .05, pick(lv, 4, 2, 0))][::s]) for s in (1, -1)]; tail = [np.array([(s * p[0], p[1]) for p in rrect(at_z(10.95, 1.55), at_z(10.55, 1.55), 1.50, 1.615, .05, pick(lv, 4, 2, 0))][::s]) for s in (1, -1)]
     S = [(rrect(-HALF, HALF, a, b, 0, 0), t) for a, b, t in STRIPES] + [(mask, 'black')] + [(x, 'glass') for x in (wind, *sides)]
-    if lv == NEAR: S += [(rrect(-HALF, HALF, SPRING - .006, SPRING + .004, 0, 0), 'groove'), (rrect(-1.0, 1.0, SKIRT, .99, 0, 0), 'dark')] + [(grow(p, .02), 'black') for p in lamp + tail] + [(mask, 'black')] + [(x, 'glass') for x in (wind, *sides)]
+    if lv == NEAR: S += [(rrect(-HALF, HALF, SPRING - .009, SPRING, 0, 0), 'groove'), (rrect(-1.0, 1.0, SKIRT, .99, 0, 0), 'dark')] + [(grow(p, .02), 'black') for p in lamp + tail] + [(mask, 'black')] + [(x, 'glass') for x in (wind, *sides)]
     S += [(p, 'lamp') for p in lamp] + [(p, 'tail') for p in tail]
-    cut = skin(np.linspace(-HALF, HALF, na + 1), v, S, 'cream'); look = {'cream': ('cream', 'TrainPaint'), 'green': ('green', 'TrainPaint'), 'orange': ('orange', 'TrainPaint'), 'black': ('black', 'TrainPaint'), 'groove': ('dark', 'TrainPaint'), 'dark': ('dark', 'TrainPaint'), 'lamp': ((1, 1, 1), 'HeadLamp'), 'tail': ((1, 1, 1), 'TailLamp')}
+    S = [(dense(p, 2 * HALF / na), t) for p, t in S]; cut = skin(np.linspace(-HALF, HALF, na + 1), v, S, 'cream'); look = {'cream': ('cream', 'TrainPaint'), 'green': ('green', 'TrainPaint'), 'orange': ('orange', 'TrainPaint'), 'black': ('black', 'TrainPaint'), 'groove': ('dark', 'TrainPaint'), 'dark': ('dark', 'TrainPaint'), 'lamp': ((1, 1, 1), 'HeadLamp'), 'tail': ((1, 1, 1), 'TailLamp')}
     K.sheet(F, cut, look, skip=('glass',))
     for mat, out in ((('GlassOut', 1), ('GlassIn', -1)) if lv == NEAR else (('GlassDark', 1),)): K.sheet(F, cut, {'glass': ((1, 1, 1), mat)}, out=out, lift=-.004 * out, only=('glass',))
     # apron, coupler behind its cover, wiper
@@ -246,7 +250,7 @@ def front(K):
         K.box(-.24, .24, .50, .74, 11.48, 11.60, COL['iron'], mat='TrainDark', bevel=.02)
         for s in (-1, 1):
             p = lambda a, b, d=.022: F(np.array([a]), np.array([b]))[0] + np.array([0, .3, .95]) * d
-            K.tube([p(s * .62, 1.76), p(s * .40, 1.95), p(s * .18, 2.14)], .011, 5, COL['rubber'], 'TrainPaint'); K.tube([p(s * .18, 1.86, .014), p(s * .18, 2.15, .014), p(s * .18, 2.62, .014)], .009, 4, COL['rubber'], 'TrainPaint')
+            K.tube([p(s * .10, 1.77), p(s * .36, 1.80), p(s * .62, 1.835)], .011, 5, COL['rubber'], 'TrainPaint'); K.tube([p(s * .18 + s * t, 1.845 + .012 * t, .014) for t in (0, .28, .56, .84)], .009, 4, COL['rubber'], 'TrainPaint')
 
 def bogie(K, node, z):
     """made where it stands; write() moves it to its own middle"""
@@ -360,10 +364,10 @@ def cab(K):
     if near: K.tube([(.36, 2.06, CAB - .01), (.36, 2.06, CAB - .05), (.24, 2.06, CAB - .05)], .010, 6, COL['steel'], PANEL)
     # lining: the nose again, 9 cm further in
     F = nose(.09); base = nose(); va = np.r_[FLOOR, 1.40, 1.84, 2.45, 3.06, SPRING, SPRING + (VTOP - SPRING) * np.array((.1, .2, .35, .6, 1.))]; S = [(mask, 'post')] + [(grow(w, .0), None) for w in (wind, *sides)]
-    cut = skin(np.linspace(-HALF, HALF, (30 if near else 14) + 1), va, S, 'wall'); K.sheet(F, cut, {'wall': ('trim', PANEL), 'post': ('desk', PANEL)}, out=-1)
+    na = 30 if near else 14; S = [(dense(p, 2 * HALF / na) if p is not None else p, t) for p, t in S]; wind, sides = S[1][0], [S[2][0], S[3][0]]; cut = skin(np.linspace(-HALF, HALF, na + 1), va, S, 'wall'); K.sheet(F, cut, {'wall': ('trim', PANEL), 'post': ('desk', PANEL)}, out=-1)
     for w in (wind, *sides):                                                     # from the lining to the glass
         P, Q = F(w[:, 0], w[:, 1]), base(w[:, 0], w[:, 1]) * 1.0; Q = P + (Q - P) * .88; m = len(w); i = np.arange(m); j = (i + 1) % m; G = np.r_[np.stack([i, j, m + j], 1), np.stack([i, m + j, m + i], 1)]; A = np.r_[P, Q]; c = P.mean(0); g = np.cross(A[G[:, 1]] - A[G[:, 0]], A[G[:, 2]] - A[G[:, 0]]); G = np.where(((g * (c - A[G].mean(1))).sum(1) < 0)[:, None], G[:, ::-1], G); K.add(A, G, COL['desk'], mat=PANEL)
-    k0 = len(K.list); K.quad((-IN, FLOOR, CAB), (-IN, FLOOR, 11.6), (IN, FLOOR, 11.6), (IN, FLOOR, CAB), (.55, .57, .6), mat='FloorVinyl'); g = K.list[k0]; g['T'] = g['P'][:, [0, 2]] / 1.2
+    k0 = len(K.list); e = F(np.linspace(-HALF, HALF, 25), np.full(25, FLOOR)); K.add(np.r_[[(0, FLOOR, CAB)], [(-IN, FLOOR, CAB)], e, [(IN, FLOOR, CAB)]], [[0, i, i + 1] for i in range(1, 27)], (.55, .57, .6), mat='FloorVinyl'); g = K.list[k0]; g['T'] = g['P'][:, [0, 2]] / 1.2
     # desk: follows the arch of the front
     a = np.linspace(-1.02, 1.02, 15 if near else 7); E = F(a, np.full(len(a), 1.72)); fx = E[:, 0]; zf = E[:, 2] - .01; prof_ = [(FLOOR, .62), (1.50, .62), (1.66, .78), (1.72, .74), (1.80, .30), (1.80, .0)]          # height, metres back from the glass
     rows = [np.stack([fx, np.full(len(a), y), zf - b], 1) for y, b in prof_]; m = len(a)
@@ -426,7 +430,9 @@ def jpg(a, q): b = io.BytesIO(); Image.fromarray(a).save(b, 'JPEG', quality=q, s
 def cloth(size): return [jpg(np.asarray(Image.open(f'{ROOT}/base/textures/surface/fabric_{e}.jpg').convert('RGB').resize((size, size), Image.LANCZOS)), 84) for e in ('n', 'orm')]
 
 def write(path, name, K, extras):
-    solid = [g for g in K.list if g['mat'] not in GLASS]; dim = .62
+    if K.level == FAR:                                                           # so far off no door is seen to open and no wheel to turn: fewer draws
+        for g in K.list: g['node'] = 'body' if g['node'].startswith('doors_') else g['node'].split('_axle')[0]
+    solid = [g for g in K.list if g['mat'] not in GLASS]; dim = .62 if K.level == NEAR or 'cabin' in name else .25      # few corners carry the shade badly
     if K.level < FAR: shade(solid, rays=40 if K.level == NEAR else 24, reach=.45)
     f = File(); j = f.j; mats, meshes, nodes = [], [], [{'name': name, 'children': []}]; order = list(dict.fromkeys(g['node'] for g in K.list)); index = {}; origin = {'bogie_f': np.array([0, 0, BOGIE]), 'bogie_r': np.array([0, 0, -BOGIE])}
     for o, z in (('bogie_f', BOGIE), ('bogie_r', -BOGIE)):
