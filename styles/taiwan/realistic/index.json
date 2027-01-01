@@ -215,7 +215,7 @@
      ],
      "mid": "temple/guanyin_statue_mid.glb",
      "far": "temple/guanyin_statue_far.glb",
-     "note": "坐姿 1.6 m；右手施無畏印、左手托瓶。底面不含蓮座；遊戲端可縮放既有 lotus_throne。"
+     "note": "坐姿 1.6 m；右手施無畏印、左手托瓶。底面不含蓮座；遊戲端可縮放既有 lotus_throne。 驗收未採用，改用 statues/guanyin_seated。"
     },
     "fortune_stick_cup": {
      "zh": "木質籤筒",
@@ -722,6 +722,19 @@
      ],
      "mid": "statues/samantabhadra_statue_mid.glb",
      "far": "statues/samantabhadra_statue_far.glb"
+    },
+    "guanyin_seated": {
+     "zh": "觀音菩薩・彩繪貼金（持瓶坐像）",
+     "file": "statues/guanyin_seated.glb",
+     "tris": 7760,
+     "size": [
+      1.149,
+      1.598,
+      0.922
+     ],
+     "mid": "statues/guanyin_seated_mid.glb",
+     "far": "statues/guanyin_seated_far.glb",
+     "note": "白衣披頭、化佛冠、淨瓶楊柳、瓔珞；盤腿露右腳。原點在底部中心、正面 +z，底下沒有封面（不含蓮座）。腳本 tools/temple/guanyin.py，說明 docs/temple/440-guanyin.md。"
     }
    }
   },
