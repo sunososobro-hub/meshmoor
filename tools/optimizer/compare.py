@@ -4,7 +4,8 @@ import base64
 import json
 from pathlib import Path
 from statistics import median
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
+from mimetypes import guess_type
 
 from playwright.sync_api import sync_playwright
 
@@ -53,14 +54,14 @@ def render(three, chrome, sources, script, args):
     sources.update(scripts)
 
     def serve(route):
-        path = urlsplit(route.request.url).path
+        path = unquote(urlsplit(route.request.url).path)
         if path == '/':
             return route.fulfill(content_type='text/html', body=(
                 '<!doctype html><meta charset=utf-8><script type=importmap>'
                 '{"imports":{"three":"/build/three.module.js"}}</script>'))
         if path not in sources:
             return route.abort()
-        mime = 'text/javascript' if path.endswith('.js') else 'model/gltf-binary'
+        mime = 'text/javascript' if path.endswith('.js') else guess_type(path)[0] or 'model/gltf-binary'
         route.fulfill(path=sources[path], content_type=mime)
 
     with sync_playwright() as pw:

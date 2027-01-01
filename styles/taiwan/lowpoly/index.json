@@ -1500,7 +1500,7 @@
     "store_front_plum": {
      "zh": "便利商店（深紫）",
      "file": "street/store_front_plum.glb",
-     "tris": 2389,
+     "tris": 2306,
      "size": [
       8.8,
       5.54,
@@ -2343,7 +2343,7 @@
     "drink_shop": {
      "zh": "飲料店",
      "file": "shops/drink_shop.glb",
-     "tris": 3317,
+     "tris": 3579,
      "size": [
       7.2,
       6.2,
@@ -2363,7 +2363,7 @@
     "breakfast_shop": {
      "zh": "早餐店",
      "file": "shops/breakfast_shop.glb",
-     "tris": 3571,
+     "tris": 3825,
      "size": [
       7.2,
       6.2,
@@ -2435,7 +2435,7 @@
     "coffee_shop": {
      "zh": "咖啡店",
      "file": "shops/coffee_shop.glb",
-     "tris": 4806,
+     "tris": 5052,
      "size": [
       7.6,
       6.46,
@@ -2465,7 +2465,7 @@
     "hot_pot_eatery": {
      "zh": "小吃火鍋店",
      "file": "shops/hot_pot_eatery.glb",
-     "tris": 5124,
+     "tris": 5362,
      "size": [
       7.26,
       6.2,
@@ -2571,7 +2571,7 @@
     "retail_shop": {
      "zh": "零售門市",
      "file": "shops/retail_shop.glb",
-     "tris": 3328,
+     "tris": 3574,
      "size": [
       7.49,
       6.6,

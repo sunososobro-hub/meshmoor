@@ -2140,7 +2140,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_grip": {
      "zh": "第一人稱的手套（握拳）",
@@ -2152,7 +2152,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_trigger": {
      "zh": "第一人稱的手套（扣扳機）",
@@ -2164,7 +2164,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_support": {
      "zh": "第一人稱的手套（托槍管）",
@@ -2176,7 +2176,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_human": {
      "zh": "第一人稱的手（活人，右手）",
@@ -2200,7 +2200,7 @@
       0.47
      ],
      "parts": [],
-     "note": "同 hands_human，只彎手指；握著的東西沿 x 軸穿過 (0, -0.038, -0.088)，拇指在 -x 端；tools/cruise/hand_grips.py"
+     "note": "同 hands_human，只彎手指；握著的東西沿 x 軸穿過 (0, -0.038, -0.088)，拇指在 -x 端；tools/people/hands/hand_grips.py"
     },
     "hands_human_trigger": {
      "zh": "第一人稱的手（食指扣扳機）",
@@ -2260,7 +2260,7 @@
       0
      ],
      "parts": [],
-     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）、ShowArmL、ShowArmR（把那隻前臂舉到胸前給人看，照骨頭名字；L 是人物自己的右手）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/moves/moves.py"
+     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）、ShowArmL、ShowArmR（把那隻前臂舉到胸前給人看，照骨頭名字；L 是人物自己的右手）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/people/moves.py"
     },
     "driver_man": {
      "zh": "坐著開車的男人",
@@ -2289,7 +2289,7 @@
       "hand_l",
       "hand_r"
      ],
-     "note": "位置、節點、原點和 hands_glove_ride 相同（moto_cockpit 的把手），皮膚用 hands_zombie 的貼圖；tools/cars/ride_zombie.py"
+     "note": "位置、節點、原點和 hands_glove_ride 相同（moto_cockpit 的把手），皮膚用 hands_zombie 的貼圖；tools/vehicles/bikes/ride_zombie.py"
     },
     "hands_glove_ride": {
      "zh": "騎車手套雙手（第一人稱）",
@@ -4372,7 +4372,7 @@
       1.038
      ],
      "parts": [],
-     "note": "方形散熱套筒、喇叭形槍口、折起的兩腳架、左側彈箱和彈鏈（可用方框切出）；槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/mg3.py"
+     "note": "方形散熱套筒、喇叭形槍口、折起的兩腳架、左側彈箱和彈鏈（可用方框切出）；槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/weapons/guns/mg3.py"
     },
     "compact_smg": {
      "zh": "短衝鋒槍",
@@ -4384,7 +4384,7 @@
       0.622
      ],
      "parts": [],
-     "note": "紅點鏡、短護木、垂直握把、抽拉式槍托、直彈匣（可用方框切出）；槍口朝 +z，原點在握把中間，左手握把 z 0.21；通用外型，沒有廠牌字樣；tools/smg.py"
+     "note": "紅點鏡、短護木、垂直握把、抽拉式槍托、直彈匣（可用方框切出）；槍口朝 +z，原點在握把中間，左手握把 z 0.21；通用外型，沒有廠牌字樣；tools/weapons/guns/smg.py"
     },
     "worn_carbine": {
      "zh": "舊卡賓槍",
@@ -4396,7 +4396,7 @@
       0.886
      ],
      "parts": [],
-     "note": "紅點鏡、纏繩膠帶護木、垂直握把、槍托纏布；槍口朝 +z，原點在握把中間，左手握把 z 0.26；通用外型，沒有廠牌字樣；tools/firearms_worn.py"
+     "note": "紅點鏡、纏繩膠帶護木、垂直握把、槍托纏布；槍口朝 +z，原點在握把中間，左手握把 z 0.26；通用外型，沒有廠牌字樣；tools/weapons/guns/firearms_worn.py"
     },
     "worn_pistol": {
      "zh": "舊手槍",
@@ -4420,7 +4420,7 @@
       0.19
      ],
      "parts": [],
-     "note": "槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/firearms.py"
+     "note": "槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/weapons/guns/firearms.py"
     },
     "service_rifle": {
      "zh": "制式步槍",
@@ -4722,6 +4722,30 @@
      ],
      "parts": [],
      "note": "舊輪胎加兩條鐵鍊；背面 z=0 貼在碼頭牆上"
+    },
+    "suspension_tower": {
+     "zh": "吊橋橋塔",
+     "file": "street/suspension_tower.glb",
+     "tris": 996,
+     "size": [
+      6.0,
+      21.12,
+      2.3
+     ],
+     "parts": [],
+     "note": "混凝土門形塔，兩柱中心相距 4 m、鞍座高 20 m，橋沿 z 穿過；遊戲可以拉寬拉高，纜繩放在 sockets 的 cable"
+    },
+    "steel_cable": {
+     "zh": "鋼纜（一段）",
+     "file": "street/steel_cable.glb",
+     "tris": 12,
+     "size": [
+      1.73,
+      1.0,
+      2.0
+     ],
+     "parts": [],
+     "note": "直立、半徑 1、高 1，兩端不封；照粗細和長度拉成主纜、吊索、斜纜（partmoor cables 的 rodMatrix）"
     }
    }
   }
