@@ -619,6 +619,66 @@
      ],
      "parts": [],
      "note": "樹幹直，最低的葉子離地 2.55 公尺；材質 Forest，和山林樹共用一張圖"
+    },
+    "betel_palm": {
+     "zh": "檳榔樹（寫實）",
+     "file": "nature/farm/betel_palm.glb",
+     "mid": "nature/farm/betel_palm_mid.glb",
+     "far": "nature/farm/betel_palm_far.glb",
+     "tris": 748,
+     "tris_mid": 186,
+     "tris_far": 48,
+     "size": [
+      4.05,
+      9.85,
+      3.98
+     ],
+     "parts": []
+    },
+    "rice_patch": {
+     "zh": "水稻田塊（寫實）",
+     "file": "nature/farm/rice_patch.glb",
+     "mid": "nature/farm/rice_patch_mid.glb",
+     "far": "nature/farm/rice_patch_far.glb",
+     "tris": 432,
+     "tris_mid": 80,
+     "tris_far": 10,
+     "size": [
+      2.19,
+      0.65,
+      2.28
+     ],
+     "parts": []
+    },
+    "acacia": {
+     "zh": "相思樹（寫實）",
+     "file": "nature/farm/acacia.glb",
+     "mid": "nature/farm/acacia_mid.glb",
+     "far": "nature/farm/acacia_far.glb",
+     "tris": 992,
+     "tris_mid": 234,
+     "tris_far": 48,
+     "size": [
+      5.45,
+      7.33,
+      5.13
+     ],
+     "parts": []
+    },
+    "banana": {
+     "zh": "香蕉叢（寫實）",
+     "file": "nature/farm/banana.glb",
+     "mid": "nature/farm/banana_mid.glb",
+     "far": "nature/farm/banana_far.glb",
+     "tris": 628,
+     "tris_mid": 160,
+     "tris_far": 48,
+     "size": [
+      3.26,
+      3.24,
+      2.99
+     ],
+     "parts": []
     }
    }
   },
@@ -743,6 +803,60 @@
       "leaf_R"
      ],
      "note": "門片是獨立零件 leaf_L、leaf_R"
+    },
+    "platform_gate": {
+     "zh": "月台門一段（半高）",
+     "file": "fittings/platform_gate.glb",
+     "tris": 1056,
+     "size": [
+      4.0,
+      1.33,
+      0.19
+     ],
+     "parts": [
+      "gate_L",
+      "gate_R"
+     ],
+     "note": "左右每 4 m 接一段；gate_L、gate_R 沿 x 移 -0.92、+0.92 是全開",
+     "mid": "fittings/platform_gate_mid.glb",
+     "far": "fittings/platform_gate_far.glb",
+     "tris_mid": 362,
+     "tris_far": 258
+    },
+    "window_octagon": {
+     "zh": "八角窗",
+     "file": "fittings/window_octagon.glb",
+     "tris": 342,
+     "size": [
+      1.2,
+      1.2,
+      0.16
+     ],
+     "parts": [],
+     "note": "牆洞做 1.12 m 八角形，洞中心離零件底 0.60 m；牆厚中心在 z = 0，牆厚 12 cm 剛好",
+     "mid": "fittings/window_octagon_mid.glb",
+     "far": "fittings/window_octagon_far.glb",
+     "tris_mid": 214,
+     "tris_far": 134
+    },
+    "info_board_frame": {
+     "zh": "候車資訊牌外框（空白）",
+     "file": "fittings/info_board_frame.glb",
+     "tris": 440,
+     "size": [
+      1.5,
+      2.15,
+      0.32
+     ],
+     "parts": [
+      "face_front",
+      "face_back"
+     ],
+     "note": "face_front、face_back 是空白牌面 1.19 × 1.24 m，整張 0..1 UV，材質 InfoFace 換圖即可",
+     "mid": "fittings/info_board_frame_mid.glb",
+     "far": "fittings/info_board_frame_far.glb",
+     "tris_mid": 120,
+     "tris_far": 52
     }
    }
   },
@@ -1563,6 +1677,22 @@
       "board"
      ],
      "note": "寬 1.3 m、高 2.1 m，後面躲得下人；看板是獨立零件 board，軸心在 -x 側"
+    },
+    "platform_bench": {
+     "zh": "候車長椅",
+     "file": "furniture/leisure/platform_bench.glb",
+     "tris": 1410,
+     "size": [
+      1.8,
+      0.85,
+      0.51
+     ],
+     "parts": [],
+     "note": "木條椅面、三個扶手",
+     "mid": "furniture/leisure/platform_bench_mid.glb",
+     "far": "furniture/leisure/platform_bench_far.glb",
+     "tris_mid": 318,
+     "tris_far": 144
     }
    }
   },
@@ -1883,6 +2013,22 @@
      ],
      "parts": [],
      "note": "高 3.4 m"
+    },
+    "station_beam_red": {
+     "zh": "紅色橫樑一段（空白）",
+     "file": "interiors/structure/station_beam_red.glb",
+     "tris": 272,
+     "size": [
+      4.0,
+      0.45,
+      0.17
+     ],
+     "parts": [],
+     "note": "左右每 4 m 接一段；兩面中間 3.86 × 0.35 m 平面可貼字；改 PaintRed 顏色可換色",
+     "mid": "interiors/structure/station_beam_red_mid.glb",
+     "far": "interiors/structure/station_beam_red_far.glb",
+     "tris_mid": 56,
+     "tris_far": 32
     }
    }
   },
