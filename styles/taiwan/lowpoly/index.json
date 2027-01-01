@@ -2191,6 +2191,26 @@
       2.3,
       0.19
      ]
+    },
+    "door_sill_stone": {
+     "zh": "大門門檻（石階）",
+     "file": "doors/door_sill_stone.glb",
+     "tris": 30,
+     "size": [
+      1.4,
+      0.05,
+      0.2
+     ]
+    },
+    "door_sill_steel": {
+     "zh": "大門門檻（鐵檻）",
+     "file": "doors/door_sill_steel.glb",
+     "tris": 30,
+     "size": [
+      1.4,
+      0.03,
+      0.2
+     ]
     }
    }
   },
