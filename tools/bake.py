@@ -8,6 +8,7 @@ TEXCOORD f32->u16（值在 [0,1] 時）。POSITION、檔名、原點、尺寸、
 
 用法：
   python3 tools/bake.py <model.glb> [...]          # 原地烘焙
+  python3 tools/bake.py --a2-safe <model.glb> [...] # A2 入庫，只量化並對齊法線與顏色，UV 不變
   python3 tools/bake.py --config games/tiecuo/config.json
       # 烘焙該遊戲指向表裡實際用到的 GLB（跳過 notWired 與 .bin）
 """
@@ -149,6 +150,15 @@ def bake_in_place(src):
 
 if __name__=='__main__':
     args=sys.argv[1:]; files=[]
+    if args[:1]==['--a2-safe']:
+        from optimizer.finalize_a2 import bake_aligned, verify
+        for src in args[1:]:
+            tmp=src+'.a2-baked.tmp'
+            n=bake_aligned(src,tmp)
+            verify(src,tmp)
+            os.replace(tmp,src)
+            print(f'{src}: aligned attributes {n} OK')
+        sys.exit(0)
     if args[:1]==['--config']:
         cfg=json.load(open(args[1]))
         skip=set(cfg.get('notWired',[]))

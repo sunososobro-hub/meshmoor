@@ -8,6 +8,7 @@ Bucket layout:
 A big file with a small copy for phones also has the entry '<path>@phone' (tools/phone.py).
 Every commit of main gets a list; the ones already in the bucket are skipped.
   python3 tools/r2/upload.py --list <commit>   print that commit's list {path: name}, old places included (for the games' test tools)
+Files of third-party/ (not CC0) are in a list only together with the LICENSE and SOURCE.md of their source.
 A moved folder or file gets a row in moved.json: lists then name it at the old place too, so games keep working and need no new release."""
 import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -16,17 +17,28 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 URL = os.environ.get('UPLOAD_URL', 'https://meshmoor-upload.sunososobro.workers.dev')
 SKIP = ('docs/', 'tools/', '.github/', 'phone/')          # not game files; files in the repository root are skipped too
 MOVED = json.load(open(os.path.join(ROOT, 'tools/r2/moved.json')))      # [[new, old], ...]: a folder (ends in /) or one file; lists name the files at the old place too
+THIRD, PAPERS = 'third-party/', ('LICENSE', 'SOURCE.md')      # as in tools/third_party.py, which checks them
 PHONE = '@phone'                                 # list entry of a small copy: '<path>@phone' (made by tools/phone.py)
 LIVE = ('version.json', 'config.json')
 TRIES, TOKEN_S, JOBS = 4, 240, 8                # GitHub tokens live 5 minutes
 git = lambda *a: subprocess.run(['git', '-C', ROOT, *a], capture_output=True, check=True).stdout
+
+def name_of(sha, path):
+    """name in the bucket. A LICENSE of third-party/ gets .txt, so a browser shows it instead of saving it"""
+    ext = os.path.splitext(path)[1].lower()
+    if not ext and path.removeprefix('phone/').startswith(THIRD): ext = '.txt'
+    return sha + (ext if ext[1:].isalnum() and len(ext) <= 9 else '')
+
+def with_papers(files):
+    """third-party files without their papers stay out: what is in the bucket cannot be taken back, and every commit gets a list, unfinished ones too"""
+    return {p: n for p, n in files.items() if not p.startswith(THIRD) or all('/'.join(p.split('/')[:2] + [x]) in files for x in PAPERS) or p == THIRD + 'README.md'}
 
 def phone_of(commit, files):
     """small copies for phones. A copy made from an older version of its source is left out, so phones then get the full file"""
     try: made = json.loads(git('show', f'{commit}:phone/made.json'))
     except subprocess.CalledProcessError: return {}
     have = {r.split('\t', 1)[1]: r.split()[2] for r in git('ls-tree', '-r', '-z', commit, 'phone/').decode().split('\0') if r}
-    return {src + PHONE: have[m['file']] + os.path.splitext(m['file'])[1] for src, m in made.items() if files.get(src, '').split('.')[0] == m['from'] and m['file'] in have}
+    return {src + PHONE: name_of(have[m['file']], m['file']) for src, m in made.items() if files.get(src, '').split('.')[0] == m['from'] and m['file'] in have}
 
 def files_of(commit):
     out = {}
@@ -34,13 +46,15 @@ def files_of(commit):
         if not row: continue
         meta, path = row.split('\t', 1); mode, kind, sha = meta.split()
         if kind != 'blob' or mode == '120000' or '/' not in path or path.startswith(SKIP): continue
-        ext = os.path.splitext(path)[1].lower()
-        out[path] = sha + (ext if ext[1:].isalnum() and len(ext) <= 9 else '')
-    out.update(phone_of(commit, out))
+        out[path] = name_of(sha, path)
+    out = with_papers(out); out.update(phone_of(commit, out))
     here = list(out)
-    for new, old in MOVED:
-        for path in here:
-            if path.startswith(new) if new.endswith('/') else path.split(PHONE)[0] == new: out.setdefault(old + path[len(new):], out[path])
+    while here:                                  # again for the names just added: a file moved twice keeps both older names
+        have = set(out)
+        for new, old in MOVED:
+            for path in here:
+                if path.startswith(new) if new.endswith('/') else path.split(PHONE)[0] == new: out.setdefault(old + path[len(new):], out[path])
+        here = [p for p in out if p not in have]
     return out
 
 def list_of(commit, files):

@@ -125,6 +125,123 @@
       0.88
      ],
      "mid": "temple/stone_lion_small_mid.glb"
+    },
+    "hall_plinth": {
+     "zh": "正殿・花崗石台基與三階",
+     "file": "temple/hall_plinth.glb",
+     "tris": 308,
+     "size": [
+      10.109,
+      0.389,
+      8.014
+     ],
+     "mid": "temple/hall_plinth_mid.glb",
+     "far": "temple/hall_plinth_far.glb",
+     "note": "三階居正前，石板地坪；可與牆、柱、門、屋頂拼裝。"
+    },
+    "hall_wall": {
+     "zh": "正殿・紅磚牆模組",
+     "file": "temple/hall_wall.glb",
+     "tris": 268,
+     "size": [
+      3.312,
+      4.68,
+      0.367
+     ],
+     "mid": "temple/hall_wall_mid.glb",
+     "far": "temple/hall_wall_far.glb",
+     "note": "花崗石牆腳、紅磚牆身；可旋轉重複拼接。"
+    },
+    "hall_portal": {
+     "zh": "正殿・紅木門模組",
+     "file": "temple/hall_portal.glb",
+     "tris": 1884,
+     "size": [
+      3.276,
+      4.54,
+      1.124
+     ],
+     "mid": "temple/hall_portal_mid.glb",
+     "far": "temple/hall_portal_far.glb",
+     "note": "對開紅木門固定開啟，門洞保持通行。"
+    },
+    "hall_eave_bracket": {
+     "zh": "正殿・斗栱模組",
+     "file": "temple/hall_eave_bracket.glb",
+     "tris": 688,
+     "size": [
+      1.001,
+      0.803,
+      0.917
+     ],
+     "mid": "temple/hall_eave_bracket_mid.glb",
+     "far": "temple/hall_eave_bracket_far.glb",
+     "note": "簷下重複斗栱。"
+    },
+    "hall_roof": {
+     "zh": "正殿・燕尾筒瓦屋頂",
+     "file": "temple/hall_roof.glb",
+     "tris": 7664,
+     "size": [
+      11.041,
+      3.062,
+      8.582
+     ],
+     "mid": "temple/hall_roof_mid.glb",
+     "far": "temple/hall_roof_far.glb",
+     "note": "橘紅筒瓦、燕尾屋脊、山牆、木桁椽。原點在簷底。"
+    },
+    "hall_round_column": {
+     "zh": "正殿・圓花崗石柱",
+     "file": "temple/hall_round_column.glb",
+     "tris": 356,
+     "size": [
+      0.518,
+      3.809,
+      0.518
+     ],
+     "mid": "temple/hall_round_column_mid.glb",
+     "far": "temple/hall_round_column_far.glb",
+     "note": "獨立石柱，正殿前廊擺放四根。"
+    },
+    "guanyin_statue": {
+     "zh": "觀音菩薩・貼金木雕",
+     "file": "temple/guanyin_statue.glb",
+     "tris": 6372,
+     "size": [
+      1.226,
+      1.6,
+      0.932
+     ],
+     "mid": "temple/guanyin_statue_mid.glb",
+     "far": "temple/guanyin_statue_far.glb",
+     "note": "坐姿 1.6 m；右手施無畏印、左手托瓶。底面不含蓮座；遊戲端可縮放既有 lotus_throne。 驗收未採用，改用 statues/guanyin_seated。"
+    },
+    "fortune_stick_cup": {
+     "zh": "木質籤筒",
+     "file": "temple/fortune_stick_cup.glb",
+     "tris": 3032,
+     "size": [
+      0.169,
+      0.397,
+      0.168
+     ],
+     "mid": "temple/fortune_stick_cup_mid.glb",
+     "far": "temple/fortune_stick_cup_far.glb",
+     "note": "含木籤總高約 0.4 m，三道纖維束帶。"
+    },
+    "moon_blocks": {
+     "zh": "紅木筊杯一對",
+     "file": "temple/moon_blocks.glb",
+     "tris": 648,
+     "size": [
+      0.133,
+      0.02,
+      0.061
+     ],
+     "mid": "temple/moon_blocks_mid.glb",
+     "far": "temple/moon_blocks_far.glb",
+     "note": "個別筊杯長 0.09 m，一正一反，合成一個展示資產。"
     }
    }
   },
@@ -170,7 +287,7 @@
       0.48,
       0.08
      ],
-     "note": "舊柴刀，刀尖下勾，握把底在原點，刃口朝 +Z；貼圖在檔案裡。由 tools/billhook.py 產生"
+     "note": "舊柴刀，刀尖下勾，握把底在原點，刃口朝 +Z；貼圖在檔案裡。由 tools/weapons/melee/billhook.py 產生"
     }
    }
   },
@@ -186,7 +303,7 @@
       1.75,
       0.48
      ],
-     "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/hero/hero.py 用庫裡的零件組成"
+     "note": "15 根骨架，動作用 modern 的 people_clips；單一貼圖在檔案裡。由 tools/people/hero.py 用庫裡的零件組成"
     },
     "survivor_young_man": {
      "zh": "寫實主角・年輕男子（工作外套、T 恤、牛仔褲）",
@@ -358,6 +475,166 @@
      ],
      "parts": [],
      "note": "長案桌加八仙桌、神明燈、香爐、公媽牌位、牆上掛圖；背面 z=-0.41 貼牆"
+    },
+    "offering_table": {
+     "zh": "供桌",
+     "file": "furniture/offering_table.glb",
+     "tris": 420,
+     "size": [
+      1.75,
+      1.0025,
+      0.73
+     ],
+     "mid": "furniture/offering_table_mid.glb",
+     "far": "furniture/offering_table_far.glb"
+    }
+   }
+  },
+  "temple_architecture": {
+   "zh": "廟宇建築零件",
+   "items": {
+    "mountain_gate_portal": {
+     "zh": "山門門架",
+     "file": "temple_architecture/mountain_gate_portal.glb",
+     "tris": 884,
+     "size": [
+      5.26,
+      4.39,
+      1.575
+     ],
+     "mid": "temple_architecture/mountain_gate_portal_mid.glb",
+     "far": "temple_architecture/mountain_gate_portal_far.glb"
+    },
+    "mountain_gate_roof": {
+     "zh": "山門燕尾瓦頂",
+     "file": "temple_architecture/mountain_gate_roof.glb",
+     "tris": 7664,
+     "size": [
+      5.8272,
+      1.8289,
+      3.4568
+     ],
+     "mid": "temple_architecture/mountain_gate_roof_mid.glb",
+     "far": "temple_architecture/mountain_gate_roof_far.glb"
+    },
+    "wing_window_wall": {
+     "zh": "護龍窗牆",
+     "file": "temple_architecture/wing_window_wall.glb",
+     "tris": 496,
+     "size": [
+      3.2,
+      3.42,
+      0.375
+     ],
+     "mid": "temple_architecture/wing_window_wall_mid.glb",
+     "far": "temple_architecture/wing_window_wall_far.glb"
+    }
+   }
+  },
+  "statues": {
+   "zh": "雕像",
+   "items": {
+    "ksitigarbha_statue": {
+     "zh": "地藏菩薩",
+     "file": "statues/ksitigarbha_statue.glb",
+     "tris": 5602,
+     "size": [
+      1.2444,
+      1.6003,
+      0.9457
+     ],
+     "mid": "statues/ksitigarbha_statue_mid.glb",
+     "far": "statues/ksitigarbha_statue_far.glb"
+    },
+    "manjusri_statue": {
+     "zh": "文殊菩薩",
+     "file": "statues/manjusri_statue.glb",
+     "tris": 6364,
+     "size": [
+      1.2261,
+      1.6003,
+      0.9318
+     ],
+     "mid": "statues/manjusri_statue_mid.glb",
+     "far": "statues/manjusri_statue_far.glb"
+    },
+    "samantabhadra_statue": {
+     "zh": "普賢菩薩",
+     "file": "statues/samantabhadra_statue.glb",
+     "tris": 6827,
+     "size": [
+      1.2261,
+      1.6003,
+      0.9318
+     ],
+     "mid": "statues/samantabhadra_statue_mid.glb",
+     "far": "statues/samantabhadra_statue_far.glb"
+    },
+    "guanyin_seated": {
+     "zh": "觀音菩薩・彩繪貼金（持瓶坐像）",
+     "file": "statues/guanyin_seated.glb",
+     "tris": 7760,
+     "size": [
+      1.149,
+      1.598,
+      0.922
+     ],
+     "mid": "statues/guanyin_seated_mid.glb",
+     "far": "statues/guanyin_seated_far.glb",
+     "note": "白衣披頭、化佛冠、淨瓶楊柳、瓔珞；盤腿露右腳。原點在底部中心、正面 +z，底下沒有封面（不含蓮座）。腳本 tools/temple/guanyin.py，說明 docs/temple/440-guanyin.md。"
+    }
+   }
+  },
+  "ritual": {
+   "zh": "祭祀用品",
+   "items": {
+    "devotional_lamp_cell": {
+     "zh": "光明燈單格",
+     "file": "ritual/devotional_lamp_cell.glb",
+     "tris": 176,
+     "size": [
+      0.234,
+      0.3,
+      0.16
+     ],
+     "mid": "ritual/devotional_lamp_cell_mid.glb",
+     "far": "ritual/devotional_lamp_cell_far.glb"
+    },
+    "incense_bundle": {
+     "zh": "線香一把",
+     "file": "ritual/incense_bundle.glb",
+     "tris": 896,
+     "size": [
+      0.0249,
+      0.3,
+      0.0264
+     ],
+     "mid": "ritual/incense_bundle_mid.glb",
+     "far": "ritual/incense_bundle_far.glb"
+    },
+    "incense_stick": {
+     "zh": "線香單支",
+     "file": "ritual/incense_stick.glb",
+     "tris": 56,
+     "size": [
+      0.005,
+      0.3,
+      0.005
+     ],
+     "mid": "ritual/incense_stick_mid.glb",
+     "far": "ritual/incense_stick_far.glb"
+    },
+    "kneeling_cushion": {
+     "zh": "跪墊",
+     "file": "ritual/kneeling_cushion.glb",
+     "tris": 216,
+     "size": [
+      0.54,
+      0.14,
+      0.42
+     ],
+     "mid": "ritual/kneeling_cushion_mid.glb",
+     "far": "ritual/kneeling_cushion_far.glb"
     }
    }
   }
