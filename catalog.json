@@ -61,12 +61,12 @@
    "name_zh": "現代低模",
    "look": "low-poly, baseball gear and ballpark",
    "path": "styles/modern/lowpoly",
-   "ref": "70787d0947491e9e65b67c6ecedbf2865a81c9a1",
+   "ref": "1151b1979563a77d7e12f5cb93f0b4f393a2cd0c",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
-   "size_mb": 5.8,
-   "models": 106
+   "size_mb": 6.0,
+   "models": 108
   },
   "modern-realistic": {
    "name_zh": "現代寫實",
