@@ -6,7 +6,7 @@
 python3 tools/check.py --budget
 ```
 
-範圍：`base/`、`styles/`、`games/`、`phone/` 底下的素材檔（`.json`、`.md`、程式不算）。
+範圍：`base/`、`styles/`、`games/`、`phone/`、`third-party/` 底下的素材檔（`.json`、`.md`、程式不算）。
 
 | 項目 | 怎麼算 |
 |---|---|
