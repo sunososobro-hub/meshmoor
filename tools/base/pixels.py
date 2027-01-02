@@ -14,6 +14,14 @@ PARTS = 32                          # a seam can also be a change of tone under 
 UP = np.array([127.5, 127.5, 255.]); LEAN = 4  # a normal map that says "flat": blue, give or take
 ROLES = {'baseColor': (), 'normal': (), 'orm': ('AO', '粗糙', '金屬'), 'roughmetal': (None, '粗糙', '金屬'), 'occlusion': ('AO',), 'data': ()}
 
+BLOCK = 64                          # pixels; sharpness is measured block by block, so that one soft cell of an atlas is not hidden by its neighbours
+KEEP = (22, 16, 11, 8, 6, 4)        # of the 32 waves a block can hold: the sizes a block is shrunk to, in half octaves. 16 = half the size, 8 = a quarter
+LOST = .02                          # what shrinking may cost, as a share of the picture that is left in the two octaves below. 307 colour maps from here, blurred on purpose: see docs/pbr-gate.md
+SEEN = 9.                           # levels squared: less contrast than this (3 levels rms) is a plain surface, and nothing can be said about it
+SOFT = .25                          # a quarter of the size or less counts as blurred; half the size is only reported, many a good photo is that soft
+ENOUGH = 4                          # blocks with something in them before a picture gets a number
+USED = {'normal': (0, 1), 'orm': (0, 1, 2), 'roughmetal': (1, 2), 'occlusion': (0,)}        # channels that are read; every other role: brightness
+
 def channels(a):
     a = np.asarray(a)
     if a.ndim == 2: a = a[..., None]
@@ -60,6 +68,50 @@ def seam(a, way='x'):
     for p in (0, PARTS) if a.shape[1] >= 2 * PARTS else (0,):
         s = steps(a, p); worst = max(worst, float(s[-1]) / max(float(s[:-1].max()), STILL))
     return worst
+
+def waves(g):
+    """energy per wave number for blocks of one channel: (rows, columns, 2, 33), [..., 0, :] along x and [..., 1, :] along y, in levels squared"""
+    h, w = (n // BLOCK for n in g.shape); g = g[:h * BLOCK, :w * BLOCK].reshape(h, BLOCK, w, BLOCK).swapaxes(1, 2)
+    win = np.hanning(BLOCK + 1)[:BLOCK].astype(np.float32); k = np.arange(BLOCK, dtype=np.float32) - (BLOCK - 1) / 2; out = []
+    for t in (g, g.swapaxes(2, 3)):
+        t = t - t.mean(3, keepdims=True); t = t - (t @ k)[..., None] * k / (k @ k)                    # a slope across the block is shading, not detail
+        f = np.fft.rfft(t * win, axis=3); e = f.real ** 2 + f.imag ** 2; e[..., 1:-1] *= 2; out.append(e.mean(2) / BLOCK / (win ** 2).sum())
+    # grain: the same strength at every wave number and in every pixel. Speckles and edges are strong in few pixels, the median does not see them
+    r = g[:, :, 1:-1] * 2 - g[:, :, :-2] - g[:, :, 2:]; r = (r[..., 1:-1] * 2 - r[..., :-2] - r[..., 2:]) / 6
+    grain = (1.4826 * np.median(np.abs(r).reshape(h, w, -1), 2)) ** 2 / (BLOCK // 2)
+    return np.stack(out, 2), grain
+
+def sharpness(a, role='baseColor'):
+    """How big would this picture have to be to show what it shows? (rows, columns, 2) for blocks of BLOCK pixels: along x and along y, 1 = its own size, .25 = a quarter
+    would do, nan = too plain or hidden. Every block is shrunk and enlarged again (waves above the new size dropped, the rest untouched) as long as that costs next to
+    nothing compared with what is left. Grain is taken off first: it is not detail, however fine. Times pixels per metre along the same axis = real pixels per metre."""
+    a = channels(a).astype(np.float32); h, w = (n // BLOCK for n in a.shape[:2]); see = a[..., -1] if a.shape[2] in (2, 4) else None; c = a if see is None else a[..., :-1]
+    if not h or not w: return np.full((h, w, 2), np.nan)
+    use = [c[..., i] for i in USED[role] if i < c.shape[2]] if role in USED else [c[..., 0] if c.shape[2] < 3 else c[..., :3] @ np.array([.299, .587, .114], np.float32)]
+    e = 0
+    for g in use: got, grain = waves(g); e = e + got - np.minimum(got[..., 27:32].mean(-1), 1.5 * grain[..., None])[..., None]
+    size = np.ones(e.shape[:3]); left = e[..., 8:27].sum(-1); go = np.ones(size.shape, bool)
+    for k in KEEP:
+        below = e[..., max(1, k // 4):k + 1].sum(-1); go &= e[..., k + 2:27].sum(-1) < LOST * np.maximum(below, SEEN)
+        size[go] = k / (BLOCK // 2); left[go] = below[go]
+    size[left < SEEN] = np.nan
+    if see is not None: size[(see[:h * BLOCK, :w * BLOCK].reshape(h, BLOCK, w, BLOCK) > 8).mean((1, 3)) < .95] = np.nan
+    return size
+
+def real(size):
+    """[x, y]: the typical share of its size a picture really uses, from sharpness(); None = too small or too plain to say"""
+    return [float(np.median(v)) if len(v) >= ENOUGH else None for v in (size[..., d][np.isfinite(size[..., d])] for d in (0, 1))]
+
+def blur(size, sure=True):
+    """[(BAD or LOOK, why)] from sharpness(). sure=False: a picture that may well be soft (skin, sky, masks, normals), so a person decides"""
+    r = real(size); soft = [v is not None and v <= SOFT for v in r]; say = '，'.join(f'{n} 1/{1 / v:.0f}' for n, v in zip(('橫向', '直向'), r) if v is not None)
+    if all(soft): return [(BAD if sure else LOOK, f'糊：細節只有 {say}')]
+    if any(soft): return [(LOOK, f'只糊一個方向：{say}')]
+    b = (size <= SOFT).all(2)
+    if min(b.shape) > 1:
+        q = b[:-1, :-1] & b[1:, :-1] & b[:-1, 1:] & b[1:, 1:]
+        if q.any(): y, x = np.argwhere(q)[0] * BLOCK; return [(LOOK, f'局部糊：{int(b.sum())} 塊（共 {b.size}），例如左上角 ({x},{y})')]
+    return []
 
 def check(a, role='baseColor', wrap=''):
     """[(BAD or LOOK, 'flat' or 'seam', why)]; wrap: '', 'x', 'y' or 'xy', the ways the picture repeats"""
