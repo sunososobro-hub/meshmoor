@@ -1,7 +1,7 @@
 """python3 -m unittest discover -s tools -p 'test_*.py'   the size gate turns red when it should"""
-import contextlib, io, json, os, struct, subprocess, tempfile, unittest, zlib
+import contextlib, io, json, math, os, struct, subprocess, tempfile, unittest, zlib
 from unittest import mock
-import budget
+import budget, steering
 
 def png(w,h):
     chunk=lambda t,d: struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d))
@@ -53,5 +53,34 @@ class Gate(unittest.TestCase):
             self.write('base/tex/a.png',png(128,128))
             code,out=self.run_gate()
             self.assertEqual(code,1); self.assertIn('base/nature/pots/a.glb: 貼圖像素 4096 → 16384',out)
+
+def wheel(tilt, turned, node=None, name='steering_wheel'):
+    """a rim of 24 points, tilt degrees from level; turned: the top edge away from the driver, as it should be (nose +z)"""
+    a=math.radians(tilt); z=1 if turned else -1; P=[(.19*math.cos(t),.19*math.sin(t)*math.sin(a),z*.19*math.sin(t)*math.cos(a)) for t in (i*math.pi/12 for i in range(24))]
+    b=b''.join(struct.pack('<3f',*p) for p in P); g={'accessors':[{'bufferView':0,'componentType':5126,'count':24,'type':'VEC3'}],'bufferViews':[{'buffer':0,'byteLength':len(b)}],
+        'meshes':[{'primitives':[{'attributes':{'POSITION':0}}]}],'nodes':[{'mesh':0,'name':name,'translation':[.36,1.1,.07],**(node or {})}]}
+    j=json.dumps(g).encode(); j+=b' '*(-len(j)%4); return struct.pack('<4sII',b'glTF',2,28+len(j)+len(b))+struct.pack('<I4s',len(j),b'JSON')+j+struct.pack('<I4s',len(b),b'BIN\0')+b
+
+class Steering(unittest.TestCase):
+    """a steering wheel that faces the nose is refused (#581)"""
+    def look(self,data):
+        with tempfile.TemporaryDirectory() as d:
+            f=d+'/car.glb'
+            with open(f,'wb') as o: o.write(data)
+            out=io.StringIO()
+            with contextlib.redirect_stdout(out): code=steering.main([f])
+            return code,out.getvalue()
+    def test_right_way_round(self):
+        for tilt in (14,28,62,66): self.assertEqual(self.look(wheel(tilt,True))[0],0,tilt)
+    def test_back_to_front(self):
+        for tilt in (14,28,62,66):
+            code,out=self.look(wheel(tilt,False)); self.assertEqual(code,1,tilt); self.assertIn('car.glb',out)
+    def test_upright(self): self.assertEqual(self.look(wheel(88,True))[0],1)
+    def test_node_turned(self):
+        self.assertEqual(self.look(wheel(62,True,{'rotation':[0,1,0,0]}))[0],1)        # half a turn about y
+        self.assertEqual(self.look(wheel(62,False,{'rotation':[0,1,0,0]}))[0],0)
+    def test_other_nodes_do_not_count(self): self.assertEqual(self.look(wheel(62,False,name='spare_wheel'))[0],0)
+    def test_library(self):
+        bad,n=steering.wrong(steering.library(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); self.assertEqual(bad,[]); self.assertGreater(n,60)
 
 if __name__=='__main__': unittest.main()
