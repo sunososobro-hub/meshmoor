@@ -148,9 +148,11 @@ def weed():
 def wave(h, w, f, seed, lo, hi=1e9):
     """noise that repeats at all four edges; f = stretch along the trunk"""
     r = np.random.default_rng(seed); z = np.fft.fft2(r.normal(size=(h, w))); y, x = np.meshgrid(np.fft.fftfreq(h) * h * f, np.fft.fftfreq(w) * w, indexing='ij'); k = np.hypot(x, y); z *= np.where((k >= lo) & (k <= hi), 1 / np.maximum(k, 1) ** 1.25, 0); v = np.real(np.fft.ifft2(z)); return np.clip(v / v.std() * .28 + .5, 0, 1)
-TONE = {'broad': (106.0, 102.3, 87.5), 'cedar': (96.3, 76.7, 60.6)}   # mean colour of a strip: what the far pictures were taken of, so a new drawing keeps it
+TONE = {'broad': (107.5, 103.9, 89.3), 'cedar': (99.6, 79.4, 62.9)}   # mean colour of a strip, of the light in it as a small copy has it: what the far pictures were taken of, so a new drawing keeps it
 def relief(hgt, k): gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * k, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * k; n = np.dstack([-gx, gy, np.ones_like(gx)]); return n / np.linalg.norm(n, axis=2, keepdims=True)
-def toned(col, tone): return col * (np.array(tone) / col.mean((0, 1)))
+def toned(col, tone):
+    for _ in range(4): col = (col * (np.array(tone) / 255 / ((col.clip(0, 255) / 255) ** 2.2).mean((0, 1)) ** (1 / 2.2))).clip(0, 255)
+    return col
 def strip(x0, col, hgt, tone, k):
     """(left edge, colour, normals) of a strip that joins up with itself half a picture further up (base/wrap.py), 4 pixels over on both sides"""
     return x0 - 4, wrap.cut(toned(col, tone)), wrap.cut(relief(hgt, k))

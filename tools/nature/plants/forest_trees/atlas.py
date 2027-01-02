@@ -156,7 +156,7 @@ def pod(seed=5):
     return g.done()
 
 # ---------- bark ----------
-TONE = {'pine': (107.2, 89.1, 74.5), 'cypress': (98.5, 80.6, 63.5), 'grey': (101.4, 93.1, 81.8), 'dead': (126.0, 120.7, 110.8), 'casuarina': (100.3, 87.1, 74.7)}   # as in `forest/`: the far pictures were taken of these
+TONE = {'pine': (110.3, 92.5, 77.9), 'cypress': (102.6, 83.8, 66.3), 'grey': (104.5, 96.5, 84.9), 'dead': (128.7, 123.6, 113.6), 'casuarina': (103.8, 90.2, 77.5)}   # as in `forest/`: the far pictures were taken of these
 def bark(kind):
     """a strip that joins up with itself half a picture further up (base/wrap.py). One strip is 20 to 40 cm of trunk, so the marks are as large as on the tree, and there are some that run across: a strip with furrows only looks smeared"""
     x0, x1 = STRIP[kind]; w = x1 - x0; h = S; k = len(kind); t = lambda *a: C(*a); N = lambda seed, lo, hi=1e9, stretch=1., fall=1.: wrap.noise(h, w, seed + k, lo, hi, stretch, fall); cells = lambda *a, **q: wrap.cells(h, w, *a, **q); on = lambda a, lo, g: np.clip((a - lo) * g, 0, 1)[..., None]

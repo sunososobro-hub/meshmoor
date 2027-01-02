@@ -22,6 +22,9 @@ class Repeats(unittest.TestCase):
             a, low, high = density.triangles(*stem(R, 5, sides, 128, 2048), (2048, 2048)); self.assertGreater(low.min(), 380, R); self.assertLess((high / low).max(), 1.7, R); self.assertEqual(len(a), sides * 2)
     def test_too_few_sides_still_give_the_best_there_is(self):
         a, low, high = density.triangles(*stem(1.2, 5, 12, 128, 2048), (2048, 2048)); self.assertAlmostEqual(low.min(), 128 / (2 * 1.2 * np.sin(np.pi / 12)), 0); self.assertLess((high / low).max(), 1.6)
+    def test_a_twig(self):
+        part, long = wrap.twig(.1, 128, 2048, 2); self.assertLess(part, .2); self.assertGreaterEqual(2048 / long, 383); self.assertLess(2 * 128 * part / .1 / (2048 / long), 1.6)        # thin: a part of the strip, marks as large as on a thick one
+        self.assertEqual(wrap.twig(.3, 128, 2048, 6)[1], 6); self.assertLess(wrap.twig(.3, 128, 2048, 12)[1], 6); self.assertEqual(wrap.twig(2, 128, 2048, 2)[0], 1)
     def test_it_closes(self):
         for sides, n in ((12, 4), (8, 8), (4, 2)):
             c = wrap.columns(sides, n); self.assertEqual(len(c), sides + n); self.assertEqual((c[0][0], c[-1][0]), (0, sides)); self.assertEqual(len(wrap.quads(sides, n)), sides); self.assertEqual(n * wrap.STEP % 1, 0)

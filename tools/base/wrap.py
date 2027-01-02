@@ -7,6 +7,7 @@ import math
 import numpy as np
 
 PX, PULL = 384., 1.5                # wanted pixels per metre, above what density.py asks for: a flare or a bend takes some away again. How much sharper one way than the other is fine
+FIT = 1.28                          # a repeat may be this much longer than asked for, see twig(): PX / FIT is still above what density.py asks for
 STEP = .5                           # of the height of the picture, from one strip to the next: the number of strips round a stem must be even
 
 def times(metres, pixels, px=PX, whole=0):
@@ -24,6 +25,12 @@ def length(across, pixels, px=PX, pull=PULL):
 def tube(around, width, height, sides, px=PX):
     """(strips round the stem or 0, metres per repeat along it); 0 = lay it there and back, as on a thin twig"""
     n = strips(around, width, sides, px); return n, length(max(n, 2) * width / around, height, px)
+
+def twig(around, width, height, metres, px=PX, pull=PULL):
+    """(how much of the width of the strip, metres per repeat) for a stem with one strip there and back: nothing has to join up sideways, so a thin one takes a part of it and its marks are not squeezed.
+    One that is only a little longer than a repeat gets exactly one: a UV that stays under 1 takes half the bytes"""
+    across = 2 * width / around; long = length(min(across, px * pull / 1.2), height, px, pull); long = metres if long < metres <= long * FIT else long
+    return min(1., height / long * pull / 1.2 / across), long
 
 def columns(sides, n):
     """[(corner, 0..1 across the strip, strip)] for the points of one ring; the corner where two strips meet is there twice"""

@@ -40,13 +40,13 @@ def save(m, name, path, far=False):
 # ---------- wood ----------
 def skin(P, R, x0, x1, sides, v0=0., strip=True, flare=None):
     """(corner, u, v of the first ring, metres per repeat) of the bark on a tube, and the two columns of every side. As many strips go round as the thickness asks for (base/wrap.py), measured where somebody stands in front of it;
-    a thin one, or one of 3 or 5 sides, has one strip there and back. strip=False: a picture that is not drawn to join up like that (bamboo), 6.4 m long as it always was"""
-    u = lambda k: x0 + (x1 - x0) * k
+    a thin one, or one of 3 or 5 sides, has one strip there and back, as much of its width as it needs. strip=False: a picture that is not drawn to join up (bamboo), 6.4 m long as it always was"""
+    L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); w = x1 - x0; long, v = 6.4, v0 / 6.4
     if strip:
-        y = np.abs(P[:, 1] - 1.2); i = int(y.argmin()) if y.min() < 1.5 else 0; r = R[i] * (np.mean([flare(P[i][1], a) for a in np.linspace(0, 2 * math.pi, 24, False)]) if flare else 1); n, long = wrap.tube(2 * math.pi * r, (x1 - x0) * S, S, sides)
-        if n and sides > 3 and not (n == 2 and sides < 8): return [(k, u(t), v0 / long + j * wrap.STEP) for k, t, j in wrap.columns(sides, n)], long, wrap.quads(sides, n)
-    else: long = 6.4
-    return [(k, u(1 - abs(1 - 2 * k / sides)), v0 / long) for k in range(sides + 1)], long, [(k, k + 1) for k in range(sides)]
+        y = np.abs(P[:, 1] - 1.2); i = int(y.argmin()) if y.min() < 1.5 else 0; r = R[i] * (np.mean([flare(P[i][1], a) for a in np.linspace(0, 2 * math.pi, 24, False)]) if flare else 1); n, long = wrap.tube(2 * math.pi * r, w * S, S, sides); part, once = wrap.twig(2 * math.pi * r, w * S, S, L)
+        if n > 2 or n == 2 and sides >= 8 and L > once: return [(k, x0 + w * t, (v0 / long + j * wrap.STEP) % 1) for k, t, j in wrap.columns(sides, n)], long, wrap.quads(sides, n)
+        w *= part; long = once; v = v0 / long % max(1 - L / long, 1e-9) if L <= long else v0 / long % 1          # a short one stays inside the picture: its UVs can be stored small
+    return [(k, x0 + w * (1 - abs(1 - 2 * k / sides)), v) for k in range(sides + 1)], long, [(k, k + 1) for k in range(sides)]
 def limb(m, P, R, sides, bark, dark=1., v0=0.):
     """a tube with bark"""
     P = np.asarray(P, float); n = len(P); R = np.broadcast_to(R, n); f = None; L = 0.; X, N, U, W, C, I = [], [], [], [], [], []; col, long, side = skin(P, R, *(q / S for q in BARK[bark]), sides, v0, bark != 'bamboo'); q = len(col)
