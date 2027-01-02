@@ -48,7 +48,7 @@ class Ride(Kit):
 
 lin = lambda h: np.array([((v / 12.92) if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for v in (int(h[x:x + 2], 16) / 255 for x in (0, 2, 4))])
 COL = dict(red='c8372e', dark='29292c', black='1c1c1f', steel='b9bcc0', cream='fff2c4', tail='8e1512', amber='e8912a', plate='eef0ea', grey='55575c', mat='3a3b40',
-           blue='2f6fb0', tan='6b4630', hull='4a3423', wood='7a5a3c', plank='8e6c49', canopy='b8322b', trim='d9b25a', rubber='232326', water='2f2a22', stone='a8a49b')
+           blue='2f6fb0', tan='6b4630', hull='4a3423', wood='7a5a3c', plank='8e6c49', canopy='b8322b', trim='d9b25a', rubber='232326', water='2f2a22', stone='858b93')
 
 def scooter():
     K = Ride(); R0, WZ, HY = .24, .62, .24
