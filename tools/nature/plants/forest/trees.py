@@ -11,6 +11,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from atlas import BARK, CELL, OUT, S, uv
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+from base import wrap
 from base.glb import save as save_glb
 UP = np.array([0, 1., 0]); nz = lambda v: v / max(np.linalg.norm(v), 1e-9)
 V = lambda *a: np.array(a, float)
@@ -37,15 +38,23 @@ def save(m, name, path, far=False):
     save_glb(path, j, b); return P
 
 # ---------- wood ----------
+def skin(P, R, x0, x1, sides, v0=0., strip=True, flare=None):
+    """(corner, u, v of the first ring, metres per repeat) of the bark on a tube, and the two columns of every side. As many strips go round as the thickness asks for (base/wrap.py), measured where somebody stands in front of it;
+    a thin one, or one of 3 or 5 sides, has one strip there and back, as much of its width as it needs. strip=False: a picture that is not drawn to join up (bamboo), 6.4 m long as it always was"""
+    L = float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum()); w = x1 - x0; long, v = 6.4, v0 / 6.4
+    if strip:
+        y = np.abs(P[:, 1] - 1.2); i = int(y.argmin()) if y.min() < 1.5 else 0; r = R[i] * (np.mean([flare(P[i][1], a) for a in np.linspace(0, 2 * math.pi, 24, False)]) if flare else 1); n, long = wrap.tube(2 * math.pi * r, w * S, S, sides); part, once = wrap.twig(2 * math.pi * r, w * S, S, L)
+        if n > 2 or n == 2 and sides >= 8 and L > once: return [(k, x0 + w * t, (v0 / long + j * wrap.STEP) % 1) for k, t, j in wrap.columns(sides, n)], long, wrap.quads(sides, n)
+        w *= part; long = once; v = v0 / long % max(1 - L / long, 1e-9) if L <= long else v0 / long % 1          # a short one stays inside the picture: its UVs can be stored small
+    return [(k, x0 + w * (1 - abs(1 - 2 * k / sides)), v) for k in range(sides + 1)], long, [(k, k + 1) for k in range(sides)]
 def limb(m, P, R, sides, bark, dark=1., v0=0.):
-    """a tube with bark; the strip goes round there and back, so there is no seam"""
-    x0, x1 = (q / S for q in BARK[bark]); P = np.asarray(P, float); n = len(P); R = np.broadcast_to(R, n); f = None; L = v0; X, N, U, W, C, I = [], [], [], [], [], []
+    """a tube with bark"""
+    P = np.asarray(P, float); n = len(P); R = np.broadcast_to(R, n); f = None; L = 0.; X, N, U, W, C, I = [], [], [], [], [], []; col, long, side = skin(P, R, *(q / S for q in BARK[bark]), sides, v0, bark != 'bamboo'); q = len(col)
     for i in range(n):
         d = nz(P[min(i + 1, n - 1)] - P[max(i - 1, 0)]); f = nz(np.cross(d, V(.3, .1, 1))) if f is None else nz(f - d * (f @ d)); s = np.cross(d, f); L += np.linalg.norm(P[i] - P[i - 1]) if i else 0
-        for k in range(sides + 1): a = 2 * math.pi * k / sides; q = f * math.cos(a) + s * math.sin(a); X.append(P[i] + q * R[i]); N.append(q); U.append((x0 + (x1 - x0) * (1 - abs(1 - 2 * k / sides)), L / 6.4)); W.append((0, 0)); C.append(dark)
-    q = sides + 1
+        for k, u, v in col: a = 2 * math.pi * k / sides; o = f * math.cos(a) + s * math.sin(a); X.append(P[i] + o * R[i]); N.append(o); U.append((u, v + L / long)); W.append((0, 0)); C.append(dark)
     for i in range(n - 1):
-        for k in range(sides): a = i * q + k; I += [(a, a + 1, a + q), (a + 1, a + q + 1, a + q)]
+        for a, b in side: a += i * q; b += i * q; I += [(a, b, a + q), (b, b + q, a + q)]
     m.add(X, N, U, W, np.array(C), I)
 def path(p, d, L, n, r, wander=.1, pull=0.):
     P = [np.array(p, float)]; d = nz(d)

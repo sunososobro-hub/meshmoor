@@ -6,7 +6,7 @@ import importlib.util, math, os, sys
 import cv2, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '../../../../styles/modern/realistic/nature/forest_trees')
 def load(name, *p): s = importlib.util.spec_from_file_location(name, os.path.join(HERE, *p)); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-F = load('forest_trees_tools', '..', 'forest', 'atlas.py'); way, wave = F.way, F.wave
+F = load('forest_trees_tools', '..', 'forest', 'atlas.py'); way, wrap = F.way, F.wrap
 S = 2048
 STRIP = {'pine': (4, 120), 'cypress': (128, 260), 'grey': (268, 356), 'dead': (364, 420), 'casuarina': (428, 508)}
 CELL = {'pine_a': (512, 0, 512, 512), 'pine_b': (1024, 0, 512, 512), 'cypress_a': (1536, 0, 512, 512),
@@ -156,27 +156,26 @@ def pod(seed=5):
     return g.done()
 
 # ---------- bark ----------
-def plates(h, w, nx, ny, seed, j=.42):
-    """a wall of cells that repeats up and down and has mirror edges: (distance to the nearest edge 0.., a number per cell)"""
-    r = np.random.default_rng(seed); gx, gy = w / nx, h / ny; P = [((i + .5 * (k % 2) + r.uniform(-j, j)) * gx, (k + .5 + r.uniform(-j, j)) * gy, r.random()) for k in range(ny) for i in range(-1, nx + 1)]; P = np.array([(x, y + d * h, v) for x, y, v in P for d in (-1, 0, 1) if -3 * gy < y + d * h < h + 3 * gy])
-    wx, wy = (wave(h, w, w / h * 2, seed + 1, 2, 9) - .5) * gx * .55, (wave(h, w, w / h * 1.5, seed + 2, 2, 9) - .5) * gy * .6; Y, X = np.mgrid[0:h, 0:w].astype(np.float32); X = X + wx; Y = Y + wy; a = np.full((h, w), 1e9); b = a.copy(); v = np.zeros((h, w))
-    for x, y, q in P: d = ((X - x) / gx) ** 2 + ((Y - y) / gy) ** 2; n = d < a; b = np.where(n, a, np.minimum(b, d)); v = np.where(n, q, v); a = np.where(n, d, a)
-    return np.sqrt(b) - np.sqrt(a), v
+TONE = {'pine': (110.3, 92.5, 77.9), 'cypress': (102.6, 83.8, 66.3), 'grey': (104.5, 96.5, 84.9), 'dead': (128.7, 123.6, 113.6), 'casuarina': (103.8, 90.2, 77.5)}   # as in `forest/`: the far pictures were taken of these
 def bark(kind):
-    x0, x1 = STRIP[kind]; w = x1 - x0 + 8; h = S; k = len(kind); gr = lambda st, seed, lo, hi=1e9: wave(h, w, st * w / h, seed, lo, hi); fine, hair, big = gr(1.5, 31 + k, 14), gr(14, 32 + k, 5), gr(1.5, 33 + k, 1, 4); t = lambda *a: C(*a)
+    """a strip that joins up with itself half a picture further up (base/wrap.py). One strip is 20 to 40 cm of trunk, so the marks are as large as on the tree, and there are some that run across: a strip with furrows only looks smeared"""
+    x0, x1 = STRIP[kind]; w = x1 - x0; h = S; k = len(kind); t = lambda *a: C(*a); N = lambda seed, lo, hi=1e9, stretch=1., fall=1.: wrap.noise(h, w, seed + k, lo, hi, stretch, fall); cells = lambda *a, **q: wrap.cells(h, w, *a, **q); on = lambda a, lo, g: np.clip((a - lo) * g, 0, 1)[..., None]
+    line = lambda a, wide: np.clip(np.abs(a - .5) / wide, 0, 1) ** .7                                    # dark where the noise crosses its middle: cracks
+    fine, hair, big = N(31, 10, 44, fall=.6), N(32, 6, 40, stretch=6., fall=.8), N(33, 1, 4)
     if kind == 'pine':                                # long scaly plates, grey outside, rust-brown where they have flaked, deep dark cracks
-        e, v = plates(h, w, 3, 26, 7); e2, v2 = plates(h, w, 6, 84, 8); crack = .25 + .75 * np.clip(e / .20, 0, 1) ** .6; flake = .5 + .5 * np.clip(e2 / .12, 0, 1); hgt = crack * (.50 + .22 * v + .16 * flake) + .30 * (fine - .5) + .16 * (hair - .5); old = np.clip((v * .5 + v2 * .5 + big * .5 - .52) * 2.4, 0, 1)[..., None]
-        col = (t(132, 98, 76) * (1 - old) + t(126, 114, 100) * old) * (.16 + 1.02 * np.clip(hgt, 0, 1)[..., None]) * (.90 + .20 * v2[..., None])
-    elif kind == 'cypress':                            # red-brown, in long strips that fray; furrows run up the whole trunk
-        x = np.arange(w)[None, :]; sway = (gr(9, 41, 1, 5) - .5) * 30; f = np.abs(np.sin((x + sway) / w * np.pi * 3.5)) ** .7; f2 = gr(11, 42, 5); hgt = np.clip(.42 * f + .50 * f2 + .24 * hair + .30 * (fine - .5) - .08, 0, 1); col = (t(134, 100, 78) * (1 - .6 * big[..., None]) + t(134, 120, 106) * .6 * big[..., None]) * (.20 + 1.0 * hgt[..., None] ** 1.1)
-        m = np.clip((gr(2, 44, 1, 8) - .58) * 4, 0, 1)[..., None] * .45; col = col * (1 - m) + t(92, 102, 60) * m * (.4 + .8 * hgt[..., None])
+        e, v = cells(3, 30, 7); e2, v2 = cells(7, 74, 8); crack = .16 + .84 * np.clip(e / .17, 0, 1) ** .7; flake = .55 + .45 * np.clip(e2 / .12, 0, 1); hgt = np.clip(crack * (.46 + .22 * v + .20 * flake) + .18 * (fine - .5) + .20 * (hair - .5), 0, 1); old = on(v * .5 + v2 * .5 + big * .5, .52, 2.4)
+        col = (t(132, 98, 76) * (1 - old) + t(126, 114, 100) * old) * (.14 + 1.10 * hgt[..., None]) * (.88 + .24 * v2[..., None])
+    elif kind == 'cypress':                            # red-brown, in long strips that fray; furrows up the trunk, and breaks across where a strip has come off
+        sway = N(41, 1, 4, 2.) - .5; thread = N(44, 9, 60, 9., .7); deep = line(N(42, 2, 7, 10., .7) + .10 * sway + .16 * (thread - .5) + .05 * (fine - .5), .15); f = line(N(47, 7, 26, 12., .8) + .15 * (thread - .5), .10); torn = line(N(43, 3, 30, .16, 1.), .020); hgt = np.clip((.10 + .90 * deep) * (.58 + .42 * f) * (.74 + .26 * torn) * (.62 + .36 * big) + .42 * (thread - .5) + .20 * (fine - .5) + .06, 0, 1)
+        col = (t(140, 100, 76) * (1 - .6 * big[..., None]) + t(138, 120, 104) * .6 * big[..., None]) * (.16 + 1.20 * hgt[..., None]); m = on(N(45, 2, 9, 2.4) + .2 * (thread - .5), .68, 7) * .32; col = col * (1 - m) + t(92, 102, 60) * m * (.3 + 1.1 * hgt[..., None])
     elif kind == 'grey':                               # hemlock and fir: grey-brown, small flat scales, pale lichen
-        e, v = plates(h, w, 6, 30, 9, .46); crack = .2 + .8 * np.clip(e / .22, 0, 1) ** .6; hgt = np.clip(crack * (.52 + .26 * v) + .34 * (fine - .5) + .24 * (hair - .5) + .05, 0, 1); col = (t(112, 98, 84) * (1 - .6 * v[..., None]) + t(126, 118, 108) * .6 * v[..., None]) * (.24 + .98 * hgt[..., None]); l = np.clip((gr(1.2, 45, 2, 14) - .60) * 5, 0, 1)[..., None]; col = col * (1 - .5 * l) + t(154, 160, 142) * .5 * l * (.5 + .7 * hgt[..., None])
-    elif kind == 'dead':                               # bare wood in the weather: silver, long cracks
-        f = gr(18, 51, 2, 40); hgt = np.clip(.72 * f + .34 * hair, 0, 1); col = t(160, 154, 142) * (.56 + .56 * hgt[..., None]) * (1 - .30 * (big[..., None] - .3)); cr = np.clip((.27 - f) * 8, 0, 1)[..., None]; col = col * (1 - .7 * cr) + t(78, 70, 60) * .7 * cr
+        e, v = cells(5, 62, 9, .46); e2, v2 = cells(10, 150, 10, .46); crack = .18 + .82 * np.clip(e / .2, 0, 1) ** .6; hgt = np.clip(crack * (.44 + .24 * v + .16 * np.clip(e2 / .15, 0, 1)) + .16 * (fine - .5) + .24 * (hair - .5) + .06, 0, 1)
+        col = (t(112, 98, 84) * (1 - .6 * v[..., None]) + t(126, 118, 108) * .6 * v[..., None]) * (.22 + 1.05 * hgt[..., None]) * (.90 + .20 * v2[..., None]); l = on(N(46, 2, 14) + .2 * (fine - .5), .63, 9); col = col * (1 - .5 * l) + t(154, 160, 142) * .5 * l * (.4 + .9 * hgt[..., None])
+    elif kind == 'dead':                               # bare wood in the weather: silver, long cracks, checks across the grain
+        f = N(51, 2, 12, 12., .9); grain = N(52, 5, 30, 12., .8); split = line(N(53, 1, 7, 14., .8) + .14 * (grain - .5), .075); check = line(N(54, 2, 16, .22, 1.), .018); hgt = np.clip((.20 + .80 * split) * (.84 + .16 * check) * (.50 + .50 * f) + .36 * (grain - .5) + .06 * (fine - .5) + .08, 0, 1); col = t(160, 154, 142) * (.36 + .95 * hgt[..., None]) * (1 - .22 * (big[..., None] - .5))
     else:                                              # casuarina: grey-brown, splitting into short upright flakes
-        e, v = plates(h, w, 5, 22, 12, .46); crack = np.clip(e / .28, 0, 1) ** .7; f = gr(10, 52, 3, 50); hgt = np.clip(crack * (.34 + .2 * v) + .55 * f + .2 * (fine - .5), 0, 1); col = (t(118, 100, 84) * (1 - .5 * v[..., None]) + t(134, 124, 112) * .5 * v[..., None]) * (.24 + .98 * hgt[..., None])
-    gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5; gx[:, 0] = gx[:, -1] = 0; n = np.dstack([-gx, gy, np.ones_like(gx)]); return x0 - 4, col, n / np.linalg.norm(n, axis=2, keepdims=True)
+        e, v = cells(4, 44, 12, .46); crack = np.clip(e / .24, 0, 1) ** .7; f = line(N(55, 2, 12, 7., .9), .12); hgt = np.clip((.20 + .80 * crack) * (.35 + .65 * f) * (.52 + .26 * v) + .30 * (hair - .5) + .14 * (fine - .5) + .10, 0, 1); col = (t(118, 100, 84) * (1 - .5 * v[..., None]) + t(134, 124, 112) * .5 * v[..., None]) * (.22 + 1.08 * hgt[..., None])
+    return F.strip(x0, col, hgt, TONE[kind], 5)
 
 def draw(): return {'pine_a': lambda: pine(11, 6), 'pine_b': lambda: pine(14, 7), 'cypress_a': lambda: cypress(21, .46, 11), 'cypress_b': lambda: cypress(22, .38, 9), 'hemlock_a': lambda: flat(31, 'hemlock'), 'hemlock_b': lambda: flat(32, 'hemlock'), 'fir_a': lambda: flat(41, 'fir'), 'fir_b': lambda: flat(42, 'fir'), 'twigs': lambda: twigs(45), 'pod': pod, 'casuarina_a': lambda: horsetail(51, 6, 1.), 'casuarina_b': lambda: horsetail(52, 5, .8), 'mangrove': lambda: kandelia(61)}
 def one(k): return draw()[k]()
@@ -190,5 +189,5 @@ def main(out):
         if w != 512: col, al, nor = squeeze(col, w), squeeze(al, w), squeeze(nor, w)
         al = al.copy(); al[:2] = al[-2:] = 0; al[:, :2] = al[:, -2:] = 0; c[y:y + h, x:x + w], a[y:y + h, x:x + w], n[y:y + h, x:x + w] = col, al, nor; print(k, 'covers', round(float(al.mean()), 2))
     n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6); os.makedirs(out + '/tex', exist_ok=True)
-    cv2.imwrite(out + '/tex/forest_trees_c.webp', np.dstack([c[..., ::-1], a * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88]); cv2.imwrite(out + '/tex/forest_trees_n.webp', ((n * .5 + .5) * 255)[..., ::-1].clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 86])
+    F.write(out + '/tex/forest_trees', c, a, n)
 if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else OUT)
