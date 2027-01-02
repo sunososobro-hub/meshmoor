@@ -1469,7 +1469,7 @@
     "red_van": {
      "zh": "紅色廂型車",
      "file": "vehicles/red_van.glb",
-     "tris": 4968,
+     "tris": 4972,
      "size": [
       2.15,
       2.04,
@@ -1561,6 +1561,304 @@
      ],
      "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
      "far": "vehicles/red_van_far.glb"
+    }
+   }
+  },
+  "street_dreamcore": {
+   "zh": "街上小物（夢核）",
+   "items": {
+    "dream_door": {
+     "zh": "獨自站著的門",
+     "file": "street_dreamcore/dream_door.glb",
+     "tris": 507,
+     "size": [
+      1.24,
+      2.1,
+      1.38
+     ],
+     "parts": [
+      "dream_door",
+      "leaf",
+      "light_1"
+     ],
+     "note": "leaf 是門扇，原點在鉸鏈，繞 y 轉，0 度是關上，預設開 80 度；門框靠前，門扇打開不會超出底座",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0.1,
+        1.25,
+        -0.25
+       ],
+       "type": "point",
+       "kelvin": 4000,
+       "color": "#FFCEA6",
+       "intensity": 2.0,
+       "range": 3
+      }
+     ],
+     "lights_note": "這件本身沒有燈具，light_1 是建議的氛圍光，可以不用；intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_door_far.glb"
+    },
+    "dream_phone_booth": {
+     "zh": "空的公共電話亭",
+     "file": "street_dreamcore/dream_phone_booth.glb",
+     "tris": 766,
+     "size": [
+      0.98,
+      2.3,
+      0.98
+     ],
+     "parts": [
+      "dream_phone_booth",
+      "glass",
+      "signs",
+      "light_1"
+     ],
+     "note": "signs 是四面空白燈箱，每面 UV 0 到 1；glass 可透視；門不能開；關燈把 glow_sign 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        1.78,
+        0
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 2.5,
+       "range": 4
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_phone_booth_far.glb"
+    },
+    "dream_tv": {
+     "zh": "老式映像管電視",
+     "file": "street_dreamcore/dream_tv.glb",
+     "tris": 516,
+     "size": [
+      0.72,
+      0.89,
+      0.42
+     ],
+     "parts": [
+      "dream_tv",
+      "screen",
+      "light_1"
+     ],
+     "note": "高 0.6 是機身，天線另往上；screen 是凸面，UV 0 到 1，可換畫面；關燈把 glow_screen 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -0.085,
+        0.335,
+        0.24
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "type": "spot",
+       "kelvin": 7500,
+       "color": "#D2F0F2",
+       "intensity": 2.5,
+       "range": 3,
+       "angle": 65
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_tv_far.glb"
+    },
+    "dream_vending": {
+     "zh": "空白面板的飲料販賣機",
+     "file": "street_dreamcore/dream_vending.glb",
+     "tris": 438,
+     "size": [
+      0.95,
+      1.8,
+      0.61
+     ],
+     "parts": [
+      "dream_vending",
+      "panel",
+      "light_1"
+     ],
+     "note": "panel 是整片空白發光面板，UV 0 到 1，可換貼圖；關燈把 glow_panel 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -0.105,
+        1.135,
+        0.36
+       ],
+       "direction": [
+        0,
+        -0.174,
+        0.985
+       ],
+       "type": "spot",
+       "kelvin": 3800,
+       "color": "#FFC99D",
+       "intensity": 5,
+       "range": 4,
+       "angle": 68
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_vending_far.glb"
+    },
+    "dream_bench": {
+     "zh": "空長椅",
+     "file": "street_dreamcore/dream_bench.glb",
+     "tris": 800,
+     "size": [
+      1.38,
+      0.8,
+      0.64
+     ],
+     "parts": [
+      "dream_bench",
+      "light_1"
+     ],
+     "note": "靠背朝後，座面高約 0.42",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.6,
+        0.15
+       ],
+       "direction": [
+        0,
+        -1,
+        0
+       ],
+       "type": "spot",
+       "kelvin": 2800,
+       "color": "#FFAA5F",
+       "intensity": 14,
+       "range": 4,
+       "angle": 32
+      }
+     ],
+     "lights_note": "這件本身沒有燈具，light_1 是建議的氛圍光，可以不用；intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_bench_far.glb"
+    },
+    "dream_slide": {
+     "zh": "兒童溜滑梯",
+     "file": "street_dreamcore/dream_slide.glb",
+     "tris": 612,
+     "size": [
+      0.53,
+      1.5,
+      2.13
+     ],
+     "parts": [
+      "dream_slide",
+      "light_1"
+     ],
+     "note": "高 1.5 含扶手，平台高 0.92；滑道朝前，梯子在後",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.9,
+        0.1
+       ],
+       "direction": [
+        0,
+        -1,
+        0
+       ],
+       "type": "spot",
+       "kelvin": 2800,
+       "color": "#FFAA5F",
+       "intensity": 16,
+       "range": 4.5,
+       "angle": 36
+      }
+     ],
+     "lights_note": "這件本身沒有燈具，light_1 是建議的氛圍光，可以不用；intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_slide_far.glb"
+    },
+    "dream_carousel_horse": {
+     "zh": "單隻旋轉木馬",
+     "file": "street_dreamcore/dream_carousel_horse.glb",
+     "tris": 1463,
+     "size": [
+      0.54,
+      2.2,
+      1.77
+     ],
+     "parts": [
+      "horse",
+      "pole",
+      "light_1"
+     ],
+     "note": "horse 可以單獨上下動（y 加減 0.12 以內），pole 是桿子和底座，不動",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        3.0,
+        0.6
+       ],
+       "direction": [
+        0,
+        -0.97,
+        -0.243
+       ],
+       "type": "spot",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 14,
+       "range": 4.5,
+       "angle": 30
+      }
+     ],
+     "lights_note": "這件本身沒有燈具，light_1 是建議的氛圍光，可以不用；intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_carousel_horse_far.glb"
+    },
+    "dream_floor_lamp": {
+     "zh": "落地燈",
+     "file": "street_dreamcore/dream_floor_lamp.glb",
+     "tris": 750,
+     "size": [
+      0.59,
+      1.7,
+      0.6
+     ],
+     "parts": [
+      "dream_floor_lamp",
+      "shade",
+      "light_1"
+     ],
+     "note": "shade 是燈罩，內外都亮；關燈把 glow_shade 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        1.43,
+        0
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 5,
+       "range": 5
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_floor_lamp_far.glb"
     }
    }
   }
