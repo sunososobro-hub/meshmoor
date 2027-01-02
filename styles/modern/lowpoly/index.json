@@ -1157,6 +1157,235 @@
      ],
      "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
      "far": "shops/shop_ktv_sidewalk_far.glb"
+    },
+    "shop_dessert_shell": {
+     "zh": "甜品店外殼",
+     "file": "shops/shop_dessert_shell.glb",
+     "tris": 2107,
+     "size": [
+      5.27,
+      4.32,
+      7.18
+     ],
+     "parts": [
+      "glass",
+      "glow_lamp",
+      "outdoor",
+      "shop_dessert_shell",
+      "sign",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊 shop_dessert_interior，同一個擺放點；glass 是唯一透明件；sign 空白招牌，UV 0 到 1；outdoor 是門口桌椅和盆栽，可關；關燈把 glow_lamp 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -2.24,
+        1.98,
+        3.17
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 2.5,
+       "range": 4
+      },
+      {
+       "node": "light_2",
+       "position": [
+        2.24,
+        1.98,
+        3.17
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 2.5,
+       "range": 4
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_dessert_shell_far.glb"
+    },
+    "shop_dessert_interior": {
+     "zh": "甜品店室內",
+     "file": "shops/shop_dessert_interior.glb",
+     "tris": 2474,
+     "size": [
+      4.7,
+      2.78,
+      5.78
+     ],
+     "parts": [
+      "glass",
+      "glow_case",
+      "glow_lamp",
+      "shop_dessert_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_dessert_shell 裡；弧形櫥窗三層蛋糕、L 形蛋糕櫃、收銀台、廚房、兩張小桌；關燈把 glow_lamp、glow_case 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        1.05,
+        2.18,
+        0.95
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 9,
+       "range": 8
+      },
+      {
+       "node": "light_2",
+       "position": [
+        -1.35,
+        2.18,
+        0.55
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 9,
+       "range": 8
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_dessert_interior_far.glb"
+    },
+    "shop_dessert_sidewalk": {
+     "zh": "甜品店人行道",
+     "file": "shops/shop_dessert_sidewalk.glb",
+     "tris": 106,
+     "size": [
+      5.7,
+      0.12,
+      7.35
+     ],
+     "parts": [
+      "shop_dessert_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_dessert_sidewalk_far.glb"
+    },
+    "shop_icecream_shell": {
+     "zh": "冰淇淋店外殼",
+     "file": "shops/shop_icecream_shell.glb",
+     "tris": 2232,
+     "size": [
+      5.15,
+      5.69,
+      6.03
+     ],
+     "parts": [
+      "cone",
+      "glass",
+      "glow_star",
+      "outdoor",
+      "shop_icecream_shell",
+      "sign",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊 shop_icecream_interior，同一個擺放點；cone 是屋頂大甜筒，原點在屋頂落腳處，可單獨轉或關；sign 空白招牌，UV 0 到 1；outdoor 是垃圾桶和凳子，可關；關燈把 glow_star 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -2.04,
+        1.92,
+        2.85
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 1.2,
+       "range": 4
+      },
+      {
+       "node": "light_2",
+       "position": [
+        2.04,
+        1.92,
+        2.85
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 1.2,
+       "range": 4
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_icecream_shell_far.glb"
+    },
+    "shop_icecream_interior": {
+     "zh": "冰淇淋店室內",
+     "file": "shops/shop_icecream_interior.glb",
+     "tris": 1890,
+     "size": [
+      4.2,
+      2.85,
+      4.7
+     ],
+     "parts": [
+      "glass",
+      "glow_case",
+      "glow_lamp",
+      "shop_icecream_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_icecream_shell 裡；14 格冰櫃、弧形收銀台、廚房、攪拌機；關燈把 glow_lamp、glow_case 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -0.85,
+        2.24,
+        1.0
+       ],
+       "type": "point",
+       "kelvin": 4000,
+       "color": "#FFCEA6",
+       "intensity": 9,
+       "range": 7
+      },
+      {
+       "node": "light_2",
+       "position": [
+        1.1,
+        2.24,
+        -0.55
+       ],
+       "type": "point",
+       "kelvin": 4000,
+       "color": "#FFCEA6",
+       "intensity": 7,
+       "range": 6
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_icecream_interior_far.glb"
+    },
+    "shop_icecream_sidewalk": {
+     "zh": "冰淇淋店人行道",
+     "file": "shops/shop_icecream_sidewalk.glb",
+     "tris": 94,
+     "size": [
+      5.5,
+      0.12,
+      6.3
+     ],
+     "parts": [
+      "shop_icecream_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_icecream_sidewalk_far.glb"
     }
    }
   },
