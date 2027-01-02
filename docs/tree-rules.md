@@ -16,6 +16,8 @@
 | 4 | 是什麼東西？ | `characters`、`buildings`、`nature`、`weapons`、`vehicles`… | 自己決定，先看有沒有現成的 |
 | 5 | 哪一種？（可以不要） | `characters/recruit`、`buildings/shops`… | 自己決定 |
 
+`third-party/` 不在這棵樹裡：那裡放要標名字的素材，照來源分，規則看 [`../third-party/README.md`](../third-party/README.md)。
+
 `base` 沒有第 2、3 層，直接從第 4 層開始，例如 `base/textures/ground/`。
 
 **前三層是「誰能用、題材、畫風」，東西本身只分第 4、5 兩層。** 還有第三種分法時不加深資料夾，用[標籤](#標籤)。

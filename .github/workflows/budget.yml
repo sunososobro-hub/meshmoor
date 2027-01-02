@@ -12,6 +12,9 @@ jobs:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0, persist-credentials: false}
       - run: python3 -m unittest discover -s tools -p 'test_budget.py'
+      # third-party/ is the only part that is not CC0 (#556, third-party/README.md)
+      - run: python3 -m unittest discover -s tools -p 'test_third_party.py'
+      - run: python3 tools/third_party.py
       # Refactor gate (#447): python3 tools/same.py, run by hand on the scripts a refactor touches
       - run: python3 -m unittest discover -s tools -p 'test_same.py'
       - run: python3 -m pip install --quiet --break-system-packages numpy==2.5.3 scipy==1.18.1     # tools/base: without them its picture and shape tests are skipped
