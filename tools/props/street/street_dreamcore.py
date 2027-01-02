@@ -13,6 +13,7 @@ Each has a _far version: no light node, the lit material stays.
   python3 tools/props/street/street_dreamcore.py [-o folder] [name ...]      (needs `pip install bpy`), then tools/bake.py on the output"""
 import bpy, math, os, random, sys
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(HERE, '..', '..'), os.path.join(HERE, '..', '..', 'vehicles', 'cars')]
 from base import glb
 from red_van import Part, fill, soft, grow, rgb, mix, shade, kelvin
@@ -21,7 +22,7 @@ V = Vector; rad = math.radians
 
 BONE, TAUPE, SOOT, RUST = rgb('EAE4D6'), rgb('9C8C78'), rgb('3C3A38'), rgb('9A6B4C')
 SAGE, TEAL, MINT, DEEP = rgb('BFD1BF'), rgb('7DB2AD'), rgb('A9D6C8'), rgb('3F6F6C')
-CORAL, ROSE, MUSTARD, SKY = rgb('EA9C8C'), rgb('D2767A'), rgb('E3C168'), rgb('8FB0B8')
+CORAL, ROSE, MUSTARD, SKY = rgb('EFA595'), rgb('D2767A'), rgb('E3C168'), rgb('8FB0B8')
 STONE, PLINTH, WOOD, IRON = rgb('B3AEA5'), rgb('77665A'), rgb('AD8A68'), rgb('6C9484')
 BRASS, CHROME, CASE, SHELL = rgb('CDAA6C'), rgb('ABA9A3'), rgb('C9B79C'), rgb('6F6258')
 HIDE, MANE, HOOF, SADDLE, CLOTH, GOLD = rgb('F1E8DA'), rgb('D3B285'), rgb('7B6353'), rgb('D08784'), rgb('8FBDB0'), rgb('D0A75E')
@@ -67,7 +68,7 @@ class Shape(Part):
     def plate(s, P, x0, x1, color, edge=None):
         """outline (z, y) as a plate between two x"""
         if sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(P, P[1:] + P[:1])) > 0: P = P[::-1]
-        A, C = [(x0, y, z) for z, y in P], [(x1, y, z) for z, y in P]; s.face(C, color); s.face(A[::-1], color); s.strip(A[::-1], C[::-1], edge or color, True)
+        A, C = [(x0, y, z) for z, y in P], [(x1, y, z) for z, y in P]; s.face(C, color); s.face(A[::-1], color); s.strip(C[::-1], A[::-1], edge or color, True)
     def board(s, c, w, h, color, n=(0, 0, 1), uv=False):
         """upright rectangle facing n (horizontal)"""
         r = V((0, 1, 0)).cross(V(n)); q = ((-1, -1), (1, -1), (1, 1), (-1, 1)); s.face([V(c) + r * a * w / 2 + V((0, b * h / 2, 0)) for a, b in q], color, [((a + 1) / 2, (b + 1) / 2) for a, b in q] if uv else None)
@@ -90,18 +91,18 @@ class Set:
 # ---------- door
 def door(K, far):
     k = K('dream_door'); G = aged(STONE, 0, .10, TAUPE, .5); T = .10
-    out = [(-.60, -.63), (.20, -.65), (.61, -.62), (.60, .10), (.62, .60), (.18, .64), (-.10, .615), (-.58, .65), (-.62, .05)] if not far else [(-.60, -.63), (.61, -.63), (.61, .63), (-.60, .63)]          # (x, z)
+    out = [(-.60, -.67), (.20, -.69), (.61, -.66), (.60, .10), (.62, .64), (.18, .68), (-.10, .655), (-.58, .69), (-.62, .05)] if not far else [(-.60, -.67), (.61, -.67), (.61, .67), (-.60, .67)]; F0 = .17          # (x, z)
     low, mid, top = [(x, 0, z) for x, z in out][::-1], [(x, T - .02, z) for x, z in out][::-1], [(x * .975, T, z * .975) for x, z in out][::-1]
     if far: k.strip(low, top, G, True)
     else: k.strip(low, mid, G, True); k.strip(mid, top, lit(G, 1.14), True)
     k.face(top, G)
     W, H, wood = .50, 2.10, aged(BONE, T, .80, RUST, .55)                           # frame: one section carried up, across and down
-    sec = [(0, -.07), (0, .06), (.012, .072), (.075, .072), (.088, .055), (.11, .055), (.11, .0), (.095, .0), (.095, -.07)] if not far else [(0, -.07), (0, .07), (.11, .07), (.11, -.07)]
+    sec = [(0, -.07), (0, .06), (.012, .072), (.075, .072), (.088, .055), (.11, .055), (.11, .0), (.095, .0), (.095, -.07)] if not far else [(0, -.07), (0, .07), (.11, .07), (.11, -.07)]; sec = [(a, b + F0) for a, b in sec]
     def at(d, z, i): x = W - d; return [(-x, T, z), (-x, .95, z), (-x, H - d, z), (x, H - d, z), (x, .95, z), (x, T, z)][i]
     R = [[at(d, z, i) for d, z in sec] for i in range(6)]
     if far: R = [R[i] for i in (0, 2, 3, 5)]
     for a, b in zip(R, R[1:]): k.strip(a, b, wood, True)
-    hinge = (-.395, T + .012, -.012); w, h, t = .785, 1.87, .042; L = K('leaf', at=hinge); hx, hy, hz = hinge; K.turn['leaf'] = 80
+    hinge = (-.395, T + .012, F0 - .012); w, h, t = .785, 1.87, .042; L = K('leaf', at=hinge); hx, hy, hz = hinge; K.turn['leaf'] = 80
     paint = aged(SAGE, T, .9, rgb('7F9C82'), .6)
     if far: L.box((hx + w / 2, hy + h / 2, hz - t / 2), (w, h, t), paint)
     else:
@@ -158,8 +159,8 @@ def booth(K, far):
                 for u0, u1 in ((-.345, -.305), (-.045, -.005), (.005, .045), (.305, .345)): rail(u0, u1, .27, 1.76, .006, .040, ends=True)
                 k.box(tuple(q(-.065, 1.05, -.006)), (.018, .20, .03), CHROME, 0)
             else: rail(-.365, .365, 1.00, 1.035, .018, .04)
-        board_c = rgb('E5D3AE'); k.box((.12, 1.32, -.365), (.42, .86, .025), board_c, 0, 'z')                                                     # backing board, shelf, phone
-        k.block((.10, .975, -.27), (.54, .035, .24), aged(WOOD, 0, .01), .006, 'z'); k.plate([(-.36, .955), (-.36, .78), (-.18, .955)], .24, .265, SHELL); k.plate([(-.36, .955), (-.36, .78), (-.18, .955)], -.06, -.035, SHELL)
+        board_c = rgb('E5D3AE'); k.box((.12, 1.32, -.365), (.42, .86, .025), board_c, 0)                                                     # backing board, shelf, phone
+        k.block((.10, .975, -.27), (.54, .035, .24), aged(WOOD, 0, .01), .006); k.plate([(-.36, .955), (-.36, .78), (-.18, .955)], .24, .265, SHELL); k.plate([(-.36, .955), (-.36, .78), (-.18, .955)], -.06, -.035, SHELL)
         body = rgb('B9B3A4'); k.block((.17, 1.20, -.285), (.23, .36, .14), body, .018, 'z', 1.12); k.block((.17, 1.345, -.205), (.20, .035, .05), body, .006, 'z'); k.board((.21, 1.27, -.212), .10, .05, rgb('5D6A62'))
         for r0 in range(3):
             for c0 in range(3): k.board((.178 + c0 * .032, 1.20 - r0 * .032, -.2125), .021, .020, SOOT)
@@ -168,12 +169,12 @@ def booth(K, far):
         k.rod([(x, 1.09, -.20), (.045, 1.00, -.175), (.06, .90, -.13), (.125, .93, -.14), (.14, 1.045, -.215)], .007, SOOT, 3)
     c = .035; S = ([(.44, y1), (.475, 1.885), (.475, 1.915), (.45, 1.925), (.45, 2.185), (.465, 2.195), (.465, 2.225), (.40, 2.275)] if not far else [(.47, y1), (.46, 2.20), (.40, 2.275)])
     tower(S, [lit(paint, 1.15), paint, lit(paint, 1.3), paint, lit(paint, 1.2), pale, pale] if not far else [paint, pale], 0 if far else c)
-    k.fan(sq(.40, 2.275, 0 if far else c), (0, 2.30, 0), pale); k.face(sq(.44, y1)[::-1], rgb('E8DEC4'))
+    k.fan(sq(.40, 2.275, 0 if far else c), (0, 2.30, 0), pale); k.face(sq(.44, y1, 0 if far else c)[::-1], rgb('E8DEC4'))
     g = K('signs', 'glow_sign')
     for n, r in dirs:
         n, r = V(n), V(r); o = .478 if far else .4505; g.board(n * o + V((0, 2.055, 0)), .70, .165, (1, 1, 1), tuple(n), True)
         if not far:
-            A = [n * .4505 + r * a * .35 + V((0, 2.055 + b * .0825, 0)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; E = [n * .463 + r * a * .372 + V((0, 2.055 + b * .1045, 0)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; k.strip(E, A, lit(paint, .8), True)
+            A = [n * .4505 + r * a * .35 + V((0, 2.055 + b * .0825, 0)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; E = [n * .463 + r * a * .372 + V((0, 2.055 + b * .1045, 0)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; k.strip(E, A, lit(paint, .8), True); k.strip([p - n * .0125 for p in E], E, lit(paint, 1.1), True)
     if not far:
         g.face([(x, y1 - .022, z) for x, z in ((-.12, .12), (-.12, -.12), (.12, -.12), (.12, .12))], (1, 1, 1), [(.5, .5)] * 4); k.strip(sq(.12, y1 - .022), sq(.14, y1), BONE, True)
         gl = K('glass', 'dream_glass')
@@ -230,7 +231,7 @@ def vending(K, far):
     for s in (1, -1): sheet(k, lambda z, y: (s * w, y, -s * z), (-zd, -.02, d - b), ys, coral) if s > 0 else sheet(k, lambda z, y: (-w, y, z), (-d + b, .02, zd), ys, coral)
     k.face([(x, y1, z) for x, z in ((-w + b, zd), (w - b, zd), (w - b, -d + b), (-w + b, -d + b))], lit(coral, 1.06))
     k.face([(w, y1 - b, zd), (w, y1 - b, -d + b), (w - b, y1, -d + b), (w - b, y1, zd)], lit(coral, 1.2)); k.face([(-w, y1 - b, -d + b), (-w, y1 - b, zd), (-w + b, y1, zd), (-w + b, y1, -d + b)], lit(coral, 1.2))
-    back = [(w, y0), (w, y1 - b), (w - b, y1), (-w + b, y1), (-w, y1 - b), (-w, y0)]; k.face([(x, y, -d + b) for x, y in back[::-1]], aged(shade(CORAL, .8), y0, .8, TAUPE, .5)); k.face([(-w, y0, zd), (-w, y0, -d + b), (w, y0, -d + b), (w, y0, zd)], SOOT)
+    back = [(w, y0), (w, y1 - b), (w - b, y1), (-w + b, y1), (-w, y1 - b), (-w, y0)]; k.face([(x, y, -d + b) for x, y in back[::-1]], aged(shade(CORAL, .8), y0, .8, TAUPE, .5)); k.face([(x, y, zd) for x, y in back], SOOT); k.face([(-w, y0, zd), (-w, y0, -d + b), (w, y0, -d + b), (w, y0, zd)], SOOT)
     for i in range(8): k.board((0, .30 + i * .045, -d + b - .002), .62, .018, SOOT, (0, 0, -1))
     k.board((0, 1.15, -d + b - .002), .80, .75, shade(CORAL, .72), (0, 0, -1))
     O = [(-w + .03, y0), (w - .03, y0), (w, y0 + .03), (w, y1 - .03), (w - .03, y1), (-w + .03, y1), (-w, y1 - .03), (-w, y0 + .03)]; I = grow(O, -.014); R = lambda P, z: [(x, y, z) for x, y in P]
@@ -273,7 +274,7 @@ def bench(K, far):
     S = ((-.135, .398), (-.045, .392), (.045, .394), (.135, .404), (.225, .418)) if not far else ((.04, .395),)
     for i, (z, y) in enumerate(S): slat(z, y, 0 if i < 3 else 5, .080 if not far else .44, .026, i)
     for i, (z, y) in enumerate(((-.190, .485), (-.210, .565), (-.233, .645), (-.256, .725)) if not far else ((-.222, .61),)): slat(z, y, 107, .077 if not far else .30, .024, i + 7)
-    if not far: k.box((0, .378, .05), (.045, .022, .36), iron, 0, 'YzZ')
+    if not far: k.box((0, .378, .05), (.045, .022, .36), iron, 0, 'Yz')
 
 # ---------- slide
 def slide(K, far):
@@ -287,20 +288,21 @@ def slide(K, far):
     col = (lit(teal, .75), red, lit(red, 1.18), lit(red, .85), bed, lit(yel, .85), lit(yel, 1.18), yel)
     for a, b in zip(R, R[1:]):
         for i in range(8): j = (i + 1) % 8; k.face((a[i], b[i], b[j], a[j])[::-1], col[i])
-    for r, f in ((R[0], 1), (R[-1], -1)): k.face([r[i] for i in range(8)][::f][::1], red)
+    for r, f in ((R[0], -1), (R[-1], 1)):
+        for q, c in (((0, 5, 6, 7), yel), ((0, 1, 4, 5), lit(teal, 1.1)), ((1, 2, 3, 4), red)): k.face([r[i] for i in q][::f], c)
     zb, zf = -.60, -.10; S = W + t
     k.block((0, Y - .025, (zb + zf) / 2), (S * 2 + .02, .05, zf - zb), red, .008 if not far else 0)
     for x in (-S + .03, S - .03):                                                    # two legs in front, ladder behind
         k.rod([(x, 0, -.13), (x, Y - .05, -.13)], .030, teal, 7 if not far else 4)
         s = 1 if x > 0 else -1; P = [(-.49, Y - .04), (-.59, Y - .04), (-1.05, 0), (-.95, 0)]; k.plate(P, x - .018, x + .018, red, lit(red, 1.15))
     for i in range(4 if not far else 2):
-        q = (i + 1) / 5 if not far else (i + 1) / 3; y = Y * q; z = -1.0 + .40 * q; k.box((0, y, z), (S * 2 - .09, .030, .085), lit(teal, 1.05), 0, 'xX')
+        q = (i + 1) / 5 if not far else (i + 1) / 3; y = Y * q; z = -1.0 + .40 * q; k.box((0, y, z), (S * 2 - .09, .030, .085), lit(teal, 1.05), 0)
     for s, c in ((-1, yel), (1, teal)):
         x = s * (S - .012); n = 6 if not far else 3; top = 1.48; r = .020
         loop = [(-.55, Y - .01), (-.55, top - .09), (-.52, top - .025), (-.46, top), (-.24, top), (-.18, top - .025), (-.15, top - .09), (-.15, Y - .01)] if not far else [(-.55, Y), (-.55, top), (-.15, top), (-.15, Y)]; k.rod([(x, y, z) for z, y in loop], r, c, n)
         if not far:
             for z in (-.45, -.35, -.25): k.rod([(x, Y - .01, z), (x, top - .004, z)], .013, c, 4)
-        g = [(-.55, 1.24), (-.66, 1.27), (-.80, 1.14), (-1.06, .62), (-1.07, .50), (-.875, .40)] if not far else [(-.55, 1.24), (-.74, 1.22), (-1.06, .55), (-.875, .40)]; k.rod([(x + s * .012 * (i > 0), y, z) for i, (z, y) in enumerate(g)], .017, c, 5 if not far else 3)
+        g = [(-.55, 1.24), (-.66, 1.27), (-.80, 1.14), (-1.06, .62), (-1.06, .50), (-.82, .40)] if not far else [(-.55, 1.24), (-.74, 1.22), (-1.06, .55), (-.82, .40)]; k.rod([(x + s * .012 * (i > 0), y, z) for i, (z, y) in enumerate(g)], .017, c, 5 if not far else 3, True)
 
 # ---------- carousel horse
 TORSO = [(-.50, 1.005, .0, .0), (-.465, .995, .115, .125), (-.35, .975, .182, .192), (-.10, .930, .178, .180), (.08, .925, .178, .185), (.24, .950, .180, .205), (.36, .985, .150, .195), (.44, 1.01, .090, .130), (.475, 1.02, 0, 0)]       # z, height, half width, half height
@@ -325,6 +327,7 @@ def horse(K, far):
     for x, P, (hz, hy) in legs:
         P = (P if not far else [P[i] for i in (0, 2, 4)]) + [(hz, hy, P[-1][2] * 1.45, P[-1][3] * 1.5)]; w = lambda i: x * (1 if i else .86)
         k.tube([(w(i), y, z) for i, (z, y, *_) in enumerate(P)], [(a, b) for *_, a, b in P], [skin] * (len(P) - 2) + [HOOF], 6 if not far else 4, (False, True))
+    skin_faces = [list(f) for f in k.F]
     # mane, forelock, tail
     lock = lambda p: shade(mix(MANE, rgb('F0DDB8'), max(0, min(1, (p.y - 1.05) / .5)) * .6), wob(p, .88, 1.1))
     if far:
@@ -336,13 +339,13 @@ def horse(K, far):
         k.tube([(0, 1.085, -.455), (0, 1.135, -.545), (0, 1.11, -.655), (0, .96, -.715), (0, .80, -.725), (0, .69, -.80)], [(.026, .026), (.042, .044), (.056, .070), (.060, .080), (.046, .062), 0], lock, 6, (False, False))
         for s in (1, -1):
             k.tube([(s * .040, 1.525, .470), (s * .050, 1.575, .485), (s * .046, 1.628, .497)], [(.022, .018), (.020, .016), 0], [skin, lambda p: HIDE], 4, (False, False))                # ears
-            e = V((s * .0770, 1.418, .555)); k.face([e + V((s * (.001 - abs(u) * .10), v - u * .5, u * .8)) for u, v in ((-.026, -.002), (-.012, .017), (.012, .018), (.026, -.002), (.010, -.015), (-.012, -.014))][::-s], rgb('3A2B26'))
-            e = V((s * .0520, 1.222, .690)); k.face([e + V((0, v, u)) for u, v in ((-.009, 0), (0, .010), (.009, 0), (0, -.010))][::-s], rgb('8A5A55'))
+            e = V((s * .0775, 1.418, .566)); k.face([e + V((s * (.001 - abs(u) * .10), v - u * .5, u * .8)) for u, v in ((-.030, -.002), (-.014, .020), (.014, .021), (.030, -.002), (.012, -.018), (-.014, -.017))][::s], rgb('3A2B26')); k.face([e + V((s * .003, .010 + v, .006 + u)) for u, v in ((-.006, 0), (0, .007), (.006, 0), (0, -.007))][::s], BONE)
+            e = V((s * .0520, 1.222, .690)); k.face([e + V((0, v, u)) for u, v in ((-.009, 0), (0, .010), (.009, 0), (0, -.010))][::s], rgb('8A5A55'))
         # bridle: three straps round the head, one along the cheek
         def strap(z, y, a, b, lean=.57, wide=.011, c=SADDLE): d = V((0, -lean, 1)).normalized(); p = V((0, y, z)); k.tube([p - d * wide, p + d * wide], [(a + .005, b + .005)] * 2, c, 7, (False, False))
         strap(.643, 1.282, .060, .077, 1.4); strap(.520, 1.431, .0755, .1005, .95)
         for s in (1, -1):
-            A, C = V((s * .082, 1.415, .530)), V((s * .066, 1.285, .640)); u = V((0, .010, .006)); k.face([A - u, C - u, C + u, A + u][::s], SADDLE)
+            A, C = V((s * .082, 1.415, .530)), V((s * .066, 1.285, .640)); u = V((0, .010, .006)); k.face([A - u, C - u, C + u, A + u][::-s], SADDLE)
             k.turned([(0, 1.269), (.016, 1.285), (0, 1.301)], GOLD, 4, (s * .064, .643))
             k.rod([(s * .066, 1.28, .643), (s * .135, 1.16, .40), (s * .07, 1.10, .10)], .007, SADDLE, 3)
     # cloth, saddle, girth, breast and rump straps
@@ -353,24 +356,25 @@ def horse(K, far):
     wrap(-.21, .13, 96, .017, CLOTH, None)
     lift = {-.185: .085, -.13: .055, -.05: .030, .04: .034, .095: .075} if not far else {-.185: .08, -.05: .03, .095: .07}; zs = sorted(lift)
     def seat(a, z):
-        q = abs(a) / 78; o = .024 + lift[z] * max(0, 1 - q * 1.25) ** .8; p = V(hide(z * (1 - .32 * q ** 2) - .012, a, o)); return p
+        q = abs(a) / 78; o = .034 + lift[z] * max(0, 1 - q * 1.25) ** .8; p = V(hide(z * (1 - .32 * q ** 2) - .012, a, o)); return p
     sheet(k, seat, ang(78), zs, lambda p: shade(SADDLE, .88 + .25 * max(0, min(1, (p.y - 1.0) / .18))), True)
     for z, f in ((zs[0], 1), (zs[-1], -1)): E = [seat(a, z) for a in ang(78)]; D = [V(hide(z * (1 - .32 * (a / 78) ** 2) - .012, a, .012)) for a in ang(78)]; k.strip(*((E, D) if f > 0 else (D, E)), shade(SADDLE, .8))
     if not far:
-        g = [hide(-.03, a, .015) for a in range(75, 290, 35)]; g2 = [hide(.02, a, .015) for a in range(75, 290, 35)]; k.strip(g, g2, shade(SADDLE, .8))
-    def hoop(zs, ys, tassels):
-        """strap lying round the chest or the rump, with gold drops"""
+        g = [hide(-.03, a, .015) for a in range(75, 290, 35)]; g2 = [hide(.02, a, .015) for a in range(75, 290, 35)]; k.strip(g2, g, shade(SADDLE, .8))
+    tree = BVHTree.FromPolygons(*(lambda F: ([v for f in F for v in f], [tuple(range(sum(len(g) for g in F[:i]), sum(len(g) for g in F[:i + 1]))) for i in range(len(F))]))(skin_faces))
+    def hoop(zc, front, ys, tassels):
+        """strap round the chest (front = 1) or the rump (-1), laid on the real surface by rays from outside; gold drops hang from it"""
         for s in (1, -1):
-            rows = []
+            rows = []; m = len(ys)
             for dy in (-.024, .024):
                 r = []
-                for z, y in zip(zs, ys):
-                    c, rx, ry = torso(z); e = (y + dy - c) / max(ry, 1e-3); x = rx * math.sqrt(max(0, 1 - e * e)); end = abs(z) > .40; r.append((s * (x + .012), y + dy, z + math.copysign(.012, z) * end))
-                r.append((0, ys[-1] + dy, zs[-1] + math.copysign(.040, zs[-1]))); rows.append(r)
-            f = (s > 0) == (zs[-1] > 0); k.strip(*(rows if not f else rows[::-1]), SADDLE)
+                for i, y in enumerate(ys):
+                    a = math.pi / 2 * (1 - i / (m - 1)); d = V((s * math.sin(a), 0, front * math.cos(a))); c = V((0, y + dy, zc)); hit = tree.ray_cast(c + d * 2, -d)[0]; r.append((hit or c + d * .15) + d * .013)
+                rows.append(r)
+            k.strip(*(rows if (s > 0) != (front > 0) else rows[::-1]), SADDLE)
             if not far:
-                for i in tassels: p = V(rows[0][i]) + V((s * .004, .004, 0)); k.tube([p, p + V((s * .006, -.050, 0))], [.006, .019], GOLD, 3, (False, True))
-    hoop((.13, .24, .34, .41, .455) if not far else (.13, .30, .45), (1.02, .985, .955, .945, .945) if not far else (1.02, .965, .945), (1, 2)); hoop((-.20, -.30, -.40, -.465) if not far else (-.20, -.38, -.47), (1.01, .995, .985, .98) if not far else (1.01, .985, .98), (1, 2))
+                for i in tassels: p = (rows[0][i] + rows[0][i + 1]) / 2 + V((s * .006, .004, 0)); k.tube([p, p + V((s * .006, -.050, 0))], [.006, .019], GOLD, 3, (False, True))
+    hoop(.14, 1, (1.02, .99, .965, .95, .945, .945) if not far else (1.02, .96, .945), (0, 1)); hoop(-.20, -1, (1.00, .995, .985, .98, .98) if not far else (1.00, .985, .98), (0, 1))
     # foot and twisted pole: a light and a dark thread on six corners
     for f in k.F:                                                                    # the whole horse a size up, round its middle
         for v in f: v.x *= 1.12; v.y = .95 + (v.y - .95) * 1.14; v.z *= 1.14
@@ -379,7 +383,7 @@ def horse(K, far):
     def turn(y0, y1, m):
         R = [[(.036 * math.sin(a), y0 + (y1 - y0) * j / m, .036 * math.cos(a)) for a in ((i + j * .6) * math.tau / sides for i in range(sides))] for j in range(m + 1)]
         for a, b in zip(R, R[1:]):
-            for i in range(sides): c = lit(BRASS, (1.25, .95, .66)[i % 3]); j = (i + 1) % sides; p.face((a[i], a[j], b[j], b[i]), c)
+            for i in range(sides): c = lit(BRASS, (1.18, .96, .74)[i % 3]); j = (i + 1) % sides; p.face((a[i], a[j], b[j], b[i]), c)
     if far: p.rod([(0, .12, 0), (0, 2.08, 0)], .030, BRASS, 4)
     else: turn(.12, .74, 6); turn(.74, 1.03, 1); turn(1.03, 2.055, 10)
     p.turned([(.030, 2.045), (.050, 2.060), (.050, 2.080), (.036, 2.090), (.062, 2.130), (.050, 2.180), (0, 2.20)] if not far else [(.03, 2.08), (.058, 2.14), (0, 2.20)], lit(BRASS, 1.1), 7 if not far else 4)
@@ -396,7 +400,7 @@ def lamp(K, far):
     for i in range(len(A)): j = (i + 1) % len(A); a, b = (1, .68) if i % 2 else (.68, 1); g.face((A[i], A[j], D[j], D[i]), [(x, x * .97, x * .92) for x in (a, b, b, a)])
     g.strip(ring(r1 - .006, y1), ring(r0 - .006, y0), (1, 1, 1), True)
     for r, y, h in ((r0, y0, .018), (r1, y1 - .014, .016)):                           # trim at both edges
-        d = .016; P, Q = ring(r + d, y - .004), ring(r + d - .004, y + h); k.strip(P, Q, lit(BRASS, 1.35), True); k.strip(ring(r - .008, y - .004), P, lit(BRASS, .9), True); k.strip(Q, ring(r - .008, y + h), lit(BRASS, 1.5), True)
+        d = .016; P, Q = ring(r + d, y - .004), ring(r + d - .004, y + h); k.strip(P, Q, lit(BRASS, 1.35), True); k.strip(ring(r - .013, y - .004), P, lit(BRASS, .9), True); k.strip(Q, ring(r - .013, y + h), lit(BRASS, 1.5), True)
     for i in range(3): a = i * math.tau / 3 + .4; k.rod([(.0, 1.655, .0), (r1 * math.sin(a), 1.655, r1 * math.cos(a))], .005, BRASS, 3)
     k.rod([(0, 1.30, 0), (0, 1.66, 0)], .007, BRASS, 3); k.turned([(.007, 1.655), (.018, 1.672), (.018, 1.685), (0, 1.70)], lit(BRASS, 1.1), 6)
     g.turned([(0, 1.375), (.030, 1.395), (.038, 1.43), (.022, 1.475), (.014, 1.50)], (1, 1, 1), 6)                                       # bulb
@@ -404,7 +408,7 @@ def lamp(K, far):
 
 # ---------- lights: suggested values for three.js physical lights at exposure 1, not measured in a game
 def light(at, k, intensity, reach, aim=None, angle=None, color=None): return dict(name='light_1', at=list(at), **({'aim': list(aim)} if aim else {}), type='spot' if aim else 'point', kelvin=k, color=color or kelvin(k), intensity=intensity, range=reach, **({'angle': angle} if aim else {}))
-LIGHTS = {'dream_door': light((0, 1.25, -.45), 4000, 2.0, 3), 'dream_phone_booth': light((0, 1.78, 0), 3000, 2.5, 4), 'dream_tv': light((-.085, .335, .24), 7500, 2.5, 3, (0, 0, 1), 65, '#D2F0F2'),
+LIGHTS = {'dream_door': light((.1, 1.25, -.25), 4000, 2.0, 3), 'dream_phone_booth': light((0, 1.78, 0), 3000, 2.5, 4), 'dream_tv': light((-.085, .335, .24), 7500, 2.5, 3, (0, 0, 1), 65, '#D2F0F2'),
           'dream_vending': light((-.105, 1.135, .36), 3800, 5, 4, (0, -.174, .985), 68), 'dream_bench': light((0, 2.6, .15), 2800, 14, 4, (0, -1, 0), 32), 'dream_slide': light((0, 2.9, .1), 2800, 16, 4.5, (0, -1, 0), 36),
           'dream_carousel_horse': light((0, 3.0, .6), 2700, 14, 4.5, (0, -.970, -.243), 30), 'dream_floor_lamp': light((0, 1.43, 0), 2700, 5, 5)}
 MOOD = ('dream_door', 'dream_bench', 'dream_slide', 'dream_carousel_horse')          # these have no lamp of their own: the light is only a suggestion for the scene
