@@ -139,13 +139,15 @@ class Concrete:
         band = self.blur(light, 26)
         return light - (band - np.clip(band, band.mean() - limit * band.std(), band.mean() + limit * band.std()))
 
-    def write(self, folder, name, colour, height, rough, strength):
-        """<name>_{c,n,mask}.webp at 512 px and <name>_1024_{c,n,mask}.webp; returns the large colour picture"""
-        for size, end, sharpen in ((512, '', .5), (1024, '_1024', .25)):
+    def write(self, folder, name, colour, height, rough, strength, metal=None, sizes=(512, 1024)):
+        """<name>_{c,n,mask}.webp at 512 px and <name>_1024_{c,n,mask}.webp; returns the large colour picture. metal: 0..1, for what is let into the concrete"""
+        for size in sizes:
+            end, sharpen = ('', .5) if size == 512 else (f'_{size}', .25)
             c = self.shrink(colour, size)
             c += sharpen * (c - nd.gaussian_filter(c, (1, 1, 0), mode='wrap'))        # what shrinking takes away
             save(c, folder, name + end + '_c.webp', 88, 'baseColor')
             save(self.normal_map(height, size, strength), folder, name + end + '_n.webp', 92, 'normal')
             r = self.shrink(rough, size)
-            save(np.stack([r, r * 0, r * 0], 2), folder, name + end + '_mask.webp', 88, 'data')
+            g = r * 0 if metal is None else self.shrink(metal * 255, size)
+            save(np.stack([r, g, r * 0], 2), folder, name + end + '_mask.webp', 88, 'data')
         return c
