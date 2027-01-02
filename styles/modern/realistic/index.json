@@ -1334,6 +1334,279 @@
       "plant",
       "tree"
      ]
+    },
+    "taiwan_red_pine_a": {
+     "zh": "台灣二葉松（老樹，平頂散冠）",
+     "file": "nature/forest_trees/taiwan_red_pine_a.glb",
+     "mid": "nature/forest_trees/taiwan_red_pine_a_mid.glb",
+     "far": "nature/forest_trees/taiwan_red_pine_a_far.glb",
+     "tris": 1168,
+     "tris_mid": 282,
+     "tris_far": 48,
+     "size": [
+      10.45,
+      18.95,
+      9.85
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_red_pine_b": {
+     "zh": "台灣二葉松（壯年，斜）",
+     "file": "nature/forest_trees/taiwan_red_pine_b.glb",
+     "mid": "nature/forest_trees/taiwan_red_pine_b_mid.glb",
+     "far": "nature/forest_trees/taiwan_red_pine_b_far.glb",
+     "tris": 1290,
+     "tris_mid": 336,
+     "tris_far": 48,
+     "size": [
+      9.06,
+      14.23,
+      7.86
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_cypress_a": {
+     "zh": "檜木（直幹）",
+     "file": "nature/forest_trees/taiwan_cypress_a.glb",
+     "mid": "nature/forest_trees/taiwan_cypress_a_mid.glb",
+     "far": "nature/forest_trees/taiwan_cypress_a_far.glb",
+     "tris": 2314,
+     "tris_mid": 442,
+     "tris_far": 48,
+     "size": [
+      9.71,
+      31.83,
+      9.22
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_cypress_b": {
+     "zh": "檜木（老樹，多頂）",
+     "file": "nature/forest_trees/taiwan_cypress_b.glb",
+     "mid": "nature/forest_trees/taiwan_cypress_b_mid.glb",
+     "far": "nature/forest_trees/taiwan_cypress_b_far.glb",
+     "tris": 2390,
+     "tris_mid": 458,
+     "tris_far": 48,
+     "size": [
+      12.39,
+      32.06,
+      11.52
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_hemlock_a": {
+     "zh": "鐵杉（老樹，傘頂）",
+     "file": "nature/forest_trees/taiwan_hemlock_a.glb",
+     "mid": "nature/forest_trees/taiwan_hemlock_a_mid.glb",
+     "far": "nature/forest_trees/taiwan_hemlock_a_far.glb",
+     "tris": 1928,
+     "tris_mid": 490,
+     "tris_far": 48,
+     "size": [
+      16.61,
+      23.21,
+      17.09
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_hemlock_b": {
+     "zh": "鐵杉（壯年）",
+     "file": "nature/forest_trees/taiwan_hemlock_b.glb",
+     "mid": "nature/forest_trees/taiwan_hemlock_b_mid.glb",
+     "far": "nature/forest_trees/taiwan_hemlock_b_far.glb",
+     "tris": 1946,
+     "tris_mid": 394,
+     "tris_far": 48,
+     "size": [
+      15.16,
+      19.22,
+      13.84
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_fir_a": {
+     "zh": "冷杉",
+     "file": "nature/forest_trees/taiwan_fir_a.glb",
+     "mid": "nature/forest_trees/taiwan_fir_a_mid.glb",
+     "far": "nature/forest_trees/taiwan_fir_a_far.glb",
+     "tris": 1726,
+     "tris_mid": 450,
+     "tris_far": 48,
+     "size": [
+      7.64,
+      20.61,
+      7.8
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_fir_b": {
+     "zh": "冷杉（瘦、下枝少）",
+     "file": "nature/forest_trees/taiwan_fir_b.glb",
+     "mid": "nature/forest_trees/taiwan_fir_b_mid.glb",
+     "far": "nature/forest_trees/taiwan_fir_b_far.glb",
+     "tris": 1300,
+     "tris_mid": 332,
+     "tris_far": 48,
+     "size": [
+      6.18,
+      16.55,
+      6.33
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_fir_dead": {
+     "zh": "冷杉枯立木",
+     "file": "nature/forest_trees/taiwan_fir_dead.glb",
+     "mid": "nature/forest_trees/taiwan_fir_dead_mid.glb",
+     "far": "nature/forest_trees/taiwan_fir_dead_far.glb",
+     "tris": 800,
+     "tris_mid": 186,
+     "tris_far": 48,
+     "size": [
+      4.9,
+      15.0,
+      4.64
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "deadwood",
+      "taiwan"
+     ]
+    },
+    "casuarina_a": {
+     "zh": "木麻黃",
+     "file": "nature/forest_trees/casuarina_a.glb",
+     "mid": "nature/forest_trees/casuarina_a_mid.glb",
+     "far": "nature/forest_trees/casuarina_a_far.glb",
+     "tris": 1880,
+     "tris_mid": 374,
+     "tris_far": 48,
+     "size": [
+      8.14,
+      16.57,
+      9.33
+     ],
+     "parts": [],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "casuarina_b": {
+     "zh": "木麻黃（海風吹斜）",
+     "file": "nature/forest_trees/casuarina_b.glb",
+     "mid": "nature/forest_trees/casuarina_b_mid.glb",
+     "far": "nature/forest_trees/casuarina_b_far.glb",
+     "tris": 1524,
+     "tris_mid": 320,
+     "tris_far": 48,
+     "size": [
+      8.93,
+      12.71,
+      8.56
+     ],
+     "parts": [],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "mangrove_a": {
+     "zh": "水筆仔",
+     "file": "nature/forest_trees/mangrove_a.glb",
+     "mid": "nature/forest_trees/mangrove_a_mid.glb",
+     "far": "nature/forest_trees/mangrove_a_far.glb",
+     "tris": 820,
+     "tris_mid": 212,
+     "tris_far": 48,
+     "size": [
+      3.71,
+      3.86,
+      3.24
+     ],
+     "parts": [],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "mangrove_b": {
+     "zh": "水筆仔（矮寬）",
+     "file": "nature/forest_trees/mangrove_b.glb",
+     "mid": "nature/forest_trees/mangrove_b_mid.glb",
+     "far": "nature/forest_trees/mangrove_b_far.glb",
+     "tris": 776,
+     "tris_mid": 208,
+     "tris_far": 48,
+     "size": [
+      3.24,
+      2.78,
+      3.08
+     ],
+     "parts": [],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     }
    }
   },
