@@ -1,7 +1,7 @@
 """python3 -m unittest discover -s tools -p 'test_*.py'   the size gate turns red when it should"""
 import contextlib, io, json, math, os, struct, subprocess, tempfile, unittest, zlib
 from unittest import mock
-import budget, steering
+import budget, sockets, steering
 
 def png(w,h):
     chunk=lambda t,d: struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d))
@@ -82,5 +82,41 @@ class Steering(unittest.TestCase):
     def test_other_nodes_do_not_count(self): self.assertEqual(self.look(wheel(62,False,name='spare_wheel'))[0],0)
     def test_library(self):
         bad,n=steering.wrong(steering.library(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))); self.assertEqual(bad,[]); self.assertGreater(n,60)
+
+def cockpit(tilt=62, lean=None, node=None, nodes=(), name='steering_wheel', **change):
+    """a car's inside: the rim of wheel() and its sockets; lean: the axis says another tilt than the rim has; change: another socket, None takes it away"""
+    data=wheel(tilt,True,node,name); n=struct.unpack_from('<I',data,12)[0]; g=json.loads(data[20:20+n]); a=math.radians(lean or tilt); at=[.36,1.1,.07]
+    own={'view_driver':[[.36,1.4,-.6],[.36,1.4,.4]],'steer_axis':[at,[at[0],at[1]-math.cos(a),at[2]+math.sin(a)]],'vehicle_footprint':[[-.9,0,-2],[.9,0,2]],**change}
+    g['nodes'][0]['extras']={'sockets':{k:v for k,v in own.items() if v}}; g['nodes']+=nodes
+    j=json.dumps(g).encode(); j+=b' '*(-len(j)%4); return struct.pack('<4sII',b'glTF',2,20+len(j)+len(data)-20-n)+struct.pack('<I4s',len(j),b'JSON')+j+data[20+n:]
+
+class Cockpits(unittest.TestCase):
+    """the inside of a vehicle without the sockets a game hangs it by is refused (tiecuo #1467)"""
+    def faults(self,data):
+        with tempfile.TemporaryDirectory() as d:
+            with open(d+'/a_cockpit.glb','wb') as o: o.write(data)
+            return '; '.join(sockets.cockpit_faults(d+'/a_cockpit.glb'))
+    def test_whole(self):
+        for tilt in (28,45,62): self.assertEqual(self.faults(cockpit(tilt)),'',tilt)
+    def test_one_missing(self):
+        for name in ('view_driver','steer_axis','vehicle_footprint'): self.assertEqual(self.faults(cockpit(**{name:None})),f'no socket {name}')
+    def test_wheel_changed_and_axis_not(self):
+        self.assertIn('not the axis of the rim',self.faults(cockpit(62,lean=40)))
+        self.assertIn('steer_axis does not start at the origin',self.faults(cockpit(node={'translation':[.36,1.0,.07]})))
+    def test_wiper(self):
+        arm={'name':'wiper_l','translation':[.4,1.2,.6]}
+        self.assertEqual(self.faults(cockpit(nodes=[arm])),'no socket wiper_l_axis')
+        self.assertEqual(self.faults(cockpit(nodes=[arm],wiper_l_axis=[[.4,1.2,.6],[.4,.8,-.3]])),'')
+        self.assertIn('wiper_l_axis does not start',self.faults(cockpit(nodes=[arm],wiper_l_axis=[[.5,1.2,.6],[.4,.8,-.3]])))
+    def test_broken_points(self):
+        self.assertIn('view_driver is not two points',self.faults(cockpit(view_driver=[[0,1,0],[0,1,0]])))
+        self.assertIn('min, then max',self.faults(cockpit(vehicle_footprint=[[.9,0,-2],[-.9,0,2]])))
+    def test_handlebar(self):
+        self.assertEqual(self.faults(cockpit(name='handlebar',vehicle_footprint=None)),'')
+        self.assertIn('no node',self.faults(cockpit(name='something')))
+    def test_library(self):
+        out=io.StringIO()
+        with contextlib.redirect_stdout(out): self.assertEqual(sockets.check_cockpits(),0,out.getvalue())
+        self.assertNotIn('cockpits: 0',out.getvalue())
 
 if __name__=='__main__': unittest.main()

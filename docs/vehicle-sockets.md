@@ -12,6 +12,21 @@
 - Hatchback 的素材 index 預設鋁圈、現有消費端使用鐵圈；兩組同半徑，保留選擇差異。不移動材質或配件。
 - `tools/vehicle_sockets.json` 為可重跑的資料，`python3 tools/sockets.py --vehicles` 寫入，`python3 tools/sockets.py --check-vehicles` 驗證三個 LOD 及既有輪節點。若生成器更改尺寸或輪子，須重新量測及更新資料，不能無條件沿用舊座標。
 
+## 駕駛艙和機車車頭（第一人稱，tin-apocalypse#1467）
+
+檔名有 `cockpit` 的 GLB（現在是 `offroad_cockpit`、`moto_cockpit`）。同一套格式，寫在 `nodes[0].extras.sockets`；遊戲照這些掛、照這些轉，換一個駕駛艙不用改遊戲程式。
+
+| 掛點 | 哪些要有 | 兩點的意思 |
+|---|---|---|
+| `view_driver` | 都要 | 第一人稱鏡頭放哪裡；往前看 1 公尺的點（和車廂的 `view_front` 同一種寫法）。機車的 `eye` 是騎士真正的眼睛，這個比它稍後面，手才在畫面裡 |
+| `steer_axis` | 都要 | 方向盤或龍頭的轉軸：節點 `steering_wheel`／`handlebar` 的原點；往下沿著轉向柱的一點。**軸的方向＝第一點減第二點**（朝駕駛），右手定則正轉是左轉 |
+| `wiper_*_axis` | 每個 `wiper_*` 節點一組，名字是節點名加 `_axis` | 雨刷軸心（節點原點）；往車內的一點。軸的方向同樣是第一點減第二點（穿出玻璃），負轉是從停的位置往上刷 |
+| `vehicle_footprint` | 有 `steering_wheel` 的 | 原本配的那台車的名義長寬，和車身的同名掛點同義；遊戲拿寬度換算裝進別台車要拉多寬 |
+
+- 資料在 `tools/sockets.py` 的 `COCKPITS`。重跑生成器（或新做一個駕駛艙）之後跑 `python3 tools/sockets.py` 補寫；只動 JSON，幾何不變。
+- `python3 tools/sockets.py --check-cockpits [檔案]` 查：缺掛點、軸心不在節點原點（差超過 1.5 mm）、`steer_axis` 不是盤緣自己的軸，都不過。`tools/check.py --budget`（CI）會跑。
+- 節點名也是約定：`steering_wheel`、`wiper_*`；機車 `handlebar`、`tach_bar`（scale.x 0..1 是轉速）、`digit_100`／`digit_10`／`digit_1`（一張圖並排 0～9 和空白共 11 格）、材質 `mirror`、`paint`。
+
 ## 資產清單（m）
 
 | 車身 | 名義寬×長 | 實際包圍盒寬×高×長 | 名義／輪組半徑最大差 (mm) |

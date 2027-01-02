@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Gate: wired GLBs must be baked (no float COLOR_0/NORMAL), and a config with "info" must name every model and sound. Usage: tools/check.py --config games/tiecuo/config.json
---budget: assets must not grow past tools/budget.json (docs/budget.md), and no steering wheel may face the wrong way (tools/steering.py)."""
+--budget: assets must not grow past tools/budget.json (docs/budget.md), no steering wheel may face the wrong way (tools/steering.py), and a cockpit must have its sockets (tools/sockets.py)."""
 import argparse, json, os, struct, sys
 ap=argparse.ArgumentParser(); m=ap.add_mutually_exclusive_group(required=True); m.add_argument('--config'); m.add_argument('--budget',action='store_true',help='size gate, see docs/budget.md'); a,rest=ap.parse_known_args()
 if a.budget:
-    import budget, steering; sys.exit(budget.main(rest) or (0 if rest else steering.main()))
+    import budget, sockets, steering; sys.exit(budget.main(rest) or (0 if rest else max(steering.main(), min(1, sockets.check_cockpits()))))
 if rest: ap.error(f'unknown {rest}')
 cfg=json.load(open(a.config)); bad=[]
 # names and groups for the gallery: one line in "info" for every model, and every sound complete
