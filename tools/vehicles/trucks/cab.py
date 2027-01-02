@@ -7,7 +7,7 @@ from kit import *
 from base import glb
 import cv2
 OUT = sys.argv[1]; ONLY = sys.argv[2] if len(sys.argv) > 2 else None
-WHEEL_M = Matrix.Translation((.36, -.075, 1.115)) @ rot('X', 62); EYE = Vector((.36, .21, 1.50)); V3 = Vector
+WHEEL_M = Matrix.Translation((.36, -.075, 1.115)) @ steer(62); EYE = Vector((.36, .21, 1.50)); V3 = Vector
 
 # ---------- surfaces ----------
 def xyz(g, v): s = g.n('ShaderNodeSeparateXYZ'); g.L.new(v, s.inputs[0]); return s.outputs
@@ -140,7 +140,7 @@ def cockpit():
         S = []
         for z, w, h in ((-.050, .034, .030), (-.062, .044, .038), (-.150, .046, .042), (-.200, .040, .038)): S.append([at((w * k * math.copysign(abs(math.cos(t)) ** .6, math.cos(t)), sgn * h * k * abs(math.sin(t)) ** .6 + sgn * .0006, z)) for t in [math.pi * i / 8 for i in range(9)]])
         o = loft(S, M['black'], 'dash', angle=40); turn(o, at((0, sgn * 9, 0))); add(mesh(S[0], [tuple(range(9))]), M['black'], 'dash'); turn(PARTS[-1], at((0, 0, 9)))
-    tube([at((0, 0, -.19)), at((0, 0, -.26))], .030, M['black'], 'dash', seg=14)
+    tube([at((0, 0, -.19)), at((0, 0, -.31))], .030, M['black'], 'dash', seg=14)
     for s, m in ((1, 'black'), (-1, 'black')): P = [at((s * .040, .004, -.085)), at((s * .100, .012, -.078)), at((s * .150, .020, -.050))]; tube(P, lambda t: .0045 + .0012 * t, M['arm'], 'dash', .02, 8, n=2); d = (P[2] - P[1]).normalized(); tube([P[2] - d * .026, P[2] - d * .022, P[2] - d * .002, P[2]], lambda t: .0062 if t in (0, 1) else .0082, M[m], 'dash', 0, 10)
     # steering wheel, turns about its own axis: leather rim, drilled steel spokes, rubber horn pad
     w = 'steering_wheel'; tube([at((.19 * math.cos(t), .19 * math.sin(t), 0)) for t in [i * math.pi / 20 for i in range(40)]], .0155, M['grip'], w, 0, 12, True)

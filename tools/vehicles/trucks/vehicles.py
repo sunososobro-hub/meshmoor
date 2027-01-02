@@ -96,7 +96,7 @@ def body():
     def seatf(s):
         x = s * .345; c = 'cabin'; box((x, .12, .88), (.46, .50, .14), seat, c, .045, seg=3); box((x, .40, 1.17), (.44, .13, .60), seat, c, .05, r=rot('X', -12), seg=3); box((x, .475, 1.56), (.24, .09, .17), seat, c, .04, r=rot('X', -10), seg=3); mirror(lambda q: tube([(x + q * .06, .455, 1.44), (x + q * .06, .47, 1.53)], .007, gun, c)); mirror(lambda q: box((x + q * .19, .37, 1.15), (.07, .15, .50), seat, c, .03, r=rot('X', -12))); box((x, .12, .77), (.36, .42, .10), black, c)
     mirror(seatf); box((0, -.47, 1.05), (1.36, .24, .20), black, 'cabin', .04, seg=3); box((.36, -.36, 1.13), (.34, .10, .10), black, 'cabin', .03); box((0, .05, .80), (.17, .70, .20), black, 'cabin', .03); tube([(0, -.10, .88), (0, -.05, 1.08)], .010, gun, 'cabin'); lathe([(-.03, 0), (-.025, .020), (0, .027), (.025, .018), (.03, 0)], (0, -.05, 1.10), 'z', black, 'cabin', 12)
-    M = Matrix.Translation((.36, -.17, 1.16)) @ rot('X', 62); tube([M @ Vector((.185 * math.cos(t), .185 * math.sin(t), 0)) for t in [i * math.pi / 14 for i in range(28)]], .014, black, 'cabin', 0, 8, True); [tube([M @ Vector((0, 0, -.02)), M @ Vector((.18 * math.cos(t), .18 * math.sin(t), 0))], .012, black, 'cabin', seg=8) for t in (0, math.pi, -math.pi / 2)]; tube([M @ Vector((0, 0, .01)), M @ Vector((0, 0, -.30))], .025, black, 'cabin'); box((0, -.33, 1.70), (.22, .03, .065), black, 'cabin', .015)
+    M = Matrix.Translation((.36, -.17, 1.16)) @ steer(62); tube([M @ Vector((.185 * math.cos(t), .185 * math.sin(t), 0)) for t in [i * math.pi / 14 for i in range(28)]], .014, black, 'cabin', 0, 8, True); [tube([M @ Vector((0, 0, -.02)), M @ Vector((.18 * math.cos(t), .18 * math.sin(t), 0))], .012, black, 'cabin', seg=8) for t in (0, math.pi, -math.pi / 2)]; tube([M @ Vector((0, 0, .01)), M @ Vector((0, 0, -.30))], .025, black, 'cabin'); box((0, -.33, 1.70), (.22, .03, .065), black, 'cabin', .015)
 
 def wheel():
     """turns about x; the outside faces +x (turn it half round for the right side)"""
@@ -157,7 +157,7 @@ def cockpit():
         t = math.radians(150); box((x + r * .3 * math.cos(t), -.289, z + r * .3 * math.sin(t)), (r * .7, .001, r * .05), plain('Needle', (.75, .10, .03), .5, emit=.6), 'dash', 0, r=rot('Y', -math.degrees(t)))
     # steering wheel, turns about its own axis
     M = WHEEL_M; tube([M @ Vector((.19 * math.cos(t), .19 * math.sin(t), 0)) for t in [i * math.pi / 20 for i in range(40)]], .0155, soft, 'steering_wheel', 0, 12, True); [loft([[M @ Vector((d * math.cos(t) + w * k * math.sin(t), d * math.sin(t) - w * k * math.cos(t), z)) for k in (-1, 1)] for d, w, z in ((.03, .030, -.028), (.10, .020, -.020), (.185, .016, -.004))], met, 'steering_wheel') for t in (0, math.pi, -math.pi / 2)]
-    lathe([(-.045, .050), (-.020, .054), (-.004, .046), (.002, 0)], (0, 0, 0), 'z', soft, 'steering_wheel', 28); h = PARTS[-1]; h.data.transform(M); tube([M @ Vector((0, 0, -.04)), M @ Vector((0, 0, -.26))], .030, trim, 'dash', seg=14); mirror(lambda s: tube([M @ Vector((0, 0, -.07)), M @ Vector((s * .15, .02, -.05))], .007, knob, 'dash', seg=8))
+    lathe([(-.045, .050), (-.020, .054), (-.004, .046), (.002, 0)], (0, 0, 0), 'z', soft, 'steering_wheel', 28); h = PARTS[-1]; h.data.transform(M); tube([M @ Vector((0, 0, -.04)), M @ Vector((0, 0, -.31))], .030, trim, 'dash', seg=14); mirror(lambda s: tube([M @ Vector((0, 0, -.07)), M @ Vector((s * .15, .02, -.05))], .007, knob, 'dash', seg=8))
     # mirror
     p = ws(0, .93, .02); q = Vector((0, -.255, 1.665)); tube([p, q + Vector((0, -.02, .03)), q + Vector((0, -.012, 0))], .008, soft, 'mirror_stalk', .02); box(p, (.05, .02, .04), soft, 'mirror_stalk', .008); r = rot('Z', -14) @ rot('X', -8)
     sh = [[q + r @ Vector((v.x, d, v.y)) for v in fillet([(-.125 * k, -.036 * k, 0), (.125 * k, -.036 * k, 0), (.120 * k, .036 * k, 0), (-.120 * k, .036 * k, 0)], .026, 4, True)] for d, k in ((-.022, .55), (-.014, .92), (.004, 1.), (.012, 1.), (.012, .95))]; loft(sh, soft, 'mirror', closed=True, angle=30); me = mesh([v + r @ Vector((0, -.001, 0)) for v in sh[-1]], [tuple(range(len(sh[-1])))]); add(me, plain('Mirror', (.75, .78, .80), .06, 1.), 'mirror')
@@ -166,7 +166,7 @@ def cockpit():
         a = ws(u, .01, -.045); lathe([(-.02, .020), (.004, .020), (.012, .012), (.012, 0)], (0, 0, 0), 'z', met, nm, 14); N_ = Vector((0, -.92, .39)).normalized(); PARTS[-1].data.transform(Matrix.Translation(a) @ N_.to_track_quat('Z', 'Y').to_matrix().to_4x4()); PIV[nm] = tuple(a)
         L = lambda s, d, o=0: ws(u, .05, 0) + (ws(u - s, .02, 0) - ws(u, 0, 0)) + (ws(u, .1, 0) - ws(u, 0, 0)).normalized() * o + N_ * d
         tube([a + N_ * .008, L(.22, .042), L(.40, .036, .012)], lambda t: .010 - .004 * t, met, nm, .05, 8); tube([L(.12, .024, .014), L(.62, .020, .030)], .0045, met, nm, seg=6); tube([L(.12, .010, .014), L(.62, .006, .030)], .0060, soft, nm, seg=6); [tube([L(s, .040, .012), L(s - .12, .024, .014 + .016 * (s - .24) / .5), ], .0035, met, nm, seg=5) for s in (.40, )]; tube([L(.40, .036, .012), L(.52, .022, .027)], .0035, met, nm, seg=5)
-WHEEL_M = Matrix.Translation((.36, -.075, 1.115)) @ rot('X', 62); PIV = {}
+WHEEL_M = Matrix.Translation((.36, -.075, 1.115)) @ steer(62); PIV = {}
 
 YELLOW = [.80, .42, .025]
 if __name__ == '__main__':

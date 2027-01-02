@@ -16,6 +16,8 @@ python3 tools/check.py --budget
 | 透明 | 有 `BLEND`／`MASK` 材質，或圖檔帶透明色版 |
 | 檔案大小 | bytes。聲音只看這一項 |
 
+同一個指令也查方向盤朝向（`tools/steering.py`，#581）：有 `steering_wheel` 節點的 GLB，車頭朝 +z 時盤的上緣要比下緣靠前，裝反就紅。併在 `cabin` 裡、沒有節點的查不到。
+
 ## 規則
 
 - `tools/budget.json` 的 `files` 有列的檔：任何一項不得超過列的數字的 1.1 倍（透明不能從無變有）。

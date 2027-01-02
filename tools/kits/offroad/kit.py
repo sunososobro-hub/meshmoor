@@ -90,6 +90,7 @@ def add(me, mat, node='body', bev=0., seg=2, smooth=True, angle=35):
 def mesh(V, F):
     me = bpy.data.meshes.new('m'); me.from_pydata([tuple(v) for v in V], [], F); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-6); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); return me
 def rot(axis, deg): return Matrix.Rotation(math.radians(deg), 4, axis)
+def steer(deg): return rot('X', -deg) @ rot('Z', 180)      # a steering wheel drawn flat (hub out of +z, low spoke at -y), deg from level: top edge away from the driver, who looks along -y. The column is at -z. rot('X', deg) is back to front (#581)
 def box(c, s, mat, node='body', bev=.006, r=None, taper=(1, 1), seg=2):
     V = [Vector((x * s[0] / 2 * (taper[0] if z > 0 else 1), y * s[1] / 2 * (taper[1] if z > 0 else 1), z * s[2] / 2)) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
     if r: V = [r @ v for v in V]
