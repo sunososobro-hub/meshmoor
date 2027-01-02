@@ -29,6 +29,15 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
 
+      # Blur gate (#586, docs/pbr-gate.md). List only: more than 5% of 30 replayed asset PRs were stopped wrongly. Deleting --dry-run enforces it.
+      - name: Blur gate
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow==13.0.0
+          python3 -m unittest discover -s tools -p 'test_density_gate.py'
+          python3 tools/density_gate.py --dry-run
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+
       # Preserving the look is a separate, strict optimization contract.
       - name: Select regression checks
         id: regression

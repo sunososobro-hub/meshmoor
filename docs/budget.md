@@ -20,6 +20,8 @@ python3 tools/check.py --budget
 
 也查駕駛艙和機車車頭的掛點（`tools/sockets.py --check-cockpits`，[vehicle-sockets.md](vehicle-sockets.md)）：缺一個，或跟模型對不上就紅。
 
+同一個流程另有一步列出太糊或拉長的模型（`tools/density_gate.py`，#586），**目前只列不擋**，見 [pbr-gate.md](pbr-gate.md)「糊貼圖關卡」。
+
 ## 規則
 
 - `tools/budget.json` 的 `files` 有列的檔：任何一項不得超過列的數字的 1.1 倍（透明不能從無變有）。
