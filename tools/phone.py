@@ -2,9 +2,11 @@
   python3 tools/phone.py            make the missing and outdated copies
   python3 tools/phone.py --check    only say what is outdated
 Changed a source file? Run this again. If you forget, nothing breaks: tools/r2/upload.py leaves an outdated copy out and phones get the full file.
+Files of third-party/ take their LICENSE and SOURCE.md along.
 Pictures are halved and saved as webp; a glb keeps everything but its built-in pictures, which are halved. Needs Pillow."""
 import io, json, os, struct, subprocess, sys
 from PIL import Image
+import third_party
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); MADE = os.path.join(ROOT, 'phone/made.json')
 QUALITY, QUALITY_NORMAL, MIN_PX = 80, 90, 1024
@@ -29,14 +31,21 @@ def small_glb(b):
     out += bytes(-len(out) % 4); j['buffers'][0]['byteLength'] = len(out); t = json.dumps(j, separators=(',', ':'), ensure_ascii=False).encode(); t += b' ' * (-len(t) % 4)
     return struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(out)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(out), b'BIN\0') + bytes(out)
 
-made = json.load(open(MADE)) if os.path.exists(MADE) else {}; stale = 0
-for f in FILES:
-    now, stem = sha(f), os.path.splitext(f)[0]; to = 'phone/' + (f if f.endswith('.glb') else stem + '.webp')
-    if made.get(f, {}).get('from') == now and os.path.exists(os.path.join(ROOT, to)): continue
-    stale += 1
-    if '--check' in sys.argv: print('outdated:', f); continue
-    b = open(os.path.join(ROOT, f), 'rb').read(); s = small_glb(b) if f.endswith('.glb') else halve(b, bump(stem))
-    os.makedirs(os.path.dirname(os.path.join(ROOT, to)), exist_ok=True); open(os.path.join(ROOT, to), 'wb').write(s); made[f] = {'from': now, 'file': to}
-    print(f'{len(b) // 1024:5}K -> {len(s) // 1024:4}K {f}')
-if '--check' not in sys.argv: json.dump({f: made[f] for f in FILES}, open(MADE, 'w'), indent=1)
-print('ok' if not stale else f'{stale} ' + ('outdated' if '--check' in sys.argv else 'made'))
+def papers(files):
+    """LICENSE and SOURCE.md of the third-party sources among these files: they go with the small copies too"""
+    return [f'{d}/{p}' for d in sorted({third_party.source_of(f) for f in files} - {None}) for p in third_party.PAPERS]
+
+def main(files, check):
+    made = json.load(open(MADE)) if os.path.exists(MADE) else {}; stale = 0; files = files + papers(files)
+    for f in files:
+        now, stem = sha(f), os.path.splitext(f)[0]; paper = os.path.basename(f) in third_party.PAPERS; to = 'phone/' + (f if paper or f.endswith('.glb') else stem + '.webp')
+        if made.get(f, {}).get('from') == now and os.path.exists(os.path.join(ROOT, to)): continue
+        stale += 1
+        if check: print('outdated:', f); continue
+        b = open(os.path.join(ROOT, f), 'rb').read(); s = third_party.paper(ROOT, f).encode() if paper else small_glb(b) if f.endswith('.glb') else halve(b, bump(stem))
+        os.makedirs(os.path.dirname(os.path.join(ROOT, to)), exist_ok=True); open(os.path.join(ROOT, to), 'wb').write(s); made[f] = {'from': now, 'file': to}
+        print(f'{len(b) // 1024:5}K -> {len(s) // 1024:4}K {f}')
+    if not check: json.dump({f: made[f] for f in files}, open(MADE, 'w'), indent=1)
+    print('ok' if not stale else f'{stale} ' + ('outdated' if check else 'made'))
+
+if __name__ == '__main__': main(FILES, '--check' in sys.argv)

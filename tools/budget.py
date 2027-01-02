@@ -6,8 +6,9 @@ import argparse, base64, json, os, posixpath, struct, subprocess
 from urllib.parse import unquote
 
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIRS=('base','games','phone','styles')
+DIRS=('base','games','phone','styles','third-party')
 TEXT=('.json','.md','.py','.html','.js','.mjs')
+PAPERS=('LICENSE','NOTICE')               # third-party/: papers, not assets
 FIELDS=('tris','pixels','materials','draws','alpha','bytes')
 ZH=('三角形','貼圖像素','材質數','繪製次數','透明','檔案大小(bytes)')
 
@@ -85,7 +86,7 @@ def assets(root):
     for top in DIRS:
         for dp,_,names in os.walk(os.path.join(root,top)):
             for name in names:
-                if not name.lower().endswith(TEXT): yield os.path.relpath(os.path.join(dp,name),root).replace(os.sep,'/')
+                if name not in PAPERS and not name.lower().endswith(TEXT): yield os.path.relpath(os.path.join(dp,name),root).replace(os.sep,'/')
 
 def save(file, book):
     rows=lambda o: ',\n'.join(f' {json.dumps(k,ensure_ascii=False)}: {json.dumps(o[k],ensure_ascii=False)}' for k in sorted(o))

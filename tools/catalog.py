@@ -4,6 +4,7 @@
   python3 tools/catalog.py --tag 海底 動物     parts that carry all these tags (words: docs/tree-rules.md, Chinese or English)"""
 import json, os, re, subprocess, sys
 from base import tags
+import third_party
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FILE = os.path.join(ROOT, 'catalog.json')
 HERE = 'sunososobro-hub/meshmoor'
@@ -30,8 +31,13 @@ def text(cat):
 
 cat = json.load(open(FILE, encoding='utf8')); update = '--update' in sys.argv; bad = []; warn = []
 head = git('rev-parse', 'origin/main').stdout.strip()
+if update:                       # third-party/: one shelf per source, licence and credit come from its SOURCE.md
+    here = third_party.sources(ROOT); cat['shelves'] = {n: s for n, s in cat['shelves'].items() if not (s['path'] + '/').startswith(third_party.ZONE) or s['path'] in here}
+    for p in here:
+        s = cat['shelves'].setdefault(p.replace('/', '-'), {}); s.update(third_party.shelf(ROOT, p))
+        if not s.get('ref'): s['ref'] = head if folder(head, p) else git('log', '-1', '--format=%H', '--', p).stdout.strip()      # not on main yet: the commit that brings it
 for name, s in cat['shelves'].items():
-    if not re.fullmatch('[0-9a-f]{40}', s.get('ref', '')): bad.append(f'{name}: ref is not a full commit'); continue
+    if not re.fullmatch('[0-9a-f]{40}', s.get('ref', '')): bad.append(f'{name}: ref is not a full commit (a new folder must be committed first)'); continue
     new, old = folder(head, s['path']), folder(s['ref'], s['path'])
     if update and new and (not old or old[0] != new[0]): s['ref'], old = head, new
     if not old: bad.append(f'{name}: {s["path"]} is not in commit {s["ref"][:7]}'); continue
@@ -41,6 +47,7 @@ for name, s in cat['shelves'].items():
 total = sum(int(l.split(None, 4)[3]) for l in git('ls-tree', '-r', '-l', head).stdout.splitlines()) / MB
 if total > WARN_MB: warn.append(f'{HERE}: {total:.0f} MB in one repository (GitHub recommends under 1000)')
 found, wrong = tags.collect(ROOT); bad += wrong
+if not update: bad += third_party.inventory(ROOT, cat)
 if update:
     cat['tags'] = found; open(FILE, 'w', encoding='utf8').write(text(cat))
     import tree; tree.main()          # the picture and lists on the front page
