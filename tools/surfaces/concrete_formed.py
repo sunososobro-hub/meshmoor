@@ -14,7 +14,7 @@ import numpy as np
 from PIL import Image
 from concrete import ROOT, W, Concrete, smooth
 
-MEAN = np.array([146., 145.5, 143.])                     # neutral, a little warmer than concrete_aged
+MEAN = np.array([151., 149.5, 146.])                     # neutral, a little warmer than concrete_aged; a colour that webp keeps, others drift to green
 JOINT_X, JOINT_Y = (.25, .75), .4                       # of the tile; away from the edges of the picture
 HOLES = [(x, (JOINT_Y + (i + .5) / 3) % 1) for x in (.125, .375, .625, .875) for i in range(3)]
 made = Concrete(2., 5590)
@@ -37,13 +37,13 @@ def boards(*how, **more):
 
 
 fibre = boards(1.5, 9, .3, tall=45)                     # grain of the plywood
-streak = boards(10, 130, .9, tall=9)                    # where water and cement ran down the board
-cloud = .75 * noise(70, 480, 1.1) + .45 * boards(40, 260, 1., tall=2.2)
+streak = boards(10, 130, .9, tall=9).clip(-1.8, 1.8)                    # where water and cement ran down the board
+cloud = .8 * noise(12, 620, 1.35) + .25 * boards(12, 300, 1.1, tall=1.8)
 bend = noise(40, 400, 1.2)
 lines = [np.abs(away(X, x) + .8 * bend) for x in JOINT_X] + [np.abs(away(Y, JOINT_Y) + .8 * np.roll(bend, W // 3, 1))]
 near = np.minimum.reduce(lines)
 strong = smooth(-1.5, 1., noise(30, 300, .9))           # a joint is tight here and leaks there
-joint = (1 - smooth(1., 3.4, near)) * (.45 + .55 * strong)
+joint = (1 - smooth(1., 3.4, near)) * (.65 + .35 * strong)
 leak = np.exp(-(near / 16) ** 2) * (.4 + .6 * strong)   # the skin beside a leaking joint lost its cement
 
 # --- skin
@@ -64,17 +64,16 @@ ring = np.exp(-((cone - 16.5) / 3.) ** 2)               # the plastic cone left 
 plug = 1 - smooth(6., 9., cone)
 
 # --- height, in millimeters
-height = .10 * sand + .10 * noise(8, 60, .9) + .09 * fibre + .05 * streak + .22 * bare * rock_h
+height = .10 * sand + .10 * noise(8, 60, .9) + .06 * fibre + .04 * streak + .22 * bare * rock_h
 height -= bubble * 1.3 + joint * .9 + craze * .5 + hole * 2.6 - plug * .5
 height += .35 * np.exp(-((near - 4.5) / 2.) ** 2) * strong                   # the fin of cement beside the joint
 
 # --- colour
-light = 2. * sand + 2.2 * noise(4, 30, .7) + 2.6 * fibre + 5. * streak + 7.5 * cloud
-light += rock_l * (2.5 + 8 * bare) - 5 * bare - 5 * leak
-light = made.even(light, .7, 1.9)
-light -= bubble * 34 + joint * 30 + craze * 20 + hole * 30 - plug * 9 - ring * 6
-tint = noise(90, 480, 1.1) * .8 - .1 * np.clip(light, -12, 12) * .6          # clouds differ a trace in warmth, too
-colour = MEAN + light[..., None] + tint[..., None] * np.array([1., .1, -1.1])
+light = 2. * sand + 2.2 * noise(4, 30, .7) + 1.9 * fibre + 2.1 * streak + 5.4 * cloud
+light += rock_l * (2.5 + 8 * bare) - 5 * bare - 3 * leak
+light = made.even(light, .5, 1.7)
+light -= bubble * 34 + joint * 32 + craze * 20 + hole * 30 - plug * 9 - ring * 6
+colour = MEAN + light[..., None]          # one hue: a trace of colour turns into pink and green patches in the webp
 colour += MEAN - colour.mean((0, 1))
 
 # --- roughness: the film on the boards leaves a smooth skin, holes and sand are dull
@@ -89,7 +88,7 @@ if len(sys.argv) > 2:
         down, side, wide = away(Y, y) % (made.meters * 1000), away(X, x), rng.uniform(5, 9)
         run += smooth(4, 16, down) * np.exp(-down / rng.uniform(70, 150)) * np.exp(-((side + 1.5 * bend) / (wide + down * .02)) ** 2)
     shade = np.clip((np.roll(height, 1, 0) - np.roll(height, -1, 0)) * MM, -1.2, 1.2)        # light from above: lower lips bright, upper ones dark
-    extra = made.shrink(-9 * run + 2.2 * streak - 7 * shade, 1024)
+    extra = made.shrink(-22 * run + 1.2 * streak - 9 * shade, 1024)
     flat = np.clip(flat + (extra - extra.mean())[..., None], 0, 255)
     Image.fromarray(np.round(flat).astype(np.uint8)).save(sys.argv[2], quality=88, subsampling=0, optimize=True)
     print(f'{sys.argv[2]}: {os.path.getsize(sys.argv[2]) / 1000:.0f} KB')
