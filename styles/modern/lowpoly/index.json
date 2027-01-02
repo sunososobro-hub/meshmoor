@@ -1,0 +1,2095 @@
+{
+ "units": "metres",
+ "front": "+z",
+ "categories": {
+  "sports_gear": {
+   "zh": "球具",
+   "items": {
+    "bat": {
+     "zh": "球棒",
+     "file": "sports_gear/bat.glb",
+     "tris": 288,
+     "size": [
+      0.068,
+      0.855,
+      0.068
+     ],
+     "parts": [
+      "bat"
+     ]
+    },
+    "glove": {
+     "zh": "手套",
+     "file": "sports_gear/glove.glb",
+     "tris": 1112,
+     "size": [
+      0.062,
+      0.246,
+      0.173
+     ],
+     "parts": [
+      "leather",
+      "web"
+     ]
+    },
+    "ball": {
+     "zh": "球",
+     "file": "sports_gear/ball.glb",
+     "tris": 376,
+     "size": [
+      0.084,
+      0.084,
+      0.084
+     ],
+     "parts": [
+      "ball"
+     ]
+    },
+    "mask": {
+     "zh": "捕手與主審面罩",
+     "file": "sports_gear/mask.glb",
+     "tris": 396,
+     "size": [
+      0.235,
+      0.186,
+      0.081
+     ],
+     "parts": [
+      "bars",
+      "pads"
+     ]
+    }
+   }
+  },
+  "ballpark/simple": {
+   "zh": "球場（一般）",
+   "items": {
+    "foulpole": {
+     "zh": "全壘打標竿",
+     "file": "ballpark/simple/foulpole.glb",
+     "tris": 32,
+     "size": [
+      0.36,
+      18,
+      0.36
+     ],
+     "parts": [
+      "pole"
+     ]
+    },
+    "tower": {
+     "zh": "燈塔",
+     "file": "ballpark/simple/tower.glb",
+     "tris": 1080,
+     "size": [
+      9,
+      46,
+      1.6
+     ],
+     "parts": [
+      "mast",
+      "lamp"
+     ]
+    },
+    "scoreboard": {
+     "zh": "記分板外殼",
+     "file": "ballpark/simple/scoreboard.glb",
+     "tris": 568,
+     "size": [
+      27,
+      13,
+      1
+     ],
+     "parts": [
+      "housing",
+      "leg"
+     ]
+    },
+    "dugout_home": {
+     "zh": "主隊休息區",
+     "file": "ballpark/simple/dugout_home.glb",
+     "tris": 893,
+     "size": [
+      14.34,
+      2.45,
+      2.07
+     ],
+     "parts": [
+      "shell"
+     ]
+    },
+    "dugout_road": {
+     "zh": "客隊休息區",
+     "file": "ballpark/simple/dugout_road.glb",
+     "tris": 893,
+     "size": [
+      14.34,
+      2.45,
+      2.07
+     ],
+     "parts": [
+      "shell"
+     ]
+    },
+    "ondeck": {
+     "zh": "打擊準備區",
+     "file": "ballpark/simple/ondeck.glb",
+     "tris": 190,
+     "size": [
+      1.524,
+      0.018,
+      1.524
+     ],
+     "parts": [
+      "mat",
+      "ring"
+     ]
+    },
+    "batterseye": {
+     "zh": "中外野黑幕",
+     "file": "ballpark/simple/batterseye.glb",
+     "tris": 448,
+     "size": [
+      32.005,
+      19.5,
+      1.049
+     ],
+     "parts": [
+      "screen"
+     ]
+    },
+    "mound": {
+     "zh": "投手丘",
+     "file": "ballpark/simple/mound.glb",
+     "tris": 850,
+     "size": [
+      5.475,
+      0.261,
+      5.475
+     ],
+     "parts": [
+      "mound"
+     ]
+    }
+   }
+  },
+  "ballpark/detailed": {
+   "zh": "球場（最高畫質）",
+   "items": {
+    "homeDugout": {
+     "zh": "主隊休息區",
+     "file": "ballpark/detailed/homeDugout.glb",
+     "tris": 2796,
+     "size": [
+      14.34,
+      5.78,
+      2.05
+     ],
+     "parts": "g0 to g109"
+    },
+    "roadDugout": {
+     "zh": "客隊休息區",
+     "file": "ballpark/detailed/roadDugout.glb",
+     "tris": 3452,
+     "size": [
+      14.34,
+      5.78,
+      2.05
+     ],
+     "parts": "g0 to g126"
+    },
+    "bases": {
+     "zh": "壘包、本壘板、投手板",
+     "file": "ballpark/detailed/bases.glb",
+     "tris": 33052,
+     "size": [
+      39.848,
+      0.682,
+      39.804
+     ],
+     "parts": "g0 to g12"
+    },
+    "homeBullpen": {
+     "zh": "主隊牛棚",
+     "file": "ballpark/detailed/homeBullpen.glb",
+     "tris": 33674,
+     "size": [
+      89.7,
+      7.4,
+      18.5
+     ],
+     "parts": "g0 to g54"
+    },
+    "roadBullpen": {
+     "zh": "客隊牛棚",
+     "file": "ballpark/detailed/roadBullpen.glb",
+     "tris": 33674,
+     "size": [
+      89.7,
+      7.4,
+      18.5
+     ],
+     "parts": "g0 to g54"
+    },
+    "homeWell": {
+     "zh": "主隊側攝影坑",
+     "file": "ballpark/detailed/homeWell.glb",
+     "tris": 5820,
+     "size": [
+      2.57,
+      2.4,
+      1.62
+     ],
+     "parts": "g0 to g106"
+    },
+    "roadWell": {
+     "zh": "客隊側攝影坑",
+     "file": "ballpark/detailed/roadWell.glb",
+     "tris": 5820,
+     "size": [
+      2.57,
+      2.4,
+      1.62
+     ],
+     "parts": "g0 to g106"
+    },
+    "homeOnDeck": {
+     "zh": "主隊打擊準備區",
+     "file": "ballpark/detailed/homeOnDeck.glb",
+     "tris": 3860,
+     "size": [
+      2.6,
+      0.19,
+      2.6
+     ],
+     "parts": "g0 to g18"
+    },
+    "roadOnDeck": {
+     "zh": "客隊打擊準備區",
+     "file": "ballpark/detailed/roadOnDeck.glb",
+     "tris": 4340,
+     "size": [
+      2.6,
+      0.19,
+      2.6
+     ],
+     "parts": "g0 to g19"
+    },
+    "batterseye": {
+     "zh": "中外野黑幕",
+     "file": "ballpark/detailed/batterseye.glb",
+     "tris": 2656,
+     "size": [
+      32.047,
+      29.25,
+      123.36
+     ],
+     "parts": "g0 to g9"
+    }
+   }
+  },
+  "weapons": {
+   "zh": "隨身武器",
+   "items": {
+    "cleaver": {
+     "zh": "菜刀",
+     "file": "weapons/cleaver.glb",
+     "tris": 72,
+     "size": [
+      0.036,
+      0.31,
+      0.108
+     ],
+     "parts": [
+      "cleaver"
+     ]
+    },
+    "stick": {
+     "zh": "棍子",
+     "file": "weapons/stick.glb",
+     "tris": 56,
+     "size": [
+      0.039,
+      0.95,
+      0.039
+     ],
+     "parts": [
+      "stick"
+     ]
+    },
+    "pistol": {
+     "zh": "手槍",
+     "file": "weapons/pistol.glb",
+     "tris": 108,
+     "size": [
+      0.029,
+      0.136,
+      0.186
+     ],
+     "parts": [
+      "pistol"
+     ]
+    }
+   }
+  },
+  "construction": {
+   "zh": "工地",
+   "items": {
+    "bamboo_scaffold_bay": {
+     "zh": "竹棚跨段",
+     "file": "construction/bamboo_scaffold_bay.glb",
+     "tris": 1416,
+     "size": [
+      1.66,
+      2.08,
+      1.12
+     ],
+     "parts": [
+      "bamboo_scaffold_bay"
+     ]
+    },
+    "bamboo_scaffold_end": {
+     "zh": "竹棚收尾柱",
+     "file": "construction/bamboo_scaffold_end.glb",
+     "tris": 448,
+     "size": [
+      0.17,
+      2.08,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_end"
+     ]
+    },
+    "bamboo_scaffold_corner": {
+     "zh": "竹棚轉角",
+     "file": "construction/bamboo_scaffold_corner.glb",
+     "tris": 1152,
+     "size": [
+      1.09,
+      2.08,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_corner"
+     ]
+    },
+    "bamboo_scaffold_top": {
+     "zh": "竹棚頂部",
+     "file": "construction/bamboo_scaffold_top.glb",
+     "tris": 872,
+     "size": [
+      1.66,
+      1.1,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_top"
+     ]
+    },
+    "bamboo_scaffold_top_end": {
+     "zh": "竹棚頂部收尾",
+     "file": "construction/bamboo_scaffold_top_end.glb",
+     "tris": 280,
+     "size": [
+      0.14,
+      1.1,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_top_end"
+     ]
+    },
+    "bamboo_scaffold_top_corner": {
+     "zh": "竹棚頂部轉角",
+     "file": "construction/bamboo_scaffold_top_corner.glb",
+     "tris": 832,
+     "size": [
+      1.09,
+      1.1,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_top_corner"
+     ]
+    },
+    "bamboo_scaffold_brace": {
+     "zh": "竹棚斜撐",
+     "file": "construction/bamboo_scaffold_brace.glb",
+     "tris": 240,
+     "size": [
+      0.26,
+      1.94,
+      1.29
+     ],
+     "parts": [
+      "bamboo_scaffold_brace"
+     ]
+    },
+    "bamboo_scaffold_deck": {
+     "zh": "竹棚踏板",
+     "file": "construction/bamboo_scaffold_deck.glb",
+     "tris": 60,
+     "size": [
+      1.5,
+      0.07,
+      0.69
+     ],
+     "parts": [
+      "bamboo_scaffold_deck"
+     ]
+    },
+    "bamboo_scaffold_net": {
+     "zh": "竹棚綠網",
+     "file": "construction/bamboo_scaffold_net.glb",
+     "tris": 540,
+     "size": [
+      1.6,
+      2.05,
+      0.16
+     ],
+     "parts": [
+      "bamboo_scaffold_net"
+     ]
+    },
+    "bamboo_scaffold_net_corner": {
+     "zh": "竹棚綠網轉角",
+     "file": "construction/bamboo_scaffold_net_corner.glb",
+     "tris": 920,
+     "size": [
+      1.23,
+      2.05,
+      1.22
+     ],
+     "parts": [
+      "bamboo_scaffold_net_corner"
+     ]
+    },
+    "site_bamboo_bundle": {
+     "zh": "竹竿捆",
+     "file": "construction/site_bamboo_bundle.glb",
+     "tris": 1068,
+     "size": [
+      3.11,
+      0.32,
+      0.62
+     ],
+     "parts": [
+      "site_bamboo_bundle"
+     ]
+    },
+    "site_cement_bags": {
+     "zh": "水泥包棧板",
+     "file": "construction/site_cement_bags.glb",
+     "tris": 1304,
+     "size": [
+      1.2,
+      0.6,
+      0.95
+     ],
+     "parts": [
+      "site_cement_bags"
+     ]
+    },
+    "site_brick_stack": {
+     "zh": "磚堆",
+     "file": "construction/site_brick_stack.glb",
+     "tris": 1248,
+     "size": [
+      0.87,
+      0.55,
+      0.48
+     ],
+     "parts": [
+      "site_brick_stack"
+     ]
+    },
+    "site_wheelbarrow": {
+     "zh": "獨輪車",
+     "file": "construction/site_wheelbarrow.glb",
+     "tris": 596,
+     "size": [
+      0.62,
+      0.68,
+      1.57
+     ],
+     "parts": [
+      "site_wheelbarrow"
+     ]
+    },
+    "site_water_barrier": {
+     "zh": "水馬護欄",
+     "file": "construction/site_water_barrier.glb",
+     "tris": 292,
+     "size": [
+      1.23,
+      0.88,
+      0.48
+     ],
+     "parts": [
+      "site_water_barrier"
+     ]
+    },
+    "site_mixer": {
+     "zh": "小型攪拌機",
+     "file": "construction/site_mixer.glb",
+     "tris": 1208,
+     "size": [
+      0.98,
+      1.24,
+      1.04
+     ],
+     "parts": [
+      "site_mixer"
+     ]
+    },
+    "site_rebar": {
+     "zh": "鋼筋捆",
+     "file": "construction/site_rebar.glb",
+     "tris": 500,
+     "size": [
+      3.18,
+      0.22,
+      0.5
+     ],
+     "parts": [
+      "site_rebar"
+     ]
+    },
+    "site_rubble_skip": {
+     "zh": "廢料斗",
+     "file": "construction/site_rubble_skip.glb",
+     "tris": 382,
+     "size": [
+      1.99,
+      1.3,
+      1.44
+     ],
+     "parts": [
+      "site_rubble_skip"
+     ]
+    },
+    "site_plywood_stack": {
+     "zh": "夾板堆",
+     "file": "construction/site_plywood_stack.glb",
+     "tris": 144,
+     "size": [
+      2.52,
+      0.34,
+      1.4
+     ],
+     "parts": [
+      "site_plywood_stack"
+     ]
+    }
+   }
+  },
+  "construction_fantasy": {
+   "zh": "工地（奇幻）",
+   "items": {
+    "bamboo_scaffold_fantasy_bay": {
+     "zh": "奇幻竹棚跨段",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_bay.glb",
+     "tris": 1524,
+     "size": [
+      1.79,
+      2.08,
+      1.33
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_bay"
+     ]
+    },
+    "bamboo_scaffold_fantasy_end": {
+     "zh": "奇幻竹棚收尾柱",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_end.glb",
+     "tris": 460,
+     "size": [
+      0.42,
+      2.08,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_end"
+     ]
+    },
+    "bamboo_scaffold_fantasy_corner": {
+     "zh": "奇幻竹棚轉角",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_corner.glb",
+     "tris": 1248,
+     "size": [
+      1.16,
+      2.08,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_corner"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top": {
+     "zh": "奇幻竹棚頂部",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top.glb",
+     "tris": 962,
+     "size": [
+      1.79,
+      1.25,
+      1.25
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top_end": {
+     "zh": "奇幻竹棚頂部收尾",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top_end.glb",
+     "tris": 356,
+     "size": [
+      0.14,
+      1.25,
+      1.06
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top_end"
+     ]
+    },
+    "bamboo_scaffold_fantasy_top_corner": {
+     "zh": "奇幻竹棚頂部轉角",
+     "file": "construction_fantasy/bamboo_scaffold_fantasy_top_corner.glb",
+     "tris": 916,
+     "size": [
+      1.09,
+      1.34,
+      1.11
+     ],
+     "parts": [
+      "bamboo_scaffold_fantasy_top_corner"
+     ]
+    }
+   }
+  },
+  "street_fantasy": {
+   "zh": "街具（奇幻）",
+   "items": {
+    "fantasy_barrier": {
+     "zh": "奇幻護欄段 2 公尺",
+     "file": "street_fantasy/fantasy_barrier.glb",
+     "tris": 670,
+     "size": [
+      2.04,
+      1.1,
+      0.24
+     ],
+     "parts": [
+      "fantasy_barrier"
+     ],
+     "note": "每 2 公尺接一段，只帶左柱，最後放收尾柱",
+     "far": "street_fantasy/fantasy_barrier_far.glb"
+    },
+    "fantasy_barrier_end": {
+     "zh": "奇幻護欄收尾柱",
+     "file": "street_fantasy/fantasy_barrier_end.glb",
+     "tris": 82,
+     "size": [
+      0.24,
+      1.1,
+      0.24
+     ],
+     "parts": [
+      "fantasy_barrier_end"
+     ],
+     "note": "原點在柱心",
+     "far": "street_fantasy/fantasy_barrier_end_far.glb"
+    },
+    "fantasy_barrier_corner": {
+     "zh": "奇幻護欄圓弧轉角",
+     "file": "street_fantasy/fantasy_barrier_corner.glb",
+     "tris": 676,
+     "size": [
+      1.14,
+      1.1,
+      1.04
+     ],
+     "parts": [
+      "fantasy_barrier_corner"
+     ],
+     "note": "半徑 1 公尺轉 90 度，原點在自己的柱心",
+     "far": "street_fantasy/fantasy_barrier_corner_far.glb"
+    },
+    "fantasy_streetlight": {
+     "zh": "奇幻單臂燈籠路燈",
+     "file": "street_fantasy/fantasy_streetlight.glb",
+     "tris": 870,
+     "size": [
+      0.85,
+      8.0,
+      2.12
+     ],
+     "parts": [
+      "light",
+      "streetlight_head",
+      "streetlight_post"
+     ],
+     "note": "燈頭是獨立節點 streetlight_head，空節點 light 是放燈的位置",
+     "far": "street_fantasy/fantasy_streetlight_far.glb"
+    },
+    "fantasy_sign_post": {
+     "zh": "奇幻路牌支撐",
+     "file": "street_fantasy/fantasy_sign_post.glb",
+     "tris": 606,
+     "size": [
+      2.2,
+      3.5,
+      0.52
+     ],
+     "parts": [
+      "fantasy_sign_post",
+      "mount_left",
+      "mount_right"
+     ],
+     "note": "空節點 mount_left、mount_right 掛牌，牌寬 0.5 公尺內",
+     "far": "street_fantasy/fantasy_sign_post_far.glb"
+    },
+    "fantasy_name_sign": {
+     "zh": "奇幻空白街名牌",
+     "file": "street_fantasy/fantasy_name_sign.glb",
+     "tris": 540,
+     "size": [
+      1.09,
+      2.4,
+      1.09
+     ],
+     "parts": [
+      "face_a",
+      "face_b",
+      "fantasy_name_sign"
+     ],
+     "note": "face_a、face_b 兩塊牌面，材質 sign_face，UV 0 到 1，比例 40:9，正反都能讀",
+     "far": "street_fantasy/fantasy_name_sign_far.glb"
+    },
+    "fantasy_bollard": {
+     "zh": "奇幻護柱",
+     "file": "street_fantasy/fantasy_bollard.glb",
+     "tris": 376,
+     "size": [
+      0.67,
+      1.0,
+      0.46
+     ],
+     "parts": [
+      "fantasy_bollard"
+     ],
+     "note": "兩側有掛鍊勾",
+     "far": "street_fantasy/fantasy_bollard_far.glb"
+    },
+    "fantasy_tactile_bar": {
+     "zh": "奇幻導盲磚（條紋）",
+     "file": "street_fantasy/fantasy_tactile_bar.glb",
+     "tris": 74,
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "parts": [
+      "fantasy_tactile_bar"
+     ],
+     "note": "0.4 公尺見方，往下埋 4 公分",
+     "far": "street_fantasy/fantasy_tactile_bar_far.glb"
+    },
+    "fantasy_tactile_dot": {
+     "zh": "奇幻導盲磚（圓點）",
+     "file": "street_fantasy/fantasy_tactile_dot.glb",
+     "tris": 335,
+     "size": [
+      0.4,
+      0.05,
+      0.4
+     ],
+     "parts": [
+      "fantasy_tactile_dot"
+     ],
+     "note": "0.4 公尺見方，往下埋 4 公分",
+     "far": "street_fantasy/fantasy_tactile_dot_far.glb"
+    }
+   }
+  },
+  "shops": {
+   "zh": "街店（港台共用骨架）",
+   "items": {
+    "shop_milktea_shell": {
+     "zh": "奶茶店骨架",
+     "file": "shops/shop_milktea_shell.glb",
+     "tris": 284,
+     "size": [
+      4.65,
+      3.3,
+      3.72
+     ],
+     "parts": [
+      "shop_milktea_shell"
+     ],
+     "note": "港台共用，再疊一件外裝（shop_milktea_hk 或 shop_milktea_tw），同一個擺放點",
+     "far": "shops/shop_milktea_shell_far.glb"
+    },
+    "shop_milktea_hk": {
+     "zh": "奶茶店外裝（港版）",
+     "file": "shops/shop_milktea_hk.glb",
+     "tris": 2400,
+     "size": [
+      5.73,
+      4.28,
+      3.99
+     ],
+     "parts": [
+      "menu_boards",
+      "shop_milktea_hk",
+      "sign_roof",
+      "sign_side"
+     ],
+     "note": "疊在 shop_milktea_shell 上；sign_roof、sign_side 空白招牌，menu_boards 空白餐牌，UV 0 到 1",
+     "far": "shops/shop_milktea_hk_far.glb"
+    },
+    "shop_milktea_tw": {
+     "zh": "奶茶店外裝（台版）",
+     "file": "shops/shop_milktea_tw.glb",
+     "tris": 2011,
+     "size": [
+      5.76,
+      4.28,
+      4.48
+     ],
+     "parts": [
+      "menu_board",
+      "shop_milktea_tw",
+      "sign_roof",
+      "sign_side"
+     ],
+     "note": "疊在 shop_milktea_shell 上；sign_roof、sign_side 空白招牌，menu_board 空白餐牌，UV 0 到 1",
+     "far": "shops/shop_milktea_tw_far.glb"
+    },
+    "shop_milktea_sidewalk": {
+     "zh": "奶茶店人行道",
+     "file": "shops/shop_milktea_sidewalk.glb",
+     "tris": 70,
+     "size": [
+      5.5,
+      0.12,
+      4.7
+     ],
+     "parts": [
+      "shop_milktea_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_milktea_sidewalk_far.glb"
+    },
+    "shop_burger_shell": {
+     "zh": "美式速食店骨架",
+     "file": "shops/shop_burger_shell.glb",
+     "tris": 2409,
+     "size": [
+      6.65,
+      8.29,
+      8.86
+     ],
+     "parts": [
+      "glass",
+      "menu_boards",
+      "shop_burger_shell"
+     ],
+     "note": "港台共用，再疊一件外裝（shop_burger_hk 或 shop_burger_tw，女兒牆在外裝）；glass 是唯一透明件，menu_boards 是空白燈箱菜單",
+     "far": "shops/shop_burger_shell_far.glb"
+    },
+    "shop_burger_hk": {
+     "zh": "美式速食店外裝（港版）",
+     "file": "shops/shop_burger_hk.glb",
+     "tris": 854,
+     "size": [
+      6.97,
+      8.16,
+      13.45
+     ],
+     "parts": [
+      "shop_burger_hk",
+      "sign_a",
+      "sign_b"
+     ],
+     "note": "疊在 shop_burger_shell 上；sign_a、sign_b 兩塊空白橫招牌伸向馬路 4.9 公尺",
+     "far": "shops/shop_burger_hk_far.glb"
+    },
+    "shop_burger_tw": {
+     "zh": "美式速食店外裝（台版）",
+     "file": "shops/shop_burger_tw.glb",
+     "tris": 1444,
+     "size": [
+      6.79,
+      7.5,
+      10.05
+     ],
+     "parts": [
+      "shop_burger_tw",
+      "sign_a"
+     ],
+     "note": "疊在 shop_burger_shell 上；sign_a 空白直招牌，遮雨棚柱子離牆 1.4 公尺",
+     "far": "shops/shop_burger_tw_far.glb"
+    },
+    "shop_burger_sidewalk": {
+     "zh": "美式速食店人行道",
+     "file": "shops/shop_burger_sidewalk.glb",
+     "tris": 106,
+     "size": [
+      7.8,
+      0.12,
+      10.6
+     ],
+     "parts": [
+      "shop_burger_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_burger_sidewalk_far.glb"
+    },
+    "shop_gym_shell": {
+     "zh": "健身房外殼",
+     "file": "shops/shop_gym_shell.glb",
+     "tris": 1004,
+     "size": [
+      6.15,
+      4.58,
+      7.32
+     ],
+     "parts": [
+      "glass",
+      "glow_lamp",
+      "shop_gym_shell",
+      "sign_front",
+      "light_1"
+     ],
+     "note": "疊 shop_gym_interior，同一個擺放點；glass 是唯一透明件；sign_front 空白招牌，UV 0 到 1；關燈把 glow_lamp 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        3.05,
+        2.165,
+        0.72
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 3,
+       "range": 5
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_gym_shell_far.glb"
+    },
+    "shop_gym_interior": {
+     "zh": "健身房室內",
+     "file": "shops/shop_gym_interior.glb",
+     "tris": 2204,
+     "size": [
+      5.48,
+      2.94,
+      6.5
+     ],
+     "parts": [
+      "glow_screen",
+      "glow_tube",
+      "shop_gym_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_gym_shell 裡；跑步機、臥推椅、啞鈴架；關燈把 glow_tube、glow_screen 的 emissive 設 0；光源點放在燈管下方 0.25 公尺，免得天花板過曝",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.65,
+        1.5
+       ],
+       "type": "point",
+       "kelvin": 3500,
+       "color": "#FFC18D",
+       "intensity": 8,
+       "range": 8
+      },
+      {
+       "node": "light_2",
+       "position": [
+        0,
+        2.65,
+        -1.2
+       ],
+       "type": "point",
+       "kelvin": 3500,
+       "color": "#FFC18D",
+       "intensity": 8,
+       "range": 8
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_gym_interior_far.glb"
+    },
+    "shop_gym_sidewalk": {
+     "zh": "健身房人行道",
+     "file": "shops/shop_gym_sidewalk.glb",
+     "tris": 106,
+     "size": [
+      6.8,
+      0.12,
+      8.9
+     ],
+     "parts": [
+      "shop_gym_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_gym_sidewalk_far.glb"
+    },
+    "shop_ktv_shell": {
+     "zh": "KTV 外殼",
+     "file": "shops/shop_ktv_shell.glb",
+     "tris": 2370,
+     "size": [
+      6.36,
+      9.15,
+      9.13
+     ],
+     "parts": [
+      "glass",
+      "glow_lamp",
+      "glow_neon",
+      "shop_ktv_shell",
+      "sign_roof",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊 shop_ktv_interior，同一個擺放點；本體高 7.5 公尺，屋頂招牌 sign_roof 空白、UV 0 到 1；霓虹是 glow_neon，壁燈是 glow_lamp；霓虹沒有真正的色溫，以 color 為準",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.6,
+        5.1
+       ],
+       "type": "point",
+       "kelvin": 6500,
+       "color": "#FF77D2",
+       "intensity": 7,
+       "range": 7
+      },
+      {
+       "node": "light_2",
+       "position": [
+        0,
+        8.46,
+        5.3
+       ],
+       "type": "point",
+       "kelvin": 6500,
+       "color": "#FFB3E6",
+       "intensity": 9,
+       "range": 6
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_ktv_shell_far.glb"
+    },
+    "shop_ktv_interior": {
+     "zh": "KTV 室內",
+     "file": "shops/shop_ktv_interior.glb",
+     "tris": 2191,
+     "size": [
+      5.48,
+      6.64,
+      5.0
+     ],
+     "parts": [
+      "glow_neon",
+      "glow_screen",
+      "shop_ktv_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_ktv_shell 裡；一樓大廳、二樓一間包廂；螢幕材質 glow_screen，UV 0 到 1 可換畫面；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        3.0,
+        1.9
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 7,
+       "range": 7
+      },
+      {
+       "node": "light_2",
+       "position": [
+        0.35,
+        6.02,
+        1.35
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFB59A",
+       "intensity": 10,
+       "range": 7
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_ktv_interior_far.glb"
+    },
+    "shop_ktv_sidewalk": {
+     "zh": "KTV 人行道",
+     "file": "shops/shop_ktv_sidewalk.glb",
+     "tris": 118,
+     "size": [
+      7.0,
+      0.12,
+      10.0
+     ],
+     "parts": [
+      "shop_ktv_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_ktv_sidewalk_far.glb"
+    },
+    "shop_sushi_shell": {
+     "zh": "回轉壽司店外殼",
+     "file": "shops/shop_sushi_shell.glb",
+     "tris": 2480,
+     "size": [
+      6.95,
+      4.0,
+      8.62
+     ],
+     "parts": [
+      "glass",
+      "glow_lantern",
+      "glow_paper",
+      "shop_sushi_shell",
+      "sign_board",
+      "light_1",
+      "light_2"
+     ],
+     "note": "外牆 6×7 公尺、屋脊 4.0 公尺；店內地板高 0.28 公尺；和 shop_sushi_interior 同一個擺放點疊起來；sign_board 是屋頂空白招牌（sign_face，UV 0 到 1）；glass 是唯一透明件；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -1.2,
+        2.1,
+        4.02
+       ],
+       "type": "point",
+       "kelvin": 2400,
+       "color": "#FF9B3D",
+       "intensity": 5,
+       "range": 6
+      },
+      {
+       "node": "light_2",
+       "position": [
+        1.28,
+        2.1,
+        4.02
+       ],
+       "type": "point",
+       "kelvin": 2400,
+       "color": "#FF9B3D",
+       "intensity": 5,
+       "range": 6
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_sushi_shell_far.glb"
+    },
+    "shop_sushi_interior": {
+     "zh": "回轉壽司店室內",
+     "file": "shops/shop_sushi_interior.glb",
+     "tris": 2498,
+     "size": [
+      5.76,
+      2.34,
+      6.19
+     ],
+     "parts": [
+      "belt",
+      "dish_01",
+      "dish_02",
+      "dish_03",
+      "dish_04",
+      "dish_05",
+      "dish_06",
+      "dish_07",
+      "dish_08",
+      "dish_09",
+      "dish_10",
+      "dish_11",
+      "glow_lamp",
+      "shop_sushi_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_sushi_shell 裡；belt 是輸送帶，底下 dish_01 到 dish_11 各是兩個小碟。軌道是圓角長方形，不能整個轉：belt 的 extras.path 是中線（belt 自己的座標，公尺，[x, z]，頭尾相接），length 是總長，dish 的 extras.s 是起始距離；每一格把 s 加上速度×時間再對 length 取餘數，放到線上並轉向前進方向",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.14,
+        1.3
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 9,
+       "range": 6
+      },
+      {
+       "node": "light_2",
+       "position": [
+        0,
+        2.14,
+        -1.1
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 9,
+       "range": 6
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_sushi_interior_far.glb"
+    },
+    "shop_sushi_sidewalk": {
+     "zh": "回轉壽司店人行道",
+     "file": "shops/shop_sushi_sidewalk.glb",
+     "tris": 94,
+     "size": [
+      7.6,
+      0.12,
+      9.0
+     ],
+     "parts": [
+      "shop_sushi_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_sushi_sidewalk_far.glb"
+    },
+    "shop_electronics_shell": {
+     "zh": "3C 店外殼",
+     "file": "shops/shop_electronics_shell.glb",
+     "tris": 902,
+     "size": [
+      6.57,
+      4.5,
+      7.67
+     ],
+     "parts": [
+      "glass",
+      "glow_cyan",
+      "glow_violet",
+      "shop_electronics_shell",
+      "sign_board",
+      "light_1",
+      "light_2"
+     ],
+     "note": "外牆 6×7 公尺、女兒牆 4.0 公尺，屋頂小屋到 4.5 公尺；和 shop_electronics_interior 同一個擺放點疊起來；sign_board 是空白招牌（sign_face，UV 0 到 1）；glass 是唯一透明件；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.6,
+        4.55
+       ],
+       "type": "point",
+       "kelvin": 7500,
+       "color": "#C9A6FF",
+       "intensity": 6,
+       "range": 7
+      },
+      {
+       "node": "light_2",
+       "position": [
+        1.55,
+        2.4,
+        4.05
+       ],
+       "type": "point",
+       "kelvin": 7500,
+       "color": "#8FEFF4",
+       "intensity": 3,
+       "range": 5
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_electronics_shell_far.glb"
+    },
+    "shop_electronics_interior": {
+     "zh": "3C 店室內",
+     "file": "shops/shop_electronics_interior.glb",
+     "tris": 1582,
+     "size": [
+      5.72,
+      3.0,
+      6.68
+     ],
+     "parts": [
+      "glow_screen",
+      "glow_tube",
+      "shop_electronics_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_electronics_shell 裡；舊電視和電腦螢幕共用 glow_screen，顏色來自 64×32 的內嵌色票（4×2 格），換掉它的 emissiveMap 就能換畫面；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.35,
+        0
+       ],
+       "type": "point",
+       "kelvin": 6000,
+       "color": "#FFF6ED",
+       "intensity": 14,
+       "range": 8
+      },
+      {
+       "node": "light_2",
+       "position": [
+        -1.1,
+        1.3,
+        3.55
+       ],
+       "type": "point",
+       "kelvin": 7500,
+       "color": "#C4A0FF",
+       "intensity": 4,
+       "range": 4
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_electronics_interior_far.glb"
+    },
+    "shop_electronics_sidewalk": {
+     "zh": "3C 店人行道",
+     "file": "shops/shop_electronics_sidewalk.glb",
+     "tris": 94,
+     "size": [
+      7.6,
+      0.12,
+      8.65
+     ],
+     "parts": [
+      "shop_electronics_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_electronics_sidewalk_far.glb"
+    },
+    "shop_dessert_shell": {
+     "zh": "甜品店外殼",
+     "file": "shops/shop_dessert_shell.glb",
+     "tris": 2107,
+     "size": [
+      5.27,
+      4.32,
+      7.18
+     ],
+     "parts": [
+      "glass",
+      "glow_lamp",
+      "outdoor",
+      "shop_dessert_shell",
+      "sign",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊 shop_dessert_interior，同一個擺放點；glass 是唯一透明件；sign 空白招牌，UV 0 到 1；outdoor 是門口桌椅和盆栽，可關；關燈把 glow_lamp 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -2.24,
+        1.98,
+        3.17
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 2.5,
+       "range": 4
+      },
+      {
+       "node": "light_2",
+       "position": [
+        2.24,
+        1.98,
+        3.17
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 2.5,
+       "range": 4
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_dessert_shell_far.glb"
+    },
+    "shop_dessert_interior": {
+     "zh": "甜品店室內",
+     "file": "shops/shop_dessert_interior.glb",
+     "tris": 2474,
+     "size": [
+      4.7,
+      2.78,
+      5.78
+     ],
+     "parts": [
+      "glass",
+      "glow_case",
+      "glow_lamp",
+      "shop_dessert_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_dessert_shell 裡；弧形櫥窗三層蛋糕、L 形蛋糕櫃、收銀台、廚房、兩張小桌；關燈把 glow_lamp、glow_case 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        1.05,
+        2.18,
+        0.95
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 9,
+       "range": 8
+      },
+      {
+       "node": "light_2",
+       "position": [
+        -1.35,
+        2.18,
+        0.55
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 9,
+       "range": 8
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_dessert_interior_far.glb"
+    },
+    "shop_dessert_sidewalk": {
+     "zh": "甜品店人行道",
+     "file": "shops/shop_dessert_sidewalk.glb",
+     "tris": 106,
+     "size": [
+      5.7,
+      0.12,
+      7.35
+     ],
+     "parts": [
+      "shop_dessert_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_dessert_sidewalk_far.glb"
+    },
+    "shop_icecream_shell": {
+     "zh": "冰淇淋店外殼",
+     "file": "shops/shop_icecream_shell.glb",
+     "tris": 2232,
+     "size": [
+      5.15,
+      5.69,
+      6.03
+     ],
+     "parts": [
+      "cone",
+      "glass",
+      "glow_star",
+      "outdoor",
+      "shop_icecream_shell",
+      "sign",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊 shop_icecream_interior，同一個擺放點；cone 是屋頂大甜筒，原點在屋頂落腳處，可單獨轉或關；sign 空白招牌，UV 0 到 1；outdoor 是垃圾桶和凳子，可關；關燈把 glow_star 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -2.04,
+        1.92,
+        2.85
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 1.2,
+       "range": 4
+      },
+      {
+       "node": "light_2",
+       "position": [
+        2.04,
+        1.92,
+        2.85
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 1.2,
+       "range": 4
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_icecream_shell_far.glb"
+    },
+    "shop_icecream_interior": {
+     "zh": "冰淇淋店室內",
+     "file": "shops/shop_icecream_interior.glb",
+     "tris": 1890,
+     "size": [
+      4.2,
+      2.85,
+      4.7
+     ],
+     "parts": [
+      "glass",
+      "glow_case",
+      "glow_lamp",
+      "shop_icecream_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_icecream_shell 裡；14 格冰櫃、弧形收銀台、廚房、攪拌機；關燈把 glow_lamp、glow_case 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -0.85,
+        2.24,
+        1.0
+       ],
+       "type": "point",
+       "kelvin": 4000,
+       "color": "#FFCEA6",
+       "intensity": 9,
+       "range": 7
+      },
+      {
+       "node": "light_2",
+       "position": [
+        1.1,
+        2.24,
+        -0.55
+       ],
+       "type": "point",
+       "kelvin": 4000,
+       "color": "#FFCEA6",
+       "intensity": 7,
+       "range": 6
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_icecream_interior_far.glb"
+    },
+    "shop_icecream_sidewalk": {
+     "zh": "冰淇淋店人行道",
+     "file": "shops/shop_icecream_sidewalk.glb",
+     "tris": 94,
+     "size": [
+      5.5,
+      0.12,
+      6.3
+     ],
+     "parts": [
+      "shop_icecream_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_icecream_sidewalk_far.glb"
+    }
+   }
+  },
+  "buildings": {
+   "zh": "唐樓與樓梯",
+   "items": {
+    "tong_lau_ground": {
+     "zh": "唐樓地面層",
+     "file": "buildings/tong_lau_ground.glb",
+     "tris": 1912,
+     "size": [
+      6.22,
+      4.0,
+      5.53
+     ],
+     "parts": [
+      "sign_door",
+      "tong_lau_ground"
+     ],
+     "note": "騎樓深 2.2 公尺，沿 x 每 6 公尺接一間；屋頂邊緣正好 4.0 公尺，可再往上疊；sign_door 是梯口空白小門牌，UV 0 到 1",
+     "far": "buildings/tong_lau_ground_far.glb"
+    },
+    "tong_lau_sidewalk": {
+     "zh": "唐樓人行道",
+     "file": "buildings/tong_lau_sidewalk.glb",
+     "tris": 132,
+     "size": [
+      6.0,
+      0.16,
+      6.63
+     ],
+     "parts": [
+      "tong_lau_sidewalk"
+     ],
+     "note": "可不用，一樣每 6 公尺接一塊；上緣是地面層的地面，用在平地時一起抬高 0.15 公尺",
+     "far": "buildings/tong_lau_sidewalk_far.glb"
+    },
+    "tong_lau_stair": {
+     "zh": "獨立純樓梯",
+     "file": "buildings/tong_lau_stair.glb",
+     "tris": 1101,
+     "size": [
+      2.91,
+      4.98,
+      4.51
+     ],
+     "parts": [
+      "tong_lau_stair"
+     ],
+     "note": "右側往後上到平台，左側折返到 4.0 公尺樓板；22 級，級高 0.182、踏面 0.28，淨寬 1.4；放在唐樓後方 4.85 公尺，樓板接屋頂邊緣",
+     "far": "buildings/tong_lau_stair_far.glb"
+    },
+    "tong_lau_stair_pad": {
+     "zh": "樓梯底板",
+     "file": "buildings/tong_lau_stair_pad.glb",
+     "tris": 34,
+     "size": [
+      4.1,
+      0.15,
+      5.7
+     ],
+     "parts": [
+      "tong_lau_stair_pad"
+     ],
+     "note": "可不用；上緣是樓梯的地面，用在平地時一起抬高 0.15 公尺",
+     "far": "buildings/tong_lau_stair_pad_far.glb"
+    }
+   }
+  },
+  "vehicles": {
+   "zh": "車輛",
+   "items": {
+    "red_van": {
+     "zh": "紅色廂型車",
+     "file": "vehicles/red_van.glb",
+     "tris": 4972,
+     "size": [
+      2.15,
+      2.04,
+      4.41
+     ],
+     "parts": [
+      "body",
+      "glass",
+      "glow_cabin",
+      "glow_head",
+      "glow_tail",
+      "interior",
+      "plates",
+      "wheel_fl",
+      "wheel_fr",
+      "wheel_rl",
+      "wheel_rr",
+      "light_1",
+      "light_2",
+      "light_3",
+      "light_4"
+     ],
+     "note": "車殼空心、玻璃可透視；四輪原點在輪軸；interior 可關；plates 是空白車牌，UV 0 到 1；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0.64,
+        0.8,
+        1.99
+       ],
+       "direction": [
+        0,
+        -0.087,
+        0.996
+       ],
+       "type": "spot",
+       "kelvin": 3200,
+       "color": "#FFB87B",
+       "intensity": 90,
+       "range": 25,
+       "angle": 32
+      },
+      {
+       "node": "light_2",
+       "position": [
+        -0.64,
+        0.8,
+        1.99
+       ],
+       "direction": [
+        0,
+        -0.087,
+        0.996
+       ],
+       "type": "spot",
+       "kelvin": 3200,
+       "color": "#FFB87B",
+       "intensity": 90,
+       "range": 25,
+       "angle": 32
+      },
+      {
+       "node": "light_3",
+       "position": [
+        0,
+        1.02,
+        -2.75
+       ],
+       "type": "point",
+       "kelvin": 1000,
+       "color": "#FF2A14",
+       "intensity": 1.0,
+       "range": 4
+      },
+      {
+       "node": "light_4",
+       "position": [
+        0,
+        1.84,
+        -0.2
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 1.5,
+       "range": 3
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "vehicles/red_van_far.glb"
+    }
+   }
+  },
+  "street_dreamcore": {
+   "zh": "街上小物（夢核）",
+   "items": {
+    "dream_door": {
+     "zh": "獨自站著的門",
+     "file": "street_dreamcore/dream_door.glb",
+     "tris": 507,
+     "size": [
+      1.24,
+      2.1,
+      1.38
+     ],
+     "parts": [
+      "dream_door",
+      "leaf",
+      "light_1"
+     ],
+     "note": "leaf 是門扇，原點在鉸鏈，繞 y 轉，0 度是關上，預設開 80 度；門框靠前，門扇打開不會超出底座",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0.1,
+        1.25,
+        -0.25
+       ],
+       "type": "point",
+       "kelvin": 4000,
+       "color": "#FFCEA6",
+       "intensity": 2.0,
+       "range": 3
+      }
+     ],
+     "lights_note": "這件本身沒有燈具，light_1 是建議的氛圍光，可以不用；intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_door_far.glb"
+    },
+    "dream_phone_booth": {
+     "zh": "空的公共電話亭",
+     "file": "street_dreamcore/dream_phone_booth.glb",
+     "tris": 766,
+     "size": [
+      0.98,
+      2.3,
+      0.98
+     ],
+     "parts": [
+      "dream_phone_booth",
+      "glass",
+      "signs",
+      "light_1"
+     ],
+     "note": "signs 是四面空白燈箱，每面 UV 0 到 1；glass 可透視；門不能開；關燈把 glow_sign 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        1.78,
+        0
+       ],
+       "type": "point",
+       "kelvin": 3000,
+       "color": "#FFB16E",
+       "intensity": 2.5,
+       "range": 4
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_phone_booth_far.glb"
+    },
+    "dream_tv": {
+     "zh": "老式映像管電視",
+     "file": "street_dreamcore/dream_tv.glb",
+     "tris": 516,
+     "size": [
+      0.72,
+      0.89,
+      0.42
+     ],
+     "parts": [
+      "dream_tv",
+      "screen",
+      "light_1"
+     ],
+     "note": "高 0.6 是機身，天線另往上；screen 是凸面，UV 0 到 1，可換畫面；關燈把 glow_screen 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -0.085,
+        0.335,
+        0.24
+       ],
+       "direction": [
+        0,
+        0,
+        1
+       ],
+       "type": "spot",
+       "kelvin": 7500,
+       "color": "#D2F0F2",
+       "intensity": 2.5,
+       "range": 3,
+       "angle": 65
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_tv_far.glb"
+    },
+    "dream_vending": {
+     "zh": "空白面板的飲料販賣機",
+     "file": "street_dreamcore/dream_vending.glb",
+     "tris": 438,
+     "size": [
+      0.95,
+      1.8,
+      0.61
+     ],
+     "parts": [
+      "dream_vending",
+      "panel",
+      "light_1"
+     ],
+     "note": "panel 是整片空白發光面板，UV 0 到 1，可換貼圖；關燈把 glow_panel 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -0.105,
+        1.135,
+        0.36
+       ],
+       "direction": [
+        0,
+        -0.174,
+        0.985
+       ],
+       "type": "spot",
+       "kelvin": 3800,
+       "color": "#FFC99D",
+       "intensity": 5,
+       "range": 4,
+       "angle": 68
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_vending_far.glb"
+    },
+    "dream_bench": {
+     "zh": "空長椅",
+     "file": "street_dreamcore/dream_bench.glb",
+     "tris": 800,
+     "size": [
+      1.38,
+      0.8,
+      0.64
+     ],
+     "parts": [
+      "dream_bench",
+      "light_1"
+     ],
+     "note": "靠背朝後，座面高約 0.42",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.6,
+        0.15
+       ],
+       "direction": [
+        0,
+        -1,
+        0
+       ],
+       "type": "spot",
+       "kelvin": 2800,
+       "color": "#FFAA5F",
+       "intensity": 14,
+       "range": 4,
+       "angle": 32
+      }
+     ],
+     "lights_note": "這件本身沒有燈具，light_1 是建議的氛圍光，可以不用；intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_bench_far.glb"
+    },
+    "dream_slide": {
+     "zh": "兒童溜滑梯",
+     "file": "street_dreamcore/dream_slide.glb",
+     "tris": 612,
+     "size": [
+      0.53,
+      1.5,
+      2.13
+     ],
+     "parts": [
+      "dream_slide",
+      "light_1"
+     ],
+     "note": "高 1.5 含扶手，平台高 0.92；滑道朝前，梯子在後",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.9,
+        0.1
+       ],
+       "direction": [
+        0,
+        -1,
+        0
+       ],
+       "type": "spot",
+       "kelvin": 2800,
+       "color": "#FFAA5F",
+       "intensity": 16,
+       "range": 4.5,
+       "angle": 36
+      }
+     ],
+     "lights_note": "這件本身沒有燈具，light_1 是建議的氛圍光，可以不用；intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_slide_far.glb"
+    },
+    "dream_carousel_horse": {
+     "zh": "單隻旋轉木馬",
+     "file": "street_dreamcore/dream_carousel_horse.glb",
+     "tris": 1463,
+     "size": [
+      0.54,
+      2.2,
+      1.77
+     ],
+     "parts": [
+      "horse",
+      "pole",
+      "light_1"
+     ],
+     "note": "horse 可以單獨上下動（y 加減 0.12 以內），pole 是桿子和底座，不動",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        3.0,
+        0.6
+       ],
+       "direction": [
+        0,
+        -0.97,
+        -0.243
+       ],
+       "type": "spot",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 14,
+       "range": 4.5,
+       "angle": 30
+      }
+     ],
+     "lights_note": "這件本身沒有燈具，light_1 是建議的氛圍光，可以不用；intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_carousel_horse_far.glb"
+    },
+    "dream_floor_lamp": {
+     "zh": "落地燈",
+     "file": "street_dreamcore/dream_floor_lamp.glb",
+     "tris": 750,
+     "size": [
+      0.59,
+      1.7,
+      0.6
+     ],
+     "parts": [
+      "dream_floor_lamp",
+      "shade",
+      "light_1"
+     ],
+     "note": "shade 是燈罩，內外都亮；關燈把 glow_shade 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        1.43,
+        0
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 5,
+       "range": 5
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "street_dreamcore/dream_floor_lamp_far.glb"
+    }
+   }
+  }
+ }
+}

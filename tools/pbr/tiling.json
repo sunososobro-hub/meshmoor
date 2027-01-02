@@ -1,0 +1,18 @@
+{
+"tiled": ["base/textures/", "phone/base/textures/"],
+"not_tiled": {
+ "base/textures/data/": "查表用的資料，不鋪在表面上",
+ "base/textures/sky/": "天空盒六個面，邊接的是別的面",
+ "base/textures/skin/": "照人體 UV 畫的皮膚，不重複",
+ "base/textures/field/basketball_pitch_": "整座球場一張",
+ "base/textures/field/football_pitch_": "整座球場一張",
+ "base/textures/field/tennis_pitch_": "整座球場一張",
+ "base/textures/field/helipad_": "一個標誌一張",
+ "base/textures/road/manhole_": "一個人孔蓋一張",
+ "base/textures/road/drain_grate_": "一個水溝蓋一張",
+ "base/textures/facade/window_pane_variants_": "四種窗玻璃排成一張圖集"
+},
+"one_way": {
+ "base/textures/railway/viaduct_parapet_": ["x", "只沿軌道方向重複，上下是牆頂和牆腳（base/README.md）"]
+}
+}
