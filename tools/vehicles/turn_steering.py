@@ -8,8 +8,9 @@ import numpy as np
 import steering
 from base import glb
 
-# tilt: degrees from level, as it was built. to: the tilt it gets, where the low edge of the rim would else cut into the seat (the middle of the wheel stays). at: middle of a wheel that is merged into `cabin`. floor: the column goes on to the floor, its foot stays. longer: metres added to the column
-CARS = {**{f'cars/{k}': dict(tilt=t) for k, t in dict(suv_small=62, suv_family=62, mpv=62, taxi_estate=62, van_box=38, police_car=62, ambulance=52, bus_city=28, fire_engine=30).items()}, 'cars/coach': dict(tilt=32, to=58),
+# tilt: degrees from level, as it was built. to: the tilt it gets, where the low edge of the rim would else cut into the seat (the middle of the wheel stays). at: middle of a wheel that is merged into `cabin`. floor: the column goes on to the floor, its foot stays. longer: metres added to the column, so that it ends inside the dashboard or at the floor
+CARS = {**{f'cars/{k}': dict(tilt=t, longer=l) for k, (t, l) in dict(suv_small=(62, 0), suv_family=(62, 0), mpv=(62, .06), taxi_estate=(62, 0), van_box=(38, .16), police_car=(62, .09), ambulance=(52, .15), bus_city=(28, .38), fire_engine=(30, -.07)).items()},
+        'cars/coach': dict(tilt=32, to=58),
         **{f'cars/{k}': dict(tilt=t, to=u, floor=True) for k, (t, u) in dict(truck_flatbed=(48, 26), truck_canvas=(38, 24), truck_box=(40, 25), truck_garbage=(34, 14), truck_mixer=(32, 14)).items()},
         'offroad_body': dict(tilt=62, at=(.36, 1.16, .17)), 'pickup_body': dict(tilt=64, at=(.40, 1.17, .56)), 'offroad_cockpit': dict(tilt=62, longer=.05)}
 REACH, BACK, NEAR, FRONT, FOOT = .21, -.46, -.2, .06, .035     # the column's room in the wheel's own frame: radius, driver's side, at least this near to the wheel (a seat is not), far side; radius of a column that goes to the floor
@@ -57,7 +58,7 @@ def turn(path, tilt, to=None, at=None, floor=False, longer=0.):
                     def move(w): t = (w - top) @ d / n; return foot - e / m * ((n - t) * m / n)[:, None] + (w - top - t[:, None] * d / n) @ S.T
                     put(p, v, move, S); done.append(('column to the floor', len(v)))
                 elif r.max() < REACH and BACK < u[:, 2].min() and NEAR < u[:, 2].max() < FRONT:
-                    tube = longer and len(v) and r.max() < .032 and np.ptp(u[:, 2]) > .05
+                    tube = longer and r.max() < .05 and np.ptp(u[:, 2]) > .05 and abs(u[:, 1].min() + u[:, 1].max()) < .024
                     def move(w): k = (w - c) @ A; k[:, 2] -= longer * (k[:, 2] < k[:, 2].mean()) if tube else 0; return k @ B.T + c
                     put(p, v, move, R); done.append(('longer column' if tube else 'piece', len(v)))
     glb.save(path, j, bytes(data)); return done

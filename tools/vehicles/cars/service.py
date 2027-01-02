@@ -281,7 +281,7 @@ def lip(s, y, z, r, z0, mat=None, w=.05, h=.014):
     facing(loft([[M(mix(p, q, f), o) for f, o in ((0, -.05), (0, h), (.35, h + .003), (.85, h * .7), (1, .0005))[::lod(1, 2)]] for p, q in zip(a, b)], mat or black, angle=50), X3 * s)
 def wheel_hand(c, tilt, r=.225, node='steering_wheel', col=.45):
     """steering wheel with column"""
-    M = mv(c) @ rot('X', tilt); n = lod(30, 14, 8); tube([M @ Vector((r * math.cos(t), r * math.sin(t), 0)) for t in [i * 2 * math.pi / n for i in range(n)]], .016, rubber, node, 0, 8, True)
+    M = mv(c) @ steer(tilt); n = lod(30, 14, 8); tube([M @ Vector((r * math.cos(t), r * math.sin(t), 0)) for t in [i * 2 * math.pi / n for i in range(n)]], .016, rubber, node, 0, 8, True)
     near(lambda: [tube([M @ Vector((0, 0, -.03)), M @ Vector(((r - .005) * math.cos(t), (r - .005) * math.sin(t), 0))], .013, grey, node, seg=6) for t in (.35, math.pi - .35, -math.pi / 2)]); lathe([(.0, .0), (.0, .05), (-.04, .062), (-.07, .04)], (0, 0, 0), 'z', grey, node, 14).data.transform(M); PARTS[-1].data.update(); tube([M @ Vector((0, 0, -.05)), M @ Vector((0, 0, -col))], .035, grey, 'cabin', seg=8)
 def big_seat(M, w=.50, mat=None, node='cabin', h=.78, arm=False, foot=True):
     """driver's or crew seat: shell, stuffed pads, head rest; M: floor point under the seat, looking to -y"""
@@ -409,7 +409,7 @@ def bus():
         with many('strap', [F(s * .52, y, 2.24) for s in (-1, 1) for y in np.arange(-3.3, 1.3, .46)]): box((0, 0, -.09), (.006, .024, .20), seat2, c, 0); tube([(0, -.012, -.18), (0, -.055, -.27), (0, .055, -.27), (0, .012, -.18)], .009, white, c, .02, 6, True, 2)
     # driver's place
     big_seat(F(.72, -4.72, .42), .50, arm=False); box((.72, -4.70, .39), (.95, 1.35, .06), floor, c, 0); loft([[(x, y, z) for y, z in ((-5.62, 1.04), (-5.36, 1.08), (-5.16, 1.02), (-5.14, .92), (-5.36, .80), (-5.42, .42))] for x in (.22, .32, .72, 1.12, 1.18)], grey, c, cap=True, angle=30); box((-.45, -5.55, .72), (1.35, .30, .66), grey, c, .04); near(lambda: (box((.72, -5.24, 1.09), (.40, .10, .10), grey, c, .03), box((.72, -5.183, 1.085), (.34, .004, .07), plain('Screen', (.02, .03, .04), .15), c, 0, rot('X', -20)), [box((.36 + i * .05, -5.20, 1.055), (.026, .03, .012), white if i % 2 else pole, c, .003) for i in range(3)]))
-    wheel_hand((.72, -5.06, 1.10), 28); PIV['steering_wheel'] = (.72, -5.06, 1.10); near(lambda: (panel_wall((.24, -4.10), (1.18, -4.10), .37, 1.30, seat2, c), panel_wall((.24, -4.10), (1.18, -4.10), 1.32, 2.10, glass, 'glass'), box((.12, -4.72, .80), (.30, .34, .86), pole, c, .03), box((.12, -4.72, 1.28), (.22, .24, .12), grey, c, .03)))
+    wheel_hand((.72, -5.06, 1.10), 28, col=.83); PIV['steering_wheel'] = (.72, -5.06, 1.10); near(lambda: (panel_wall((.24, -4.10), (1.18, -4.10), .37, 1.30, seat2, c), panel_wall((.24, -4.10), (1.18, -4.10), 1.32, 2.10, glass, 'glass'), box((.12, -4.72, .80), (.30, .34, .86), pole, c, .03), box((.12, -4.72, 1.28), (.22, .24, .12), grey, c, .03)))
     META['bus'] = dict(note='輪子放 wheels 寫的位置，右邊轉 180 度；改顏色改 Paint（上半）和 Accent（下半）；車門 door_1a…door_2b 往外開', wheels=[('service_wheel_large', 1.085, ZW, YF), ('service_wheel_dual', 1.085, ZW, YR)])
 # ---------- coach ----------
 def coach_seat():
@@ -499,7 +499,7 @@ def coach():
         with many('curtain', [F(s * x_, y, sill + .06) @ rot('Y', -s * 3.2) for s, x_ in ((1, 1.185), (-1, 1.185)) for y in ed[1:6]]): curtain()
     # driver
     big_seat(F(.66, -4.62, 1.0), .52); box((-.35, -4.55, 1.12), (.9, .06, .36), grey, c, .02); loft([[(x, y, z) for y, z in ((-5.86 + .10 * abs(x), 1.42), (-5.35, 1.50), (-5.12, 1.46), (-5.10, 1.36), (-5.30, 1.24), (-5.36, 1.0))] for x in (-1.05, .20, .30, .66, 1.02, 1.12)], grey, c, cap=True, angle=30); near(lambda: (box((.66, -5.18, 1.53), (.44, .10, .12), grey, c, .035), box((.66, -5.124, 1.52), (.36, .004, .08), plain('Screen', (.02, .03, .04), .15), c, 0, rot('X', -15)), big_seat(F(-.55, -4.45, 1.0), .44)))
-    wheel_hand((.66, -5.00, 1.60), 32, .23); PIV['steering_wheel'] = (.66, -5.00, 1.60); [box((-.95, -4.95 + .28 * i, .50 + .17 * i), (.50, .28, .04), floor, c, 0) for i in range(3)]
+    wheel_hand((.66, -5.00, 1.60), 58, .23); PIV['steering_wheel'] = (.66, -5.00, 1.60); [box((-.95, -4.95 + .28 * i, .50 + .17 * i), (.50, .28, .04), floor, c, 0) for i in range(3)]
     META['coach'] = dict(note='輪子放 wheels 寫的位置，右邊轉 180 度；改顏色改 Paint 和 Accent（波浪）；車門 door_front', wheels=[('service_wheel_large', 1.085, ZW, YF), ('service_wheel_dual', 1.085, ZW, YR)])
 # ---------- ambulance ----------
 def beacon(M, w, h, d, mat, node, cells=4):
@@ -582,7 +582,7 @@ def ambulance():
     # --- light bar, vent
     lightbar(2.545, -.35, 1.42, (red, red)); lathe([(0, .16), (.05, .16), (.075, .13), (.08, .001)], (0, 1.2, 2.565), 'z', white, 'roof', 22); cyl((.55, .55, 2.66), .006, .24, 'z', black, 'roof', 6)
     # --- cab
-    c = 'cabin'; F = lambda x, y, z: mv((x, y, z)); box((0, -.80, .43), (1.86, 1.0, .03), floor, c, 0); van_dash(-1.40, 1.18, .90, .42, .50); big_seat(F(.42, -.66, .40), .48, h=.66); big_seat(F(-.42, -.66, .40), .48, h=.66); wheel_hand((.42, -1.16, 1.13), 52, .195, col=.30); PIV['steering_wheel'] = (.42, -1.16, 1.13)
+    c = 'cabin'; F = lambda x, y, z: mv((x, y, z)); box((0, -.80, .43), (1.86, 1.0, .03), floor, c, 0); van_dash(-1.40, 1.18, .90, .42, .50); big_seat(F(.42, -.66, .40), .48, h=.66); big_seat(F(-.42, -.66, .40), .48, h=.66); wheel_hand((.42, -1.16, 1.13), 52, .195, col=.45); PIV['steering_wheel'] = (.42, -1.16, 1.13)
     # --- patient room: bulkhead, lockers, bench, stretcher
     box((0, -.22, .80), (1.84, .03, .74), white, c, 0); mirror(lambda s: box((s * .62, -.22, 1.62), (.60, .03, .92), white, c, 0)); box((0, -.22, 2.05), (.70, .03, .10), white, c, 0); box((0, 1.2, .42), (1.84, 2.8, .03), floor, c, 0); box((0, 1.2, 2.36), (1.60, 2.7, .02), liner, c, 0)
     near(lambda: mirror(lambda s: box((s * .22, 1.2, 2.335), (.10, 2.2, .025), plain('Cabin_light', (.9, .92, .95), .4, 0., 1., .6), 'cabin_light', .008)))
@@ -649,7 +649,7 @@ def police():
     lightbar(1.462, .02, 1.16, (red, blue), .092, .27); p = 'push_bar'; mirror(lambda s: (tube([(s * .30, -2.36, .26), (s * .30, -2.47, .30), (s * .30, -2.49, .60), (s * .29, -2.44, .72)], .022, steel, p, .05, 10), near(lambda: box((s * .30, -2.40, .34), (.05, .14, .07), steel, p))))
     [tube([(-.30, -2.485, z), (.30, -2.485, z)], .018, steel, p, 0, 8) for z in (.40, .58)]; near(lambda: [box((s * .30, -2.505, .47), (.055, .035, .24), rubber, p, .012) for s in (-1, 1)]); mirror(lambda s: lamp_bar(mv((s * .17, -2.49, .49)), .11, .045, red if s > 0 else blue, 'beacon_front_' + 'rl'[s > 0], .02, .008, 4)); near(lambda: [tube([(x, y, z), (x + .01, y + .10, z + h)], .004, black, 'roof', 0, 5) for x, y, z, h in ((.45, .72, 1.43, .42), (-.35, 1.95, 1.0, .60))])
     # --- inside
-    c = 'cabin'; Q = lambda x, y, z: mv((x, y, z)); box((0, .1, .24), (1.60, 1.96, .03), floor, c, 0); van_dash(-.66, .97, .80, .37, .44); [(big_seat(Q(s * .37, -.10, .00), .49, h=.56, foot=False), box((s * .37, -.08, .33), (.36, .40, .15), grey, c, .02)) for s in (1, -1)]; wheel_hand((.37, -.44, .90), 62, .185, col=.26); PIV['steering_wheel'] = (.37, -.44, .90)
+    c = 'cabin'; Q = lambda x, y, z: mv((x, y, z)); box((0, .1, .24), (1.60, 1.96, .03), floor, c, 0); van_dash(-.66, .97, .80, .37, .44); [(big_seat(Q(s * .37, -.10, .00), .49, h=.56, foot=False), box((s * .37, -.08, .33), (.36, .40, .15), grey, c, .02)) for s in (1, -1)]; wheel_hand((.37, -.44, .90), 62, .185, col=.35); PIV['steering_wheel'] = (.37, -.44, .90)
     box((0, .86, .44), (1.36, .52, .18), seat, c, .05); box((0, 1.13, .78), (1.32, .15, .60), seat, c, .05, rot('X', -18)); near(lambda: [box((s * .36, 1.24, 1.13), (.26, .09, .14), seat, c, .03, rot('X', -14)) for s in (-1, 1)]); box((0, 1.50, 1.035), (1.30, .55, .02), black, c, 0); box((0, -.14, .42), (.20, .80, .24), grey, c, .03)
     near(lambda: (box((0, .34, .72), (1.36, .02, .52), black, c, 0), panel_wall((-.62, .34), (.62, .34), .98, 1.33, glass, 'glass'), [tube([(x, .33, .98), (x, .33, 1.34)], .008, black, c, seg=5) for x in (-.62, -.31, 0, .31, .62)], tube([(0, -.40, .55), (0, -.42, .82)], .015, black, c, seg=6), box((0, -.42, .835), (.30, .21, .02), black, c, .006, rot('X', -8)), box((0, -.53, .935), (.29, .015, .19), black, c, .005, rot('X', 12)), box((0, -.52, .935), (.26, .004, .16), plain('Screen', (.02, .03, .04), .15), c, 0, rot('X', 12)), box((0, -.36, 1.325), (.20, .03, .055), black, c, .015)))
     META['police'] = dict(note='輪子放 wheels 寫的位置，右邊轉 180 度；警示燈 beacon_l（紅）／beacon_r（藍）／beacon_front_* 各自可閃；改顏色改 Paint（底）和 Accent（色帶）；字在 marking、push_bar 可拿掉', wheels=[('service_wheel_small', .775, ZW, YF), ('service_wheel_small', .775, ZW, YR)])
@@ -724,7 +724,7 @@ def fire():
     # --- inside the cab
     c = 'cabin'; F = lambda x, y, z: mv((x, y, z)); box((0, -2.35, 1.00), (2.2, 2.1, .04), floor, c, 0); box((0, -3.62, .92), (2.2, .60, .04), floor, c, 0); box((0, -2.75, 1.16), (.70, 1.3, .34), grey, c, .06); box((0, -2.4, 2.66), (2.05, 2.2, .02), liner, c, 0); loft([[(x, y, z) for y, z in ((-3.86 + .06 * x * x, 1.56), (-3.62, 1.60), (-3.44, 1.55), (-3.42, 1.42), (-3.56, 1.25), (-3.62, .95))] for x in (-1.08, -.6, 0, .35, .62, .9, 1.08)], grey, c, cap=True, angle=30)
     [big_seat(F(x, -2.98, .84), .50, h=.70) for x in (.66, -.66)]; box((0, -1.62, 1.33), (2.05, .46, .14), seat, c, .04); near(lambda: [(box((x, -1.38, 1.72), (.46, .10, .66), seat, c, .03), box((x, -1.38, 2.13), (.26, .08, .16), seat, c, .025)) for x in (-.78, -.26, .26, .78)]); T.LOD == 2 and box((0, -1.38, 1.72), (2.0, .10, .66), seat, c, 0); box((0, -1.62, 1.13), (2.0, .40, .28), grey, c, 0)
-    wheel_hand((.66, -3.34, 1.62), 30, .22); PIV['steering_wheel'] = (.66, -3.34, 1.62); near(lambda: (box((.66, -3.50, 1.62), (.36, .08, .10), grey, c, .03), box((-.05, -3.44, 1.60), (.34, .06, .18), black, c, .012), box((-.05, -3.407, 1.60), (.29, .004, .13), plain('Screen', (.02, .03, .04), .15), c, 0)))
+    wheel_hand((.66, -3.34, 1.62), 30, .22, col=.38); PIV['steering_wheel'] = (.66, -3.34, 1.62); near(lambda: (box((.66, -3.50, 1.62), (.36, .08, .10), grey, c, .03), box((-.05, -3.44, 1.60), (.34, .06, .18), black, c, .012), box((-.05, -3.407, 1.60), (.29, .004, .13), plain('Screen', (.02, .03, .04), .15), c, 0)))
     META['fire'] = dict(note='輪子放 wheels 寫的位置，右邊轉 180 度；警示燈 beacon_l／beacon_r／beacon_front_*／beacon_side_*／beacon_rear_* 各自可閃；monitor（水砲，繞 y 轉）、ladder、hoses 可拿掉；改顏色改 Paint 和 Accent（反光帶）', wheels=[('service_wheel_large', 1.075, ZW, YF), ('service_wheel_dual', 1.075, ZW, YR)])
 def panel_wall(p, q, z0, z1, mat, node, t=.02):
     """upright screen between two floor points"""

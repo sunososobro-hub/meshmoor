@@ -234,7 +234,7 @@ def body():
     # --- cabin: hide this node when the cockpit file is in
     mirror(bucket); box((0, -.47, 1.05), (1.36, .24, .20), black, 'cabin', .04, seg=3); box((.36, -.36, 1.13), (.34, .10, .10), black, 'cabin', .03); box((0, .05, .80), (.17, .70, .20), black, 'cabin', .03); near(lambda: (tube([(0, -.10, .88), (0, -.05, 1.08)], .010, gun, 'cabin'), lathe([(-.03, 0), (-.025, .020), (0, .027), (.025, .018), (.03, 0)], (0, -.05, 1.10), 'z', black, 'cabin', 12)))
     if LOD == 2: return
-    M = Matrix.Translation((.36, -.17, 1.16)) @ rot('X', 62); q = (24, 12, 8)[LOD]; tube([M @ Vector((.185 * math.cos(t), .185 * math.sin(t), 0)) for t in [i * 2 * math.pi / q for i in range(q)]], .014, black, 'cabin', 0, 8, True); [tube([M @ Vector((0, 0, -.02)), M @ Vector((.18 * math.cos(t), .18 * math.sin(t), 0))], .012, black, 'cabin', seg=8) for t in (0, math.pi, -math.pi / 2)]; tube([M @ Vector((0, 0, .01)), M @ Vector((0, 0, -.30))], .025, black, 'cabin'); box((0, -.33, 1.70), (.22, .03, .065), black, 'cabin', .015)
+    M = Matrix.Translation((.36, -.17, 1.16)) @ steer(62); q = (24, 12, 8)[LOD]; tube([M @ Vector((.185 * math.cos(t), .185 * math.sin(t), 0)) for t in [i * 2 * math.pi / q for i in range(q)]], .014, black, 'cabin', 0, 8, True); [tube([M @ Vector((0, 0, -.02)), M @ Vector((.18 * math.cos(t), .18 * math.sin(t), 0))], .012, black, 'cabin', seg=8) for t in (0, math.pi, -math.pi / 2)]; tube([M @ Vector((0, 0, .01)), M @ Vector((0, 0, -.30))], .025, black, 'cabin'); box((0, -.33, 1.70), (.22, .03, .065), black, 'cabin', .015)
 
 # ---------- the mud on the paint ----------
 def mud_picture(path, W_=1024, H=512):
