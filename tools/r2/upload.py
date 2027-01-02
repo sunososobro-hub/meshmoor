@@ -31,7 +31,7 @@ def name_of(sha, path):
 
 def with_papers(files):
     """third-party files without their papers stay out: what is in the bucket cannot be taken back, and every commit gets a list, unfinished ones too"""
-    return {p: n for p, n in files.items() if not p.startswith(THIRD) or all('/'.join(p.split('/')[:2] + [x]) in files for x in PAPERS) or p.count('/') == 1}
+    return {p: n for p, n in files.items() if not p.startswith(THIRD) or all('/'.join(p.split('/')[:2] + [x]) in files for x in PAPERS) or p == THIRD + 'README.md'}
 
 def phone_of(commit, files):
     """small copies for phones. A copy made from an older version of its source is left out, so phones then get the full file"""

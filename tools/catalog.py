@@ -34,7 +34,7 @@ head = git('rev-parse', 'origin/main').stdout.strip()
 if update:                       # third-party/: one shelf per source, licence and credit come from its SOURCE.md
     here = third_party.sources(ROOT); cat['shelves'] = {n: s for n, s in cat['shelves'].items() if not (s['path'] + '/').startswith(third_party.ZONE) or s['path'] in here}
     for p in here:
-        s = cat['shelves'].setdefault(p.replace('/', '-'), {}); s.update(third_party.shelf(ROOT, p))
+        s = cat['shelves'].setdefault(p.replace('/', '-'), {}); s.pop('list', None); s.update(third_party.shelf(ROOT, p))
         if not s.get('ref'): s['ref'] = head if folder(head, p) else git('log', '-1', '--format=%H', '--', p).stdout.strip()      # not on main yet: the commit that brings it
 for name, s in cat['shelves'].items():
     if not re.fullmatch('[0-9a-f]{40}', s.get('ref', '')): bad.append(f'{name}: ref is not a full commit (a new folder must be committed first)'); continue

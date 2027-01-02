@@ -118,7 +118,8 @@ def paper(root, path):
 
 def shelf(root, d):
     """the part of a catalog.json shelf that comes from the papers"""
-    f = fields(read(root, f'{d}/SOURCE.md') or ''); return {'name_zh': f['名稱'], 'look': 'third-party: not CC0, show the credit', 'path': d, 'license': f.get('授權', ''), 'credit': f.get('要顯示的名字', '')}
+    f = fields(read(root, f'{d}/SOURCE.md') or ''); page = {'list': 'index.json'} if read(root, f'{d}/index.json') else {}      # the front page shows the models of a source that has an index.json
+    return {'name_zh': f['名稱'], 'look': 'third-party: not CC0, show the credit', 'path': d, 'license': f.get('授權', ''), 'credit': f.get('要顯示的名字', ''), **page}
 
 def inventory(root, cat):
     """catalog.json says the same as the papers; the rest of the library is CC0"""
@@ -127,7 +128,7 @@ def inventory(root, cat):
         s = have.get(d)
         if not s: bad.append(f'catalog.json: 沒有 {d}，跑 python3 tools/catalog.py --update'); continue
         if not s.get('credit'): bad.append(f'catalog.json: {d} 的 credit 是空的')
-        if any(s.get(k) != v for k, v in shelf(root, d).items()): bad.append(f'catalog.json: {d} 和 SOURCE.md 不一樣，跑 python3 tools/catalog.py --update')
+        if {k: s.get(k) for k in ('name_zh', 'path', 'license', 'credit', 'list')} != {k: shelf(root, d).get(k) for k in ('name_zh', 'path', 'license', 'credit', 'list')}: bad.append(f'catalog.json: {d} 和 SOURCE.md 不一樣，跑 python3 tools/catalog.py --update')
     for p, s in have.items():
         if (p + '/').startswith(ZONE):
             if p not in sources(root): bad.append(f'catalog.json: {p} 不是一個來源的資料夾，跑 python3 tools/catalog.py --update')
