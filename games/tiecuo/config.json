@@ -469,6 +469,8 @@
 		"adColumn": {"zh": "廣告柱", "group": "街道與車輛", "sub": "路邊設施"},
 		"transmissionTower": {"zh": "電塔", "group": "街道與車輛", "sub": "路邊設施"},
 		"utilityPole": {"zh": "電線杆", "group": "街道與車輛", "sub": "路邊設施"},
+		"plainPole": {"zh": "素面電線杆", "group": "街道與車輛", "sub": "路邊設施"},
+		"plainPoleTransformer": {"zh": "素面電線杆（有變壓器）", "group": "街道與車輛", "sub": "路邊設施"},
 		"trafficLight": {"zh": "紅綠燈", "group": "街道與車輛", "sub": "路邊設施"},
 		"wire": {"zh": "電線", "group": "街道與車輛", "sub": "路邊設施"},
 		"hydrant": {"zh": "消防栓", "group": "街道與車輛", "sub": "路邊設施"},
