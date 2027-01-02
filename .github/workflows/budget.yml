@@ -1,0 +1,80 @@
+# Size gate for assets (docs/budget.md): they go live without passing through a game repo, so the check is here
+name: budget
+on:
+  pull_request:
+  push: {branches: [main]}
+permissions: {contents: read}
+jobs:
+  budget:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0, persist-credentials: false}
+      - run: python3 -m unittest discover -s tools -p 'test_budget.py'
+      # third-party/ is the only part that is not CC0 (#556, third-party/README.md)
+      - run: python3 -m unittest discover -s tools -p 'test_third_party.py'
+      - run: python3 tools/third_party.py
+      # Refactor gate (#447): python3 tools/same.py, run by hand on the scripts a refactor touches
+      - run: python3 -m unittest discover -s tools -p 'test_same.py'
+      - run: python3 -m pip install --quiet --break-system-packages numpy==2.5.3 scipy==1.18.1     # tools/base: without them its picture and shape tests are skipped
+      - run: python3 -m unittest discover -s tools -p 'test_base_*.py'
+      - run: python3 tools/check.py --budget
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+
+      # PBR material gate (#438, docs/pbr-gate.md). Report only for now: delete --dry-run to enforce.
+      - run: python3 -m unittest discover -s tools -p 'test_pbr_gate.py'
+      - run: python3 tools/pbr_gate.py --gate --dry-run
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+
+      # Blur gate (#586, docs/pbr-gate.md). List only: more than 5% of 30 replayed asset PRs were stopped wrongly. Deleting --dry-run enforces it.
+      - name: Blur gate
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow==13.0.0
+          python3 -m unittest discover -s tools -p 'test_density_gate.py'
+          python3 tools/density_gate.py --dry-run
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+
+      # Preserving the look is a separate, strict optimization contract.
+      - name: Select regression checks
+        id: regression
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          TITLE: ${{ github.event.pull_request.title }}
+        shell: bash
+        run: |
+          changed=""
+          if git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            changed="$(git diff --name-only "$BASE" HEAD)"
+          fi
+          optimize=false
+          if [[ "$TITLE" == *"[asset-opt]"* ]]; then optimize=true; fi
+          echo "optimize=$optimize" >> "$GITHUB_OUTPUT"
+          if [[ "$optimize" == true ]] || grep -q '^tools/optimizer/regression/' <<< "$changed"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-node@v4
+        if: steps.regression.outputs.run == 'true'
+        with: {node-version: 24}
+      - name: Regression harness self-test
+        if: steps.regression.outputs.run == 'true'
+        run: |
+          npm ci --prefix tools/optimizer/regression
+          node --test tools/optimizer/regression/policy.test.mjs
+          node tools/optimizer/regression/smoke.mjs
+      - name: Strict changed-asset regression
+        if: steps.regression.outputs.optimize == 'true'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: node tools/optimizer/regression/run.mjs --base "$BASE" --require-changes yes --out "${RUNNER_TEMP}/asset-regression"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.regression.outputs.optimize == 'true'
+        with:
+          name: asset-regression
+          path: ${{ runner.temp }}/asset-regression
+          if-no-files-found: warn
