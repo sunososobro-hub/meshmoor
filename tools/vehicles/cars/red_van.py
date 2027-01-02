@@ -35,7 +35,7 @@ def line(*P):
     return f
 ROWS = (.40, .47, .60, .74, .96, 1.13, 1.145, 1.20, 1.88)
 WIDE = line((.40, .842), (.47, .862), (.60, .870), (1.13, .870), (1.145, .853), (1.88, .735))
-NOSE = line((.40, 1.90), (.47, 1.945), (.60, 1.975), (.74, 1.98), (.96, 1.965), (1.20, 1.64), (1.88, 1.15))
+NOSE = line((.40, 1.90), (.47, 1.945), (.60, 1.975), (.74, 1.98), (.96, 1.965), (1.20, 1.69), (1.88, 1.25))
 TAIL = line((.40, -2.20), (.47, -2.235), (.60, -2.25), (1.13, -2.25), (1.145, -2.235), (1.88, -2.12))
 FX, FZ = line((.96, .14), (1.20, .060), (1.88, .060)), line((.96, .13), (1.20, .12), (1.88, .12))      # front corner, across and along
 RX, RZ, BOW_F, BOW_R = .11, .10, .05, .03
@@ -146,7 +146,7 @@ def cut_at(P, cols):
     return out
 
 COLS = (-.38, 0, .38)
-SIDE_W = [soft(P, .055) for P in (((.20, 1.16), (1.12, 1.16), (.93, 1.80), (.20, 1.80)), ((-.94, 1.16), (.08, 1.16), (.08, 1.80), (-.94, 1.80)), ((-2.06, 1.16), (-1.06, 1.16), (-1.06, 1.80), (-1.965, 1.80)))]     # (z, y)
+SIDE_W = [soft(P, .055) for P in (((.20, 1.16), (1.12, 1.16), (.975, 1.80), (.20, 1.80)), ((-.94, 1.16), (.08, 1.16), (.08, 1.80), (-.94, 1.80)), ((-2.06, 1.16), (-1.06, 1.16), (-1.06, 1.80), (-1.965, 1.80)))]     # (z, y)
 WIND = cut_at(soft([(-.762, 1.240), (.762, 1.240), (.664, 1.828), (-.664, 1.828)], .05), COLS)
 BACK = cut_at(soft([(-.625, 1.21), (.625, 1.21), (.585, 1.790), (-.585, 1.790)], .06), COLS)
 AXLES, ARCH, HUB = (1.25, -1.25), .405, .33
@@ -198,22 +198,22 @@ def roof(k, far=False):
     fr, rr = corner(1, front_x(y), side_f(y), FX(y), FZ(y), 1), corner(1, rear_x(y), side_r(y), RX, RZ, -1)        # front -> side, rear -> side
     mid_f = [] if far else [(x, nose(x, y)) for x in COLS]; mid_r = [] if far else [(x, tail(x, y)) for x in COLS[::-1]]
     ring = mid_f + fr + rr[::-1] + mid_r + [(-x, z) for x, z in rr] + [(-x, z) for x, z in fr[::-1]]               # clockwise from above
-    zc = (1.15 - 2.12) / 2; scale = lambda d: [(x - math.copysign(min(d, abs(x)), x) if x else 0, z - math.copysign(d, z - zc)) for x, z in ring]
-    steps = ((0, 1.88), (.05, 1.95), (.30, 1.975)) if far else ((0, 1.870), (-.017, 1.884), (.002, 1.902), (.024, 1.935), (.085, 1.960), (.26, 1.971))
+    zc = (1.25 - 2.12) / 2; scale = lambda d: [(x - math.copysign(min(d, abs(x)), x) if x else 0, z - math.copysign(d, z - zc)) for x, z in ring]
+    steps = ((0, 1.88), (.05, 1.96), (.28, 1.989)) if far else ((0, 1.870), (-.017, 1.884), (.002, 1.902), (.022, 1.942), (.085, 1.975), (.26, 1.989))
     R = [[(x, h, z) for x, z in scale(d)] for d, h in steps]
     for a, b in zip(R, R[1:]): k.strip(a, b, lambda p: shade(CREAM, .86 if p.y < 1.89 else 1), True)
     top = [(p[0], p[2]) for p in R[-1]]; k_h = steps[-1][1]; fill(k, top[::-1], (), (), lambda x, z: (x, k_h, z), CREAM, flip=True)
     if far: return
     fill(k, [(x, z) for x, z in scale(.02)], (), (), lambda x, z: (x, 1.879, z), shade(LINING, 1.25))                # headlining
     for x in (-.50, -.25, .25, .50): rib(k, x, -.30 if abs(x) < .4 else .78, -1.86)
-def rib(k, x, z1, z0, h=1.971):
+def rib(k, x, z1, z0, h=1.989):
     w, t = .030, .009; A, C = [(x - w, h - .003, z1), (x - w * .5, h + t, z1 - .05), (x + w * .5, h + t, z1 - .05), (x + w, h - .003, z1)], [(x - w, h - .003, z0), (x - w * .5, h + t, z0 + .05), (x + w * .5, h + t, z0 + .05), (x + w, h - .003, z0)]
     for i in range(3): k.face((A[i], A[i + 1], C[i + 1], C[i]), CREAM)
     k.face(A[::-1], CREAM); k.face(C, CREAM)
 
 def hatch(k):
     """pop-up roof hatch, hinged in front, open at the back; stays under 2.04"""
-    a, b, w = (.46, 1.984), (-.14, 2.032), .30; h = 1.968
+    a, b, w = (.46, 2.002), (-.14, 2.032), .30; h = 1.986
     k.box((0, h + .002, .16), (.66, .02, .66), TRIM, 0, 'y'); k.face([(w - .02, h, -.06), (-w + .02, h, -.06), (-w + .02, 2.026, -.06), (w - .02, 2.026, -.06)], DARK)
     P = lambda z, y: [(-w, y, z), (w, y, z)]
     (l0, r0), (l1, r1) = P(*a), P(*b); t = .008
@@ -238,7 +238,7 @@ def flank(k):
         band(k, [(-s * 1.43, .74), (-s * 1.43, .96), (-s * 1.43, 1.13), (-s * 1.40, 1.145), (-s * 1.31, 1.28)], .010, LINE, at)
         for z0, z1 in ((-.78, .78),):                           # rubbing strip between the wheels
             k.box((s * .876, .665, (z0 + z1) / 2), (.022, .055, z1 - z0), TRIM, .008, 'xX'[s < 0])
-        k.box((s * .875, 1.045, -1.56), (.018, .060, 1.00), TRIM, .006, 'xX'[s < 0]); k.face([(s * .8845, y, z) for y, z in (((1.037, -2.04), (1.053, -2.04), (1.053, -1.08), (1.037, -1.08)) if s > 0 else ((1.037, -1.08), (1.053, -1.08), (1.053, -2.04), (1.037, -2.04)))], SILVER)
+        k.box((s * .875, 1.045, -1.56), (.018, .060, 1.00), TRIM, .006, 'xX'[s < 0]); k.face([(s * .888, y, z) for y, z in (((1.037, -2.04), (1.053, -2.04), (1.053, -1.08), (1.037, -1.08)) if s > 0 else ((1.037, -1.08), (1.053, -1.08), (1.053, -2.04), (1.037, -2.04)))], SILVER)
         k.box((s * .885, 1.01, .33), (.035, .038, .17), RUBBER, .010, 'xX'[s < 0]); k.box((s * .885, .985, .03), (.035, .15, .060), RUBBER, .010, 'xX'[s < 0])
         k.box((s * .874, .985, 1.60), (.020, .045, .11), AMBER, 0, 'xX'[s < 0])
         for z in AXLES:
@@ -291,7 +291,7 @@ def face_front(k, head):
 def face_rear(k, tails):
     red = dirty(RED); zr = lambda x, y, o: (-x, y, tail(x, y) - o)               # x to the right when you look at the tail
     for s in (-1, 1):
-        cx = s * .74; k.box((s * .747, 1.02, -2.193), (.162, .530, .206), red, .018, 'Z')
+        cx = s * .74; k.box((s * .747, 1.02, -2.206), (.162, .530, .180), red, .018, 'Z')
         for y0, y1, c, glow in ((1.03, 1.27, None, True), (.915, 1.022, AMBER, False), (.845, .907, WHITE, False), (.77, .837, None, True)):
             A = [(cx - s * 0 + a * .065, y, -2.2995) for a, y in ((1, y0), (-1, y0), (-1, y1), (1, y1))]; O = [(x + (x - cx) * .0, y, -2.290) for x, y, _ in A]
             (tails if glow else k).face(A, c or (1, 1, 1))
@@ -328,7 +328,7 @@ def cabin_lamp(k, glow):
 
 def seat(k, x, z, w, head=True):
     k.box((x, .60, z), (w * .8, .20, .36), DASH, 0, 'y'); k.box((x, .76, z + .01), (w, .15, .50), SEAT, .035, 'y', -4); k.box((x, 1.08, z - .27), (w, .60, .13), SEAT, .035, 'y', -10)
-    for dx in ((0,) if head is True else head or ()): k.box((x + dx, 1.448, z - .340), (.25, .17, .095), SEAT2, .03, 'y', -8)
+    for dx in ((0,) if head is True else head or ()): k.box((x + dx, 1.428, z - .337), (.25, .17, .095), SEAT2, .03, 'y', -8)
 
 def interior(k):
     for s in (1, -1): seat(k, s * .40, .46, .52)
@@ -366,24 +366,25 @@ def plates(k):
 # ---------- far
 def far_parts():
     k, head, tails = Part('body'), Part('glow_head', 'glow_head'), Part('glow_tail', 'glow_tail'); red = dirty(RED); rows = (.40, .60, .96, 1.20, 1.88)
-    ring = lambda y: [(front_x(y), nose(front_x(y), y)), (WIDE(y), side_f(y)), (WIDE(y), side_r(y)), (rear_x(y), tail(rear_x(y), y))]
+    ring = lambda y: [(front_x(y), nose(front_x(y), y)), (WIDE(y), side_f(y)), (WIDE(y), side_r(y)), (rear_x(y), tail(0, y))]
     full = lambda y: [(x, y, z) for x, z in ring(y)] + [(-x, y, z) for x, z in ring(y)[::-1]]
-    for a, b in zip(rows, rows[1:]): k.strip(full(a)[::-1], full(b)[::-1], red, True)
-    roof(k, True); k.face(full(.40), DARK); G = rgb('4B565A')
+    for a, b in zip(rows, rows[1:]): k.strip(full(a), full(b), red, True)
+    roof(k, True); k.face(full(.40)[::-1], DARK); G = rgb('4B565A')
     for s in (1, -1):
         for a, b, c, d in ((.20, 1.10, .95, .20), (-.94, .08, .08, -.94), (-2.04, -1.06, -1.06, -1.95)): P = [(s * (WIDE(y) + .006), y, z) for z, y in ((a, 1.17), (b, 1.17), (c, 1.79), (d, 1.79))]; k.face(P if s < 0 else P[::-1], G)
         for z in AXLES:
             A = [(s * .876, y, q) for q, y in arch(z, .41, 5)]; k.face(A if s < 0 else A[::-1], DARK)
-            k.lathe([(.33, -.13), (.33, .155), (.215, .160), (.0, .160)], (RUBBER, RUBBER, STEEL), 9, s, (s * .73, HUB, z))
+            k.lathe([(.33, -.13), (.33, .155), (.215, .160)], (RUBBER, RUBBER), 8, s, (s * .73, HUB, z))
+            for rr, x, c, out in ((.33, .60, DARK, s < 0), (.215, .89, STEEL, s > 0)): W = [(s * x, HUB + rr * math.cos(a), z + rr * math.sin(a)) for a in (i * math.tau / 8 for i in range(8))]; k.face(W if out else W[::-1], c)
         mirror(k, s, True); k.face([(s * .877, y, z) for y, z in (((1.015, -2.06), (1.075, -2.06), (1.075, -1.06), (1.015, -1.06)) if s > 0 else ((1.015, -1.06), (1.075, -1.06), (1.075, -2.06), (1.015, -2.06)))], TRIM)
         head.face([(s * .64 + x, .80 + y, 1.99) for x, y in ((-.125, -.105), (.125, -.105), (.125, .105), (-.125, .105))])
-        tails.face([(s * .74 + x, y, -2.30) for x, y in ((.065, .78), (-.065, .78), (-.065, 1.27), (.065, 1.27))])
+        tails.face([(s * .74 + x, y, -2.275) for x, y in ((.065, .78), (-.065, .78), (-.065, 1.27), (.065, 1.27))])
     for P, f, d in (([(-.70, 1.25), (.70, 1.25), (.625, 1.81), (-.625, 1.81)], nose, .035), ([(-.62, 1.21), (.62, 1.21), (.56, 1.775), (-.56, 1.775)], tail, -.022)): k.face([(x, y, f(x, y) + d) for x, y in (P if d > 0 else P[::-1])], G)
     k.face([(x, y, 1.975) for x, y in ((-.78, .66), (.78, .66), (.78, .94), (-.78, .94))], TRIM)
     for y in (.74, .86): k.face([(x, y + d, 1.985) for x, d in ((-.47, -.022), (.47, -.022), (.47, .022), (-.47, .022))], SILVER)
-    k.box((0, .522, 2.0), (1.76, .155, .12), SILVER, 0, 'z'); k.box((0, .515, -2.28), (1.76, .18, .12), dirty(shade(RED, .92)), 0, 'Z')
+    k.box((0, .522, 1.97), (1.76, .155, .18), SILVER, 0, 'z'); k.box((0, .515, -2.25), (1.76, .18, .18), dirty(shade(RED, .92)), 0, 'Z')
     for z, n, y in ((2.064, 1, .522), (-2.256, -1, .875)): k.face([(n * x, y + b, z) for x, b in ((-.16, -.075), (.16, -.075), (.16, .075), (-.16, .075))], PLATE)
-    k.box((0, 2.005, .16), (.60, .06, .60), shade(CREAM, .92), 0, 'y')
+    k.box((0, 2.004, .16), (.60, .034, .60), shade(CREAM, .92), 0, 'y', 3.5)
     return [k, head, tails]
 
 # ---------- lights: suggested values for three.js physical lights at exposure 1, not measured in a game
@@ -392,7 +393,7 @@ def kelvin(t):
     t /= 100; g = 99.4708 * math.log(t) - 161.1196; b = 0 if t <= 19 else 138.5177 * math.log(t - 10) - 305.0448; return '#%02X%02X%02X' % (255, round(max(0, min(255, g))), round(max(0, min(255, b))))
 LIGHTS = [dict(name='light_1', at=[.64, .80, 1.99], aim=[0, -.087, .996], type='spot', kelvin=3200, color=kelvin(3200), intensity=90, range=25, angle=32),
           dict(name='light_2', at=[-.64, .80, 1.99], aim=[0, -.087, .996], type='spot', kelvin=3200, color=kelvin(3200), intensity=90, range=25, angle=32),
-          dict(name='light_3', at=[0, 1.02, -2.50], type='point', kelvin=1000, color='#FF2A14', intensity=1.2, range=4),
+          dict(name='light_3', at=[0, 1.02, -2.75], type='point', kelvin=1000, color='#FF2A14', intensity=1.0, range=4),
           dict(name='light_4', at=[0, 1.84, -.20], type='point', kelvin=2700, color=kelvin(2700), intensity=1.5, range=3)]
 def light_nodes(path):
     g, blob = glb.load(path); scene = g['scenes'][g.get('scene', 0)]['nodes']

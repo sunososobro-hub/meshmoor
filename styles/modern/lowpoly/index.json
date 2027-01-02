@@ -1014,6 +1014,107 @@
      "far": "buildings/tong_lau_stair_pad_far.glb"
     }
    }
+  },
+  "vehicles": {
+   "zh": "車輛",
+   "items": {
+    "red_van": {
+     "zh": "紅色廂型車",
+     "file": "vehicles/red_van.glb",
+     "tris": 4968,
+     "size": [
+      2.15,
+      2.04,
+      4.41
+     ],
+     "parts": [
+      "body",
+      "glass",
+      "glow_cabin",
+      "glow_head",
+      "glow_tail",
+      "interior",
+      "plates",
+      "wheel_fl",
+      "wheel_fr",
+      "wheel_rl",
+      "wheel_rr",
+      "light_1",
+      "light_2",
+      "light_3",
+      "light_4"
+     ],
+     "note": "車殼空心、玻璃可透視；四輪原點在輪軸；interior 可關；plates 是空白車牌，UV 0 到 1；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0.64,
+        0.8,
+        1.99
+       ],
+       "direction": [
+        0,
+        -0.087,
+        0.996
+       ],
+       "type": "spot",
+       "kelvin": 3200,
+       "color": "#FFB87B",
+       "intensity": 90,
+       "range": 25,
+       "angle": 32
+      },
+      {
+       "node": "light_2",
+       "position": [
+        -0.64,
+        0.8,
+        1.99
+       ],
+       "direction": [
+        0,
+        -0.087,
+        0.996
+       ],
+       "type": "spot",
+       "kelvin": 3200,
+       "color": "#FFB87B",
+       "intensity": 90,
+       "range": 25,
+       "angle": 32
+      },
+      {
+       "node": "light_3",
+       "position": [
+        0,
+        1.02,
+        -2.75
+       ],
+       "type": "point",
+       "kelvin": 1000,
+       "color": "#FF2A14",
+       "intensity": 1.0,
+       "range": 4
+      },
+      {
+       "node": "light_4",
+       "position": [
+        0,
+        1.84,
+        -0.2
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 1.5,
+       "range": 3
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "vehicles/red_van_far.glb"
+    }
+   }
   }
  }
 }
