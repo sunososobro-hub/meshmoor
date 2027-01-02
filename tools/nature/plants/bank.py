@@ -11,7 +11,7 @@ from base.glb import save as save_glb
 HERE = os.path.dirname(os.path.abspath(__file__)); NAT = os.path.join(HERE, '../../../styles/modern/realistic/nature'); OUT = os.path.join(NAT, 'bank'); os.makedirs(OUT + '/tex', exist_ok=True)
 V = lambda *a: np.array(a, float)
 
-def write(path, at, I, picture=None):
+def write(path, at, I, picture=None, edge=33071):
     """at = {name: (array, normalised bytes?)}"""
     b = b''; vw, ac = [], []
     def put(a, ct, ty, tg, mm=False, norm=False):
@@ -21,7 +21,7 @@ def write(path, at, I, picture=None):
         ac.append(x); return len(ac) - 1
     A = {k: put(np.round(np.c_[v, np.ones(len(v))].clip(0, 1) * 255).astype('u1'), 5121, 'VEC4', 34962, norm=True) if k == 'COLOR_0' else put(v.astype('<f4'), 5126, f'VEC{v.shape[1]}', 34962, k == 'POSITION') for k, v in at.items()}
     name = os.path.basename(path)[:-4]; mat = dict(name='Bank', doubleSided=picture is None, pbrMetallicRoughness=dict(metallicFactor=0, roughnessFactor=.9)); j = dict(asset=dict(version='2.0', generator='meshmoor bank'), scene=0, scenes=[dict(nodes=[0])], nodes=[dict(name=name, mesh=0)])
-    if picture: mat['pbrMetallicRoughness']['baseColorTexture'] = dict(index=0); j.update(images=[dict(uri=picture)], textures=[dict(sampler=0, extensions=dict(EXT_texture_webp=dict(source=0)))], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=33071, wrapT=33071)], extensionsUsed=['EXT_texture_webp'], extensionsRequired=['EXT_texture_webp'])
+    if picture: mat['pbrMetallicRoughness']['baseColorTexture'] = dict(index=0); j.update(images=[dict(uri=picture)], textures=[dict(sampler=0, extensions=dict(EXT_texture_webp=dict(source=0)))], samplers=[dict(magFilter=9729, minFilter=9987, wrapS=edge, wrapT=edge)], extensionsUsed=['EXT_texture_webp'], extensionsRequired=['EXT_texture_webp'])
     j.update(meshes=[dict(name=name, primitives=[dict(attributes=A, indices=put(np.asarray(I).ravel().astype('<u2'), 5123, 'SCALAR', 34963), material=0)])], materials=[mat], accessors=ac, bufferViews=vw, buffers=[dict(byteLength=len(b))])
     save_glb(path, j, b); print(name, len(np.asarray(I).ravel()) // 3, 'triangles,', len(b) // 1024, 'KB')
 
