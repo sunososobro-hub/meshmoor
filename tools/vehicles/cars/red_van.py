@@ -49,7 +49,7 @@ def side_r(y): return tail(rear_x(y), y) + RZ
 
 class Part:
     """faces with their own corners and colours; welded and smoothed when it becomes an object"""
-    def __init__(s, name, mat='van_paint'): s.name, s.mat, s.F, s.C, s.U = name, mat, [], [], []
+    def __init__(s, name, mat='van_paint'): s.name, s.mat, s.F, s.C, s.U = name, mat, [], [], []; s.paint = mat.endswith('_paint')     # paint: the corner colours are stored
     def face(s, pts, color=(1, 1, 1), uv=None):
         s.F.append([V(p) for p in pts]); s.C.append([color(p) for p in s.F[-1]] if callable(color) else [color] * len(pts) if isinstance(color[0], (int, float)) else list(color)); s.U.append(uv)
     def strip(s, P, Q, color, close=False):
@@ -99,7 +99,7 @@ class Part:
         vs, fs, cs, us = [], [], [], []
         for f, c, u in zip(s.F, s.C, s.U): fs.append(range(len(vs), len(vs) + len(f))); vs += [B(p - V(at)) for p in f]; cs += c; us += u or [(0, 0)] * len(f)
         me = bpy.data.meshes.new(s.name); me.from_pydata(vs, [], fs)
-        if s.mat == 'van_paint': col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'CORNER'); col.data.foreach_set('color', [x for c in cs for x in (*c, 1)])
+        if s.paint: col = me.color_attributes.new('Color', 'FLOAT_COLOR', 'CORNER'); col.data.foreach_set('color', [x for c in cs for x in (*c, 1)])
         if any(s.U): uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', [x for u in us for x in u])
         import bmesh; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=2e-4); bmesh.ops.triangulate(bm, faces=bm.faces[:]); bmesh.ops.dissolve_degenerate(bm, dist=1e-5, edges=bm.edges[:]); bm.to_mesh(me); bm.free()
         me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.set_sharp_from_angle(angle=math.radians(smooth)); me.materials.append(mats(s.mat))
