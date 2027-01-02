@@ -218,7 +218,7 @@ def gym_interior(k):
         for u in (a, b - .05): prism(k, Side(k, (0, u, 0), (1, 0, 0)), [(x0 + .03, G_FLOOR), (x0 + .55, G_FLOOR), (x0 + .55, G_FLOOR + .05), (x0 + .28, 1.38), (x0 + .18, 1.38)], -.05, 0, rc, True)
         for r, z in enumerate(h):
             o = .53 - r * .08; L.box(a + .05, z - .04, b - .05, z, o - .34, o, MAUVE_D, 'lr')
-            for i in range(4): u = a + .24 + i * .34; col = tone[(i + r) % 4]; q = lambda o: V((x0 + o, u, z + .075)); k.tube(q(o - .11), q(o - .01), .078, .078, col, 6); k.tube(q(o - .32), q(o - .22), .078, .078, col, 6, False); k.tube(q(o - .22), q(o - .11), .018, .018, GREY, 3, False)
+            for i in range(4): u = a + .24 + i * .34; col = tone[(i + r) % 4]; q = lambda o: V((x0 + o, u, z + .075)); k.tube(q(o - .11), q(o - .01), .078, .078, col, 6); k.tube(q(o - .32), q(o - .22), .078, .078, col, 6); k.tube(q(o - .22), q(o - .11), .018, .018, GREY, 3, False)
     # water cooler, mats, soft box, ball
     block(k, -2.50, 2.66, G_FLOOR, -2.14, 3.02, 1.06, hx('dfe3ea')); lathe(k, [(.07, 1.06), (.15, 1.14), (.15, 1.44), (.10, 1.50)], [hx('8fc4de')] * 3, 5 if k.far else 8, (-2.32, 2.84))
     if not k.far: W = Side(k, (0, 2.66, 0), (1, 0, 0)); W.rect(-2.44, .68, -2.20, .94, INK, .004); W.box(-2.39, .80, -2.36, .86, 0, .04, hx('7fb0c0')); W.box(-2.28, .80, -2.25, .86, 0, .04, hx('c98aa8')); lathe(k, [(.10, G_FLOOR), (.13, .40)], [MAUVE], 7, (-1.92, 2.95), False); k.face([V((-1.92 + .12 * math.cos(i * math.tau / 7), 2.95 + .12 * math.sin(i * math.tau / 7), .398)) for i in range(7)], INK)

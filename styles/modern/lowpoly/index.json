@@ -979,12 +979,13 @@
        "range": 5
       }
      ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
      "far": "shops/shop_gym_shell_far.glb"
     },
     "shop_gym_interior": {
      "zh": "健身房室內",
      "file": "shops/shop_gym_interior.glb",
-     "tris": 2108,
+     "tris": 2204,
      "size": [
       5.48,
       2.94,
@@ -1026,6 +1027,7 @@
        "range": 8
       }
      ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
      "far": "shops/shop_gym_interior_far.glb"
     },
     "shop_gym_sidewalk": {
@@ -1090,6 +1092,7 @@
        "range": 6
       }
      ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
      "far": "shops/shop_ktv_shell_far.glb"
     },
     "shop_ktv_interior": {
@@ -1137,6 +1140,7 @@
        "range": 7
       }
      ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
      "far": "shops/shop_ktv_interior_far.glb"
     },
     "shop_ktv_sidewalk": {
