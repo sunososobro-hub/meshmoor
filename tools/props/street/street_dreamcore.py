@@ -1,6 +1,6 @@
 """Dreamcore props: everyday things that stand alone where they should not (GH #558 batch 2). Original procedural models, no brand, no lettering.
 Metres, origin on the ground in the middle, front = +z, x = the thing's left. Faded paint is corner colours on `dream_paint`.
-  dream_door            frame on a slab, leaf ajar. Node `leaf`: origin on the hinge, turn about y (0 = shut, built at 52 degrees)
+  dream_door            frame on a slab, leaf ajar. Node `leaf`: origin on the hinge, turn about y (0 = shut, built at 80 degrees)
   dream_phone_booth     glass on four sides, phone inside. `signs`: four blank lit boards, whole 0..1 UV each; `glass`
   dream_tv              tube television, `screen` bulges and carries the whole 0..1 UV (put a picture there)
   dream_vending         drinks machine, `panel` is one blank lit board, whole 0..1 UV
@@ -19,11 +19,11 @@ from red_van import Part, fill, soft, grow, rgb, mix, shade, kelvin
 SHELF = os.path.join(HERE, '..', '..', '..', 'styles', 'modern', 'lowpoly', 'street_dreamcore')
 V = Vector; rad = math.radians
 
-BONE, TAUPE, SOOT, RUST = rgb('DDD6C8'), rgb('9C8C78'), rgb('3C3A38'), rgb('9A6B4C')
-SAGE, TEAL, MINT, DEEP = rgb('B4C7B6'), rgb('6FA6A2'), rgb('A9D6C8'), rgb('3F6F6C')
-CORAL, ROSE, MUSTARD, SKY = rgb('E28F80'), rgb('D2767A'), rgb('E3C168'), rgb('8FB0B8')
-STONE, PLINTH, WOOD, IRON = rgb('B3AEA5'), rgb('77665A'), rgb('A07D5E'), rgb('4C7468')
-BRASS, CHROME, CASE, SHELL = rgb('C3A063'), rgb('9C9A95'), rgb('C9B79C'), rgb('6F6258')
+BONE, TAUPE, SOOT, RUST = rgb('EAE4D6'), rgb('9C8C78'), rgb('3C3A38'), rgb('9A6B4C')
+SAGE, TEAL, MINT, DEEP = rgb('BFD1BF'), rgb('7DB2AD'), rgb('A9D6C8'), rgb('3F6F6C')
+CORAL, ROSE, MUSTARD, SKY = rgb('EA9C8C'), rgb('D2767A'), rgb('E3C168'), rgb('8FB0B8')
+STONE, PLINTH, WOOD, IRON = rgb('B3AEA5'), rgb('77665A'), rgb('AD8A68'), rgb('6C9484')
+BRASS, CHROME, CASE, SHELL = rgb('CDAA6C'), rgb('ABA9A3'), rgb('C9B79C'), rgb('6F6258')
 HIDE, MANE, HOOF, SADDLE, CLOTH, GOLD = rgb('F1E8DA'), rgb('D3B285'), rgb('7B6353'), rgb('D08784'), rgb('8FBDB0'), rgb('D0A75E')
 
 def wob(p, lo=.94, hi=1.05): return random.Random(round(p.x * 97) * 7919 + round(p.y * 97) * 131 + round(p.z * 97)).uniform(lo, hi)
@@ -95,13 +95,13 @@ def door(K, far):
     if far: k.strip(low, top, G, True)
     else: k.strip(low, mid, G, True); k.strip(mid, top, lit(G, 1.14), True)
     k.face(top, G)
-    W, H, wood = .50, 2.10, aged(BONE, T, .95, RUST, .62)                           # frame: one section carried up, across and down
+    W, H, wood = .50, 2.10, aged(BONE, T, .80, RUST, .55)                           # frame: one section carried up, across and down
     sec = [(0, -.07), (0, .06), (.012, .072), (.075, .072), (.088, .055), (.11, .055), (.11, .0), (.095, .0), (.095, -.07)] if not far else [(0, -.07), (0, .07), (.11, .07), (.11, -.07)]
     def at(d, z, i): x = W - d; return [(-x, T, z), (-x, .95, z), (-x, H - d, z), (x, H - d, z), (x, .95, z), (x, T, z)][i]
     R = [[at(d, z, i) for d, z in sec] for i in range(6)]
     if far: R = [R[i] for i in (0, 2, 3, 5)]
-    for a, b in zip(R, R[1:]): k.strip(b, a, wood, True)
-    hinge = (-.395, T + .012, -.012); w, h, t = .785, 1.87, .042; L = K('leaf', at=hinge); hx, hy, hz = hinge; K.turn['leaf'] = 52
+    for a, b in zip(R, R[1:]): k.strip(a, b, wood, True)
+    hinge = (-.395, T + .012, -.012); w, h, t = .785, 1.87, .042; L = K('leaf', at=hinge); hx, hy, hz = hinge; K.turn['leaf'] = 80
     paint = aged(SAGE, T, .9, rgb('7F9C82'), .6)
     if far: L.box((hx + w / 2, hy + h / 2, hz - t / 2), (w, h, t), paint)
     else:
@@ -171,7 +171,7 @@ def booth(K, far):
     k.fan(sq(.40, 2.275, 0 if far else c), (0, 2.30, 0), pale); k.face(sq(.44, y1)[::-1], rgb('E8DEC4'))
     g = K('signs', 'glow_sign')
     for n, r in dirs:
-        n, r = V(n), V(r); o = .461 if far else .4505; g.board(n * o + V((0, 2.055, 0)), .70, .165, (1, 1, 1), tuple(n), True)
+        n, r = V(n), V(r); o = .478 if far else .4505; g.board(n * o + V((0, 2.055, 0)), .70, .165, (1, 1, 1), tuple(n), True)
         if not far:
             A = [n * .4505 + r * a * .35 + V((0, 2.055 + b * .0825, 0)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; E = [n * .463 + r * a * .372 + V((0, 2.055 + b * .1045, 0)) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; k.strip(E, A, lit(paint, .8), True)
     if not far:
@@ -182,24 +182,24 @@ def booth(K, far):
 
 # ---------- television
 def tv(K, far):
-    k = K('dream_tv'); zf, zc = .195, -.055; w, y0, y1 = .36, .045, .60; case = aged(CASE, y0, .30, TAUPE, .45)
-    sx, sy, sw, sh = -.085, .335, .205, .190                                         # middle and half size of the screen
+    k = K('dream_tv'); zf, zc = .195, -.02; w, y0, y1 = .36, .045, .60; case = aged(CASE, y0, .30, TAUPE, .45)
+    sx, sy, sw, sh = -.085, .330, .222, .208                                         # middle and half size of the screen
     if far:
-        k.box((0, .0225, .0), (.60, .045, .34), SOOT, 0, 'y'); k.box((0, (y0 + y1) / 2, (zf + zc) / 2), (.72, y1 - y0, zf - zc), case); k.box((0, .33, -.125), (.56, .42, .14), SHELL, 0, 'Z')
-        k.board((sx, sy, zf + .002), sw * 2 + .07, sh * 2 + .07, SOOT); K('screen', 'glow_screen').board((sx, sy, zf + .006), sw * 2, sh * 2, (1, 1, 1), (0, 0, 1), True); k.board((.255, .33, zf + .002), .12, .42, shade(SHELL, .8))
+        k.box((0, .0225, .0), (.60, .045, .34), SOOT, 0, 'y'); k.box((0, (y0 + y1) / 2, (zf + zc) / 2), (.72, y1 - y0, zf - zc), case); k.box((0, .335, -.105), (.66, .46, .17), SHELL, 0, 'Z')
+        k.board((sx, sy, zf + .002), sw * 2 + .05, sh * 2 + .05, SHELL); K('screen', 'glow_screen').board((sx, sy, zf + .006), sw * 2, sh * 2, (1, 1, 1), (0, 0, 1), True); k.board((.255, .33, zf + .002), .12, .42, shade(SHELL, .8))
     else:
         k.block((0, .0225, .005), (.62, .045, .34), SOOT, .008, 'y', 1.5)
-        O = soft([(-w, y0), (w, y0), (w, y1), (-w, y1)], .035, 2); I = grow(O, -.016); hole = soft([(sx - sw - .035, sy - sh - .035), (sx + sw + .035, sy - sh - .035), (sx + sw + .035, sy + sh + .035), (sx - sw - .035, sy + sh + .035)], .05, 2); side = [(.195, .11), (.325, .11), (.325, .56), (.195, .56)]
+        O = soft([(-w, y0), (w, y0), (w, y1), (-w, y1)], .035, 2); I = grow(O, -.016); hole = soft([(sx - sw - .026, sy - sh - .026), (sx + sw + .026, sy - sh - .026), (sx + sw + .026, sy + sh + .026), (sx - sw - .026, sy + sh + .026)], .05, 2); side = [(.192, .096), (.328, .096), (.328, .564), (.192, .564)]
         ring = lambda P, z: [(x, y, z) for x, y in P]
         k.strip(ring(O, zc), ring(O, zf - .016), case, True); k.strip(ring(O, zf - .016), ring(I, zf), lit(case, 1.18), True); k.strip(ring(grow(O, -.016), zc - .012), ring(O, zc), lit(case, .9), True)
         fill(k, I, [hole, side], (), lambda x, y: (x, y, zf), case)
         k.face(ring(grow(O, -.016), zc - .012)[::-1], shade(SHELL, .8))
         N = len(hole); scr = soft([(sx - sw, sy - sh), (sx + sw, sy - sh), (sx + sw, sy + sh), (sx - sw, sy + sh)], .055, 2)           # dark mask, then the bulging tube
-        k.strip(ring(hole, zf), ring(grow(hole, -.012), zf - .018), shade(SOOT, .8), True); k.strip(ring(grow(hole, -.012), zf - .018), ring(scr, zf - .020), SOOT, True)
+        k.strip(ring(hole, zf), ring(grow(hole, -.012), zf - .018), shade(SHELL, .75), True); k.strip(ring(grow(hole, -.012), zf - .018), ring(scr, zf - .020), shade(SOOT, 1.3), True)
         bulge = lambda x, y: zf - .020 + .034 * max(0, 1 - ((x - sx) / sw) ** 2 * .55 - ((y - sy) / sh) ** 2 * .45) ** .8
-        g = K('screen', 'glow_screen'); rr = [[(sx + (x - sx) * f, sy + (y - sy) * f) for x, y in scr] for f in (1, .62)]; uv = lambda p: ((p[0] - sx + sw) / (2 * sw), (p[1] - sy + sh) / (2 * sh)); z3 = lambda p, e=False: (*p, zf - .020 if e else bulge(*p))
+        g = K('screen', 'glow_screen'); g.paint = True; rr = [[(sx + (x - sx) * f, sy + (y - sy) * f) for x, y in scr] for f in (1, .62)]; uv = lambda p: ((p[0] - sx + sw) / (2 * sw), (p[1] - sy + sh) / (2 * sh)); z3 = lambda p, e=False: (*p, zf - .020 if e else bulge(*p))
         for i in range(len(scr)):
-            j = (i + 1) % len(scr); a, b, c, d = rr[0][i], rr[0][j], rr[1][j], rr[1][i]; g.face((z3(a, 1), z3(b, 1), z3(c), z3(d)), (1, 1, 1), [uv(q) for q in (a, b, c, d)]); m = (sx, sy); g.face((z3(d), z3(c), z3(m)), (1, 1, 1), [uv(q) for q in (d, c, m)])
+            j = (i + 1) % len(scr); a, b, c, d = rr[0][i], rr[0][j], rr[1][j], rr[1][i]; g.face((z3(a, 1), z3(b, 1), z3(c), z3(d)), [(.42, .50, .52)] * 2 + [(1, 1, 1)] * 2, [uv(q) for q in (a, b, c, d)]); m = (sx, sy); g.face((z3(d), z3(c), z3(m)), (1, 1, 1), [uv(q) for q in (d, c, m)])
         k.strip(ring(side, zf), ring(grow(side, -.008), zf - .008), SOOT, True); k.face(ring(grow(side, -.008), zf - .008), rgb('8B7B6B')); cx = .26; z = zf - .008
         for cy, r in ((.495, .034), (.405, .034), (.140, .012), (.140, -.012)):       # two dials, two small knobs
             x = cx if abs(r) > .02 else cx + math.copysign(.026, r); r = abs(r); n = 9 if r > .02 else 5; c = lambda q, d: [(x + q * math.cos(a), cy + q * math.sin(a), z + d) for a in (i * math.tau / n for i in range(n))]
@@ -207,7 +207,7 @@ def tv(K, far):
             k.strip(c(r * .85, .007 if r > .02 else 0), c(r * .70, .030), SOOT, True); k.face(c(r * .70, .030), shade(SOOT, 1.7))
             if r > .02: k.box((x, cy, z + .034), (.008, r * 1.25, .010), CHROME, 0, 'z')
         for i in range(7): k.board((cx, .325 - i * .021, z + .001), .095, .009, shade(SOOT, .6))
-        A, D = [(-.30, .10), (.30, .10), (.30, .55), (-.30, .55)], [(-.22, .15), (.22, .15), (.22, .48), (-.22, .48)]; z0, z1, z2 = zc - .012, zc - .075, zc - .145
+        A, D = soft([(-.335, .095), (.335, .095), (.335, .570), (-.335, .570)], .03, 1), soft([(-.285, .135), (.285, .135), (.285, .525), (-.285, .525)], .03, 1); z0, z1, z2 = zc - .012, zc - .105, zc - .170
         k.strip(ring(A, z1), ring(A, z0), SHELL, True); k.strip(ring(D, z2), ring(A, z1), lit(SHELL, .9), True); k.face(ring(D, z2)[::-1], shade(SHELL, .75))
         for i in range(5): k.board((0, .24 + i * .045, z2 - .001), .30, .016, shade(SOOT, .6), (0, 0, -1))
     k.turned([(.050, y1 - .002), (.046, y1 + .018), (.020, y1 + .034), (0, y1 + .038)], SHELL, 8 if not far else 4, (.06, .03))
@@ -228,16 +228,15 @@ def vending(K, far):
         for z in (-.25, .25): k.box((x, .0375, z), (.07, .075, .07), SOOT, 0, 'yY')
     zd = .215; b = .018; ys = (y0, .30, .62, .95, 1.3, y1 - b)                       # cabinet, then the door in front of it with a dark gap
     for s in (1, -1): sheet(k, lambda z, y: (s * w, y, -s * z), (-zd, -.02, d - b), ys, coral) if s > 0 else sheet(k, lambda z, y: (-w, y, z), (-d + b, .02, zd), ys, coral)
-    top = [(-w, -d + b), (-w, zd), (w, zd), (w, -d + b)]; k.strip([(-w, y1 - b, zd), (-w, y1 - b, -d + b)][::1], [(-w + b, y1, zd), (-w + b, y1, -d + b)][::1], lit(coral, 1.15)) if False else None
     k.face([(x, y1, z) for x, z in ((-w + b, zd), (w - b, zd), (w - b, -d + b), (-w + b, -d + b))], lit(coral, 1.06))
     k.face([(w, y1 - b, zd), (w, y1 - b, -d + b), (w - b, y1, -d + b), (w - b, y1, zd)], lit(coral, 1.2)); k.face([(-w, y1 - b, -d + b), (-w, y1 - b, zd), (-w + b, y1, zd), (-w + b, y1, -d + b)], lit(coral, 1.2))
-    back = [(w, y0), (w, y1 - b), (w - b, y1), (-w + b, y1), (-w, y1 - b), (-w, y0)]; k.face([(x, y, -d + b) for x, y in back[::-1]][::-1][::-1], aged(shade(CORAL, .8), y0, .8, TAUPE, .5)); k.face([(-w, y0, zd), (-w, y0, -d + b), (w, y0, -d + b), (w, y0, zd)], SOOT)
+    back = [(w, y0), (w, y1 - b), (w - b, y1), (-w + b, y1), (-w, y1 - b), (-w, y0)]; k.face([(x, y, -d + b) for x, y in back[::-1]], aged(shade(CORAL, .8), y0, .8, TAUPE, .5)); k.face([(-w, y0, zd), (-w, y0, -d + b), (w, y0, -d + b), (w, y0, zd)], SOOT)
     for i in range(8): k.board((0, .30 + i * .045, -d + b - .002), .62, .018, SOOT, (0, 0, -1))
     k.board((0, 1.15, -d + b - .002), .80, .75, shade(CORAL, .72), (0, 0, -1))
     O = [(-w + .03, y0), (w - .03, y0), (w, y0 + .03), (w, y1 - .03), (w - .03, y1), (-w + .03, y1), (-w, y1 - .03), (-w, y0 + .03)]; I = grow(O, -.014); R = lambda P, z: [(x, y, z) for x, y in P]
-    k.strip(R(O, zd + .012), R(O, d - .014), coral, True); k.strip(R(O, d - .014), R(I, d), lit(coral, 1.2), True); k.strip(R(grow(O, -.012), zd), R(grow(O, -.012), zd + .012), SOOT, True); k.face(R(O, zd + .012)[::-1], SOOT)
+    k.strip(R(O, zd + .012), R(O, d - .014), coral, True); k.strip(R(O, d - .014), R(I, d), lit(coral, 1.2), True); k.strip(R(grow(O, -.012), zd - .03), R(grow(O, -.012), zd + .012), SOOT, True); k.face(R(O, zd + .012)[::-1], SOOT)
     rect = lambda cx, cy, a, c, r=0: soft([(cx - a, cy - c), (cx + a, cy - c), (cx + a, cy + c), (cx - a, cy + c)], r, 2) if r else [(cx - a, cy - c), (cx + a, cy - c), (cx + a, cy + c), (cx - a, cy + c)]
-    H = rect(px, py, pw + .028, ph + .028, .05); slot = rect(px, .365, .27, .085, .02); ctl = rect(.335, 1.03, .065, .24); kick = [(-.33, .115), (.33, .115), (.28, .165), (-.28, .165)]
+    H = rect(px, py, pw + .028, ph + .028, .05); slot = rect(px, .365, .27, .085, .02); ctl = rect(.335, 1.03, .072, .24); kick = [(-.33, .115), (.33, .115), (.28, .165), (-.28, .165)]
     fill(k, I, [H, slot, ctl, kick], (.30, .62, .95, 1.3), lambda x, y: (x, y, d), coral)
     P = rect(px, py, pw, ph, .035); k.strip(R(H, d), R(grow(H, .0), d + .008), lit(coral, .8), True); k.strip(R(H, d + .008), R(P, d + .004), rgb('B9776B'), True)
     g = K('panel', 'glow_panel'); g.face(R(P, d + .004), (1, 1, 1), [((x - px + pw) / (2 * pw), (y - py + ph) / (2 * ph)) for x, y in P])
@@ -254,32 +253,32 @@ def bench(K, far):
     k = K('dream_bench'); iron = aged(IRON, 0, .30, rgb('6B5A4A'), .5); L = .65
     back = [(-.27, 0), (-.235, .10), (-.215, .25), (-.205, .40), (-.235, .58), (-.285, .76), (-.315, .795)]
     front = [(.235, 0), (.215, .12), (.215, .30), (.245, .40), (.27, .445)]; arm = [(.27, .435), (.285, .52), (.26, .60), (.19, .635), (.09, .625), (-.02, .575), (-.12, .545), (-.225, .55)]
-    seat = [(-.21, .375), (0, .365), (.235, .400)]; arch = [(-.25, .09), (-.16, .22), (0, .275), (.14, .22), (.222, .09)]; curl = [(.275, .50), (.20, .465), (.165, .52), (.205, .565), (.235, .53)]
+    seat = [(-.21, .375), (0, .365), (.235, .400)]; arch = [(-.25, .09), (-.16, .22), (0, .275), (.14, .22), (.222, .09)]; curl = [(.275, .50), (.20, .470), (.165, .525), (.215, .555)]
     for s in (1, -1):
         x = s * L
         if far:
             for p, t in (([back[0], back[3], back[6]], .045), ([front[0], front[2], arm[2], arm[4], arm[7]], .04)): k.ironwork(p, x, .05, t, iron)
             continue
-        k.ironwork(back, x, .050, [.060, .040, .038, .046, .042, .036, .048], iron); k.ironwork(front, x, .050, [.060, .040, .038, .042, .040], iron); k.ironwork(arm, x, .046, [.036, .034, .036, .038, .034, .030, .030, .030], lit(iron, 1.1))
-        k.ironwork(seat, x, .040, .034, iron); k.ironwork(arch, x, .030, .028, iron); k.ironwork(curl, x, .032, [.024, .022, .022, .022, .028], lit(iron, 1.1))
+        k.ironwork(back, x, .050, [.072, .052, .048, .056, .050, .044, .060], iron); k.ironwork(front, x, .050, [.072, .052, .048, .052, .050], iron); k.ironwork(arm, x, .046, [.046, .044, .044, .046, .042, .038, .038, .038], lit(iron, 1.1))
+        k.ironwork(seat, x, .040, .034, iron); k.ironwork(arch, x, .034, .036, iron); k.ironwork(curl, x, .034, [.030, .028, .028, .034], lit(iron, 1.1))
         for z in (-.275, .24): k.box((x, .009, z), (.075, .018, .095), iron, 0, 'y')
     def slat(z, y, a, w, t, i):
         """plank along x, its broad side leaning a degrees from level"""
         wood = mix(WOOD, rgb('C2A283'), random.Random(i).random()); u, n = V((0, math.sin(rad(a)), math.cos(rad(a)))), V((0, math.cos(rad(a)), -math.sin(rad(a)))); c = V((0, y, z)); e = .007
-        sec = [(-w / 2, 0), (w / 2, 0), (w / 2, t - e), (w / 2 - e, t), (-w / 2 + e, t), (-w / 2, t - e)] if not far else [(-w / 2, 0), (w / 2, 0), (w / 2, t), (-w / 2, t)]; xs = (-L + .015, -.20, .24, L - .015) if not far else (-L + .01, L - .01)
+        sec = [(-w / 2, 0), (w / 2, 0), (w / 2, t - e), (w / 2 - e, t), (-w / 2 + e, t), (-w / 2, t - e)] if not far else [(-w / 2, 0), (w / 2, 0), (w / 2, t), (-w / 2, t)]; xs = (-L + .015, .07 * (-1) ** i, L - .015) if not far else (-L + .01, L - .01)
         R = [[c + V((x, 0, 0)) + u * p + n * q for p, q in sec] for x in xs]
         col = lambda p: shade(wood, wob(p, .80, 1.12))
         for a1, b1 in zip(R, R[1:]): k.strip(b1, a1, col, True)
         k.face(R[-1][::-1], shade(wood, .8)); k.face(R[0], shade(wood, .8))
     S = ((-.135, .398), (-.045, .392), (.045, .394), (.135, .404), (.225, .418)) if not far else ((.04, .395),)
-    for i, (z, y) in enumerate(S): slat(z, y, 0 if i < 3 else 5, .078 if not far else .44, .026, i)
-    for i, (z, y) in enumerate(((-.190, .485), (-.210, .565), (-.233, .645), (-.256, .725)) if not far else ((-.222, .61),)): slat(z, y, 107, .068 if not far else .30, .024, i + 7)
-    if not far: k.box((0, .375, .05), (.045, .022, .36), iron, 0); k.box((0, .60, -.222), (.045, .30, .016), iron, 0, '', 16)
+    for i, (z, y) in enumerate(S): slat(z, y, 0 if i < 3 else 5, .080 if not far else .44, .026, i)
+    for i, (z, y) in enumerate(((-.190, .485), (-.210, .565), (-.233, .645), (-.256, .725)) if not far else ((-.222, .61),)): slat(z, y, 107, .077 if not far else .30, .024, i + 7)
+    if not far: k.box((0, .378, .05), (.045, .022, .36), iron, 0, 'YzZ')
 
 # ---------- slide
 def slide(K, far):
     k = K('dream_slide'); Y = .92; yel, red, teal = aged(MUSTARD, 0, .30, RUST, .45), aged(ROSE, 0, .35, TAUPE, .5), aged(TEAL, 0, .35, RUST, .45); W = .215; t = .035
-    path = [(-.16, Y, 0), (-.03, Y - .015, .5), (.07, Y - .09, 1), (.30, .645, 1), (.53, .37, 1), (.68, .215, 1), (.80, .165, .9), (1.00, .150, .7), (1.04, .125, .2)]      # z, height of the bed, how high the sides stand
+    path = [(-.16, Y, 0), (-.03, Y - .015, .5), (.07, Y - .09, 1), (.30, .645, 1), (.53, .37, 1), (.68, .215, 1), (.80, .165, .9), (.98, .150, .75), (1.05, .147, .45)]      # z, height of the bed, how high the sides stand
     if far: path = [path[i] for i in (0, 2, 5, 7)]
     bed = lambda p: shade(mix(mix(MUSTARD, BONE, .25), rgb('86C2B4'), max(0, min(1, (.62 - p.y) / .30))), wob(p, .93, 1.06)); R = []
     for i, (z, y, h) in enumerate(path):
@@ -293,66 +292,65 @@ def slide(K, far):
     k.block((0, Y - .025, (zb + zf) / 2), (S * 2 + .02, .05, zf - zb), red, .008 if not far else 0)
     for x in (-S + .03, S - .03):                                                    # two legs in front, ladder behind
         k.rod([(x, 0, -.13), (x, Y - .05, -.13)], .030, teal, 7 if not far else 4)
-        s = 1 if x > 0 else -1; P = [(-.56, Y - .005), (-.66, Y - .005), (-1.05, 0), (-.95, 0)]; k.plate(P, x - .018, x + .018, red, lit(red, 1.15))
+        s = 1 if x > 0 else -1; P = [(-.49, Y - .04), (-.59, Y - .04), (-1.05, 0), (-.95, 0)]; k.plate(P, x - .018, x + .018, red, lit(red, 1.15))
     for i in range(4 if not far else 2):
         q = (i + 1) / 5 if not far else (i + 1) / 3; y = Y * q; z = -1.0 + .40 * q; k.box((0, y, z), (S * 2 - .09, .030, .085), lit(teal, 1.05), 0, 'xX')
     for s, c in ((-1, yel), (1, teal)):
-        x = s * (S - .012); n = 6 if not far else 3; top = 1.49; r = .016
+        x = s * (S - .012); n = 6 if not far else 3; top = 1.48; r = .020
         loop = [(-.55, Y - .01), (-.55, top - .09), (-.52, top - .025), (-.46, top), (-.24, top), (-.18, top - .025), (-.15, top - .09), (-.15, Y - .01)] if not far else [(-.55, Y), (-.55, top), (-.15, top), (-.15, Y)]; k.rod([(x, y, z) for z, y in loop], r, c, n)
         if not far:
-            for z in (-.45, -.35, -.25): k.rod([(x, Y - .01, z), (x, top - .004, z)], .010, c, 4)
-        g = [(-.55, 1.24), (-.66, 1.27), (-.80, 1.14), (-1.06, .62), (-1.07, .50), (-.875, .40)] if not far else [(-.55, 1.24), (-.74, 1.22), (-1.06, .55), (-.875, .40)]; k.rod([(x + s * .012 * (i > 0), y, z) for i, (z, y) in enumerate(g)], .013, c, 5 if not far else 3)
+            for z in (-.45, -.35, -.25): k.rod([(x, Y - .01, z), (x, top - .004, z)], .013, c, 4)
+        g = [(-.55, 1.24), (-.66, 1.27), (-.80, 1.14), (-1.06, .62), (-1.07, .50), (-.875, .40)] if not far else [(-.55, 1.24), (-.74, 1.22), (-1.06, .55), (-.875, .40)]; k.rod([(x + s * .012 * (i > 0), y, z) for i, (z, y) in enumerate(g)], .017, c, 5 if not far else 3)
 
 # ---------- carousel horse
-TORSO = [(-.50, 1.005, .0, .0), (-.475, 1.00, .095, .105), (-.40, .985, .165, .175), (-.28, .965, .190, .200), (-.10, .930, .178, .180), (.08, .925, .178, .185), (.24, .950, .180, .205), (.36, .985, .150, .195), (.44, 1.01, .090, .130), (.475, 1.02, 0, 0)]       # z, height, half width, half height
+TORSO = [(-.50, 1.005, .0, .0), (-.465, .995, .115, .125), (-.35, .975, .182, .192), (-.10, .930, .178, .180), (.08, .925, .178, .185), (.24, .950, .180, .205), (.36, .985, .150, .195), (.44, 1.01, .090, .130), (.475, 1.02, 0, 0)]       # z, height, half width, half height
 def torso(z):
     for a, b in zip(TORSO, TORSO[1:]):
         if z <= b[0]: q = (z - a[0]) / (b[0] - a[0]); return [x + (y - x) * q for x, y in zip(a[1:], b[1:])]
     return TORSO[-1][1:]
 def hide(p, a, o): """point on the body at length p, angle a from the top (degrees, + = left), o above the skin"""; y, rx, ry = torso(p); return (math.sin(rad(a)) * (rx + o), y + math.cos(rad(a)) * (ry + o), p)
 def horse(K, far):
-    k = K('horse'); skin = lambda p: shade(mix(HIDE, rgb('C9B6A4'), max(0, min(.75, (.95 - p.y) / .5))), wob(p, .97, 1.03)); n = 10 if not far else 6
-    T = TORSO if not far else [TORSO[i] for i in (0, 2, 4, 6, 7, 9)]
+    k = K('horse'); skin = lambda p: shade(mix(HIDE, rgb('C9B6A4'), max(0, min(.75, (.95 - p.y) / .5))), wob(p, .97, 1.03)); n = 9 if not far else 6
+    T = TORSO if not far else [TORSO[i] for i in (0, 2, 3, 5, 6, 8)]
     k.tube([(0, y, z) for z, y, *_ in T], [(a, b) for *_, a, b in T], skin, n)
     # neck and head
-    N = [(.26, .99, .115, .20), (.36, 1.14, .100, .165), (.43, 1.28, .082, .130), (.475, 1.40, .070, .105), (.50, 1.48, .060, .075)]; N = N if not far else [N[i] for i in (0, 2, 4)]
-    k.tube([(0, y, z) for z, y, *_ in N], [(a, b) for *_, a, b in N], skin, 8 if not far else 5)
-    H = [(.425, 1.475, .045, .050), (.475, 1.465, .070, .092), (.555, 1.425, .074, .100), (.640, 1.370, .058, .074), (.725, 1.312, .046, .056), (.785, 1.270, .046, .052), (.815, 1.250, .030, .034)]; H = H if not far else [H[i] for i in (0, 2, 4, 6)]
-    k.tube([(0, y, z) for z, y, *_ in H], [(a, b) for *_, a, b in H], [skin] * (len(H) - 2) + [lambda p: mix(HIDE, SADDLE, .45)], 8 if not far else 5)
-    legs = ((.085, [(.30, .93, .075, .110), (.42, .80, .062, .082), (.545, .695, .046, .050), (.535, .62, .034, .038), (.475, .50, .028, .030), (.455, .455, .034, .036)], (.425, .385)),          # (height of the knee and so on)
-            (-.085, [(.28, .90, .075, .110), (.315, .745, .060, .075), (.36, .61, .045, .048), (.325, .545, .033, .036), (.235, .455, .027, .029), (.205, .420, .033, .035)], (.150, .365)),
-            (.095, [(-.33, .93, .085, .145), (-.37, .78, .072, .105), (-.46, .665, .046, .058), (-.575, .60, .038, .046), (-.635, .47, .027, .030), (-.655, .42, .033, .036)], (-.700, .355)),
-            (-.095, [(-.30, .92, .085, .145), (-.27, .76, .072, .100), (-.30, .635, .046, .056), (-.395, .55, .038, .046), (-.415, .42, .027, .030), (-.425, .375, .033, .036)], (-.455, .305)))
+    N = [(.24, .99, .125, .215), (.345, 1.16, .108, .180), (.425, 1.32, .084, .135), (.49, 1.47, .062, .080)]; N = N if not far else [N[i] for i in (0, 2, 3)]
+    k.tube([(0, y, z) for z, y, *_ in N], [(a, b) for *_, a, b in N], skin, 7 if not far else 5)
+    H = [(.420, 1.495, .045, .050), (.475, 1.470, .072, .096), (.550, 1.405, .077, .104), (.620, 1.315, .062, .080), (.685, 1.222, .055, .066), (.710, 1.182, .040, .048)]; H = H if not far else [H[i] for i in (0, 2, 3, 5)]
+    k.tube([(0, y, z) for z, y, *_ in H], [(a, b) for *_, a, b in H], [skin] * (len(H) - 2) + [lambda p: mix(HIDE, SADDLE, .35)], 7 if not far else 5)
+    legs = ((.085, [(.30, .93, .075, .110), (.42, .80, .062, .082), (.545, .695, .046, .050), (.535, .62, .036, .040), (.462, .47, .031, .033)], (.425, .385)),          # (height of the knee and so on)
+            (-.085, [(.28, .90, .075, .110), (.315, .745, .060, .075), (.36, .61, .045, .048), (.325, .545, .035, .038), (.215, .432, .030, .032)], (.150, .365)),
+            (.095, [(-.33, .93, .085, .145), (-.37, .78, .072, .105), (-.46, .665, .046, .058), (-.575, .60, .038, .046), (-.648, .435, .030, .033)], (-.700, .355)),
+            (-.095, [(-.30, .92, .085, .145), (-.27, .76, .072, .100), (-.30, .635, .046, .056), (-.395, .55, .038, .046), (-.422, .39, .030, .033)], (-.455, .305)))
     for x, P, (hz, hy) in legs:
-        P = P if not far else [P[i] for i in (0, 2, 4)]; w = lambda i: x * (1 if i else .86)
-        k.tube([(w(i), y, z) for i, (z, y, *_) in enumerate(P)], [(a, b) for *_, a, b in P], skin, 7 if not far else 4, (False, False)); z, y, a, b = P[-1]; k.tube([(x, y, z), (x, hy, hz)], [(a * 1.08, b * 1.1), (a * 1.35, b * 1.45)], HOOF, 7 if not far else 4)
+        P = (P if not far else [P[i] for i in (0, 2, 4)]) + [(hz, hy, P[-1][2] * 1.45, P[-1][3] * 1.5)]; w = lambda i: x * (1 if i else .86)
+        k.tube([(w(i), y, z) for i, (z, y, *_) in enumerate(P)], [(a, b) for *_, a, b in P], [skin] * (len(P) - 2) + [HOOF], 6 if not far else 4, (False, True))
     # mane, forelock, tail
     lock = lambda p: shade(mix(MANE, rgb('F0DDB8'), max(0, min(1, (p.y - 1.05) / .5)) * .6), wob(p, .88, 1.1))
     if far:
         k.tube([(0, 1.55, .47), (0, 1.38, .33), (0, 1.12, .17)], [(.03, .03), (.075, .06), (.03, .02)], lock, 4); k.tube([(0, 1.08, -.46), (0, 1.13, -.60), (0, .92, -.70), (0, .70, -.80)], [.03, (.05, .06), (.05, .07), 0], lock, 4)
     else:
-        for i, (z, y, zz, yy, r) in enumerate(((.455, 1.515, .385, 1.36, .034), (.405, 1.445, .315, 1.27, .040), (.355, 1.345, .255, 1.17, .042), (.300, 1.245, .190, 1.10, .040), (.245, 1.165, .130, 1.085, .032))):
+        for i, (z, y, zz, yy, r) in enumerate(((.450, 1.525, .385, 1.37, .042), (.395, 1.445, .305, 1.26, .050), (.330, 1.32, .225, 1.15, .052), (.265, 1.205, .145, 1.09, .044))):
             for s in (1, -1): k.tube([(s * .012, y, z), (s * (.062 + .010 * i), (y * .62 + yy * .38) + .005, z * .45 + zz * .55 - .01), (s * (.078 + .011 * i), yy, zz), (s * (.066 + .011 * i), yy - .055, zz - .035)], [(r * .5, r * .9), (r * .6, r * 1.45), (r * .45, r * 1.1), 0], lock, 4, (False, False))
-        k.tube([(0, 1.535, .455), (.01, 1.555, .535), (.012, 1.475, .625), (.005, 1.43, .650)], [(.030, .020), (.036, .020), (.024, .014), 0], lock, 4)
+        k.tube([(0, 1.545, .445), (.01, 1.565, .520), (.012, 1.490, .605), (.005, 1.43, .628)], [(.030, .020), (.036, .020), (.024, .014), 0], lock, 4)
         k.tube([(0, 1.085, -.455), (0, 1.135, -.545), (0, 1.11, -.655), (0, .96, -.715), (0, .80, -.725), (0, .69, -.80)], [(.026, .026), (.042, .044), (.056, .070), (.060, .080), (.046, .062), 0], lock, 6, (False, False))
-        k.tube([(.02, 1.09, -.60), (.045, .98, -.63), (.045, .86, -.64), (.03, .77, -.685)], [.03, .042, .034, 0], lock, 4, (False, False))
         for s in (1, -1):
             k.tube([(s * .040, 1.525, .470), (s * .050, 1.575, .485), (s * .046, 1.628, .497)], [(.022, .018), (.020, .016), 0], [skin, lambda p: HIDE], 4, (False, False))                # ears
-            e = V((s * .0735, 1.437, .578)); k.face([e + V((s * (.001 - abs(u) * .10), v, u * .9)) for u, v in ((-.021, -.002), (-.010, .013), (.010, .014), (.021, -.002), (.008, -.012), (-.010, -.011))][::-s], rgb('3A2B26'))
-            e = V((s * .0455, 1.283, .782)); k.face([e + V((0, v, u)) for u, v in ((-.009, 0), (0, .010), (.009, 0), (0, -.010))][::-s], rgb('8A5A55'))
+            e = V((s * .0770, 1.418, .555)); k.face([e + V((s * (.001 - abs(u) * .10), v - u * .5, u * .8)) for u, v in ((-.026, -.002), (-.012, .017), (.012, .018), (.026, -.002), (.010, -.015), (-.012, -.014))][::-s], rgb('3A2B26'))
+            e = V((s * .0520, 1.222, .690)); k.face([e + V((0, v, u)) for u, v in ((-.009, 0), (0, .010), (.009, 0), (0, -.010))][::-s], rgb('8A5A55'))
         # bridle: three straps round the head, one along the cheek
-        def strap(z, y, a, b, lean=.57, wide=.011, c=SADDLE): d = V((0, -lean, 1)).normalized(); p = V((0, y, z)); k.tube([p - d * wide, p + d * wide], [(a + .005, b + .005)] * 2, c, 8, (False, False))
-        strap(.700, 1.329, .050, .062); strap(.525, 1.440, .0735, .0985)
+        def strap(z, y, a, b, lean=.57, wide=.011, c=SADDLE): d = V((0, -lean, 1)).normalized(); p = V((0, y, z)); k.tube([p - d * wide, p + d * wide], [(a + .005, b + .005)] * 2, c, 7, (False, False))
+        strap(.643, 1.282, .060, .077, 1.4); strap(.520, 1.431, .0755, .1005, .95)
         for s in (1, -1):
-            A, C = V((s * .077, 1.425, .535)), V((s * .056, 1.325, .700)); u = V((0, .010, .006)); k.face([A - u, C - u, C + u, A + u][::s], SADDLE)
-            k.turned([(0, 1.311), (.013, 1.325), (0, 1.339)], GOLD, 4, (s * .056, .702))
-            k.rod([(s * .058, 1.32, .700), (s * .105, 1.20, .52), (s * .125, 1.165, .30), (s * .06, 1.215, .135)], .006, SADDLE, 3)
+            A, C = V((s * .082, 1.415, .530)), V((s * .066, 1.285, .640)); u = V((0, .010, .006)); k.face([A - u, C - u, C + u, A + u][::s], SADDLE)
+            k.turned([(0, 1.269), (.016, 1.285), (0, 1.301)], GOLD, 4, (s * .064, .643))
+            k.rod([(s * .066, 1.28, .643), (s * .135, 1.16, .40), (s * .07, 1.10, .10)], .007, SADDLE, 3)
     # cloth, saddle, girth, breast and rump straps
-    m = 9 if not far else 5; ang = lambda top: [top * (-1 + 2 * i / (m - 1)) for i in range(m)]
+    m = 8 if not far else 5; ang = lambda top: [top * (-1 + 2 * i / (m - 1)) for i in range(m)]
     def wrap(z0, z1, top, o, c, cols, edge=0):
         f = lambda u, v: hide(u, v, o); sheet(k, lambda a, z: hide(z, a, o), ang(top), cols or (z0, z1), c, True)
-    wrap(-.235, .155, 104, .012, GOLD, (-.235, .155) if far else (-.235, -.04, .155))
-    wrap(-.21, .13, 96, .017, CLOTH, (-.21, .13) if far else (-.21, -.04, .13))
+    if not far: wrap(-.235, .155, 104, .012, GOLD, None)
+    wrap(-.21, .13, 96, .017, CLOTH, None)
     lift = {-.185: .085, -.13: .055, -.05: .030, .04: .034, .095: .075} if not far else {-.185: .08, -.05: .03, .095: .07}; zs = sorted(lift)
     def seat(a, z):
         q = abs(a) / 78; o = .024 + lift[z] * max(0, 1 - q * 1.25) ** .8; p = V(hide(z * (1 - .32 * q ** 2) - .012, a, o)); return p
@@ -360,7 +358,6 @@ def horse(K, far):
     for z, f in ((zs[0], 1), (zs[-1], -1)): E = [seat(a, z) for a in ang(78)]; D = [V(hide(z * (1 - .32 * (a / 78) ** 2) - .012, a, .012)) for a in ang(78)]; k.strip(*((E, D) if f > 0 else (D, E)), shade(SADDLE, .8))
     if not far:
         g = [hide(-.03, a, .015) for a in range(75, 290, 35)]; g2 = [hide(.02, a, .015) for a in range(75, 290, 35)]; k.strip(g, g2, shade(SADDLE, .8))
-        for s in (1, -1): k.rod([hide(.0, s * 74, .030), hide(.0, s * 118, .030)], .006, SADDLE, 3); q = V(hide(.0, s * 118, .030)); k.rod([q, q + V((0, -.055, -.032)), q + V((0, -.055, .032)), q], .006, GOLD, 3)
     def hoop(zs, ys, tassels):
         """strap lying round the chest or the rump, with gold drops"""
         for s in (1, -1):
@@ -370,38 +367,40 @@ def horse(K, far):
                 for z, y in zip(zs, ys):
                     c, rx, ry = torso(z); e = (y + dy - c) / max(ry, 1e-3); x = rx * math.sqrt(max(0, 1 - e * e)); end = abs(z) > .40; r.append((s * (x + .012), y + dy, z + math.copysign(.012, z) * end))
                 r.append((0, ys[-1] + dy, zs[-1] + math.copysign(.040, zs[-1]))); rows.append(r)
-            f = (s > 0) != (zs[-1] > 0); k.strip(*(rows if not f else rows[::-1]), SADDLE)
+            f = (s > 0) == (zs[-1] > 0); k.strip(*(rows if not f else rows[::-1]), SADDLE)
             if not far:
-                for i in tassels: p = V(rows[0][i]) + V((s * .004, .004, 0)); k.tube([p, p + V((s * .006, -.050, 0))], [.005, .016], GOLD, 4, (False, True))
-    hoop((.13, .24, .34, .41, .455) if not far else (.13, .30, .45), (1.02, .985, .955, .945, .945) if not far else (1.02, .965, .945), (1, 2, 3)); hoop((-.20, -.30, -.40, -.465) if not far else (-.20, -.38, -.47), (1.01, .995, .985, .98) if not far else (1.01, .985, .98), (1, 2))
+                for i in tassels: p = V(rows[0][i]) + V((s * .004, .004, 0)); k.tube([p, p + V((s * .006, -.050, 0))], [.006, .019], GOLD, 3, (False, True))
+    hoop((.13, .24, .34, .41, .455) if not far else (.13, .30, .45), (1.02, .985, .955, .945, .945) if not far else (1.02, .965, .945), (1, 2)); hoop((-.20, -.30, -.40, -.465) if not far else (-.20, -.38, -.47), (1.01, .995, .985, .98) if not far else (1.01, .985, .98), (1, 2))
     # foot and twisted pole: a light and a dark thread on six corners
-    p = K('pole'); sides = 6 if not far else 4; seg = 10; brass = aged(BRASS, 0, .05, RUST, .3)
-    p.turned([(.27, 0), (.27, .028), (.255, .040), (.13, .052), (.075, .075), (.055, .085), (.050, .11), (.030, .12)] if not far else [(.27, 0), (.25, .04), (.06, .08), (.03, .12)], brass, 14 if not far else 8)
+    for f in k.F:                                                                    # the whole horse a size up, round its middle
+        for v in f: v.x *= 1.12; v.y = .95 + (v.y - .95) * 1.14; v.z *= 1.14
+    p = K('pole'); sides = 6 if not far else 4; brass = aged(BRASS, 0, .05, RUST, .3)
+    p.turned([(.27, 0), (.27, .030), (.250, .045), (.080, .070), (.055, .105), (.030, .12)] if not far else [(.27, 0), (.25, .04), (.06, .08), (.03, .12)], brass, 10 if not far else 8)
     def turn(y0, y1, m):
-        R = [[(.030 * math.sin(a), y0 + (y1 - y0) * j / m, .030 * math.cos(a)) for a in ((i + j * .5) * math.tau / sides for i in range(sides))] for j in range(m + 1)]
+        R = [[(.036 * math.sin(a), y0 + (y1 - y0) * j / m, .036 * math.cos(a)) for a in ((i + j * .6) * math.tau / sides for i in range(sides))] for j in range(m + 1)]
         for a, b in zip(R, R[1:]):
-            for i in range(sides): c = lit(BRASS, 1.25 if i % 3 == 0 else .70 if i % 3 == 1 else .95); j = (i + 1) % sides; p.face((a[i], a[j], b[j], b[i]), c)
+            for i in range(sides): c = lit(BRASS, (1.25, .95, .66)[i % 3]); j = (i + 1) % sides; p.face((a[i], a[j], b[j], b[i]), c)
     if far: p.rod([(0, .12, 0), (0, 2.08, 0)], .030, BRASS, 4)
-    else: turn(.12, .82, 9); turn(.82, 1.10, 1); turn(1.10, 2.055, 12)
-    p.turned([(.030, 2.055), (.046, 2.065), (.046, 2.085), (.030, 2.095), (.052, 2.125), (.058, 2.150), (.040, 2.185), (0, 2.20)] if not far else [(.03, 2.08), (.058, 2.14), (0, 2.20)], lit(BRASS, 1.1), 8 if not far else 4)
+    else: turn(.12, .74, 6); turn(.74, 1.03, 1); turn(1.03, 2.055, 10)
+    p.turned([(.030, 2.045), (.050, 2.060), (.050, 2.080), (.036, 2.090), (.062, 2.130), (.050, 2.180), (0, 2.20)] if not far else [(.03, 2.08), (.058, 2.14), (0, 2.20)], lit(BRASS, 1.1), 7 if not far else 4)
 
 # ---------- floor lamp
 def lamp(K, far):
     k = K('dream_floor_lamp'); n = 14 if not far else 6; brass = aged(BRASS, 0, .06, RUST, .35)
-    k.turned([(.205, 0), (.205, .022), (.190, .036), (.110, .048), (.060, .070), (.034, .078), (.034, .10), (.019, .115)] if not far else [(.205, 0), (.19, .035), (.03, .08), (.019, .115)], brass, n)
+    k.turned([(.205, 0), (.205, .022), (.190, .036), (.110, .048), (.060, .070), (.040, .078), (.040, .10), (.024, .115)] if not far else [(.205, 0), (.19, .035), (.03, .08), (.024, .115)], brass, n)
     y0, y1, r0, r1 = 1.255, 1.665, .285, .180
-    k.turned([(.019, .115), (.017, 1.10), (.030, 1.112), (.030, 1.13), (.020, 1.145), (.034, 1.17), (.022, 1.205), (.022, 1.30)] if not far else [(.019, .115), (.018, 1.14), (.03, 1.17), (.02, 1.30)], [lit(BRASS, .95)] + [lit(BRASS, 1.15)] * 6, 8 if not far else 4)
+    k.turned([(.024, .115), (.021, 1.07), (.036, 1.082), (.036, 1.10), (.025, 1.115), (.044, 1.15), (.027, 1.195), (.022, 1.30)] if not far else [(.024, .115), (.022, 1.12), (.04, 1.15), (.022, 1.30)], [lit(BRASS, .95)] + [lit(BRASS, 1.15)] * 6, 8 if not far else 4)
     g = K('shade', 'glow_shade'); g.paint = True; m = 18 if not far else 8; ring = lambda r, y, d=0, off=0: [((r + (d if i % 2 else 0)) * math.sin(a), y, (r + (d if i % 2 else 0)) * math.cos(a)) for i, a in ((i, (i + off) * math.tau / (m * (2 if d else 1))) for i in range(m * (2 if d else 1)))]
     if far: g.strip(ring(r0, y0), ring(r1, y1), (1, 1, 1), True); g.face(ring(r1, y1), (.8, .8, .8)); g.face(ring(r0, y0)[::-1], (1, 1, 1)); return
     A, D = ring(r0, y0, .011), ring(r1, y1, .008)
-    for i in range(len(A)): j = (i + 1) % len(A); a, b = (1, .80) if i % 2 else (.80, 1); g.face((A[i], A[j], D[j], D[i]), [(x, x * .97, x * .92) for x in (a, b, b, a)])
+    for i in range(len(A)): j = (i + 1) % len(A); a, b = (1, .68) if i % 2 else (.68, 1); g.face((A[i], A[j], D[j], D[i]), [(x, x * .97, x * .92) for x in (a, b, b, a)])
     g.strip(ring(r1 - .006, y1), ring(r0 - .006, y0), (1, 1, 1), True)
     for r, y, h in ((r0, y0, .018), (r1, y1 - .014, .016)):                           # trim at both edges
         d = .016; P, Q = ring(r + d, y - .004), ring(r + d - .004, y + h); k.strip(P, Q, lit(BRASS, 1.35), True); k.strip(ring(r - .008, y - .004), P, lit(BRASS, .9), True); k.strip(Q, ring(r - .008, y + h), lit(BRASS, 1.5), True)
     for i in range(3): a = i * math.tau / 3 + .4; k.rod([(.0, 1.655, .0), (r1 * math.sin(a), 1.655, r1 * math.cos(a))], .005, BRASS, 3)
     k.rod([(0, 1.30, 0), (0, 1.66, 0)], .007, BRASS, 3); k.turned([(.007, 1.655), (.018, 1.672), (.018, 1.685), (0, 1.70)], lit(BRASS, 1.1), 6)
     g.turned([(0, 1.375), (.030, 1.395), (.038, 1.43), (.022, 1.475), (.014, 1.50)], (1, 1, 1), 6)                                       # bulb
-    k.rod([(.10, 1.33, .09), (.10, 1.085, .09)], .003, BRASS, 3); k.rod([(.022, 1.29, .012), (.10, 1.33, .09)], .004, BRASS, 3); k.turned([(0, 1.050), (.011, 1.066), (0, 1.09)], lit(BRASS, 1.2), 5, (.10, .09))
+    k.rod([(.10, 1.33, .09), (.10, 1.06, .09)], .0045, BRASS, 3); k.rod([(.022, 1.29, .012), (.10, 1.33, .09)], .004, BRASS, 3); k.turned([(0, 1.020), (.015, 1.042), (0, 1.072)], lit(BRASS, 1.2), 5, (.10, .09))
 
 # ---------- lights: suggested values for three.js physical lights at exposure 1, not measured in a game
 def light(at, k, intensity, reach, aim=None, angle=None, color=None): return dict(name='light_1', at=list(at), **({'aim': list(aim)} if aim else {}), type='spot' if aim else 'point', kelvin=k, color=color or kelvin(k), intensity=intensity, range=reach, **({'angle': angle} if aim else {}))
@@ -424,13 +423,13 @@ def finish(path, light, turn):
         g['scenes'][g.get('scene', 0)]['nodes'].append(len(g['nodes'])); g['nodes'].append(n)
     glb.save(path, g, blob)
 
-GLOW = dict(glow_sign=('EFE3C2', 'FFDF9E', .85), glow_screen=('BFD9DA', 'A9DEE0', .8), glow_panel=('F4E9CF', 'FFEBC0', .85), glow_shade=('EBD3A2', 'E09A4C', .55))       # colour, light, strength
+GLOW = dict(glow_sign=('C9BC98', 'FFE3A8', .62), glow_screen=('B4CFD0', 'BCE6E6', .58), glow_panel=('CFC3A4', 'FFE9BC', .66), glow_shade=('E6D8B8', 'FFDCA0', .42))       # colour, light, strength
 def build(name, out, far):
     bpy.ops.wm.read_factory_settings(use_empty=True); made = {}
     def mats(n):
         if n not in made:
             made[n] = m = bpy.data.materials.new(n); m.use_backface_culling = True; b = m.node_tree.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = .68
-            tint = n == 'dream_paint' or n == 'glow_shade'
+            tint = n in ('dream_paint', 'glow_shade', 'glow_screen')
             if n == 'dream_glass': b.inputs['Base Color'].default_value = (*rgb('C6DEDC'), 1); b.inputs['Alpha'].default_value = .22; b.inputs['Roughness'].default_value = .1
             elif n in GLOW: c, e, k = GLOW[n]; b.inputs['Base Color'].default_value = (*rgb(c), 1); b.inputs['Roughness'].default_value = .45; b.inputs['Emission Color'].default_value = (*shade(rgb(e), k), 1); b.inputs['Emission Strength'].default_value = 1
             if tint:
