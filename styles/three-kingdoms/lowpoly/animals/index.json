@@ -1,0 +1,51 @@
+{
+ "units": "metres",
+ "up": "+y",
+ "zh": "動物",
+ "items": {
+  "horse_body": {
+   "zh": "馬身",
+   "file": "horse_body.glb",
+   "mid": "horse_body_mid.glb",
+   "far": "horse_body_far.glb",
+   "tris": 4965,
+   "tags": [
+    "animal",
+    "mammal"
+   ]
+  },
+  "horse_leg": {
+   "zh": "馬腿",
+   "file": "horse_leg.glb",
+   "mid": "horse_leg_mid.glb",
+   "far": "horse_leg_far.glb",
+   "tris": 780,
+   "tags": [
+    "animal",
+    "mammal"
+   ]
+  },
+  "horse_leg_front": {
+   "zh": "馬前腿",
+   "file": "horse_leg_front.glb",
+   "mid": "horse_leg_front_mid.glb",
+   "far": "horse_leg_front_far.glb",
+   "tris": 984,
+   "tags": [
+    "animal",
+    "mammal"
+   ]
+  },
+  "horse_leg_back": {
+   "zh": "馬後腿",
+   "file": "horse_leg_back.glb",
+   "mid": "horse_leg_back_mid.glb",
+   "far": "horse_leg_back_far.glb",
+   "tris": 984,
+   "tags": [
+    "animal",
+    "mammal"
+   ]
+  }
+ }
+}

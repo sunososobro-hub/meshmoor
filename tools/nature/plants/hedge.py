@@ -100,6 +100,6 @@ N_LEAFLETS = 14
 if __name__ == '__main__':
     idx = os.path.join(ROOT, 'index.json'); I = json.load(open(idx, encoding='utf8')); it = I['categories']['nature']['items']
     for n in sys.argv[1:] or ['hedge_box', 'potted_palm_mid']:
-        f = os.path.join(ROOT, 'nature', n + '.glb'); m = Green(n); globals()[n](m); tri, size = m.save(f); print(n, tri, size, os.path.getsize(f))
+        f = os.path.join(ROOT, 'nature/pots', n + '.glb'); m = Green(n); globals()[n](m); tri, size = m.save(f); print(n, tri, size, os.path.getsize(f))
         if n in it: it[n].update(tris=tri, size=size)
     json.dump(I, open(idx, 'w', encoding='utf8'), ensure_ascii=False, indent=1)

@@ -1,6 +1,6 @@
 """Bare rock for land that is too steep for grass: a patch about 14 m wide and 6 m deep that is laid on the slope like a cloth, so it never floats.
   python3 tools/nature/stones/bank_face.py && python3 tools/bake.py styles/modern/realistic/nature/bank/bank_face_*.glb          needs numpy, Pillow, meshoptimizer
-It is the face of ../slate_cliff (tools/nature/stones/valley_field.py), leaned back to a slope of LEAN and stored without that slope: y = height over the slope.
+It is the face of ../valley/slate_cliff (tools/nature/stones/valley_field.py), leaned back to a slope of LEAN and stored without that slope: y = height over the slope.
 Whoever draws it adds the slope of the ground again (y += rise * way), as `createForestAround` of partmoor does with `lean`; at LEAN it is the cliff again,
 between 0.9 and 2.2 it still looks like one. -z is uphill. The rim lies under the ground on all sides: overlap the patches.
 `_b` is the same rock seen in a mirror. Three levels, one picture. NORMAL has 0.8 x the lean taken off along z, because that is what partmoor's shader adds"""
@@ -16,7 +16,7 @@ T = {5126: '<f4', 5123: '<u2', 5125: '<u4', 5121: 'u1', 5122: '<i2', 5120: 'i1'}
 step = lambda v, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1))
 unit = lambda a: a / np.maximum(np.linalg.norm(a, axis=1, keepdims=True), 1e-9)
 
-b = open(f'{NAT}/slate_cliff_mid.glb', 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); at = 28 + l
+b = open(f'{NAT}/valley/slate_cliff_mid.glb', 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); at = 28 + l
 def read(i): a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; n = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3}[a['type']]; t = np.dtype(T[a['componentType']]); o = at + v.get('byteOffset', 0) + a.get('byteOffset', 0); return np.ndarray((a['count'], n), t, b, o, (v.get('byteStride', t.itemsize * n), t.itemsize)).astype(float)
 p = j['meshes'][0]['primitives'][0]; P, N, U, I = (read(q) for q in (p['attributes']['POSITION'], p['attributes']['NORMAL'], p['attributes']['TEXCOORD_0'], p['indices'])); I = I.astype(np.uint32).reshape(-1, 3)
 I = I[(U[I][:, :, 1] < .955).all(1)]        # without the tufts of grass, whose colours lie along the lower edge of the picture

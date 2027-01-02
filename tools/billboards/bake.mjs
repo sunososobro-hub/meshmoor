@@ -4,7 +4,9 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const require = createRequire(import.meta.url), ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), OUT = 'styles/modern/realistic/billboards', { chromium } = require(process.env.PLAYWRIGHT || 'playwright');
 const N = 'styles/modern/realistic/nature/', T = 'styles/taiwan/lowpoly/nature/';
-const TREES = [['tree_broadleaf_tall', '高闊葉樹', N + 'tree_broadleaf_tall.glb'], ['tree_broadleaf_wide', '寬闊葉樹', N + 'tree_broadleaf_wide.glb'], ['cedar', '杉樹', T + 'cedar.glb'], ['banyan', '榕樹', T + 'banyan.glb'], ['court_tree', '庭院樹', T + 'court_tree.glb'], ['palm', '椰子樹', T + 'palm.glb'], ['acacia', '相思樹', T + 'acacia.glb'], ['betel_palm', '檳榔樹', T + 'betel_palm.glb']];
+const TREES = [['tree_broadleaf_tall', '高闊葉樹', N + 'forest/tree_broadleaf_tall.glb'], ['tree_broadleaf_wide', '寬闊葉樹', N + 'forest/tree_broadleaf_wide.glb'], ['cedar', '杉樹', T + 'cedar.glb'], ['banyan', '榕樹', T + 'banyan.glb'], ['court_tree', '庭院樹', T + 'court_tree.glb'], ['palm', '椰子樹', T + 'palm.glb'], ['acacia', '相思樹', T + 'acacia.glb'], ['betel_palm', '檳榔樹', T + 'betel_palm.glb'],
+  // the leafy ones of nature/farm/; those above stay for games that draw the simple models
+  ['farm_acacia', '相思樹（寫實）', N + 'farm/acacia.glb'], ['farm_betel_palm', '檳榔樹（寫實）', N + 'farm/betel_palm.glb']];
 const only = process.env.BILLBOARD_ONLY?.split(',').filter(Boolean);
 if (only && (!only.length || only.some(n => !TREES.some(t => t[0] === n)))) throw new Error('Unknown BILLBOARD_ONLY tree');
 const selected = only ? TREES.filter(t => only.includes(t[0])) : TREES;
@@ -24,7 +26,7 @@ for (const [name, zh, file] of selected) {
     let sum = [0, 0, 0], n = 0; for (let i = 0; i < S * S; i++) if (col.data[i * 4 + 3] > 200) { for (let c = 0; c < 3; c++) sum[c] += col.data[i * 4 + c]; n++ } spread(col, sum.map(q => q / n)); spread(nor, [128, 128, 255]);
     // Thin palm leaflets disappear in far mips. Extend the alpha edge by at most
     // one 512px texel, using the already padded colour/normal, not a new layer.
-    if (name === 'betel_palm') {
+    if (name.endsWith('betel_palm')) {
       const alpha = Uint8Array.from({ length: S * S }, (_, i) => col.data[i * 4 + 3]);
       for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
         let a = alpha[y * S + x];
@@ -41,7 +43,20 @@ for (const [name, zh, file] of selected) {
   for (const k of ['c', 'n']) fs.writeFileSync(`/tmp/${name}_${k}.rgba`, Buffer.from(r[k], 'base64')); items[name] = { zh, color: `${name}_c.webp`, normal: `${name}_n.webp`, from: file, height: +r.height.toFixed(2), fill: +r.fill.toFixed(3) }; console.log(name, items[name].fill)
 }
 await b.close(); srv.close(); fs.mkdirSync(path.join(ROOT, OUT), { recursive: true });
-const { execFileSync } = await import('node:child_process'); execFileSync('python3', ['-c', `import sys\nfrom PIL import Image\nfor n in sys.argv[2:]:\n  for k,q in(('c',88),('n',90)):\n    im=Image.frombytes('RGBA',(512,512),open(f'/tmp/{n}_{k}.rgba','rb').read());(im if k=='c' else im.convert('RGB')).save(f'{sys.argv[1]}/{n}_{k}.webp',quality=q,method=6,exact=True)`, path.join(ROOT, OUT), ...Object.keys(items)]);
+const { execFileSync } = await import('node:child_process');
+// Alpha is stored without loss, and ragged leaf edges in 256 steps of it weigh more than the colours: these keep fewer steps,
+// and a pixel is made solid where the 3x3 around it is on average more than `solid` (pin holes within the crown). [steps of alpha, colour quality, solid]
+const LIGHT = { farm_acacia: [8, 65, .7], farm_betel_palm: [16, 88, 1] };
+execFileSync('python3', ['-c', `import sys,json
+from PIL import Image,ImageChops,ImageFilter
+light=json.loads(sys.argv[2])
+for n in sys.argv[3:]:
+  steps,quality,solid=light.get(n,(256,88,1))
+  for k,q in(('c',quality),('n',90)):
+    im=Image.frombytes('RGBA',(512,512),open(f'/tmp/{n}_{k}.rgba','rb').read())
+    if k=='c' and steps<256:
+      a=im.getchannel('A'); im.putalpha(ImageChops.lighter(a,a.filter(ImageFilter.BoxBlur(1)).point(lambda m:255*(m>255*solid))).point([round(round(a/255*(steps-1))*255/(steps-1)) for a in range(256)]))
+    (im if k=='c' else im.convert('RGB')).save(f'{sys.argv[1]}/{n}_{k}.webp',quality=q,method=6,exact=True)`, path.join(ROOT, OUT), JSON.stringify(LIGHT), ...Object.keys(items)]);
 const indexPath = path.join(ROOT, OUT, 'index.json');
 const previous = only ? JSON.parse(fs.readFileSync(indexPath, 'utf8')).items : {};
 fs.writeFileSync(indexPath, JSON.stringify({ about: 'Flat tree pictures, 512 px, made by tools/billboards/bake.mjs from our own models. fill = part of the picture height the tree takes: draw the square at height / fill.', items: { ...previous, ...items } }, null, 1) + '\n');

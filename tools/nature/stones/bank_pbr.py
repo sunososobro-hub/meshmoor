@@ -1,6 +1,6 @@
 """The stones of nature/bank/ and the earth_bank, on one set of PBR maps (ticket 343).
   python3 tools/nature/stones/bank_pbr.py     writes bank_{boulder,slab,shard}{,_mid,_far}.glb, earth_bank{,_mid,_far}.glb, tex/bank_stone_{c,n,orm}.webp
-Needs bpy. The stones keep the shape of ../slate_*.glb; the earth mound is grown here. Colour and fine relief come from
+Needs bpy. The stones keep the shape of ../valley/slate_*.glb; the earth mound is grown here. Colour and fine relief come from
 base/textures/ground (cliff_rock = ambientCG Rock023, dirt = Ground103, gravel = gravel_* of textures.py; all CC0).
 Base colour has no light or shade in it; occlusion is in the R of the orm map, roughness in G."""
 import bpy, bmesh, io, json, math, os, struct, subprocess, sys
@@ -19,7 +19,7 @@ TRIS = {'bank_boulder': (398, 198, 104), 'bank_slab': (398, 196, 68), 'bank_shar
 
 def source(kind):
     """the dense slate stone: positions (y up) and triangles"""
-    b = open(f'{NAT}/slate_{kind}.glb', 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); at = 28 + l
+    b = open(f'{NAT}/valley/slate_{kind}.glb', 'rb').read(); l = struct.unpack('<I', b[12:16])[0]; j = json.loads(b[20:20 + l]); at = 28 + l
     T = {5126: '<f4', 5123: '<u2', 5125: '<u4'}
     def read(i):
         a = j['accessors'][i]; v = j['bufferViews'][a['bufferView']]; n = {'SCALAR': 1, 'VEC3': 3}[a['type']]; t = np.dtype(T[a['componentType']]); o = at + v.get('byteOffset', 0) + a.get('byteOffset', 0)

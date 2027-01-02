@@ -74,4 +74,4 @@ if __name__ == '__main__':
         if ONLY and nm != ONLY: continue
         reset(); size, ao = globals()[nm]()
         if LOOK: look(f'{W}/look_{nm}.jpg', e, (0, 20 if nm == 'forest_slope' else 0, z), fov=52 if size == 2048 else 36, size=(800, 540)); print(nm, sum(tri(o.data) for o in PARTS)); continue
-        J = bake(list(PARTS), nm, size, ao_dist=ao, samples=32, quality=85); P = f'{OUT}/nature/{nm}'; info[nm] = write(P + '.glb', J, nm); info[nm]['tris_mid'] = write(P + '_mid.glb', J, nm, decimate=.25)['tris']; info[nm]['tris_far'] = write(P + '_far.glb', J, nm, decimate=.07)['tris']; json.dump(info, open(f'{W}/info_river.json', 'w'))
+        J = bake(list(PARTS), nm, size, ao_dist=ao, samples=32, quality=85); P = f'{OUT}/nature/valley/{nm}'; os.makedirs(os.path.dirname(P), exist_ok=True); info[nm] = write(P + '.glb', J, nm); info[nm]['tris_mid'] = write(P + '_mid.glb', J, nm, decimate=.25)['tris']; info[nm]['tris_far'] = write(P + '_far.glb', J, nm, decimate=.07)['tris']; json.dump(info, open(f'{W}/info_river.json', 'w'))

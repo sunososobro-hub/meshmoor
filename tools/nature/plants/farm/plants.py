@@ -60,24 +60,31 @@ def card(m, p, d, side, w, h, cell, normal, light, phase, rows=1, bend=0., fold=
     sheet(m, np.array(M), sd, u2, [w] * (rows + 1), cell, normal, light, phase, lambda v, x: stiff[0] + (stiff[1] - stiff[0]) * v, (0, .5, 1) if wide else (0, 1), fold, flip=flip)
 
 # ---------- betel palm ----------
-def betel(kind):
-    """a slim ringed trunk, a green sleeve, and a small crown of great feathers that stand up when young and hang when old"""
-    m, near = Mesh(), kind == ''; r = np.random.default_rng(3); lean = lambda y: V(.05 * math.sin(y * .42), 0, .05 * math.sin(y * .33 + 1)) - V(0, 0, .05 * math.sin(1)); ST, SH = 7.05, 7.95
-    ys = [-.18, .12, .6, 2.4, 4.6, ST] if near else [-.18, .5, ST]; R = np.interp(ys, [-.2, .12, .6, 2.4, 7.05], [.170, .135, .108, .098, .080]); tube(m, [lean(y) + UP * y for y in ys], R, 10 if near else 5, 'betel', [.62, .80, .95, .98, .92, .66] if near else [.66, .92, .72])
-    ys = [ST - .02, ST + .10, ST + .5, SH + .08] if near else [ST, ST + .2, SH + .05]; tube(m, [lean(y) + UP * y for y in ys], [.088, .116, .098, .056] if near else [.092, .112, .058], 8 if near else 4, 'shaft', [.74, .94, .86, .55] if near else [.85, .9, .6])
-    hub = lean(SH) + UP * SH; n = 13 if near else 12; cen = hub + UP * .1
-    def light(tone, old): return lambda p, v, x: np.clip((.40 + .62 * min(1, np.linalg.norm(p - hub) / 1.5) ** .85) * tone * (1 - .16 * old) * (1 if x else .97), .15, 1)
-    def normal(p, up, s, f): return nz(up * .9 + s * .30 + nz(p - cen + UP * .25) * .5 + UP * .2)
+def plume(m, M, side, up, W, cell, rise, drop, normal, light, phase, flip):
+    """a feather whose leaflets go out from the rib and then hang: five points across, rise = angle of the inner half, drop = of the outer half, at every point of the rib"""
+    n = len(M); X, N, U, T, C = [], [], [], [], []
     for i in range(n):
-        u = (i + .5) / n; a = i * 2.39996 + r.uniform(-.16, .16); L = 2.30 * r.uniform(.93, 1.05) * (1 - .10 * abs(u - .45)); e = 1.44 - 1.28 * u ** .9 + r.uniform(-.06, .06); hang = (.95 + .75 * u) * r.uniform(.92, 1.1); ph, tone, tw = r.random(), r.uniform(.90, 1.08), r.uniform(-.55, .55); cell = ('frond_a', 'frond_b')[i % 2]; fl = r.random() < .5
-        seg = 6 if near else 3; M, sd, up = bow(hub - UP * (.02 + .10 * u), a, e, L, seg, hang, tw, 1.35); T = np.linspace(0, 1, seg + 1); wide = L * .44; fold = -.18 - .55 * T - .25 * u if near else -.35 - .3 * T
-        sheet(m, M, sd, up, [wide] * (seg + 1), cell, normal, light(tone, u), ph, lambda v, x: .08 + .55 * v + .30 * x, fold=fold, flip=fl)
-        if near:                                       # leaflets do not lie in one plane: a second, narrower row that stands up in a V
-            q = slice(1, None); sheet(m, M[q], sd[q], up[q], [wide * .80] * seg, ('frond_b', 'frond_a')[i % 2], lambda p, up, s, f: nz(up * .8 - s * .35 + nz(p - cen) * .4 + UP * .3), light(tone * 1.06, u), ph, lambda v, x: .08 + .55 * v + .30 * x, fold=.42 - .40 * T[1:], vs=T[1:], flip=not fl)
-    M, sd, up = bow(hub - UP * .05, 1.0, 1.50, 1.75, 2 if near else 1, .12); sheet(m, M, sd, up, [.16] * len(M), 'frond_a', normal, lambda p, v, x: .95, .5, lambda v, x: .1 + .4 * v, us=(0, 1), uspan=(.36, .64))           # the spear: the next leaf, still closed
-    for i in range(3 if near else 2):                   # fruit under the sleeve
-        a = .6 + i * 2.2; o = V(math.cos(a), 0, math.sin(a)); p = lean(ST) + UP * (ST - .01) + o * .07
-        for k in range(2 if near else 1): card(m, p, nz(o * (.50 - .12 * k) - UP * .9), np.cross(o, UP) * (1 - k) + o * k, .52, .62, 'nuts', lambda p, up, s, f: nz(o + UP * .35), lambda p, v, x: .62 + .3 * v, .3 * i, 2 if near else 1, .18 * (1 - k), stiff=(.0, .12))
+        v = i / (n - 1)
+        for x in (-1, -.5, 0, .5, 1):
+            s, e = np.sign(x), abs(x); q = side[i] * s; a = q * math.cos(rise[i]) + up[i] * math.sin(rise[i]); b = q * math.cos(drop[i]) + up[i] * math.sin(drop[i]); p = M[i] + (a * min(e, .5) + b * max(0, e - .5)) * W[i] / 2; X.append(p); N.append(nz(normal(p, up[i], q * e, 0))); u = (x + 1) / 2; U.append(uv(cell, 1 - u if flip else u, v)); T.append((.08 + .50 * v + .34 * e, phase)); C.append(light(p, v, e))
+    m.add(X, N, U, T, np.array(C), [t for k in range(n - 1) for x in range(4) for q in [k * 5 + x] for t in ((q, q + 1, q + 5), (q + 1, q + 6, q + 5))])
+def betel(kind):                                       # (.84: what the crown is drawn in by to fill the box; trunk and sleeve keep their thickness)
+    """a slim ringed trunk, a green sleeve, and a crown of long feathers: each arches over, its leaflets hang from the rib like a curtain"""
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(3); lean = lambda y: V(.05 * math.sin(y * .42), 0, .05 * math.sin(y * .33 + 1)) - V(0, 0, .05 * math.sin(1)); ST, SH = 7.05, 7.95
+    ys = [-.18, .12, .6, 2.4, 4.6, ST] if near else [-.18, .5, ST]; R = np.interp(ys, [-.2, .12, .6, 2.4, 7.05], [.170, .135, .108, .098, .080]) / .84; tube(m, [lean(y) + UP * y for y in ys], R, 10 if near else 5, 'betel', [.62, .80, .95, .98, .92, .66] if near else [.66, .92, .72])
+    ys = [ST - .02, ST + .10, ST + .5, SH + .08] if near else [ST, ST + .2, SH + .05]; tube(m, [lean(y) + UP * y for y in ys], np.array([.088, .116, .098, .056] if near else [.092, .112, .058]) / .84, 8 if near else 4, 'shaft', [.74, .94, .86, .55] if near else [.85, .9, .6])
+    hub = lean(SH) + UP * SH; n = 14 if near else 12; cen = hub + UP * .1
+    def light(tone, old): return lambda p, v, x: np.clip((.46 + .58 * min(1, np.linalg.norm(p - hub) / 1.5) ** .85) * tone * (1 - .14 * old) * (1 - .10 * x), .15, 1)
+    def normal(p, up, s, f): return nz(up * .85 + s * .55 + nz(p - cen + UP * .25) * .5 + UP * .25)
+    for i in range(n):
+        u = (i + .5) / n; a = i * 2.39996 + r.uniform(-.16, .16); L = 2.95 * r.uniform(.93, 1.05) * (1 - .12 * abs(u - .55)); e = 1.40 - .92 * u ** .95 + r.uniform(-.06, .06); hang = (1.45 + .75 * u) * r.uniform(.92, 1.08); ph, tone, tw = r.random(), r.uniform(.92, 1.08), r.uniform(-.40, .40); cell = ('frond_a', 'frond_b')[i % 2]; fl = r.random() < .5
+        seg = 5 if near else 3; M, sd, up = bow(hub - UP * (.02 + .10 * u), a, e, L, seg, hang, tw, 1.25); T = np.linspace(0, 1, seg + 1); wide = L * .40
+        if near: plume(m, M, sd, up, [wide] * (seg + 1), cell, .30 - .30 * T - .10 * u, -.55 - .55 * T - .25 * u, normal, light(tone, u), ph, fl)
+        else: sheet(m, M, sd, up, [wide] * (seg + 1), cell, normal, light(tone, u), ph, lambda v, x: .08 + .55 * v + .30 * x, fold=-.30 - .40 * T - .2 * u, flip=fl)
+    M, sd, up = bow(hub - UP * .05, 1.0, 1.50, 1.55, 2 if near else 1, .12); sheet(m, M, sd, up, [.16] * len(M), 'frond_a', normal, lambda p, v, x: .95, .5, lambda v, x: .1 + .4 * v, us=(0, 1), uspan=(.36, .64))           # the spear: the next leaf, still closed
+    for i in range(3 if near else 2):                   # fruit under the sleeve: separate clusters, each on its own stalk
+        a = (.55, 2.35, 4.6)[i]; o = V(math.cos(a), 0, math.sin(a)); p = lean(ST) + UP * (ST - .01 - .06 * (i % 2)) + o * .085; s = (.46, .38, .42)[i] * (1 if near else 1.1)
+        for k in range(2 if near else 1): card(m, p, nz(o * (1.05 if near else .7) - UP * .80), np.cross(o, UP) * (1 - k) + o * k, s * .80, s, 'nuts', lambda p, up, s, f: nz(o + UP * .35), lambda p, v, x: .72 + .28 * v, .3 * i, 3 if near else 1, -.42 * (1 - k) if near else 0, stiff=(.0, .12))
     return fit(m, 'betel_palm')
 
 # ---------- rice ----------

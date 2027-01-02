@@ -145,7 +145,7 @@ def forest_slope(out):
         OV, ON, OU, OF = [], [], [], []; m = 0; a, b = np.meshgrid(np.linspace(-45, 45, gx + 1), np.linspace(0, 1, gy + 1)); b = b * (crest(a) + 1.5) - 2.5 * (1 - b); P = np.stack([a, b, ground(a, b) - .4], -1); N = normals(P); k = np.arange(a.size).reshape(a.shape); f = np.stack([k[:-1, :-1], k[:-1, 1:], k[1:, 1:], k[:-1, :-1], k[1:, 1:], k[1:, :-1]], -1).reshape(-1, 3); OV.append(P.reshape(-1, 3)); ON.append(N.reshape(-1, 3)); OU.append(tile(24, a.ravel() / 45, np.linspace(-1, 1, gy + 1).repeat(gx + 1))); OF.append(f); m = a.size
         for a, b, c, R, i, y in TT: ro = np.array([[math.cos(y), 0, math.sin(y)], [0, 1, 0], [-math.sin(y), 0, math.cos(y)]]); OV.append(D[i][0] @ ro.T * R + (a, b + .62 * R, c + .25 * R)); ON.append(fn[at[i]:at[i + 1]] @ ro.T); OU.append(D[i][1]); OF.append(D[i][2] + m); m += len(D[i][0])
         V, N, U, F = map(np.concatenate, (OV, ON, OU, OF)); U = U * (1, -1) + (0, 1); B = np.array(((-45, -2.5633, -61.826), (45, 60.1127, 3.9438))); a, b = V.min(0), V.max(0); k = (B[1] - B[0]) / (b - a); print('box fitted by', k.round(3)); V = (V - a) * k + B[0]; info['tris' + tag] = len(F)
-        ao = z['ao'].mean(2); finish(f'{out}/nature/{name}{tag}.glb', name, V, N, U, F, z, np.clip(z['c'], 0, 1) * (.6 + .4 * ao[..., None]) * 1.5, ao, lod)
+        ao = z['ao'].mean(2); finish(f'{out}/nature/valley/{name}{tag}.glb', name, V, N, U, F, z, np.clip(z['c'], 0, 1) * (.6 + .4 * ao[..., None]) * 1.5, ao, lod)
     return info
 
 # ---------- Blender: cut down, one chart, bake ----------
@@ -209,7 +209,7 @@ def make(name, out):
         me = lo.data; g = lambda c, at, w, ty=np.float32: (lambda q: (c.foreach_get(at, q), q.reshape(-1, w))[1])(np.empty(len(c) * w, ty)); vi = g(me.loops, 'vertex_index', 1, np.int32).ravel(); U = g(me.uv_layers[0].data, 'uv', 2); U[:, 1] = 1 - U[:, 1]; V = yup(g(me.vertices, 'co', 3))[vi]; N = yup(g(me.corner_normals, 'vector', 3)); F = np.arange(len(vi)).reshape(-1, 3)
         ao = z['ao'].mean(2); c = np.clip(z['c'], 0, 1) * (.62 + .38 * ao[..., None]); orm = np.dstack([ao, np.clip(z['r'][..., 1], .04, 1), ao * 0])
         if o.get('tufts'): w = blades([(fit(p), q) for p, q in o['tufts']], 3 - lod); F = np.concatenate([F, w[3] + len(V)]); V, N, U = [np.concatenate(q) for q in ((V, w[0]), (N, w[1]), (U, w[2]))]; s = strip(size); h = len(s); c[-h:] = s; orm[-h:] = (1, .85, 0); z['n'][-h:] = (.5, .5, 1)
-        finish(f'{out}/nature/{name}{tag}.glb', name, V, N, U, F, z, c, ao, lod, orm); info['tris' + tag] = len(F)
+        finish(f'{out}/nature/valley/{name}{tag}.glb', name, V, N, U, F, z, c, ao, lod, orm); info['tris' + tag] = len(F)
     return info
 if __name__ == '__main__':
     np.seterr(over='ignore')

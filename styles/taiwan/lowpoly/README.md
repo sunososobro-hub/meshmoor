@@ -21,7 +21,7 @@ Low-poly scenery, sorted by folder. Most of it comes from the Yunlian Temple (�
 | `handheld/` | 手持小物 | broom, umbrella, camera, helmet, street snacks |
 | `street/`, `machines/` | 路邊設施、機具 | utility pole, wires, bus stop, cranes, wind turbine; `tools/street/build.py`, `tools/props/outdoor_machines/machines.py` |
 | `construction/` | 蓋房子 | half-built steel high-rise floors to stack, site fence; `tools/buildings/construction/site.py` |
-| `house_parts/` | 房屋零件 | townhouse (透天厝) in pieces: arcade, shutters, walls, windows, air conditioners, tin roofs, water tanks; `tools/buildings/townhouse/build.py` |
+| `house_parts/` | 房屋零件 | townhouse (透天厝) in pieces: arcade, shutters, walls, windows, air conditioners, tin roofs, water tanks; `tools/buildings/townhouse/build.py`. Parts for any outer wall (`balcony`, `window_trim_wide`, `window_trim_half`, `drain_pipe`): origin on the wall face at the bottom middle of the opening, like the windows; `tools/buildings/townhouse/wall_addons.py` |
 | `doors/` | 房門 | one wooden leaf, narrow and wide; origin at the hinge on the floor, the leaf runs along +x, same on both sides. `door_sill_stone`, `door_sill_steel`: the sill, for a 1.4 m opening (scale x for others), origin on the floor in the middle of the opening and of the wall, +z to the street; the leaf stands on the low back 5.5 cm and opens inwards; `tools/buildings/townhouse/door_sills.py` |
 | `signs/` | 店招牌 | 16 shop signs with made-up names: a board over the arcade and a blade sign; placed like a townhouse (front wall z = 0, faces +z), 4.5 m wide. Lettering outlines from Noto Sans CJK TC Black (SIL OFL 1.1) |
 
