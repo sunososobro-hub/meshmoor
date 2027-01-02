@@ -177,7 +177,7 @@ def measure(path, j, blob, read, pictures, o):
         for P, p, flip in prims: f = faces(p, j, blob, len(P)); f = f[:, ::-1] if flip else f; F.append(f + n); n += len(P)
         F = np.concatenate(F); P = np.concatenate([P for P, *_ in prims]); uv = np.concatenate([accessor(j, blob, p['attributes'][name]) for _, p, _ in prims]) @ T.T + move
         if not len(F): rows.append(row(path, i, m, NA, '沒有表面')); continue
-        r, pp = surface(P, uv, F, info, ground, o); phone = small(where, read); add = {'picture': where, 'width': info[0][0], 'height': info[0][1], 'scale': k}
+        r, pp = surface(P, uv, F, info, ground, o); phone = small(where, read); add = {'picture': where, 'content': digest(raw), 'width': info[0][0], 'height': info[0][1], 'scale': k}
         for q in (r, *pp):
             if phone and q.get('low') is not None: q['phone_low'] = q['low'] * min(phone[0] / info[0][0], phone[1] / info[0][1])
         rows.append(row(path, i, m, **r, **add)); pieces += [row(path, i, m, **q, **add) for q in pp]
