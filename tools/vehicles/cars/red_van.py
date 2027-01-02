@@ -37,7 +37,7 @@ ROWS = (.40, .47, .60, .74, .96, 1.13, 1.145, 1.20, 1.88)
 WIDE = line((.40, .842), (.47, .862), (.60, .870), (1.13, .870), (1.145, .853), (1.88, .735))
 NOSE = line((.40, 1.90), (.47, 1.945), (.60, 1.975), (.74, 1.98), (.96, 1.965), (1.20, 1.64), (1.88, 1.15))
 TAIL = line((.40, -2.20), (.47, -2.235), (.60, -2.25), (1.13, -2.25), (1.145, -2.235), (1.88, -2.12))
-FX, FZ = line((.96, .14), (1.20, .085), (1.88, .085)), line((.96, .13), (1.20, .12), (1.88, .12))      # front corner, across and along
+FX, FZ = line((.96, .14), (1.20, .060), (1.88, .060)), line((.96, .13), (1.20, .12), (1.88, .12))      # front corner, across and along
 RX, RZ, BOW_F, BOW_R = .11, .10, .05, .03
 
 def nose(x, y, i=0): return NOSE(y) - BOW_F * (x / .87) ** 2 - i
@@ -147,16 +147,16 @@ def cut_at(P, cols):
 
 COLS = (-.38, 0, .38)
 SIDE_W = [soft(P, .055) for P in (((.20, 1.16), (1.12, 1.16), (.93, 1.80), (.20, 1.80)), ((-.94, 1.16), (.08, 1.16), (.08, 1.80), (-.94, 1.80)), ((-2.06, 1.16), (-1.06, 1.16), (-1.06, 1.80), (-1.965, 1.80)))]     # (z, y)
-WIND = cut_at(soft([(-.715, 1.245), (.715, 1.245), (.632, 1.815), (-.632, 1.815)], .05), COLS)
-BACK = cut_at(soft([(-.625, 1.21), (.625, 1.21), (.565, 1.775), (-.565, 1.775)], .06), COLS)
+WIND = cut_at(soft([(-.762, 1.240), (.762, 1.240), (.664, 1.828), (-.664, 1.828)], .05), COLS)
+BACK = cut_at(soft([(-.625, 1.21), (.625, 1.21), (.585, 1.790), (-.585, 1.790)], .06), COLS)
 AXLES, ARCH, HUB = (1.25, -1.25), .405, .33
-def arch(z, r=ARCH, n=9, base=.40):
+def arch(z, r=ARCH, n=8, base=.40):
     a = math.asin((base - HUB) / r); return [(z + r * math.cos(t), HUB + r * math.sin(t)) for t in (a + (math.pi - 2 * a) * k / n for k in range(n + 1))]
-def side_outline(low=.40):
+def side_outline(low=.40, rows=ROWS):
     """counter-clockwise in (z, y): along the sill from the tail with the wheel arches cut out, up the front edge, back along the roof, down the tail edge"""
     P = [(side_r(low), low)]
-    for z in AXLES[::-1]: P += [q for q in arch(z)[::-1] if q[1] >= low - 1e-6] if low <= .4 else []
-    return P + [(side_f(y), y) for y in ROWS if y >= low] + [(side_r(y), y) for y in ROWS[::-1] if y > low]
+    for z in AXLES[::-1]: P += arch(z, n=8 if low < .45 else 4, base=low)[::-1]
+    return P + [(side_f(y), y) for y in rows] + [(side_r(y), y) for y in rows[:0:-1]]
 
 def dirty(base):
     """road dust: on the sills, more behind the wheels"""
@@ -168,18 +168,17 @@ def dirty(base):
 def shell(k, far=False):
     """body panels, lining, window frames"""
     red = dirty(RED)
-    for inset, color in ((0, red), (.04, LINING)):
+    for inset, color, rows, N in ((0, red, ROWS, 3), (.04, LINING, (.50, .96, 1.20, 1.88), 2)):
         flip = inset > 0
         for s in (1, -1):
-            fill(k, side_outline(), SIDE_W, ROWS, lambda z, y: (s * (WIDE(y) - inset), y, z), color, flip=(s > 0) != flip)
-        def edge(f): return [(-f(y), y) for y in ROWS][::-1] + [(f(y), y) for y in ROWS]
-        fill(k, edge(front_x), [WIND], ROWS, lambda x, y: (x, y, nose(x, y, inset)), color, COLS, flip)
-        fill(k, edge(rear_x), [BACK], ROWS, lambda x, y: (x, y, tail(x, y, inset)), color, COLS, not flip)
-        N = 4                                                 # corners
+            fill(k, side_outline(rows[0], rows), SIDE_W, rows, lambda z, y: (s * (WIDE(y) - inset), y, z), color, flip=(s > 0) != flip)
+        def edge(f): return [(-f(y), y) for y in rows][::-1] + [(f(y), y) for y in rows]
+        fill(k, edge(front_x), [WIND], rows, lambda x, y: (x, y, nose(x, y, inset)), color, COLS, flip)
+        fill(k, edge(rear_x), [BACK], rows, lambda x, y: (x, y, tail(x, y, inset)), color, COLS, not flip)
         for s in (1, -1):
             for fx, fz, sz, rx, rz, d in ((front_x, side_f, 1, FX, FZ, 1), (rear_x, side_r, -1, lambda y: RX, lambda y: RZ, -1)):
                 def ring(y): return [(s * (fx(y) + (rx(y) - inset) * math.sin(a)), y, fz(y) + sz * (rz(y) - inset) * math.cos(a)) for a in (j / N * math.pi / 2 for j in range(N + 1))]
-                for y1, y2 in zip(ROWS, ROWS[1:]): P, Q = ring(y1), ring(y2); P, Q = (P, Q) if (s * d > 0) != flip else (P[::-1], Q[::-1]); k.strip(P, Q, color)
+                for y1, y2 in zip(rows, rows[1:]): P, Q = ring(y1), ring(y2); P, Q = (P, Q) if (s * d > 0) != flip else (P[::-1], Q[::-1]); k.strip(P, Q, color)
     frames = [(H, lambda z, y, o, s=s: (s * (WIDE(y) + o), y, z), s > 0) for H in SIDE_W for s in (1, -1)] + [(WIND, lambda x, y, o: (x, y, nose(x, y) + o), False), (BACK, lambda x, y, o: (x, y, tail(x, y) - o), True)]
     for H, at, flip in frames:                                # rubber: a flat band round the hole, then the hole's own wall down to the lining
         out = [at(*p, .002) for p in grow(H, .016)]; top, low = [at(*p, .007) for p in H], [at(*p, -.04) for p in H]
@@ -194,28 +193,28 @@ def panes(k):
 
 def roof(k, far=False):
     """cream cap with a drip rail; ring by ring inwards from the top edge of the body"""
-    y = 1.88; N = 1 if far else 4; ring = []
+    y = 1.88; N = 1 if far else 3; ring = []
     def corner(s, cx, cz, rx, rz, sz): return [(s * (cx + rx * math.sin(a)), cz + sz * rz * math.cos(a)) for a in (j / N * math.pi / 2 for j in range(N + 1))]
     fr, rr = corner(1, front_x(y), side_f(y), FX(y), FZ(y), 1), corner(1, rear_x(y), side_r(y), RX, RZ, -1)        # front -> side, rear -> side
     mid_f = [] if far else [(x, nose(x, y)) for x in COLS]; mid_r = [] if far else [(x, tail(x, y)) for x in COLS[::-1]]
     ring = mid_f + fr + rr[::-1] + mid_r + [(-x, z) for x, z in rr] + [(-x, z) for x, z in fr[::-1]]               # clockwise from above
     zc = (1.15 - 2.12) / 2; scale = lambda d: [(x - math.copysign(min(d, abs(x)), x) if x else 0, z - math.copysign(d, z - zc)) for x, z in ring]
-    steps = ((0, 1.88), (.05, 1.95), (.30, 1.975)) if far else ((0, 1.872), (-.016, 1.875), (-.016, 1.893), (.004, 1.902), (.028, 1.938), (.085, 1.964), (.26, 1.978))
+    steps = ((0, 1.88), (.05, 1.95), (.30, 1.975)) if far else ((0, 1.870), (-.017, 1.884), (.002, 1.902), (.024, 1.935), (.085, 1.960), (.26, 1.971))
     R = [[(x, h, z) for x, z in scale(d)] for d, h in steps]
-    for a, b in zip(R, R[1:]): k.strip(a[::-1], b[::-1], lambda p: shade(CREAM, .86 if p.y < 1.89 else 1), True)
+    for a, b in zip(R, R[1:]): k.strip(a, b, lambda p: shade(CREAM, .86 if p.y < 1.89 else 1), True)
     top = [(p[0], p[2]) for p in R[-1]]; k_h = steps[-1][1]; fill(k, top[::-1], (), (), lambda x, z: (x, k_h, z), CREAM, flip=True)
     if far: return
-    fill(k, [(x, z) for x, z in scale(.04)], (), (), lambda x, z: (x, 1.90, z), shade(LINING, 1.25))                # headlining
-    for x in (-.50, -.25, .25, .50): rib(k, x, .66 if abs(x) < .4 else .78, -1.86)
-def rib(k, x, z1, z0, h=1.978):
+    fill(k, [(x, z) for x, z in scale(.02)], (), (), lambda x, z: (x, 1.879, z), shade(LINING, 1.25))                # headlining
+    for x in (-.50, -.25, .25, .50): rib(k, x, -.30 if abs(x) < .4 else .78, -1.86)
+def rib(k, x, z1, z0, h=1.971):
     w, t = .030, .009; A, C = [(x - w, h - .003, z1), (x - w * .5, h + t, z1 - .05), (x + w * .5, h + t, z1 - .05), (x + w, h - .003, z1)], [(x - w, h - .003, z0), (x - w * .5, h + t, z0 + .05), (x + w * .5, h + t, z0 + .05), (x + w, h - .003, z0)]
     for i in range(3): k.face((A[i], A[i + 1], C[i + 1], C[i]), CREAM)
     k.face(A[::-1], CREAM); k.face(C, CREAM)
 
 def hatch(k):
     """pop-up roof hatch, hinged in front, open at the back; stays under 2.04"""
-    a, b, w = (.46, 1.994), (-.14, 2.032), .30; h = 1.974
-    k.box((0, h + .004, .16), (.66, .02, .66), TRIM, 0, 'y')
+    a, b, w = (.46, 1.984), (-.14, 2.032), .30; h = 1.968
+    k.box((0, h + .002, .16), (.66, .02, .66), TRIM, 0, 'y'); k.face([(w - .02, h, -.06), (-w + .02, h, -.06), (-w + .02, 2.026, -.06), (w - .02, 2.026, -.06)], DARK)
     P = lambda z, y: [(-w, y, z), (w, y, z)]
     (l0, r0), (l1, r1) = P(*a), P(*b); t = .008
     up = lambda p, d: (p[0], p[1] + d, p[2])
@@ -234,14 +233,14 @@ def flank(k):
     """arch lips, seams, rubbing strip, door rail, handles, side repeaters, tubs"""
     for s in (1, -1):
         at = lambda u, y, o: (s * (WIDE(y) + o), y, -s * u)     # u runs to the right when you look at this side
-        vert = lambda z, y0, y1: [(-s * z, y) for y in (y0,) + tuple(r for r in ROWS if y0 + .01 < r < y1 - .01) + (y1,)]
+        vert = lambda z, y0, y1: [(-s * z, y) for y in (y0,) + tuple(r for r in (.47, .60, 1.13, 1.145) if y0 + .01 < r < y1 - .01) + (y1,)]
         for z, y0, y1 in ((.145, .47, 1.868), (-1.005, .74, 1.868)): band(k, vert(z, y0, y1), .010, LINE, at)
         band(k, [(-s * 1.43, .74), (-s * 1.43, .96), (-s * 1.43, 1.13), (-s * 1.40, 1.145), (-s * 1.31, 1.28)], .010, LINE, at)
         for z0, z1 in ((-.78, .78),):                           # rubbing strip between the wheels
             k.box((s * .876, .665, (z0 + z1) / 2), (.022, .055, z1 - z0), TRIM, .008, 'xX'[s < 0])
         k.box((s * .875, 1.045, -1.56), (.018, .060, 1.00), TRIM, .006, 'xX'[s < 0]); k.face([(s * .8845, y, z) for y, z in (((1.037, -2.04), (1.053, -2.04), (1.053, -1.08), (1.037, -1.08)) if s > 0 else ((1.037, -1.08), (1.053, -1.08), (1.053, -2.04), (1.037, -2.04)))], SILVER)
         k.box((s * .885, 1.01, .33), (.035, .038, .17), RUBBER, .010, 'xX'[s < 0]); k.box((s * .885, .985, .03), (.035, .15, .060), RUBBER, .010, 'xX'[s < 0])
-        k.box((s * .874, .985, 1.60), (.020, .045, .11), AMBER, .006, 'xX'[s < 0])
+        k.box((s * .874, .985, 1.60), (.020, .045, .11), AMBER, 0, 'xX'[s < 0])
         for z in AXLES:
             A, O = arch(z), arch(z, ARCH + .055); x = .870
             lip = [(s * (x + .020), y, q) for q, y in A]; top = [(s * (x + .020), y, q) for q, y in arch(z, ARCH + .030)]; out = [(s * (x - .002 if y > .6 else WIDE(y) - .002), y, q) for q, y in O]; wall = [(s * (WIDE(y) - .005), y, q) for q, y in A]
@@ -249,9 +248,9 @@ def flank(k):
             for P, Q in ((top, out), (lip, top), (wall, lip)): k.strip(*((P, Q) if not f else (Q, P)), red)
             inn = [(s * .55, y, q) for q, y in A]; x1 = [(s * .865, y, q) for q, y in A]; flip = s > 0
             tub = lambda p: mix(DARK, DUST, .10)
-            k.strip(*((inn, x1) if not flip else (x1, inn)), tub); k.face(inn if flip else inn[::-1], tub)          # seen from the wheel
-            A2 = arch(z, ARCH + .02); i2, x2 = [(s * .53, y, q) for q, y in A2], [(s * .83, y, q) for q, y in A2]
-            k.strip(*((x2, i2) if not flip else (i2, x2)), shade(LINING, .75)); k.face(i2[::-1] if flip else i2, shade(LINING, .75))    # seen from the cabin
+            k.strip(*((inn, x1) if flip else (x1, inn)), tub); k.face(inn[::-1] if flip else inn, tub)          # seen from the wheel
+            A2 = arch(z, ARCH + .05, 4); i2, x2 = [(s * .53, y, q) for q, y in A2], [(s * .83, y, q) for q, y in A2]
+            k.strip(*((x2, i2) if flip else (i2, x2)), shade(LINING, .75)); k.face(i2 if flip else i2[::-1], shade(LINING, .75))    # seen from the cabin
 
 def mirror(k, s, far=False):
     c = (s * 1.0, 1.26, 1.10)
@@ -269,20 +268,20 @@ def face_front(k, head):
     """one dark mask across the nose: a lamp at each end, three broad bars between them (own layout, not any maker's)"""
     zf = lambda x, y, o: (x, y, nose(x, y) + o); y0, y1 = .655, .945
     X = (-.79, -.50, -.25, 0, .25, .50, .79); m = lambda x: max(0, abs(x) - .73) * .45
-    low, high = [(x, y0 + (.03 if abs(x) > .7 else 0), nose(x, y0) + .006 - m(x)) for x in X], [(x, y1 - (.02 if abs(x) > .7 else 0), nose(x, y1) + .008 - m(x)) for x in X]
+    low, high = [(x, y0 + (.03 if abs(x) > .7 else 0), nose(x, y0) + .013 - m(x)) for x in X], [(x, y1 - (.02 if abs(x) > .7 else 0), nose(x, y1) + .014 - m(x)) for x in X]
     k.strip(low, high, TRIM)
-    for a, b, o in ((low, [(x, y - .016, z - .010) for x, y, z in low], 1), (high, [(x, y + .016, z - .012) for x, y, z in high], -1)): k.strip(*((b, a) if o > 0 else (a, b)), SILVER)
+    for a, b, o in ((low, [(x, y - .016, z - .016) for x, y, z in low], 1), (high, [(x, y + .016, z - .018) for x, y, z in high], -1)): k.strip(*((b, a) if o > 0 else (a, b)), SILVER)
     for y, t in ((.722, .034), (.800, .034), (.878, .034)):
-        P = [[(x, y + dy, nose(x, y) + dz) for x in (-.475, -.25, 0, .25, .475)] for dy, dz in ((-t / 2, .008), (-t / 2 + .006, .024), (t / 2 - .006, .024), (t / 2, .008))]
+        P = [[(x, y + dy, nose(x, y) + dz) for x in (-.475, -.25, 0, .25, .475)] for dy, dz in ((-t / 2, .010), (-t / 2 + .006, .028), (t / 2 - .006, .028), (t / 2, .010))]
         for a, b in zip(P, P[1:]): k.strip(a, b, SILVER)
     for s in (False, True):
         R = [octo(.64, .80, w, h, c, z, s) for w, h, c, z in ((.300, .262, .030, 1.950), (.290, .252, .030, 2.004), (.262, .222, .026, 2.006), (.246, .206, .024, 1.990))]
         for a, b in zip(R, R[1:]): k.strip(a, b, SILVER, True)
         head.face(R[-1])
         sg = -1 if s else 1                                    # amber corner light
-        P = [[(sg * x, y, z) for x, z in ((.800, 1.935), (.845, 1.885), (.868, 1.810))] for y in (.70, .90)]; k.strip(*(P if not s else (P[0][::-1], P[1][::-1])), AMBER)
-        for y, d in ((.70, -1), (.90, 1)):
-            a = [(sg * x, y, z) for x, z in ((.800, 1.935), (.845, 1.885), (.868, 1.810))]; b = [(sg * (x - .02), y, z - .03) for x, z in ((.800, 1.935), (.845, 1.885), (.868, 1.810))]; k.strip(*((a, b) if (d > 0) != s else (b, a)), shade(AMBER, .7))
+        cor = lambda y, o: [(sg * (front_x(y) + (FX(y) + o) * math.sin(a)), y, side_f(y) + (FZ(y) + o) * math.cos(a)) for a in map(math.radians, (34, 60, 86))]
+        P = [cor(y, o) for y, o in ((.695, 0), (.705, .014), (.74, .014), (.895, .014), (.905, 0))]
+        for a, b in zip(P, P[1:]): k.strip(*((a, b) if not s else (a[::-1], b[::-1])), AMBER)
     for x in (-.24, .24): k.face([zf(x + a, y, .004) for a, y in ((-.19, .612), (.19, .612), (.19, .636), (-.19, .636))], DARK)        # air slots over the bumper
     band(k, [(x, 1.005) for x in (-.70, -.38, 0, .38, .70)], .010, LINE, zf)                                       # service flap under the windscreen
     for s in (-1, 1): band(k, [(s * .70, 1.005), (s * .68, 1.13), (s * .665, 1.17)], .010, LINE, zf)
@@ -290,9 +289,9 @@ def face_front(k, head):
         a, b = V(zf(x0, 1.215, .012)), V(zf(x1, y1 - .05, .014)); k.rod([a, b], .008, RUBBER, 3); k.box(tuple(a), (.05, .03, .03), RUBBER)
 
 def face_rear(k, tails):
-    zr = lambda x, y, o: (-x, y, tail(x, y) - o)               # x to the right when you look at the tail
+    red = dirty(RED); zr = lambda x, y, o: (-x, y, tail(x, y) - o)               # x to the right when you look at the tail
     for s in (-1, 1):
-        cx = s * .74; k.box((cx, 1.02, -2.255), (.146, .516, .082), TRIM, .010, 'Z')
+        cx = s * .74; k.box((s * .747, 1.02, -2.193), (.162, .530, .206), red, .018, 'Z')
         for y0, y1, c, glow in ((1.03, 1.27, None, True), (.915, 1.022, AMBER, False), (.845, .907, WHITE, False), (.77, .837, None, True)):
             A = [(cx - s * 0 + a * .065, y, -2.2995) for a, y in ((1, y0), (-1, y0), (-1, y1), (1, y1))]; O = [(x + (x - cx) * .0, y, -2.290) for x, y, _ in A]
             (tails if glow else k).face(A, c or (1, 1, 1))
@@ -318,18 +317,18 @@ def bumper(k, front):
 
 def under(k):
     """floor, belly, axles, silencer"""
-    for y, c, up in ((.50, FLOOR, True), (.405, DARK, False)):
-        zs = (1.86, 1.25 + .43, 1.25 - .43, -1.25 + .43, -1.25 - .43, -2.18)
-        for i, (a, b) in enumerate(zip(zs, zs[1:])): w = .53 if i in (1, 3) else .83; P = [(-w, y, a), (w, y, a), (w, y, b), (-w, y, b)]; k.face(P if up else P[::-1], c)
+    for y, c, up, e, f, w0, w1 in ((.50, FLOOR, True, .0, .42, .83, .53), (.402, DARK, False, .035, .397, .841, .56)):
+        zs = (1.86 + e, 1.25 + f, 1.25 - f, -1.25 + f, -1.25 - f, -2.165 - e)
+        for i, (a, b) in enumerate(zip(zs, zs[1:])): w = w1 if i in (1, 3) else w0; P = [(-w, y, a), (w, y, a), (w, y, b), (-w, y, b)]; k.face(P if up else P[::-1], c)
     for z in AXLES: k.rod([(-.64, .33, z), (.64, .33, z)], .035, DARK, 5)
-    k.rod([(.30, .36, -.3), (.30, .36, -1.9)], .075, rgb('4B4743'), 6, True); k.rod([(.42, .37, -1.9), (.42, .37, -2.30)], .025, rgb('5A5550'), 6, True); k.box((0, .385, 1.0), (.9, .06, .10), DARK)
+    k.rod([(.30, .36, -.3), (.30, .36, -1.9)], .075, rgb('4B4743'), 5, True); k.rod([(.42, .37, -1.9), (.42, .37, -2.30)], .025, rgb('5A5550'), 4, True); k.box((0, .385, 1.0), (.9, .06, .10), DARK)
 
 def cabin_lamp(k, glow):
-    c = (0, 1.895, -.20); k.box(c, (.20, .024, .12), WHITE, .006, 'Y'); glow.box((0, 1.879, -.20), (.15, .014, .08), (1, 1, 1), .005, 'Y')
+    k.box((0, 1.868, -.20), (.20, .024, .12), WHITE, 0, 'Y'); glow.box((0, 1.852, -.20), (.15, .014, .08), (1, 1, 1), 0, 'Y')
 
 def seat(k, x, z, w, head=True):
-    k.box((x, .60, z), (w * .8, .20, .36), DASH, 0, 'y'); k.box((x, .76, z + .01), (w, .15, .50), SEAT, .035, turn=-4); k.box((x, 1.08, z - .27), (w, .60, .13), SEAT, .035, turn=-10)
-    for dx in ((0,) if head is True else head or ()): k.box((x + dx, 1.475, z - .345), (.25, .17, .095), SEAT2, .03, turn=-8)
+    k.box((x, .60, z), (w * .8, .20, .36), DASH, 0, 'y'); k.box((x, .76, z + .01), (w, .15, .50), SEAT, .035, 'y', -4); k.box((x, 1.08, z - .27), (w, .60, .13), SEAT, .035, 'y', -10)
+    for dx in ((0,) if head is True else head or ()): k.box((x + dx, 1.448, z - .340), (.25, .17, .095), SEAT2, .03, 'y', -8)
 
 def interior(k):
     for s in (1, -1): seat(k, s * .40, .46, .52)
@@ -339,24 +338,24 @@ def interior(k):
     low = [(-.80, .88, 1.06), (.80, .88, 1.06)]; back = [(-.78, .88, 1.60), (.78, .88, 1.60)]
     for a, b in zip([back, low] + R, [low] + R + []): k.strip(a[::-1], b[::-1], DASH)
     for i in (0, 1): P = [low[i]] + [r[i] for r in R] + [back[i]]; k.face(P if i else P[::-1], DASH)
-    k.box((.40, 1.17, 1.20), (.36, .10, .16), shade(DASH, .8), .025, 'y'); k.box((0, .985, 1.045), (.30, .15, .03), shade(DASH, .7), .006, 'Z')
+    k.box((.40, 1.17, 1.20), (.36, .10, .16), shade(DASH, .8), 0, 'y'); k.box((0, .985, 1.045), (.30, .15, .03), shade(DASH, .7), 0, 'Z')
     k.box((0, .69, 1.36), (1.56, .40, .04), LINING, 0, 'yYzxX'); k.face([(x, y, z) for x, y, z in ((.80, .5, 1.55), (-.80, .5, 1.55), (-.78, .88, 1.60), (.78, .88, 1.60))][::1], DASH)
-    c, a = V((.40, 1.13, .90)), math.radians(28); up, side = V((0, math.cos(a), math.sin(a))), V((1, 0, 0)); axis = side.cross(up); n = 14      # steering wheel, driver on the left
+    c, a = V((.40, 1.13, .90)), math.radians(28); up, side = V((0, math.cos(a), math.sin(a))), V((1, 0, 0)); axis = side.cross(up); n = 12      # steering wheel, driver on the left
     ring = [c + (side * math.cos(t) + up * math.sin(t)) * .185 for t in (i * math.tau / n for i in range(n))]
-    q = [[p + ((p - c).normalized() * math.cos(u) + axis * math.sin(u)) * .014 for p in ring] for u in (j * math.tau / 4 for j in range(4))]
-    for j in range(4): k.strip(q[j], q[(j + 1) % 4], RUBBER, True)
+    q = [[p + ((p - c).normalized() * math.cos(u) + axis * math.sin(u)) * .014 for p in ring] for u in (j * math.tau / 3 for j in range(3))]
+    for j in range(3): k.strip(q[j], q[(j + 1) % 3], RUBBER, True)
     for t in (-.1, math.pi + .1, -math.pi / 2): k.rod([c, c + (side * math.cos(t) + up * math.sin(t)) * .18], .012, RUBBER, 3)
-    k.rod([c - axis * .012, (.40, 1.03, 1.14)], .035, RUBBER, 6, True)
-    k.rod([(.06, .5, .80), (.04, .86, .70)], .012, RUBBER, 4); k.box((.04, .88, .695), (.045, .05, .045), RUBBER, .012)
-    k.box((0, 1.765, 1.03), (.25, .075, .025), RUBBER, .008); k.rod([(0, 1.79, 1.04), (0, 1.87, 1.06)], .008, RUBBER, 3)
-    k.box((.42, 1.86, .92), (.42, .012, .15), shade(LINING, 1.1)); k.box((-.42, 1.86, .92), (.42, .012, .15), shade(LINING, 1.1))
+    k.rod([c - axis * .012, (.40, 1.03, 1.14)], .035, RUBBER, 5, True)
+    k.rod([(.06, .5, .80), (.04, .86, .70)], .012, RUBBER, 4); k.box((.04, .88, .695), (.045, .05, .045), RUBBER)
+    k.box((0, 1.765, 1.03), (.25, .075, .025), RUBBER); k.rod([(0, 1.79, 1.04), (0, 1.87, 1.06)], .008, RUBBER, 3)
+    for s in (1, -1): P = [(s * .42 + x, y, z) for x, y, z in ((-.21, 1.855, .84), (.21, 1.855, .84), (.21, 1.862, 1.00), (-.21, 1.862, 1.00))]; k.face(P, shade(LINING, 1.1)); k.face(P[::-1], shade(LINING, 1.1))
 
 def wheel(k, out, at=(0, 0, 0)):
-    n = 18; T, W = RUBBER, mix(RUBBER, DUST, .16)
-    k.lathe([(.0, -.02), (.20, -.03), (.225, -.085), (.300, -.085), (.330, -.055), (.330, .055), (.300, .085), (.222, .078)], (DARK, DARK, T, T, W, T, mix(T, DUST, .08)), n, out, at)
-    k.lathe([(.222, .078), (.208, .074), (.196, .040), (.150, .052), (.095, .066), (.070, .082), (0, .088)], (STEEL, shade(STEEL, .55), STEEL, shade(STEEL, .95), SILVER, SILVER), n, out, at)
-    for i in range(9):                                         # cooling slots
-        a = (2 * i + .5) * math.tau / n; P = [(at[0] + out * x, at[1] + r * math.cos(a + d), at[2] + r * math.sin(a + d)) for r, x, d in ((.190, .0465, -.085), (.190, .0465, .085), (.158, .0535, .085), (.158, .0535, -.085))]; k.face(P if out > 0 else P[::-1], DARK)
+    n = 16; T, W = RUBBER, mix(RUBBER, DUST, .16)
+    k.lathe([(.0, -.05), (.20, -.085), (.325, -.080), (.330, .055), (.302, .085), (.222, .078)], (DARK, T, W, T, mix(T, DUST, .08)), n, out, at)
+    k.lathe([(.222, .078), (.198, .042), (.095, .066), (.072, .082), (0, .088)], (shade(STEEL, .62), STEEL, SILVER, SILVER), n, out, at)
+    for i in range(8):                                         # cooling slots
+        a = (2 * i + .5) * math.tau / n; P = [(at[0] + out * x, at[1] + r * math.cos(a + d), at[2] + r * math.sin(a + d)) for r, x, d in ((.182, .0475, -.10), (.182, .0475, .10), (.140, .0575, .09), (.140, .0575, -.09))]; k.face(P if out > 0 else P[::-1], DARK)
 
 def plates(k):
     uv = [(0, 0), (1, 0), (1, 1), (0, 1)]; w, h = .16, .075
@@ -410,13 +409,13 @@ def build(out, far):
             made[n] = m = bpy.data.materials.new(n); m.use_backface_culling = True; b = m.node_tree.nodes['Principled BSDF']
             if n == 'van_paint': b.inputs['Roughness'].default_value = .55; a = m.node_tree.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'Color'; m.node_tree.links.new(a.outputs[0], b.inputs['Base Color'])
             elif n == 'van_glass': b.inputs['Base Color'].default_value = (*rgb('A9BDC2'), 1); b.inputs['Alpha'].default_value = .26; b.inputs['Roughness'].default_value = .08
-            else: c = dict(glow_head=('FFF0CC', 'FFE2A8'), glow_tail=('8E1712', 'C4241A'), glow_cabin=('F3E6CC', 'FFCB82'))[n]; b.inputs['Base Color'].default_value = (*rgb(c[0]), 1); b.inputs['Roughness'].default_value = .3; b.inputs['Emission Color'].default_value = (*rgb(c[1]), 1); b.inputs['Emission Strength'].default_value = 1
+            else: c = dict(glow_head=('8A8272', 'FFE3A6'), glow_tail=('8E1712', 'C4241A'), glow_cabin=('F3E6CC', 'FFCB82'))[n]; b.inputs['Base Color'].default_value = (*rgb(c[0]), 1); b.inputs['Roughness'].default_value = .3; b.inputs['Emission Color'].default_value = (*rgb(c[1]), 1); b.inputs['Emission Strength'].default_value = 1
         return made[n]
     if far: P = [(p, (0, 0, 0)) for p in far_parts()]
     else:
         k, glass, head, tails, lamp, seats, pl = Part('body'), Part('glass', 'van_glass'), Part('glow_head', 'glow_head'), Part('glow_tail', 'glow_tail'), Part('glow_cabin', 'glow_cabin'), Part('interior'), Part('plates')
         shell(k); roof(k); hatch(k); flank(k); face_front(k, head); face_rear(k, tails); bumper(k, True); bumper(k, False); under(k); cabin_lamp(k, lamp); panes(glass); interior(seats); plates(pl)
-        for s in (1, -1): mirror(k, s); k.box((s * (WIDE(1.48) - .012), 1.48, -.43), (.022, .64, .030), RUBBER)         # bar of the sliding window
+        for s in (1, -1): mirror(k, s); bar = lambda z, d: [(s * (WIDE(y) - d), y, z) for y in (1.155, 1.805)]; e = .015 * s; k.strip(bar(-.43 + e, .008), bar(-.43 - e, .008), RUBBER); k.strip(bar(-.43 - e, .030), bar(-.43 + e, .030), RUBBER)         # bar of the sliding window
         P = [(p, (0, 0, 0)) for p in (k, glass, head, tails, lamp, seats, pl)]
         for n, s, z in (('wheel_fl', 1, 1.25), ('wheel_fr', -1, 1.25), ('wheel_rl', 1, -1.25), ('wheel_rr', -1, -1.25)): w = Part(n); wheel(w, s, (s * .73, HUB, z)); P.append((w, (s * .73, HUB, z)))
     tris = {p.name: p.object(mats, at=at) for p, at in P}
