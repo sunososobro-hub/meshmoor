@@ -3,7 +3,7 @@
   tools/density_check.py <file.glb> ...               these files, one line per piece of the picture
   tools/density_check.py --report DIR                 the whole library, writes summary.md + materials.csv + regions.csv
   BASE=<commit> tools/density_check.py --changed      only what is new or different since that commit
---px 512 --pull 2: where blurred and pulled start. --reach 3: metres above the ground a player gets close to. --view 10: square metres of one material that are seen at once from close by.
+--px 256 --pull 2: where blurred and pulled start. --reach 3: metres above the ground a player gets close to. --view 10: square metres of one material that are seen at once from close by.
 --scale FILE: {"path or file name": largest scale in the game}; without it every model counts at its own size, and the run says so.
 --dry-run: same findings, exit 0. Otherwise exit 1 = something is blurred, pulled or has broken UVs, 2 = none of that but something could not be checked (that is not a pass).
 The measuring is in tools/base/density.py, how much of its size a picture really uses in tools/base/pixels.py (#584). Nothing here changes a file."""
@@ -15,38 +15,44 @@ import budget, pixel_check
 from base import density, glb, pixels
 
 ROOT = budget.ROOT
+with open(os.path.join(ROOT, 'tools/pbr/away.json'), encoding='utf-8') as f: AWAY = json.load(f)    # models nobody gets close to although their name does not say so
 OK, BAD, UV, NA, UNREAD = 'ok', 'bad', 'uv', 'na', 'unread'
 ZH = {BAD: '不合格', OK: '合格', UV: 'UV 壞掉', NA: '不適用', UNREAD: '沒檢查'}
 KNOWN = {'EXT_texture_webp', 'KHR_mesh_quantization', 'KHR_texture_transform', 'KHR_materials_emissive_strength', 'KHR_materials_specular', 'KHR_materials_unlit', 'KHR_materials_clearcoat'}  # needed by a file and understood here
 TYPES = {5120: 'i1', 5121: 'u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '<f4'}; WIDE = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
 PART = .05                          # a piece of the picture with less of the surface than this goes to "the rest", or a baked atlas would give hundreds of lines
 MOST = .5                           # bad when more than half of it is
+ANY = 1e4                           # see under()
+FLOOR, DOWN = .6, -.7               # metres above the ground, height of the normal: what faces down this low (the belly of a car) is not seen by anybody who stands
 CELLS = 128                         # a picture is remembered as this many tones each way: enough to see that there is nothing on a piece of it
 
 # ---- pictures
 
 def study(job):
-    """(content, (width, height), sharpness per block, tones per cell, their squares) of one picture; the tones are left out where it is clear"""
+    """(content, ((width, height), sharpness per block, tone per cell, [contrast inside a cell: in all, along x, along y])) of one picture, or (content, why not); clear pixels take the tone around them"""
     s, raw, soft = job
     try: a = pixels.channels(pixel_check.decode(raw)).astype(np.float32)
     except Exception as e: return s, f'{type(e).__name__}: {e}'
     h, w = a.shape[:2]; size = None if soft else pixels.sharpness(a, 'baseColor')
     see = a[..., -1:] > 8 if a.shape[2] in (2, 4) else np.ones((h, w, 1), bool); c = a[..., :3] if a.shape[2] > 2 else a[..., :1]
-    step = max(1, min(h, w) // CELLS); H, W = h // step, w // step
-    cut = lambda m: m[:H * step, :W * step].reshape(H, step, W, step, -1).sum((1, 3))
-    n = np.maximum(cut(see), 1); return s, ((w, h), size, (cut(c * see) / n).astype(np.float32), (cut(c * c * see) / n).mean(2).astype(np.float32))
+    step = max(1, min(h, w) // CELLS); H, W = h // step, w // step; cut = lambda m: m[:H * step, :W * step].reshape(H, step, W, step, -1); c, see = cut(c), cut(see)
+    tone = (c * see).sum((1, 3), keepdims=True) / np.maximum(see.sum((1, 3), keepdims=True), 1); c = np.where(see, c, tone); inside = [((c - m) ** 2).mean((1, 3, 4)) for m in (tone, c.mean(3, keepdims=True), c.mean(1, keepdims=True))]
+    return s, ((w, h), size, tone[:, 0, :, 0].astype(np.float32), np.stack(inside, 2).astype(np.float32))
 
 def under(info, uv):
-    """(share of its size the picture really uses under these points [x, y], contrast there in levels)"""
-    (w, h), size, tone, square = info; uv = uv - np.floor(uv); H, W = square.shape
+    """(share of its size the picture really uses under these points [x, y], contrast there in levels). Stripes: along them there is nothing to blur, so that way counts as sharp (ANY)"""
+    (w, h), size, tone, inside = info; uv = uv - np.floor(uv); H, W = tone.shape[:2]
     x, y = np.minimum((uv[:, 0] * W).astype(int), W - 1), np.minimum((uv[:, 1] * H).astype(int), H - 1)
-    t = tone[y, x]; see = math.sqrt(max(0, float(square[y, x].mean() - (t.mean(0) ** 2).mean()))); real = [1., 1.]
+    t, inner = tone[y, x], inside[y, x].mean(0); square = float(t.var(0).mean() + inner[0]); real = [1., 1.]
     if size is not None and min(size.shape[:2]):
         at = np.unique(np.minimum((uv[:, 1] * h // pixels.BLOCK).astype(int), size.shape[0] - 1) * size.shape[1] + np.minimum((uv[:, 0] * w // pixels.BLOCK).astype(int), size.shape[1] - 1)); got = size.reshape(-1, 2)[at]
         for d in (0, 1):
             v = got[:, d][np.isfinite(got[:, d])]
             if len(v) >= pixels.ENOUGH: real[d] = float(np.median(v))
-    return real, see
+    for d, line in ((0, y), (1, x)):                                   # what is left of the contrast along x (y) when every row (column) is put at the same tone
+        mean = np.stack([np.bincount(line, c) for c in t.T], 1) / np.maximum(np.bincount(line), 1)[:, None]
+        if float(((t - mean[line]) ** 2).mean() + inner[1 + d]) < pixels.SEEN <= square: real[d] = ANY
+    return real, math.sqrt(square)
 
 # ---- models
 
@@ -114,6 +120,8 @@ def colour(path, j, blob, tex, read):
 
 def why_not(path, m):
     """why nobody looks at this material from close by, or None"""
+    for k, why in AWAY.items():
+        if fnmatch.fnmatchcase(path, k): return why
     name = posixpath.basename(path).rsplit('.', 1)[0]
     if name.endswith('_far') or '/billboards/' in path: return '遠景檔'
     if any(w in m.get('name', '').lower() for w in ('billboard', 'impostor')): return '遠景檔'
@@ -155,31 +163,32 @@ def measure(path, j, blob, read, pictures, o):
     for i, n in enumerate(j.get('nodes', [])):
         if i not in at or 'mesh' not in n: continue
         if 'EXT_mesh_gpu_instancing' in n.get('extensions', {}): raise ValueError('EXT_mesh_gpu_instancing')
-        for p in j['meshes'][n['mesh']]['primitives']: parts[p.get('material')].append((corners(j, blob, p, i, at) * k, p))
+        for p in j['meshes'][n['mesh']]['primitives']: parts[p.get('material')].append((corners(j, blob, p, i, at) * k, p, 'skin' not in n and np.linalg.det(at[i][:3, :3]) < 0))
     if not parts: return [row(path, '', {}, NA, '沒有表面')], []
-    low = min(P[:, 1].min() for v in parts.values() for P, _ in v if len(P)); top = max(low, 0) + o['reach']     # the ground is y = 0, or the foot of what hangs above it
+    low = min(P[:, 1].min() for v in parts.values() for P, *_ in v if len(P)); ground = max(low, 0)     # the ground is y = 0, or the foot of what hangs above it
     for i, prims in sorted(parts.items(), key=lambda t: -1 if t[0] is None else t[0]):
         m = {} if i is None else M[i]; no = why_not(path, m) if i is not None else '純色'
         if no: rows.append(row(path, '-' if i is None else i, m, NA, no)); continue
         ref = m['pbrMetallicRoughness']['baseColorTexture']; where, raw = colour(path, j, blob, ref['index'], read); info = raw and pictures.get(digest(raw))
         if not info or isinstance(info, str): rows.append(row(path, i, m, UNREAD, f'{where}：{info or "檔案不在"}')); continue
         uvset, T, move = shift(ref); name = f'TEXCOORD_{uvset}'
-        if any(name not in p['attributes'] for _, p in prims): rows.append(row(path, i, m, UV, f'沒有 {name}')); continue
+        if any(name not in p['attributes'] for _, p, _ in prims): rows.append(row(path, i, m, UV, f'沒有 {name}')); continue
         F, n = [], 0
-        for P, p in prims: F.append(faces(p, j, blob, len(P)) + n); n += len(P)
-        F = np.concatenate(F); P = np.concatenate([P for P, _ in prims]); uv = np.concatenate([accessor(j, blob, p['attributes'][name]) for _, p in prims]) @ T.T + move
+        for P, p, flip in prims: f = faces(p, j, blob, len(P)); f = f[:, ::-1] if flip else f; F.append(f + n); n += len(P)
+        F = np.concatenate(F); P = np.concatenate([P for P, *_ in prims]); uv = np.concatenate([accessor(j, blob, p['attributes'][name]) for _, p, _ in prims]) @ T.T + move
         if not len(F): rows.append(row(path, i, m, NA, '沒有表面')); continue
-        r, pp = surface(P, uv, F, info, top, o); phone = small(where, read); add = {'picture': where, 'width': info[0][0], 'height': info[0][1], 'scale': k}
+        r, pp = surface(P, uv, F, info, ground, o); phone = small(where, read); add = {'picture': where, 'width': info[0][0], 'height': info[0][1], 'scale': k}
         for q in (r, *pp):
             if phone and q.get('low') is not None: q['phone_low'] = q['low'] * min(phone[0] / info[0][0], phone[1] / info[0][1])
         rows.append(row(path, i, m, **r, **add)); pieces += [row(path, i, m, **q, **add) for q in pp]
     return rows, pieces
 
-def surface(P, uv, F, info, top, o):
+def surface(P, uv, F, info, ground, o):
     """(what the whole material is like, the same per piece of its picture)"""
     wh = np.array(info[0], float); area, low, high = density.triangles(P, uv, F, wh); solid = np.isfinite(high); F, area, low, high = F[solid], area[solid], low[solid], high[solid]
     if not len(F): return {'state': NA, 'why': '沒有表面'}, []
-    near = area * density.within(P[:, 1], F, top); label = density.islands(uv, F); B = density.boxes(uv, F, label); dead = density.broken(low, high, label, B, wh); place = density.regions(uv, F, label)
+    near = area * density.within(P[:, 1], F, ground + o['reach']); belly = (density.normals(P, F)[:, 1] < DOWN) & (P[F][:, :, 1].max(1) < ground + FLOOR); near[belly] = 0
+    label = density.islands(uv, F); B = density.boxes(uv, F, label); dead = density.broken(low, high, label, B, wh); place = density.regions(uv, F, label)
     pull = high / np.maximum(low, 1e-6); real = low.copy(); plain = np.zeros(len(F), bool); rng = np.random.default_rng(1)
     for g in range(int(place.max()) + 1):                               # the pull is the one of the UVs; the blur counts what the picture really holds there
         T = np.flatnonzero((place == g) & ~dead)
@@ -187,7 +196,9 @@ def surface(P, uv, F, info, top, o):
         c = np.cumsum(area[T]); q = uv[F[T[np.searchsorted(c, rng.random(3000) * c[-1]).clip(0, len(T) - 1)]]]; a, b = rng.random((2, 3000, 1)); f = a + b > 1; a, b = np.where(f, 1 - a, a), np.where(f, 1 - b, b)
         use, see = under(info, q[:, 0] + (q[:, 1] - q[:, 0]) * a + (q[:, 2] - q[:, 0]) * b)
         if see * see < pixels.SEEN: plain[T] = True
-        elif min(use) < 1: real[T] = density.triangles(P, uv, F[T], wh * use)[1]
+        elif use != [1., 1.]:
+            real[T] = density.triangles(P, uv, F[T], wh * use)[1]
+            if ANY in use: pull[T] = 1.
     def judge(T, part=''):
         out = {'part': part, 'area': float(area[T].sum()), 'near': float(near[T].sum())}; out['uv_broken'] = float(area[T & dead].sum() / out['area'])
         if out['uv_broken'] > MOST: return {**out, 'state': UV, 'why': 'UV 塌成一點或一條線'}

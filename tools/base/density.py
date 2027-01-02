@@ -4,8 +4,8 @@ crispest direction, whatever way the triangle, the picture or the seam between t
 A box edge, a width or a height never enters into it, so a strip that is sharp along a trunk and blurred around it is seen for what it is."""
 import numpy as np
 
-PX, PULL = 512., 2.                 # where a surface starts to count as blurred (pixels per metre along its worst direction) and as pulled. Both are parameters everywhere
-DOT, LINE = 1., 100.                # fewer pixels per metre than DOT along the BEST direction, or a pull over LINE: the UVs are a point or a line, not a picture that is a bit soft
+PX, PULL = 256., 2.                 # where a surface starts to count as blurred (pixels per metre along its worst direction) and as pulled. Both are parameters everywhere
+DOT, LINE = 4., 100.                # fewer pixels per metre than DOT along the BEST direction, or a pull over LINE: the UVs are a point or a line, not a picture that is a bit soft
 SPECK = 1.                          # pixels: an island of UVs that is not even this big one way is a point or a line too, however small its triangles are
 SAME = .5                           # islands are one region when the smaller one lies this far inside the other
 TAIL = 10                           # percent: the "worst tenth"
@@ -23,6 +23,10 @@ def triangles(P, UV, F, size):
         high = np.sqrt((q + np.sqrt(np.maximum(q * q - 4 * det * det, 0))) / 2); low = np.where(high > 0, det / high, 0.)
     none = ~(double > 1e-12) | ~np.isfinite(high); low[none] = high[none] = np.nan
     return double / 2, low, high
+
+def normals(P, F):
+    """the way every triangle faces, length 1 (0 when it has no area)"""
+    P, F = np.asarray(P, np.float64), np.asarray(F); n = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-30)
 
 def within(Y, F, top):
     """the share of every triangle that lies below the height `top`; Y: height per corner"""
