@@ -25,6 +25,16 @@ An ageing luxury liner: mahogany, brass, red velvet, cream paint. `index.json` l
 
 CC0 1.0, original work: designed with the owner's own AI-generated reference images.
 
+## Motorway (14)
+
+`highway/`: barriers, sign gantries, blank green signs, kilometre and speed plates, tall lamps. Metres, ground at y = 0, +z is the side the traffic sees; each with `_mid` and `_far`. Made by `tools/props/street/highway.py`; its top says how the parts join, `index.json` has the sizes and mounts.
+
+- `concrete_barrier` and `steel_guardrail` are 4 m along x; a gantry is `gantry_leg`, bays of 2 m (`gantry_bay`), `gantry_leg`: a wider road gets more bays, nothing is stretched.
+- Plates hang with their origin on the points `sign` in `extras.sockets` of `gantry_bay` and `sign_cantilever`. Nothing is written on them: `face_front` (and `face_back` of `kilometre_plate`) is the blank, with one whole picture (0..1) across it. The white line and the red ring are around it, not on it.
+- `head` in `extras.sockets` of the lamps is where the light leaves them; the glowing face is the material `Lamp`.
+
+CC0 1.0. Shapes follow the usual published dimensions of such things (New Jersey barrier 0.81 m high and 0.61 m wide, W-beam 0.31 m); the sizes of the plates and the gantry are estimates.
+
 ## The liner and its decks
 
 `vehicles/ocean_liner.glb` is the whole ship from outside: 330 m, bow towards +z, waterline at y = 0. The other parts build four walkable decks (crew passage, indoor street, cabins, top deck).

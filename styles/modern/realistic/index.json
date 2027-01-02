@@ -6026,7 +6026,7 @@
     "concrete_barrier": {
      "zh": "混凝土護欄（紐澤西型）",
      "file": "highway/concrete_barrier.glb",
-     "tris": 34,
+     "tris": 48,
      "size": [
       4.0,
       1.01,
@@ -6036,8 +6036,8 @@
      "note": "沿 x 長 4 m、原點在中間，頭尾直接接；兩面一樣，中央和橋邊共用。底下多 0.15 m 埋進路面。混凝土用 base/textures/railway/viaduct_parapet_1024_*；頂上的反光片只有近景有",
      "mid": "highway/concrete_barrier_mid.glb",
      "far": "highway/concrete_barrier_far.glb",
-     "tris_mid": 14,
-     "tris_far": 14
+     "tris_mid": 28,
+     "tris_far": 10
     },
     "concrete_barrier_end": {
      "zh": "混凝土護欄端頭",
@@ -6053,7 +6053,7 @@
      "mid": "highway/concrete_barrier_end_mid.glb",
      "far": "highway/concrete_barrier_end_far.glb",
      "tris_mid": 34,
-     "tris_far": 20
+     "tris_far": 14
     },
     "steel_guardrail": {
      "zh": "鋼板護欄",
@@ -6117,7 +6117,7 @@
      "mid": "highway/gantry_bay_mid.glb",
      "far": "highway/gantry_bay_far.glb",
      "tris_mid": 120,
-     "tris_far": 48
+     "tris_far": 36
     },
     "sign_cantilever": {
      "zh": "單邊懸臂門架",
@@ -6133,7 +6133,7 @@
      "mid": "highway/sign_cantilever_mid.glb",
      "far": "highway/sign_cantilever_far.glb",
      "tris_mid": 392,
-     "tris_far": 161
+     "tris_far": 125
     },
     "sign_green_large": {
      "zh": "綠底指示牌空板（大）",
@@ -6196,7 +6196,7 @@
      "size": [
       0.5,
       2.4,
-      0.1
+      0.08
      ],
      "parts": [
       "face_front",

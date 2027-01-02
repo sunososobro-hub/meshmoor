@@ -39,12 +39,12 @@
    "name_zh": "台灣低模",
    "look": "low-poly, Taiwanese old street and temple",
    "path": "styles/taiwan/lowpoly",
-   "ref": "b14698d9137f8dee9a916dfd387321173394f1de",
+   "ref": "8512dda464f25efacff57c4d03a8282b01dfc2f9",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
    "size_mb": 41.9,
-   "models": 583
+   "models": 587
   },
   "taiwan-realistic": {
    "name_zh": "台灣寫實",

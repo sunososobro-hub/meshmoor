@@ -80,33 +80,30 @@ class Mesh:
 
 # ---- barriers
 
-HALF = ((-.15, .305), (.075, .305), (.33, .125), (.81, .075))       # half a section of the New Jersey shape, from below the ground up: height, half its width
+HALF = ((-.15, .305), (.075, .305), (.33, .125), (.81, .075))       # half the outline of the New Jersey shape, from below the ground up: height, half its width
 TILE = 4.0                                                          # metres of wall one picture covers, along; upwards it has the streaks of rain just below its lid
 def concrete(m, rings, ends=''):
-    """rings: [(x, height of the top)]; the section keeps its foot and goes down between them"""
-    half = HALF if m.level < 2 else (HALF[0], HALF[1], HALF[2], HALF[3])
-    def ring(x, top): k = top / .81; return [V(x, y if y <= .075 else .075 + (y - .075) * (top - .075) / .735, 0) + V(0, 0, 1) * (w if k > .99 or y <= .075 else w + (.305 - w) * 0) for y, w in half]
-    dark = [.62, .78, .96, 1.0]; v = [.58, .47, .32, .125]
-    for (x0, t0), (x1, t1) in zip(rings, rings[1:]):
-        A, B = ring(x0, t0), ring(x1, t1); u0, u1 = x0 / TILE, x1 / TILE
+    """rings: [(x, height of the top, where the picture is read)]; the foot stays as it is when the top comes down"""
+    take = (0, 1, 2, 3) if m.level < 2 else (0, 2, 3); half = [HALF[i] for i in take]; dark = [(.62, .78, .96, 1.)[i] for i in take]; v = [(.58, .47, .32, .125)[i] for i in take]
+    ring = lambda top: [V(0, y if y <= .075 else .075 + (y - .075) * (top - .075) / .735, w) for y, w in half]; tint = lambda d: V(1, .99, .97) * d
+    for (x0, t0, u0), (x1, t1, u1) in zip(rings, rings[1:]):
+        A, B = [p + V(x0, 0, 0) for p in ring(t0)], [p + V(x1, 0, 0) for p in ring(t1)]
         for side in (1, -1):
             f = V(1, 1, side)
             for i in range(len(half) - 1):
-                p = [A[i] * f, B[i] * f, B[i + 1] * f, A[i + 1] * f]; n = np.cross(p[1] - p[0], p[3] - p[0]); n = n if n[2] * side > 0 else -n
-                s = .5 if side < 0 else 0; m.face(p, unit(n), [V(1, .99, .97) * dark[i], V(1, .99, .97) * dark[i], V(1, 1, 1) * dark[i + 1], V(1, 1, 1) * dark[i + 1]], 'Concrete', [(u0 + s, v[i]), (u1 + s, v[i]), (u1 + s, v[i + 1]), (u0 + s, v[i + 1])])
+                p = [A[i] * f, B[i] * f, B[i + 1] * f, A[i + 1] * f]; n = np.cross(p[1] - p[0], p[3] - p[0]); m.face(p, n if n[2] * side > 0 else -n, [tint(dark[i])] * 2 + [tint(dark[i + 1])] * 2, 'Concrete', [(u0, v[i]), (u1, v[i]), (u1, v[i + 1]), (u0, v[i + 1])])
         a, b = A[-1], B[-1]; back = V(1, 1, -1); m.face([a, b, b * back, a * back], UP + V((t0 - t1) / (x1 - x0), 0, 0), V(1, 1, 1), 'Concrete', [(u0, .03), (u1, .03), (u1, .09), (u0, .09)])
-    for e, (x, t) in (('a', rings[0]), ('b', rings[-1])):
-        if e in ends: R = ring(x, t); m.face([*R, *[p * V(1, 1, -1) for p in R[::-1]]], V(-1 if e == 'a' else 1, 0, 0), V(.9, .9, .88), 'Concrete', [(p[2] / TILE * (1 if i < len(R) else -1), .58 - .5 * p[1]) for i, p in enumerate([*R, *R[::-1]])])
+    if ends: x, t, u = rings[-1]; R = [p + V(x, 0, 0) for p in ring(t)]; P = [*R, *[p * V(1, 1, -1) for p in R[::-1]]]; m.face(P, V(1, 0, 0), V(.9, .9, .88), 'Concrete', [(.75 + p[2] / TILE, .55 - .25 * p[1]) for p in P])
 
 def concrete_barrier(m):
-    m_near = m.level == 0; concrete(m, [(-2, .81), (2, .81)])
-    if not m_near: return
+    concrete(m, [(-2, .81, .5), (0, .81, .96), (2, .81, .5)] if m.level < 2 else [(-2, .81, .5), (2, .81, 1)])      # the picture has a joint at .5 and at 1: there and back, and a section has one at each end only
+    if m.level: return
     for x in (-1, 1):                                                # reflectors on the top, one way amber, the other white
         for e, c in ((1, AMBER), (-1, WHITE)): m.face([(x + .05 * e, .81, -.05), (x + .05 * e, .81, .05), (x + .02 * e, .865, .04), (x + .02 * e, .865, -.04)], V(e, .4, 0), c)
         m.face([(x + .02, .865, -.04), (x + .02, .865, .04), (x - .02, .865, .04), (x - .02, .865, -.04)], UP, ZINC_DARK)
         for e in (1, -1): m.face([(x - .05, .81, .05 * e), (x + .05, .81, .05 * e), (x + .02, .865, .04 * e), (x - .02, .865, .04 * e)], V(0, .2, e), ZINC_DARK)
 
-def concrete_barrier_end(m): concrete(m, m.pick([(0, .81), (.4, .81), (2.9, .32), (3, .27)], [(0, .81), (.4, .81), (3, .3)], [(0, .81), (3, .3)]), 'b')
+def concrete_barrier_end(m): concrete(m, m.pick([(0, .81, .5), (.4, .81, .59), (2.9, .32, .96), (3, .27, .98)], [(0, .81, .5), (.4, .81, .59), (3, .3, .98)], [(0, .81, .5), (3, .3, .98)]), 'b')
 
 RAIL, FRONT, POST = .6, .20, .07                                    # the middle of the steel beam over the ground, its back before the middle of the posts, their radius
 WAVE = ([(.156, .014), (.138, 0), (.116, .022), (.097, .083), (.063, .083), (.024, 0), (-.024, 0), (-.063, .083), (-.097, .083), (-.116, .022), (-.138, 0), (-.156, .014)],
@@ -163,7 +160,7 @@ def truss(m, x0, x1, bays, last=False):
             for y in (LOW, TALL): m.pipe([(x, y, -DEEP), (x, y, DEEP)], .035, t, ZINC * .85)
         if i == bays: break
         h = x + step / 2; e = x + step
-        for z in (DEEP, -DEEP):
+        for z in (DEEP, -DEEP) if m.level < 2 else (DEEP,):
             m.pipe([(x, LOW, z), (h, TALL, z)], .03, t, ZINC * .92); m.pipe([(h, TALL, z), (e, LOW, z)], .03, t, ZINC * .92)
         if m.level < 2:
             for y in (LOW, TALL): m.pipe([(x, y, -DEEP), (e, y, DEEP)], .025, t, ZINC * .85)
@@ -234,11 +231,11 @@ def sign_green_exit(m):
         for x in (-.68, .68): [m.box((x - .03, y - .05, .04), (x + .03, y + .05, .06), BOLT, 'z+z-') for y in (1.9, 2.7)]
 
 def kilometre_plate(m):
-    stand(m, 0, 1.85, .038); w, h, c = .5, .7, (0, 1.55); n = m.pick(3, 1, 1); R = [round_rect(w - 2 * d, h - 2 * d, .04 - d * .5, n) for d in (0, .012, .026)]
-    for e, face in ((1, 'face_front'), (-1, 'face_back')): rim(m, R, [GREEN, WHITE, GREEN], c, .052 * e, n, face, e)
+    stand(m, 0, 1.205, .038); w, h, c = .5, .7, (0, 1.55); n = m.pick(3, 1, 1); R = [round_rect(w - 2 * d, h - 2 * d, .04 - d * .5, n) for d in (0, .012, .026)]
+    for e, face in ((1, 'face_front'), (-1, 'face_back')): rim(m, R, [GREEN, WHITE, GREEN], c, .014 * e, n, face, e)
     if m.level < 2:
         O = R[0]
-        for i in range(len(O)): (xa, ya), (xb, yb) = O[i], O[(i + 1) % len(O)]; s = V(yb - ya, xa - xb, 0); m.face([(xa, ya + c[1], .052), (xb, yb + c[1], .052), (xb, yb + c[1], -.052), (xa, ya + c[1], -.052)], s, BACK)
+        for i in range(len(O)): (xa, ya), (xb, yb) = O[i], O[(i + 1) % len(O)]; s = V(yb - ya, xa - xb, 0); m.face([(xa, ya + c[1], .014), (xb, yb + c[1], .014), (xb, yb + c[1], -.014), (xa, ya + c[1], -.014)], s, BACK)
 
 def speed_plate(m):
     stand(m, 0, 3.15, .05); c, n, R = (0, 2.7), m.pick(28, 16, 9), .6
