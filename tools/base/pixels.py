@@ -19,7 +19,9 @@ KEEP = (22, 16, 11, 8, 6, 4)        # of the 32 waves a block can hold: the size
 LOST = .02                          # what shrinking may cost, as a share of the picture that is left in the two octaves below. 307 colour maps from here, blurred on purpose: see docs/pbr-gate.md
 SEEN = 9.                           # levels squared: less contrast than this (3 levels rms) is a plain surface, and nothing can be said about it
 SOFT = .25                          # a quarter of the size or less counts as blurred; half the size is only reported, many a good photo is that soft
-ENOUGH = 4                          # blocks with something in them before a picture gets a number
+NEAR = .35                          # the other direction may be this much when one is at SOFT: a picture enlarged 4 times measures 1/4 or 1/3
+CRISP, SOME = .5, .25               # blocks that use more than half their size; when more than a quarter of them do, the picture is a mixture, not a blurred one
+ENOUGH, SURE = 4, 9                 # blocks with something in them before a picture gets a number, and before it can be called bad (128 pixels square has 4)
 USED = {'normal': (0, 1), 'orm': (0, 1, 2), 'roughmetal': (1, 2), 'occlusion': (0,)}        # channels that are read; every other role: brightness
 
 def channels(a):
@@ -81,6 +83,18 @@ def waves(g):
     grain = (1.4826 * np.median(np.abs(r).reshape(h, w, -1), 2)) ** 2 / (BLOCK // 2)
     return np.stack(out, 2), grain
 
+def sizes(use, see):
+    """sharpness() on one grid of blocks; use: the channels, see: alpha or None"""
+    e = 0
+    for g in use: got, grain = waves(g); e = e + got - np.minimum(got[..., 27:32].mean(-1), 1.5 * grain[..., None])[..., None]
+    size = np.ones(e.shape[:3], np.float32); left = e[..., 8:27].sum(-1); go = np.ones(size.shape, bool)
+    for k in KEEP:
+        below = e[..., max(1, k // 4):k + 1].sum(-1); go &= e[..., k + 2:27].sum(-1) < LOST * np.maximum(below, SEEN)
+        size[go] = k / (BLOCK // 2); left[go] = below[go]
+    size[left < SEEN] = np.nan
+    if see is not None: h, w = size.shape[:2]; size[(see[:h * BLOCK, :w * BLOCK].reshape(h, BLOCK, w, BLOCK) > 8).mean((1, 3)) < .95] = np.nan
+    return size
+
 def sharpness(a, role='baseColor'):
     """How big would this picture have to be to show what it shows? (rows, columns, 2) for blocks of BLOCK pixels: along x and along y, 1 = its own size, .25 = a quarter
     would do, nan = too plain or hidden. Every block is shrunk and enlarged again (waves above the new size dropped, the rest untouched) as long as that costs next to
@@ -88,14 +102,11 @@ def sharpness(a, role='baseColor'):
     a = channels(a).astype(np.float32); h, w = (n // BLOCK for n in a.shape[:2]); see = a[..., -1] if a.shape[2] in (2, 4) else None; c = a if see is None else a[..., :-1]
     if not h or not w: return np.full((h, w, 2), np.nan)
     use = [c[..., i] for i in USED[role] if i < c.shape[2]] if role in USED else [c[..., 0] if c.shape[2] < 3 else c[..., :3] @ np.array([.299, .587, .114], np.float32)]
-    e = 0
-    for g in use: got, grain = waves(g); e = e + got - np.minimum(got[..., 27:32].mean(-1), 1.5 * grain[..., None])[..., None]
-    size = np.ones(e.shape[:3]); left = e[..., 8:27].sum(-1); go = np.ones(size.shape, bool)
-    for k in KEEP:
-        below = e[..., max(1, k // 4):k + 1].sum(-1); go &= e[..., k + 2:27].sum(-1) < LOST * np.maximum(below, SEEN)
-        size[go] = k / (BLOCK // 2); left[go] = below[go]
-    size[left < SEEN] = np.nan
-    if see is not None: size[(see[:h * BLOCK, :w * BLOCK].reshape(h, BLOCK, w, BLOCK) > 8).mean((1, 3)) < .95] = np.nan
+    size = sizes(use, see); o = BLOCK // 2
+    if h > 1 and w > 1:             # a joint that runs along the edge of the blocks is seen by neither of them: a second grid, half a block on, and the sharper one counts
+        late = sizes([g[o:, o:] for g in use], None if see is None else see[o:, o:]); u, v = late.shape[:2]
+        for y in (0, 1):
+            for x in (0, 1): t = size[y:y + u, x:x + v]; n = late[:t.shape[0], :t.shape[1]]; np.fmax(t, n, out=t)
     return size
 
 def real(size):
@@ -104,13 +115,15 @@ def real(size):
 
 def blur(size, sure=True):
     """[(BAD or LOOK, why)] from sharpness(). sure=False: a picture that may well be soft (skin, sky, masks, normals), so a person decides"""
-    r = real(size); soft = [v is not None and v <= SOFT for v in r]; say = '，'.join(f'{n} 1/{1 / v:.0f}' for n, v in zip(('橫向', '直向'), r) if v is not None)
-    if all(soft): return [(BAD if sure else LOOK, f'糊：細節只有 {say}')]
-    if any(soft): return [(LOOK, f'只糊一個方向：{say}')]
+    r = real(size); have = [v for v in r if v is not None]; say = '、'.join(f'{n}只用到 {v:.0%}' for n, v in zip(('橫向', '直向'), r) if v is not None)
+    if have and min(have) <= SOFT:
+        if len(have) < 2 or max(have) > NEAR: return [(LOOK, f'只糊一個方向：{say}')]
+        ok = np.isfinite(size); mixed = ((size > CRISP).sum((0, 1)) > SOME * ok.sum((0, 1))).any()
+        return [(BAD if sure and not mixed and ok.sum((0, 1)).min() >= SURE else LOOK, ('大半糊，也有清楚的地方：' if mixed else '糊：') + say)]
     b = (size <= SOFT).all(2)
-    if min(b.shape) > 1:
+    if min(b.shape, default=0) > 1:
         q = b[:-1, :-1] & b[1:, :-1] & b[:-1, 1:] & b[1:, 1:]
-        if q.any(): y, x = np.argwhere(q)[0] * BLOCK; return [(LOOK, f'局部糊：{int(b.sum())} 塊（共 {b.size}），例如左上角 ({x},{y})')]
+        if q.any(): y, x = np.argwhere(q)[0] * BLOCK; return [(LOOK, f'局部糊：{b.sum()} 塊（共 {b.size} 塊，一塊 {BLOCK} px），第一處在左上角算起 ({x}, {y})')]
     return []
 
 def check(a, role='baseColor', wrap=''):
