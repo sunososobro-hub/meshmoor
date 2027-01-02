@@ -26,18 +26,18 @@ def fit(m, name):
     m.k, m.raw = k, a; return m
 
 # ---------- parts ----------
+SIZED = ('betel',)                                      # marks of a real size (the rings of a palm): laid 6.4 m a turn whatever the thickness
 def tube(m, P, R, sides, pic, dark=1., v0=0., v1=1., light=None, flutter=0., cap=False):
-    """a round stem. pic = a strip (repeats, 6.4 m a turn) or a cell (v0..v1 of it along the stem); goes round there and back, so there is no seam"""
-    P = np.asarray(P, float); n = len(P); R = np.broadcast_to(R, n); f = None; L = v0; X, N, U, W, C, I = [], [], [], [], [], []; D = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    """a round stem. pic = a strip (repeats as often as the thickness asks for, F.skin) or a cell (v0..v1 of it along the stem; goes round there and back, so there is no seam)"""
+    P = np.asarray(P, float); n = len(P); R = np.broadcast_to(R, n); f = None; X, N, U, W, C, I = [], [], [], [], [], []; D = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
+    if pic in A.STRIP: col, long, side = F.skin(P, R, *(q / S for q in A.STRIP[pic]), sides, v0 * 6.4, pic not in SIZED)
+    else: col, side = [(k, *uv(pic, 1 - abs(1 - 2 * k / sides), 0)) for k in range(sides + 1)], [(k, k + 1) for k in range(sides)]
     for i in range(n):
-        d = nz(P[min(i + 1, n - 1)] - P[max(i - 1, 0)]); f = nz(np.cross(d, V(.3, .1, 1))) if f is None else nz(f - d * (f @ d)); s = np.cross(d, f)
-        for k in range(sides + 1):
-            a = 2 * math.pi * k / sides; q = f * math.cos(a) + s * math.sin(a); u = 1 - abs(1 - 2 * k / sides); X.append(P[i] + q * R[i]); N.append(q); W.append((flutter, .5)); c = dark[i] if np.ndim(dark) else dark; C.append(c)
-            if pic in A.STRIP: x0, x1 = A.STRIP[pic]; U.append(((x0 + (x1 - x0) * u) / S, v0 + D[i] / 6.4))
-            else: U.append(uv(pic, u, v0 + (v1 - v0) * D[i] / D[-1]))
-    q = sides + 1
+        d = nz(P[min(i + 1, n - 1)] - P[max(i - 1, 0)]); f = nz(np.cross(d, V(.3, .1, 1))) if f is None else nz(f - d * (f @ d)); s = np.cross(d, f); c = dark[i] if np.ndim(dark) else dark
+        for k, u, v in col: a = 2 * math.pi * k / sides; q = f * math.cos(a) + s * math.sin(a); X.append(P[i] + q * R[i]); N.append(q); W.append((flutter, .5)); C.append(c); U.append((u, v + D[i] / long if pic in A.STRIP else uv(pic, 0, v0 + (v1 - v0) * D[i] / D[-1])[1]))
+    q = len(col)
     for i in range(n - 1):
-        for k in range(sides): a = i * q + k; I += [(a, a + 1, a + q), (a + 1, a + q + 1, a + q)]
+        for a, b in side: a += i * q; b += i * q; I += [(a, b, a + q), (b, b + q, a + q)]
     m.add(X, N, U, W, np.array(C), I)
 def sheet(m, M, side, up, W, cell, normal, light, phase, stiff, us=(0, .5, 1), fold=.0, vs=None, flip=False, uspan=(0, 1)):
     """a long leaf along the points M: side, up = its directions at every point, W = its width there, fold = how far the edges hang (-) or stand up (+), as a share of half the width"""
