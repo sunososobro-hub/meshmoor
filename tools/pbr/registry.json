@@ -822,6 +822,27 @@
    },
    "source": "tools/surfaces/concrete_formed.py; sand from ambientCG Concrete049",
    "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "drain_covers_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": false,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 512,
+   "use": "covers of a drain beside a street, one tile = 1.8 m across x 2.0 m along: four strips 0.45 m wide (plain, worn and stained concrete plates, iron grates), plates and grates of 0.5 m; _mask: R = roughness, G = metalness, B = 0",
+   "textures": {
+    "base/textures/road/drain_covers_c.webp": "baseColor",
+    "base/textures/road/drain_covers_n.webp": "normal",
+    "base/textures/road/drain_covers_mask.webp": "roughness"
+   },
+   "source": "tools/surfaces/drain_covers.py; sand from ambientCG Concrete049",
+   "license": "CC0 1.0"
   }
  ]
 }
