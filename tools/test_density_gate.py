@@ -54,7 +54,20 @@ class Gate(unittest.TestCase):
         for word in (B, 'wall', '128 px/m', '256', '多鋪', '登錄例外'): self.assertIn(word, text)
         self.assertEqual(self.code('--dry-run')[0], 0)
     def test_new_sharp_model(self): self.put(B, model(SHARP)); self.assertEqual((self.red(), self.code()[0]), ([], 0))
-    def test_pulled(self): self.put(B, model(('wall', .5, .1))); self.assertEqual(self.red(), [(B, 'wall')]); self.assertIn('拉長 5.0 倍', self.code()[1])
+    def test_pulled(self): self.put(B, model(('wall', 1, .2))); self.assertEqual(self.red(), [(B, 'wall')]); self.assertIn('拉長 5.00 倍', self.code()[1])
+    def test_measuring_error(self):
+        self.put(B, model(('wall', 256 / 255.7, 256 / 255.7))); self.assertEqual(self.red(), [])
+        self.put(B, model(('wall', 256 / 255, 256 / 255))); self.assertEqual(self.red(), [(B, 'wall')])
+        self.put(B, model(('wall', 1, 1 / 2.04))); self.assertEqual(self.red(), [])
+        self.put(B, model(('wall', 1, 1 / 2.2))); self.assertEqual(self.red(), [(B, 'wall')])
+    def test_pulled_but_sharp_is_only_listed(self):
+        self.put(B, model(('wall', .9, .3), size=512)); self.assertEqual(self.red(), []); c, text = self.code(); self.assertEqual(c, 0); self.assertIn('只是拉長', text)
+        self.put(B, model(('wall', 1.8, .6), size=512)); self.assertEqual(self.red(), [(B, 'wall')])
+        self.put(B, model(('wall', .9, .3), size=512)); self.assertEqual(self.code('--safe', '1000')[0], 1)
+    def test_small_area_is_only_listed(self):
+        self.put(B, model(('wall', .3, .3), size=32)); self.assertEqual(self.red(), []); c, text = self.code(); self.assertEqual(c, 0); self.assertIn('0.090 m²', text)
+        self.assertEqual(self.code('--min-area', '0')[0], 1)
+        self.put(B, model(('wall', .35, .35), size=32)); self.assertEqual(self.red(), [(B, 'wall')])
     def test_untouched_old_one(self): self.put(B, model(SHARP)); self.assertEqual(self.red(), [])
     def test_changed_but_no_worse(self): self.put(A, model(BLUR, ('new', .5, .5))); self.assertEqual(self.red(), [])
     def test_changed_and_blurrier(self): self.put(A, model(('wall', 4, 4))); self.assertEqual(self.red(), [(A, 'wall')])
@@ -74,6 +87,7 @@ class Gate(unittest.TestCase):
         with self.assertRaises(subprocess.CalledProcessError): self.code()
     def test_registered_exception(self):
         self.put(B, model(BLUR)); e = {'file': B, 'material': 'wall', 'why': '只在天花板'}
+        self.assertIn(json.dumps(dict(e, why='')), self.code()[1])          # the red line hands over the entry to paste
         self.put('tools/pbr/blur_ok.json', json.dumps([e]).encode()); self.assertEqual((self.red(), self.code()[0]), ([], 0)); self.assertIn('只在天花板', self.code()[1])
         self.put('tools/pbr/blur_ok.json', json.dumps([dict(e, why=' ')]).encode()); self.assertEqual(self.red(), [(B, 'wall')])
     def test_far_and_phone_copies(self):
