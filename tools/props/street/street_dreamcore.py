@@ -369,12 +369,12 @@ def horse(K, far):
             for dy in (-.024, .024):
                 r = []
                 for i, y in enumerate(ys):
-                    a = math.pi / 2 * (1 - i / (m - 1)); d = V((s * math.sin(a), 0, front * math.cos(a))); c = V((0, y + dy, zc)); hit = tree.ray_cast(c + d * 2, -d)[0]; r.append((hit or c + d * .15) + d * .013)
+                    a = math.pi / 2 * (1 - i / (m - 1)); d = V((s * math.sin(a), 0, front * math.cos(a))); c = V((0, y + dy, zc)); hit = tree.ray_cast(c + d * 2, -d)[0]; r.append((hit or c + d * .15) + d * (.021 if front > 0 or far else .013))
                 rows.append(r)
             k.strip(*(rows if (s > 0) != (front > 0) else rows[::-1]), SADDLE)
             if not far:
                 for i in tassels: p = (rows[0][i] + rows[0][i + 1]) / 2 + V((s * .006, .004, 0)); k.tube([p, p + V((s * .006, -.050, 0))], [.006, .019], GOLD, 3, (False, True))
-    hoop(.14, 1, (1.02, .99, .965, .95, .945, .945) if not far else (1.02, .96, .945), (0, 1)); hoop(-.20, -1, (1.00, .995, .985, .98, .98) if not far else (1.00, .985, .98), (0, 1))
+    hoop(.14, 1, (1.02, 1.0, .98, .965, .95, .945, .945) if not far else (1.02, .98, .955, .945, .945), (1, 2)); hoop(-.20, -1, (1.00, .995, .985, .98, .98) if not far else (1.00, .995, .985, .98, .98), (0, 1))
     # foot and twisted pole: a light and a dark thread on six corners
     for f in k.F:                                                                    # the whole horse a size up, round its middle
         for v in f: v.x *= 1.12; v.y = .95 + (v.y - .95) * 1.14; v.z *= 1.14

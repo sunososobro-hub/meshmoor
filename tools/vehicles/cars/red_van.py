@@ -288,10 +288,18 @@ def face_front(k, head):
     for x0, x1, y1 in ((.30, -.28, 1.345), (-.30, -.66, 1.34)):                                                      # wipers
         a, b = V(zf(x0, 1.215, .012)), V(zf(x1, y1 - .05, .014)); k.rod([a, b], .008, RUBBER, 3); k.box(tuple(a), (.05, .03, .03), RUBBER)
 
+def lamp_seat(k, s, red):
+    """the corner swells out to carry the tail lamp: flush with the body above, into the bumper below, flush towards the door and along the side, flat where the lamp sits"""
+    rows = []
+    for y, t, o in ((.59, .9, .003), (.752, 1, .003), (1.137, 1, .009), (1.288, 1, .003), (1.56, 0, .003)):
+        body = lambda a: (rear_x(y) + RX * math.sin(math.radians(a)), side_r(y) - RZ * math.cos(math.radians(a))); w = WIDE(y) + o
+        flat = [(.655, tail(.655, y) - o), (.668, tail(.668, y) - o), (body(40)[0], body(40)[1] - o), (body(75)[0] + o, body(75)[1] - o), (w, -2.09)]; full = [flat[0], (.668, -2.296), (.812, -2.296), (w, -2.215), (w, -2.09)]
+        rows.append([(s * (a + (c - a) * t), y, b + (d - b) * t) for (a, b), (c, d) in zip(flat, full)])
+    for a, b in zip(rows, rows[1:]): k.strip(*((b, a) if s > 0 else (a, b)), red)
 def face_rear(k, tails):
     red = dirty(RED); zr = lambda x, y, o: (-x, y, tail(x, y) - o)               # x to the right when you look at the tail
     for s in (-1, 1):
-        cx = s * .74; k.box((s * .747, 1.02, -2.206), (.162, .530, .180), red, .018, 'Z')
+        cx = s * .74; lamp_seat(k, s, red)
         for y0, y1, c, glow in ((1.03, 1.27, None, True), (.915, 1.022, AMBER, False), (.845, .907, WHITE, False), (.77, .837, None, True)):
             A = [(cx - s * 0 + a * .065, y, -2.2995) for a, y in ((1, y0), (-1, y0), (-1, y1), (1, y1))]; O = [(x + (x - cx) * .0, y, -2.290) for x, y, _ in A]
             (tails if glow else k).face(A, c or (1, 1, 1))
