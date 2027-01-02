@@ -28,7 +28,6 @@ class Shop(Set):
         keep = s.bm, s.col; s.bm, s.col = s.bag[node][:2]
         try: yield
         finally: s.bm, s.col = keep
-    def both(s, pts, c, back=None): s.face(pts, c); s.face(list(pts)[::-1], back or shade(c, .8))
 
 def frame(s, h, c, t=.05, o0=-.08, o1=.0, skip='b', bottom=True):
     """four bars round a hole"""
@@ -45,7 +44,7 @@ def seg(s, a, b, w, c, o=0):
     a, b = V(a), V(b); d = (b - a).normalized(); n = V((-d.y, d.x)) * w / 2; s.k.face([s.p(*q, o) for q in (a - n, b - n, b + n, a + n)], c)
 
 # ---------------------------------------------------------------- sushi
-WOOD, WOOD_D, WOOD_L, BEAM = hx('b48c6a'), hx('705140'), hx('d2b08a'), hx('a2785a')
+WOOD, WOOD_D, WOOD_L, BEAM = hx('bd9878'), hx('76594a'), hx('d6b692'), hx('ab8467')
 PLASTER, TILE, TILE_D, STONE, CLOTH, TAN = hx('f0e7d3'), hx('787a80'), hx('46484d'), hx('a29d93'), hx('f0e6d0'), hx('c3a077')
 STEEL, DARK, IRON = hx('a9aeae'), hx('34373a'), hx('6c7275')
 HW, YF, YB, FL, WT = 3.0, -3.5, 3.5, .28, 2.64
@@ -90,12 +89,13 @@ def sushi_roof(k):
             if far: continue
             k.face(e[::-1] if (d > 0) == (s < 0) else e, shade(BEAM, 1.1))
             b = [V((x + e, y, roof_z(y) - .17)) for y, e in ((y0 * 1.01, -d * .06), (0, -d * .06), (0, d * .03), (y0 * 1.01, d * .03))]; k.face(b if (d > 0) == (s < 0) else b[::-1], WOOD_D)
+            i = [V((x - d * .06, y, roof_z(y) + e)) for y, e in ((y0 * 1.01, -.17), (0, -.17), (0, -t), (y0 * 1.01, -t))]; k.face(i[::-1] if (d > 0) == (s < 0) else i, WOOD_D)
             c = [V((x + e, y0 * 1.01, roof_z(y0) + f)) for e, f in ((-.06 * d, -.17), (.03 * d, -.17), (.03 * d, .04), (-.06 * d, .04))]; k.face(c if (d > 0) == (s < 0) else c[::-1], BEAM)
     for a, z0, z1 in ((.15, 3.80, 3.90), (.10, 3.90, 4.0)) if not far else ((.13, 3.80, 4.0),): block(k, -X + .02, -a, z0, X - .02, a, z1, TILE_D if a > .12 else TILE, TILE)
     if far: return
     for s in (-1, 1): block(k, s * (X - .04) - .07, -.17, 3.74, s * (X - .04) + .07, .17, 4.0, TILE_D, TILE, True)
-    for i in range(8):                                         # rafter ends under the front eave
-        x = -3.22 + i * .92; z = lambda y: roof_z(y) - t; w = .035
+    for i in range(9):                                         # rafter ends under the front eave
+        x = -3.20 + i * .80; z = lambda y: roof_z(y) - t; w = .035
         A, B = [[V((x + a, y, z(y) + b)) for a, b in ((-w, 0), (-w, -.07), (w, -.07), (w, 0))] for y in (-4.20, -3.5)]
         k.face(A, WOOD)
         for p, q in ((0, 1), (1, 2), (2, 3)): k.face((A[q], A[p], B[p], B[q]), BEAM)
@@ -132,8 +132,8 @@ def sushi_shell(k):
         cheeks(B, BW, WOOD_D, .07); frame(B, BW, BEAM, .05, -.06, .03); grille(k, B, BW, 4, WOOD, -.06, -.02); B.box(-1.42, 1.15, -1.38, 1.35, .065, .10, DARK)
         with k.on('glow_paper'): B.rect(*BW, BOARD, -.06)
     # front: posts, beams, wainscot
-    for a, b in ((-3.05, -2.72), (-.88, -.68), (1.34, 1.52), (2.72, 3.05)): F.box(a, 0, b, WT - .1, -.05, .06, BEAM, 'btd')
-    F.box(-3.05, 2.30, 3.05, 2.42, -.05, .075, BEAM, 'b'); F.box(-2.72, 1.07, -.88, 1.17, -.05, .05, BEAM, 'blr'); F.box(1.52, 1.07, 2.72, 1.17, 0, .05, BEAM, 'blr')
+    for a, b in ((-3.05, -2.72), (-.88, -.68), (1.34, 1.52), (2.72, 3.05)): F.box(a, 0, b, WT - .1, 0, .06, BEAM, 'btd' if far or abs(a + b) < 5 else 'td')
+    F.box(-3.05, 2.30, 3.05, 2.42, 0, .075, BEAM, 'b' if far else ''); F.box(-2.72, 1.07, -.88, 1.17, 0, .05, BEAM, 'blr'); F.box(1.52, 1.07, 2.72, 1.17, 0, .05, BEAM, 'blr')
     F.planks(-2.72, FL, -.88, 1.07, WOOD, .23, .015); F.planks(1.52, FL, 2.72, 1.07, WOOD, .23, .015)
     cheeks(F, S_WIN, WOOD_D, .12, True); cheeks(F, S_DOOR, WOOD_D, .12, False)
     if not far:
@@ -152,7 +152,7 @@ def sushi_shell(k):
     for i in range(n):
         a, b = u0 + (u1 - u0) * i / n + .008, u0 + (u1 - u0) * (i + 1) / n - .008; w = (0, .035, 0) if not far else (0, 0, 0); m = (a + b) / 2; z0, z1, zt = 1.62, 1.72, 2.285
         for (p, e), (q, f) in (((a, 0), (m, .03)), ((m, .03), (b, 0))) if not far else (((a, 0), (b, 0)),):
-            k.both([F.p(p, z1, o + e), F.p(q, z1, o + f), F.p(q, zt, o), F.p(p, zt, o)], CLOTH if e or far else shade(CLOTH, .93)); k.both([F.p(p, z0, o + e * 1.2), F.p(q, z0, o + f * 1.2), F.p(q, z1, o + f), F.p(p, z1, o + e)], TAN)
+            k.face([F.p(p, z1, o + e), F.p(q, z1, o + f), F.p(q, zt, o), F.p(p, zt, o)], CLOTH if e or far else shade(CLOTH, .93)); k.face([F.p(p, z0, o + e * 1.2), F.p(q, z0, o + f * 1.2), F.p(q, z1, o + f), F.p(p, z1, o + e)], TAN)
     # lamp on the right bay
     with k.on('glow_lantern'): F.box(1.99, 1.52, 2.25, 1.92, .03, .17, BOARD, 'btd')
     F.box(1.93, 1.92, 2.31, 1.98, 0, .23, WOOD_D, 'b'); F.box(1.95, 1.47, 2.29, 1.52, 0, .20, WOOD_D, 'b')
@@ -182,7 +182,7 @@ def sushi_shell(k):
     if not far: R.box(.35, 1.35, .68, 1.80, 0, .13, IRON); R.rect(.40, 1.55, .63, 1.74, DARK, .136); pipe(k, R, [(.5, 1.35, .07), (.5, .12, .07)], .02, IRON); pipe(k, R, [(1.55, .68, .1), (1.55, 1.95, .07), (1.55, 1.97, 0)], .025, STEEL); flat(k, 2.96, 1.35, 3.5, 2.35, .05, STONE); R.box(1.35, 0, 2.35, .05, .0, .5, STONE)
     # inner faces
     cut = () if far else (1.1,)
-    x0, x1, a, b = -HW + .12, HW - .12, YF + .12, YB - .12; inn = lambda z: WOOD if z < 1.1 else shade(PLASTER, .95); holes = lambda *H: [(-h[2], h[1], -h[0], h[3]) for h in H]
+    x0, x1, a, b = -HW + .12, HW - .12, YF + .12, YB - .12; inn = lambda z: WOOD if z < 1.1 and not far else shade(PLASTER, .95); holes = lambda *H: [(-h[2], h[1], -h[0], h[3]) for h in H]
     flat(k, x0, YF, x1, b, FL, WOOD_L) if far else [flat(k, x0, YF + (b - YF) * i / 9, x1, YF + (b - YF) * (i + 1) / 9, FL, jitter(shade(WOOD_L, .85), .10)) for i in range(9)]
     flat(k, x0, a, x1, b, WT - .02, BEAM, False)
     Side(k, (0, a, 0), (-1, 0, 0)).wall(x0, FL, x1, WT - .02, holes(S_WIN, S_DOOR), inn, 0, cut); Side(k, (0, b, 0), (1, 0, 0)).wall(x0, FL, x1, WT - .02, [], inn, 0, cut)
@@ -257,8 +257,8 @@ def sushi_interior(k):
     y = YB - .12; B = Side(k, (0, y, 0), (1, 0, 0)); B.box(-2.6, FL, 1.1, 1.15, 0, .46, WOOD, 'bd', STEEL); B.box(-2.4, 1.72, .9, 1.76, 0, .28, WOOD_D, 'b'); B.box(1.5, FL, 2.4, 2.25, 0, .05, WOOD_D, 'bd'); B.rect(1.57, FL, 2.33, 2.18, WOOD, .055)
     for s in (1, -1):
         W = Side(k, (s * (HW - .12), 0, 0), (0, -s, 0))
-        for u, w, h, c in ((-.55, .55, .70, hx('7d9a8c')), (.55, .62, .48, hx('c98b62')), (1.9, .50, .66, hx('8b9db0'))):
-            u *= s; u = u if s < 0 else -u * -1; W.box(u - w / 2, 1.42, u + w / 2, 1.42 + h, 0, .035, WOOD_D, 'b'); W.rect(u - w / 2 + .05, 1.47, u + w / 2 - .05, 1.37 + h, PLASTER, .04)
+        for u, w, h, c in ((-.55, .55, .70, hx('7d9a8c')), (.55, .62, .48, hx('c98b62')), (-1.9, .50, .66, hx('8b9db0'))):
+            u *= s; W.box(u - w / 2, 1.42, u + w / 2, 1.42 + h, 0, .035, WOOD_D, 'b'); W.rect(u - w / 2 + .05, 1.47, u + w / 2 - .05, 1.37 + h, PLASTER, .04)
             if not far: W.rect(u - w / 2 + .12, 1.47 + h * .15, u + w / 2 - .12, 1.47 + h * .45, c, .045)
     if not far:
         for i in range(4): B.box(-2.52 + i * .92, FL + .10, -1.70 + i * .92, 1.06, .46, .475, WOOD_L, 'bd')
@@ -277,7 +277,7 @@ def pave(k, y0, c, step=1.27):
 def sushi_sidewalk(k): pave(k, -4.85, hx('b4b2ac'))
 
 # ---------------------------------------------------------------- electronics
-WALL, WALL_D, TRIM, ROOFC, FRAME = hx('c8cacb'), hx('9fa2a4'), hx('dadcdc'), hx('95979a'), hx('505d68')
+WALL, WALL_D, TRIM, ROOFC, FRAME = hx('c8cacb'), hx('9fa2a4'), hx('dadcdc'), hx('b2b4b6'), hx('55626d')
 PINK, CYAN, VIOLET, MINT = hx('ff9fd6'), hx('7fe9ee'), hx('b79cff'), hx('9ff0c4')
 E_WIN, E_DOOR, EFL, E_IN = (-2.50, .56, .38, 2.66), (.60, .05, 2.50, 2.66), .05, 3.05
 def screen(k, pts, cell):
@@ -306,9 +306,10 @@ def electronics_shell(k):
     ring_beam(k, -HW - .05, YF - .05, HW + .05, YB + .05, top, 4.0, .28, TRIM, shade(TRIM, 1.06)); flat(k, -HW + .1, YF + .1, HW - .1, YB - .1, top + .04, ROOFC)
     # front: pilasters, plinth, door step
     for a, b in ((-3.05, -2.50), (2.50, 3.05)):
-        F.box(a, 0, b, 2.78, -.05, .07, TRIM, 'bd')
+        F.box(a, 0, b, 2.78, 0, .07, TRIM, 'd')
+        if not far: F.box(a - .02 if a < 0 else 2.56, 0, b + .02 if b > 0 else b, .52, .0, .12, WALL_D, 'd', WALL)
         if not far: [F.rect(a, z - .01, b, z + .01, seam, .075) for z in (.70, 1.40, 2.10)]
-    F.box(-2.50, 0, .49, .50, 0, .10, WALL_D, 'bd', shade(WALL, 1.05)); F.box(.38, .0, .60, 2.66, -.06, .03, FRAME, 'btd'); F.box(-3.05, 2.66, 3.05, 2.78, -.05, .07, TRIM, 'b')
+    F.box(-2.50, 0, .49, .50, 0, .10, WALL_D, 'bd', shade(WALL, 1.05)); F.box(.38, .0, .60, 2.66, 0, .03, FRAME, 'btd'); F.box(-3.05, 2.66, 3.05, 2.78, 0, .07, TRIM, 'b')
     cheeks(F, E_WIN, FRAME, .14, True); cheeks(F, (E_DOOR[0], 0, E_DOOR[2], E_DOOR[3]), FRAME, .14, False); flat(k, E_DOOR[0], YF - .10, E_DOOR[2], YF + .2, EFL, WALL_D); F.box(E_DOOR[0], 0, E_DOOR[2], EFL, 0, .10, WALL_D, 'bdt')
     if not far:
         f = FRAME; frame(F, E_WIN, f, .05, -.12, -.03); F.box(-1.06 - .02, .56, -1.06 + .02, 2.66, -.12, -.04, f, 'btd')
@@ -321,7 +322,7 @@ def electronics_shell(k):
     with k.on('glow_cyan'):
         for h in ((.555, .0, .585, 2.69), (2.515, .0, 2.545, 2.69), (.585, 2.66, 2.515, 2.69)): F.box(*h, .07 if h[0] > 1 or h[3] - h[1] < .1 else .03, .10, BOARD, 'b')
     if not far:
-        F.box(-3.05, 3.64, 3.05, 3.72, 0, .09, TRIM, 'bt'); R.box(-3.5, 3.60, 3.5, 3.72, 0, .05, TRIM, 'btlr'); L.box(-3.5, 3.60, 3.5, 3.72, 0, .05, TRIM, 'btlr')
+        F.box(-3.05, 3.60, 3.05, 3.72, 0, .05, TRIM, 'bt'); R.box(-3.5, 3.60, 3.5, 3.72, 0, .05, TRIM, 'btlr'); L.box(-3.5, 3.60, 3.5, 3.72, 0, .05, TRIM, 'btlr')
         for a, b, z in ((-3.05, -2.50, .78), (2.50, 3.05, 1.48)): u = a + .33 if a < 0 else a + .22; F.rect(u - .01, z - .07, u + .01, z + .61, seam, .075)
         for u, z, w, h in ((-2.83, 2.02, .20, .05), (2.92, .62, .16, .07), (-2.30, .36, .30, .05)): F.rect(u, z, u + w, z + h, shade(WALL_D, .85), .077 if abs(u) > 2.5 else .104)
     s0, s1, z0, z1 = -2.58, 2.58, 2.90, 3.74; F.box(s0, z0, s1, z1, 0, .20, FRAME, 'b')
@@ -342,7 +343,7 @@ def electronics_shell(k):
         B.box(-.6, 0, .5, 2.2, 0, .05, WALL_D, 'bd'); B.rect(-.52, 0, .42, 2.12, IRON, .055); B.box(.30, 1.0, .34, 1.15, .055, .10, DARK, 'b'); B.box(1.5, 2.1, 2.3, 2.6, 0, .05, IRON, 'b'); [B.rect(1.56, 2.16 + i * .1, 2.24, 2.21 + i * .1, DARK, .055) for i in range(4)]; B.box(-.75, 2.35, .65, 2.43, 0, .45, TRIM, 'b')
     else: B.rect(-.52, 0, .42, 2.12, IRON, .02)
     # inner faces
-    x0, x1, a, b = -HW + .14, HW - .14, YF + .14, YB - .14; paint = hx('b9ced0')
+    x0, x1, a, b = -HW + .14, HW - .14, YF + .14, YB - .14; paint = hx('c8e0e1')
     if far: flat(k, x0, YF, x1, b, EFL, hx('b7c4c6'))
     else:
         for i in range(6):
@@ -420,7 +421,7 @@ def electronics_interior(k):
         [block(k, -HW + .14, yy - .06, 2.90, HW - .14, yy + .06, E_IN, TRIM, None, True) for yy in (-.05, 2.15)]
     for x in (-1.35, 1.35):                                    # ceiling tubes
         for y in (-1.15, 1.05):
-            block(k, x - .65, y - .07, 2.96, x + .65, y + .07, 3.045, TRIM, None, False)
+            block(k, x - .65, y - .07, 2.96, x + .65, y + .07, 3.045, TRIM, None, True)
             with k.on('glow_tube'): block(k, x - .62, y - .045, 2.915, x + .62, y + .045, 2.96, BOARD, None, True)
 
 def electronics_sidewalk(k): pave(k, -4.5, hx('b6b9bb'))
@@ -453,7 +454,8 @@ def build(name, far, out):
     k = draw(name); solid = [k.bm] + ([draw(shop + ('_interior' if part == 'shell' else '_shell')).bm] if part != 'sidewalk' else [])
     def mat(n):
         if n in made: return made[n]
-        made[n] = m = bpy.data.materials.new(n); m.use_backface_culling = True; N = m.node_tree; b = N.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = .8
+        made[n] = m = bpy.data.materials.new(n); m.use_backface_culling = n != 'shop_paint'      # the paint is seen from both sides: cloth, slats and frames are single sheets
+        N = m.node_tree; b = N.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = .8
         if n == 'shop_paint': a = N.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'Color'; N.links.new(a.outputs[0], b.inputs['Base Color'])
         elif n == 'glass': b.inputs['Base Color'].default_value = (*hx('b9cdd2'), 1); b.inputs['Alpha'].default_value = .16; b.inputs['Roughness'].default_value = .08
         elif n == 'sign_face': b.inputs['Base Color'].default_value = (*hx('fbf5e4'), 1); b.inputs['Roughness'].default_value = .5

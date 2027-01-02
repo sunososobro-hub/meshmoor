@@ -946,6 +946,243 @@
      ],
      "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
      "far": "shops/shop_burger_sidewalk_far.glb"
+    },
+    "shop_sushi_shell": {
+     "zh": "回轉壽司店外殼",
+     "file": "shops/shop_sushi_shell.glb",
+     "tris": 2480,
+     "size": [
+      6.95,
+      4.0,
+      8.62
+     ],
+     "parts": [
+      "glass",
+      "glow_lantern",
+      "glow_paper",
+      "shop_sushi_shell",
+      "sign_board",
+      "light_1",
+      "light_2"
+     ],
+     "note": "外牆 6×7 公尺、屋脊 4.0 公尺；店內地板高 0.28 公尺；和 shop_sushi_interior 同一個擺放點疊起來；sign_board 是屋頂空白招牌（sign_face，UV 0 到 1）；glass 是唯一透明件；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        -1.2,
+        2.1,
+        4.02
+       ],
+       "type": "point",
+       "kelvin": 2400,
+       "color": "#FF9B3D",
+       "intensity": 5,
+       "range": 6
+      },
+      {
+       "node": "light_2",
+       "position": [
+        1.28,
+        2.1,
+        4.02
+       ],
+       "type": "point",
+       "kelvin": 2400,
+       "color": "#FF9B3D",
+       "intensity": 5,
+       "range": 6
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_sushi_shell_far.glb"
+    },
+    "shop_sushi_interior": {
+     "zh": "回轉壽司店室內",
+     "file": "shops/shop_sushi_interior.glb",
+     "tris": 2498,
+     "size": [
+      5.76,
+      2.34,
+      6.19
+     ],
+     "parts": [
+      "belt",
+      "dish_01",
+      "dish_02",
+      "dish_03",
+      "dish_04",
+      "dish_05",
+      "dish_06",
+      "dish_07",
+      "dish_08",
+      "dish_09",
+      "dish_10",
+      "dish_11",
+      "glow_lamp",
+      "shop_sushi_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_sushi_shell 裡；belt 是輸送帶，底下 dish_01 到 dish_11 各是兩個小碟。軌道是圓角長方形，不能整個轉：belt 的 extras.path 是中線（belt 自己的座標，公尺，[x, z]，頭尾相接），length 是總長，dish 的 extras.s 是起始距離；每一格把 s 加上速度×時間再對 length 取餘數，放到線上並轉向前進方向",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.14,
+        1.3
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 9,
+       "range": 6
+      },
+      {
+       "node": "light_2",
+       "position": [
+        0,
+        2.14,
+        -1.1
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 9,
+       "range": 6
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_sushi_interior_far.glb"
+    },
+    "shop_sushi_sidewalk": {
+     "zh": "回轉壽司店人行道",
+     "file": "shops/shop_sushi_sidewalk.glb",
+     "tris": 94,
+     "size": [
+      7.6,
+      0.12,
+      9.0
+     ],
+     "parts": [
+      "shop_sushi_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_sushi_sidewalk_far.glb"
+    },
+    "shop_electronics_shell": {
+     "zh": "3C 店外殼",
+     "file": "shops/shop_electronics_shell.glb",
+     "tris": 902,
+     "size": [
+      6.57,
+      4.5,
+      7.67
+     ],
+     "parts": [
+      "glass",
+      "glow_cyan",
+      "glow_violet",
+      "shop_electronics_shell",
+      "sign_board",
+      "light_1",
+      "light_2"
+     ],
+     "note": "外牆 6×7 公尺、女兒牆 4.0 公尺，屋頂小屋到 4.5 公尺；和 shop_electronics_interior 同一個擺放點疊起來；sign_board 是空白招牌（sign_face，UV 0 到 1）；glass 是唯一透明件；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.6,
+        4.55
+       ],
+       "type": "point",
+       "kelvin": 7500,
+       "color": "#C9A6FF",
+       "intensity": 6,
+       "range": 7
+      },
+      {
+       "node": "light_2",
+       "position": [
+        1.55,
+        2.4,
+        4.05
+       ],
+       "type": "point",
+       "kelvin": 7500,
+       "color": "#8FEFF4",
+       "intensity": 3,
+       "range": 5
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_electronics_shell_far.glb"
+    },
+    "shop_electronics_interior": {
+     "zh": "3C 店室內",
+     "file": "shops/shop_electronics_interior.glb",
+     "tris": 1582,
+     "size": [
+      5.72,
+      3.0,
+      6.68
+     ],
+     "parts": [
+      "glow_screen",
+      "glow_tube",
+      "shop_electronics_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_electronics_shell 裡；舊電視和電腦螢幕共用 glow_screen，顏色來自 64×32 的內嵌色票（4×2 格），換掉它的 emissiveMap 就能換畫面；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.35,
+        0
+       ],
+       "type": "point",
+       "kelvin": 6000,
+       "color": "#FFF6ED",
+       "intensity": 14,
+       "range": 8
+      },
+      {
+       "node": "light_2",
+       "position": [
+        -1.1,
+        1.3,
+        3.55
+       ],
+       "type": "point",
+       "kelvin": 7500,
+       "color": "#C4A0FF",
+       "intensity": 4,
+       "range": 4
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_electronics_interior_far.glb"
+    },
+    "shop_electronics_sidewalk": {
+     "zh": "3C 店人行道",
+     "file": "shops/shop_electronics_sidewalk.glb",
+     "tris": 94,
+     "size": [
+      7.6,
+      0.12,
+      8.65
+     ],
+     "parts": [
+      "shop_electronics_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_electronics_sidewalk_far.glb"
     }
    }
   },
