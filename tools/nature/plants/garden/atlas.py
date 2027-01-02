@@ -251,26 +251,26 @@ def hib_leaves(seed=175):
     return g.done()
 
 # ---------- bark ----------
+TONE = {'cherry': (114.3, 92.8, 80.5), 'pine': (103.8, 82.5, 67.5), 'cypress': (108.8, 92.5, 75.8), 'smooth': (127.3, 120.9, 104.6)}   # the far pictures were taken of these
 def bark(kind):
-    x0, x1 = STRIP[kind]; w = x1 - x0 + 8; h = S; i = list(STRIP).index(kind) * 10 + 300; mix = lambda c, k, o: c * (1 - k[..., None]) + C(*o) * k[..., None]
+    """a strip that joins up with itself half a picture further up (base/wrap.py)"""
+    x0, x1 = STRIP[kind]; w = x1 - x0; h = S; i = list(STRIP).index(kind) * 10 + 300; wrap = B.forest.wrap; mix = lambda c, k, o: c * (1 - k[..., None]) + C(*o) * k[..., None]; N = lambda seed, lo, hi=1e9, stretch=1., fall=1.: wrap.noise(h, w, i + seed, lo, hi, stretch, fall); crack = lambda a, wide: np.clip(np.abs(a - .5) / wide, 0, 1) ** .7
     if kind == 'smooth':                                # grey, with small cracks and warts and pale lichen
-        a, b, l = wave(h, w, .9, i, 4, 60), wave(h, w, .25, i + 1, 2, 14), wave(h, w, .15, i + 2, 1, 14); hgt = .5 + .30 * (a - .5) + .25 * (b - .5); col = C(122, 114, 98) * (.62 + .76 * hgt)[..., None]; col = mix(col, np.clip((l - .62) * 5, 0, 1) * .5, (164, 168, 150)); hgt = hgt * .7
+        a, b, l, t = N(0, 3, 26, 2.2, .8), N(1, 1, 7, 1.5), N(2, 1, 9, 1.6), N(3, 8, 28, 1., .5); up, over = crack(N(4, 2, 12, 8., .9), .05), crack(N(5, 3, 24, .2, .9), .03); hgt = np.clip((.55 + .45 * up) * (.74 + .26 * over) * (.62 + .30 * b) + .34 * (a - .5) + .22 * (t - .5), 0, 1)
+        col = C(122, 114, 98) * (.42 + .98 * hgt)[..., None]; col = mix(col, np.clip((l + .2 * (t - .5) - .62) * 7, 0, 1) * .5, (164, 168, 150)); hgt = hgt * .8
     elif kind == 'cherry':                              # red-brown and smooth like silk, girdled with pale warty lines; older plates peel
-        a, b, l = wave(h, w, 1.4, i, 3, 60), wave(h, w, .5, i + 1, 2, 10), wave(h, w, .12, i + 2, 1, 12); r = np.random.default_rng(i); band = np.zeros((h, w)); x = np.arange(w)
-        for _ in range(330): y, c0, ln, t = r.integers(h), r.uniform(0, w), r.uniform(7, 26), r.uniform(1.0, 2.6); q = np.exp(-(np.clip(np.abs(x - c0) - ln, 0, None) / 2.) ** 2); Y = (np.arange(h) - y + h / 2) % h - h / 2; s = np.abs(Y) < 9; band[s] = np.maximum(band[s], np.exp(-(Y[s, None] / t) ** 2) * q[None])
-        hgt = .45 + .22 * (a - .5) + .15 * (b - .5) + .40 * band; col = C(98, 72, 62) * (.66 + .70 * a)[..., None]; col = mix(col, np.clip((b - .55) * 3, 0, 1) * .5, (126, 108, 98)); col = mix(col, band * .62, (168, 142, 118)); col = mix(col, np.clip((l - .66) * 6, 0, 1) * .5, (150, 156, 138))
-    elif kind == 'pine':                                # thick plates with deep dark cracks between, red-brown where they have flaked
-        r = np.random.default_rng(i); n = 300; P = np.c_[r.uniform(0, w, n), r.uniform(0, h, n)]; yy, xx = np.mgrid[0:h, 0:w].astype(np.float32); wx, wy = (wave(h, w, 1., i + 3, 2, 20) - .5) * 9, (wave(h, w, 1., i + 4, 2, 20) - .5) * 14; d1, d2, who = np.full((h, w), 1e9, np.float32), np.full((h, w), 1e9, np.float32), np.zeros((h, w), int)
-        for j, (px, py) in enumerate(P):
-            for ox in (-w, 0, w):
-                X = xx + wx - px - ox
-                if np.abs(X).min() > 60: continue
-                Y = (yy + wy - py + h / 2) % h - h / 2; d = np.hypot(X, Y * .60); new = d < d1; d2 = np.where(new, d1, np.minimum(d2, d)); who = np.where(new, j, who); d1 = np.where(new, d, d1)
-        crack = np.clip((d2 - d1) / 6.5, 0, 1) ** .7; tone = r.uniform(.78, 1.16, n)[who]; fl = (r.random(n)[who] < .30) * 1.; a = wave(h, w, .8, i + 5, 4, 70); hgt = .15 + .62 * crack + .24 * (a - .5) + .12 * (tone - 1); col = C(128, 104, 86) * (tone * (.72 + .50 * a))[..., None]; col = mix(col, fl * .45 * crack, (142, 100, 76)); col = col * (.34 + .66 * crack)[..., None]
-    elif kind == 'cypress':                             # long shreds, grey outside, red-brown between
-        a, b, l = wave(h, w, .95, i, 3, 40), wave(h, w, .55, i + 1, 4, 40), wave(h, w, .3, i + 2, 1, 10); hgt = np.clip(.62 * a + .48 * b - .05, 0, 1) ** 1.15; col = C(132, 108, 88) * (.36 + .92 * hgt)[..., None]; col = mix(col, np.clip((hgt - .5) * 2.4, 0, 1) * .55, (150, 138, 122)); col = mix(col, np.clip((l - .66) * 5, 0, 1) * .35, (120, 126, 92)); hgt = hgt * 1.1
-    else: return x0 - 4, np.full((h, w, 3), 110.), np.dstack([np.zeros((h, w)), np.zeros((h, w)), np.ones((h, w))])
-    gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5; return x0 - 4, col, np.dstack([-gx, gy, np.ones_like(gx)])
+        a, b, l = N(0, 2, 36, 5., 1.1), N(1, 1, 6, 4.), N(2, 1, 12, 2.4); r = np.random.default_rng(i); band = np.zeros((h, 2 * w)); x = np.arange(2 * w)
+        for _ in range(330):
+            y, c0, ln, t = r.integers(h), r.uniform(0, w), r.uniform(7, 26), r.uniform(1.0, 2.6)
+            for m in (0, 1): q = np.exp(-(np.clip(np.abs((x - c0 - m * w + w) % (2 * w) - w) - ln, 0, None) / 2.) ** 2); Y = (np.arange(h) - y - m * h // 2 + h / 2) % h - h / 2; s = np.abs(Y) < 9; band[s] = np.maximum(band[s], np.exp(-(Y[s, None] / t) ** 2) * q[None])
+        peel = crack(N(3, 1, 7, .5, 1.2), .016); hgt = (.45 + .26 * (a - .5) + .18 * (b - .5) + .40 * band) * (.62 + .38 * peel); col = C(98, 72, 62) * ((.66 + .70 * a) * (.68 + .32 * peel))[..., None]; col = mix(col, np.clip((b - .55) * 3, 0, 1) * .5, (126, 108, 98)); col = mix(col, band * .62, (168, 142, 118)); col = mix(col, np.clip((l - .66) * 6, 0, 1) * .5, (150, 156, 138))
+    elif kind == 'pine':                                # thick plates with deep dark cracks between, red-brown where they have flaked; each plate in thin layers
+        e, v = wrap.cells(h, w, 4, 54, i, .46); e2, v2 = wrap.cells(h, w, 9, 150, i + 7, .46); gap = np.clip(e / .22, 0, 1) ** .7; a = N(5, 4, 50, 1.6, .8); flake = np.clip(e2 / .14, 0, 1); hgt = np.clip(.10 + .58 * gap + .12 * flake * gap + .30 * (a - .5) + .12 * (v - .5), 0, 1)
+        col = C(128, 104, 86) * ((.78 + .38 * v) * (.62 + .60 * a) * (.86 + .14 * flake) * (.92 + .16 * v2))[..., None]; col = mix(col, (v2 * .5 + v * .5 > .62) * .45 * gap, (142, 100, 76)); col = col * (.30 + .70 * gap)[..., None]
+    elif kind == 'cypress':                             # long shreds, grey outside, red-brown between, torn across here and there
+        thread = N(0, 6, 34, 9., .8); deep = crack(N(1, 1, 7, 11., .8) + .14 * (thread - .5), .11); torn = crack(N(3, 2, 20, .18, 1.), .022); b, l = N(4, 1, 5, 3.), N(2, 1, 10, 2.6); hgt = np.clip((.14 + .86 * deep) * (.76 + .24 * torn) * (.60 + .36 * b) + .40 * (thread - .5) + .05, 0, 1); col = C(132, 104, 82) * (.30 + 1.0 * hgt)[..., None]
+        col = mix(col, np.clip((hgt - .5) * 2.4, 0, 1) * .55, (150, 138, 122)); col = mix(col, np.clip((l - .66) * 5, 0, 1) * .3, (120, 126, 92))
+    return B.forest.strip(x0, col, hgt, TONE[kind], 5, 1.3)
 
 SOLID = ()
 def draw(): return {'shrub_mat': shrub_mat, 'shrub_tip': shrub_tip, 'cherry_a': lambda: cherry('cherry_a', 111, 5), 'cherry_b': lambda: cherry('cherry_b', 112, 7), 'pine_a': lambda: pine('pine_a', 131, 7), 'pine_b': lambda: pine('pine_b', 132, 9), 'pine_top': pine_top, 'court_a': lambda: cypress('court_a', 141, 8), 'court_b': lambda: cypress('court_b', 142, 10), 'round_a': lambda: glossy('round_a', 151, 6), 'round_b': lambda: glossy('round_b', 152, 8),
@@ -283,5 +283,5 @@ def main(out):
         if k not in SOLID: al[:2] = al[-2:] = 0; al[:, :2] = al[:, -2:] = 0
         c[y:y + h, x:x + w], a[y:y + h, x:x + w], n[y:y + h, x:x + w] = col, al, nor; print(k, 'covers', round(float(al.mean()), 2))
     n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6); os.makedirs(out + '/tex', exist_ok=True)
-    cv2.imwrite(out + '/tex/garden_c.webp', np.dstack([c[..., ::-1], a * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88]); cv2.imwrite(out + '/tex/garden_n.webp', ((n * .5 + .5) * 255)[..., ::-1].clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 86])
+    B.forest.write(out + '/tex/garden', c, a, n)
 if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else OUT)

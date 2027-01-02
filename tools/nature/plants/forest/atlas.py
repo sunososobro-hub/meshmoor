@@ -153,8 +153,9 @@ def relief(hgt, k): gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * k, (np
 def toned(col, tone):
     for _ in range(4): col = (col * (np.array(tone) / 255 / ((col.clip(0, 255) / 255) ** 2.2).mean((0, 1)) ** (1 / 2.2))).clip(0, 255)
     return col
-def strip(x0, col, hgt, tone, k):
-    """(left edge, colour, normals) of a strip that joins up with itself half a picture further up (base/wrap.py), 4 pixels over on both sides"""
+def strip(x0, col, hgt, tone, k, soft=0):
+    """(left edge, colour, normals) of a strip that joins up with itself half a picture further up (base/wrap.py), 4 pixels over on both sides. soft: pixels the relief is smoothed by, what is finer is left to the colour"""
+    if soft: hgt = cv2.GaussianBlur(np.tile(hgt, (1, 3)), (0, 0), soft)[:, hgt.shape[1]:2 * hgt.shape[1]]
     return x0 - 4, wrap.cut(toned(col, tone)), wrap.cut(relief(hgt, k))
 def bark(kind):
     x0, x1 = BARK[kind]; w = x1 - x0; h = S; C3 = lambda *a: np.array(a, float); on = lambda a, lo, k: np.clip((a - lo) * k, 0, 1)[..., None]; N = lambda *a, **k: wrap.noise(h, w, *a, **k)

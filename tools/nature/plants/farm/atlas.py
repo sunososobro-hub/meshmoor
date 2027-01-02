@@ -200,6 +200,7 @@ def bud():
 
 # ---------- bark ----------
 def bark(kind):
+    """betel: rings as far apart as on the palm, laid there and back, 6.4 m a turn. acacia: joins up with itself half a picture further up (base/wrap.py), laid as often as the trunk asks for"""
     x0, x1 = STRIP[kind]; w = x1 - x0 + 8; h = S
     if kind == 'betel':                                # ring after ring, where leaves have been; grey-green between, pale lichen
         r = np.random.default_rng(71); y, H = 0., np.full(h, .5); ring, below = np.zeros(h), np.zeros(h); Y = np.arange(h); cuts = []
@@ -207,9 +208,11 @@ def bark(kind):
         for c in cuts: d = (Y - c + h / 2) % h - h / 2; ring += np.exp(-(d / 2.6) ** 2); below += np.exp(-((d - 6) / 3.4) ** 2)
         wob = (wave(h, w, 1., 72, 1, 2.5) - .5) * 7 + (wave(h, w, 1., 76, 2, 12) - .5) * 2; J = (Y[:, None] + wob).astype(int) % h; ring, below = ring[J], below[J]; a, b, l = .35 * wave(h, w, .8, 73, 3, 60) + .65 * wave(h, w, .10, 77, 3, 40), wave(h, w, .07, 74, 1, 9), wave(h, w, .12, 75, 2, 30); hgt = .45 + .22 * (a - .5) + .26 * ring - .20 * below
         col = C(116, 114, 92) * (.72 + .55 * a)[..., None]; gr = np.clip((b - .42) * 3, 0, 1)[..., None] * .6; col = col * (1 - gr) + C(94, 108, 66) * (.8 + .4 * a)[..., None] * gr; col = col * (1 - .34 * below)[..., None]; k = np.clip(ring, 0, 1)[..., None] * .42; col = col * (1 - k) + C(156, 150, 126) * k; li = np.clip((l - .64) * 7, 0, 1)[..., None] * .62; col = col * (1 - li) + C(182, 186, 170) * li
-    else:                                              # smooth and grey when young, fine cracks up and down, knots
-        a, b, c, l = wave(h, w, .55, 81, 4, 50), wave(h, w, .9, 82, 8), wave(h, w, .07, 83, 1, 8), wave(h, w, .09, 84, 1, 14); crack = np.clip((.42 - a) * 3.2, 0, 1); hgt = np.clip(.70 - .50 * crack + .26 * (b - .5), 0, 1); col = C(126, 112, 94) * (.52 + .66 * hgt + .28 * (c - .5))[..., None]; li = np.clip((l - .60) * 4, 0, 1)[..., None] * .45; col = col * (1 - li) + C(156, 156, 138) * li * (.5 + .6 * hgt)[..., None]
-    gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5; n = np.dstack([-gx, gy, np.ones_like(gx)]); return x0 - 4, col, n
+        return x0 - 4, col, np.dstack([-(np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5, np.ones_like(hgt)])
+    w -= 8; N = lambda seed, lo, hi=1e9, stretch=1., fall=1.: forest.wrap.noise(h, w, seed, lo, hi, stretch, fall)      # smooth and grey when young, fine cracks up and down and a few across, knots
+    t, b, c, l = N(85, 8, 52, 3., .7), N(82, 3, 16, 1.5), N(83, 1, 8), N(84, 1, 14, 1.4); up = np.clip(np.abs(N(81, 2, 16, 8., .9) - .5 + .12 * (t - .5)) / .075, 0, 1) ** .7; over = np.clip(np.abs(N(86, 3, 30, .2, 1.) - .5) / .025, 0, 1) ** .7
+    hgt = np.clip((.30 + .70 * up) * (.74 + .26 * over) * (.62 + .30 * b) + .34 * (t - .5) + .08, 0, 1); col = C(126, 112, 94) * (.38 + .98 * hgt + .28 * (c - .5))[..., None]; li = np.clip((l + .15 * (t - .5) - .60) * 6, 0, 1)[..., None] * .45; col = col * (1 - li) + C(156, 156, 138) * li * (.5 + .6 * hgt)[..., None]
+    return forest.strip(x0, col, hgt, (118.3, 106.7, 90.3), 5)        # mean colour: the far picture was taken of it
 
 def draw():
     return {'pseudo': pseudo, 'shaft': shaft, 'dry': dry, 'frond_a': lambda: frond('frond_a', 1), 'frond_b': lambda: frond('frond_b', 2), 'banana_a': lambda: banana('banana_a', 3, (3, 5)), 'banana_b': lambda: banana('banana_b', 8, (15, 12)),
@@ -222,5 +225,5 @@ def main(out):
         if k not in ('pseudo', 'shaft'): al[:2] = al[-2:] = 0; al[:, :2] = al[:, -2:] = 0
         c[y:y + h, x:x + w], a[y:y + h, x:x + w], n[y:y + h, x:x + w] = col, al, nor; print(k, 'covers', round(float(al.mean()), 2))
     n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6); os.makedirs(out + '/tex', exist_ok=True)
-    cv2.imwrite(out + '/tex/farm_c.webp', np.dstack([c[..., ::-1], a * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88]); cv2.imwrite(out + '/tex/farm_n.webp', ((n * .5 + .5) * 255)[..., ::-1].clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 86])
+    forest.write(out + '/tex/farm', c, a, n)
 if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else OUT)
