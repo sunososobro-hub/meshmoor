@@ -83,7 +83,7 @@ def shine(k, s, u, z, w, h, o):
     with k.on('glass', 'glass'): k.sheet([s.p(u, z, o), s.p(u + w, z, o), s.p(u + w + h * .35, z + h, o), s.p(u + h * .35, z + h, o)])
 def reveal(k, s, h, c, d=.18, sill=True):
     """the four cheeks of a hole, d deep, facing into the hole (Side.reveal is drawn the other way round and needs a two-sided material)"""
-    u0, z0, u1, z1 = h; p = s.p; k.face((p(u0, z0, -d), p(u0, z1, -d), p(u0, z1), p(u0, z0))[::-1], c); k.face((p(u1, z0), p(u1, z1), p(u1, z1, -d), p(u1, z0, -d))[::-1], c)
+    u0, z0, u1, z1 = h; p = s.p; k.face((p(u0, z0, -d), p(u0, z1, -d), p(u0, z1), p(u0, z0)), c); k.face((p(u1, z0), p(u1, z1), p(u1, z1, -d), p(u1, z0, -d)), c)
     k.face((p(u0, z1, -d), p(u1, z1, -d), p(u1, z1), p(u0, z1)), shade(c, .7))
     if sill: k.face((p(u0, z0), p(u1, z0), p(u1, z0, -d), p(u0, z0, -d)), shade(c, 1.1))
 def inner(x0, y0, x1, y1):
@@ -217,7 +217,7 @@ def gym_interior(k):
     else:
         for u in (a, b - .05): prism(k, Side(k, (0, u, 0), (1, 0, 0)), [(x0 + .03, G_FLOOR), (x0 + .55, G_FLOOR), (x0 + .55, G_FLOOR + .05), (x0 + .28, 1.38), (x0 + .18, 1.38)], -.05, 0, rc, True)
         for r, z in enumerate(h):
-            o = .50 - r * .10; L.box(a + .05, z - .04, b - .05, z, o - .34, o, MAUVE_D, 'lr')
+            o = .53 - r * .08; L.box(a + .05, z - .04, b - .05, z, o - .34, o, MAUVE_D, 'lr')
             for i in range(4): u = a + .24 + i * .34; col = tone[(i + r) % 4]; q = lambda o: V((x0 + o, u, z + .075)); k.tube(q(o - .11), q(o - .01), .078, .078, col, 6); k.tube(q(o - .32), q(o - .22), .078, .078, col, 6, False); k.tube(q(o - .22), q(o - .11), .018, .018, GREY, 3, False)
     # water cooler, mats, soft box, ball
     block(k, -2.50, 2.66, G_FLOOR, -2.14, 3.02, 1.06, hx('dfe3ea')); lathe(k, [(.07, 1.06), (.15, 1.14), (.15, 1.44), (.10, 1.50)], [hx('8fc4de')] * 3, 5 if k.far else 8, (-2.32, 2.84))
@@ -234,7 +234,7 @@ def gym_interior(k):
     for s, u, z, up in ((B, -.85, 2.62, False), (B, 1.10, 2.62, False), (L, -1.45, 1.75, True), (L, 1.65, 1.75, True), (R, -1.6, 1.75, True), (R, 1.05 + .15, 1.55, True)): batten(k, s, u, z, 1.15, up, 'glow_tube')
 
 # ---- karaoke bar: 6.0 x 8.0, ground floor 3.5, first floor 4.0
-PURP, PURP_D, BAND, FRM, ROOM = hx('b7a6e0'), hx('9c8bca'), hx('c8afe8'), hx('675c8a'), hx('a198d0')
+PURP, PURP_D, BAND, FRM, ROOM = hx('b7a6e0'), hx('9c8bca'), hx('c8afe8'), hx('675c8a'), hx('b0a6dc')
 K_HW, K_YF, K_YB, K_F1, K_F2 = 2.92, -3.92, 3.92, .30, 3.85
 K_DOOR, K_WIN, K_SIDE = (-1.9, .30, 1.9, 3.0), (-1.62, 4.40, 1.62, 6.30), (-2.80, 4.40, -.20, 6.30)
 def cloud(k, s, u, z, size, c, ink):
@@ -352,7 +352,7 @@ def ktv_interior(k):
     def ceiling(x, y, r, z):
         n = 5 if k.far else 9
         if not k.far: lathe(k, [(r + .03, z - .05), (r + .03, z)], [hx('cbbbd8')], n, (x, y), False); k.face([V((x + (r + .03) * math.cos((i + .5) * math.tau / n), y - (r + .03) * math.sin((i + .5) * math.tau / n), z - .05)) for i in range(n)], hx('cbbbd8'))
-        with k.lamp(): k.face([V((x + r * math.cos(i * math.tau / n), y - r * math.sin(i * math.tau / n), z - .055)) for i in range(n)], W1)
+        with k.neon(GOLD): k.face([V((x + r * math.cos(i * math.tau / n), y - r * math.sin(i * math.tau / n), z - .055)) for i in range(n)], W1)
     ceiling(0, -1.9, .30, z1)
     if not k.far:
         for i in range(3): D.box(-1.95 + i * .6, .64, -1.45 + i * .6, 1.16, 0, .02, hx('c99fc4'))
@@ -418,7 +418,7 @@ def point(n, at, k, cd, r, color=None): return dict(name=f'light_{n}', at=at, ty
 LIGHTS = {'gym_shell': [point(1, [3.05, 2.165, .72], 2700, 3, 5)],
           'gym_interior': [point(1, [0, 2.65, 1.5], 3500, 8, 8), point(2, [0, 2.65, -1.2], 3500, 8, 8)],
           'ktv_shell': [point(1, [0, 2.6, 5.1], 6500, 7, 7, '#FF77D2'), point(2, [0, 8.46, 5.3], 6500, 9, 6, '#FFB3E6')],
-          'ktv_interior': [point(1, [0, 3.0, 1.9], 2700, 7, 7), point(2, [.35, 6.02, 1.35], 2700, 7, 7, '#FFB59A')]}
+          'ktv_interior': [point(1, [0, 3.0, 1.9], 2700, 7, 7), point(2, [.35, 6.02, 1.35], 2700, 10, 7, '#FFB59A')]}
 
 def png(w, h, px):
     raw = b''.join(b'\0' + bytes(v for x in range(w) for v in px(x, y)) for y in range(h)); part = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
