@@ -11,9 +11,13 @@ except ImportError: np = None
 def picture(size):
     b = io.BytesIO(); Image.fromarray(np.random.default_rng(1).integers(0, 255, (size, size, 3), np.uint8)).save(b, 'PNG'); return b.getvalue()
 
-def model(*materials, size=256):
+def soft_picture(size):
+    """a quarter of the size, blown up: the file says more than it holds"""
+    b = io.BytesIO(); Image.open(io.BytesIO(picture(size // 4))).resize((size, size), Image.BICUBIC).save(b, 'PNG'); return b.getvalue()
+
+def model(*materials, size=256, paint=picture):
     """materials: (name, metres wide, metres high[, UV repeats]); each is one standing wall with the same picture"""
-    png = glb.pad(picture(size)); data = png; views = [{'buffer': 0, 'byteOffset': 0, 'byteLength': len(png)}]; acc, prims, mats = [], [], []
+    png = glb.pad(paint(size)); data = png; views = [{'buffer': 0, 'byteOffset': 0, 'byteLength': len(png)}]; acc, prims, mats = [], [], []
     def add(a, kind, comp):
         nonlocal data
         views.append({'buffer': 0, 'byteOffset': len(data), 'byteLength': a.nbytes}); data += glb.pad(a.tobytes())
@@ -63,6 +67,11 @@ class Gate(unittest.TestCase):
     def test_split_material(self):
         self.put(A, model(('left', 2, 2), ('right', .5, .5))); self.assertEqual(self.red(), [])
         self.put(A, model(('left', 4, 4), ('right', .5, .5))); self.assertEqual(self.red(), [(A, 'left')])
+    def test_soft_picture_is_only_listed(self):
+        self.put(B, model(SHARP, size=512, paint=soft_picture)); self.assertEqual(self.red(), []); c, text = self.code(); self.assertEqual(c, 0); self.assertIn('待看', text)
+    def test_listing_never_stops_anything(self):
+        self.base = 'f' * 40; self.assertEqual(self.code('--dry-run')[0], 0)
+        with self.assertRaises(subprocess.CalledProcessError): self.code()
     def test_registered_exception(self):
         self.put(B, model(BLUR)); e = {'file': B, 'material': 'wall', 'why': '只在天花板'}
         self.put('tools/pbr/blur_ok.json', json.dumps([e]).encode()); self.assertEqual((self.red(), self.code()[0]), ([], 0)); self.assertIn('只在天花板', self.code()[1])

@@ -75,9 +75,10 @@ def run(root, base, o=OPTIONS):
     if os.path.exists(soft_file):
         with open(soft_file, encoding='utf-8') as f: soft = json.load(f)
     known = {(r['file'], r['material']) for r, _ in red} | {(r['file'], r['material']) for r, _ in used}
+    had = {r.get('content') for r in old[0]}; fresh = sorted({r['file'] for r in now[0] if r.get('content') and r['content'] not in had})
     real = []
-    if paths:
-        was = check.measure_all(before, then, soft, o); is_ = check.measure_all(paths, read, soft, o)
+    if fresh:                                                         # only pictures that are new: reading their real detail is the slow part
+        was = check.measure_all(before, then, soft, o); is_ = check.measure_all(fresh, read, soft, o)
         real = [(r, q) for r, q in judge(was, is_, o) if (r['file'], r['material']) not in known]
     unread = [r for r in now[0] if r['state'] == check.UNREAD]
     return red, used, real, unread, len(paths)
@@ -85,7 +86,10 @@ def run(root, base, o=OPTIONS):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog='density_gate.py'); ap.add_argument('--root', default=budget.ROOT); ap.add_argument('--base', default=os.environ.get('BASE', '')); ap.add_argument('--dry-run', action='store_true'); a = ap.parse_args(argv)
     if not a.base.strip('0'): print('糊貼圖關卡：沒有 BASE，沒檢查'); return 0 if a.dry_run else 1
-    red, used, real, unread, n = run(a.root, a.base)
+    try: red, used, real, unread, n = run(a.root, a.base)
+    except Exception as e:                                            # while it only lists, it must not stop anything either
+        if not a.dry_run: raise
+        print(f'糊貼圖關卡：沒檢查（{type(e).__name__}: {e}）'); return 0
     lines = [f'糊貼圖關卡：看了 {n} 個模型，不合格 {len(red)}、例外 {len(used)}、沒檢查 {len(unread)}' + ('（只列不擋）' if a.dry_run else '')]
     lines += ['- ❌ ' + message(r, q, OPTIONS) for r, q in red]
     lines += ['- ❌ ' + check.line(r) for r in unread]
