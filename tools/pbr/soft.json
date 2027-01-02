@@ -1,0 +1,8 @@
+{
+"base/textures/skin/*": "皮膚本來就柔",
+"base/textures/sky/*": "天空本來就柔",
+"*/characters/*": "多半是皮膚和衣服",
+"*/lowpoly/*": "低模風格，刻意簡單",
+"*/tex/hands_*": "手的皮膚",
+"*_far.glb*": "遠景檔，近看不到"
+}
