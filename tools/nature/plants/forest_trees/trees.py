@@ -117,7 +117,7 @@ def hemlock(kind, seed, H, base, wide, floors, per, trunk, size, flat):
 # ---------- fir ----------
 def fir(kind, seed, H, base, wide, n, trunk, size):
     m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); k = 9; ts = np.linspace(0, 1, k); T = np.c_[np.cumsum(r.normal(0, .018, k)), ts * (H + .35) - .35, np.cumsum(r.normal(0, .018, k))]; stem(m, near, T, trunk * (1 - .95 * ts) ** .9 + .012, 'grey', (8, 4), (0, 3, 6), turns=2, dark=.85, flare=flute(4, .3, .9))
-    return boughs(m, near, seed, T, H, base, n, lambda t, a: wide * (1 - t) ** .88 * (.80 + .20 * min(1, t * 8)) + .22, lambda t: -.10 + .62 * t, .06, trunk, 'grey', ('fir_a', 'fir_b'), size, lambda t, L: max(2, round(L * 2.2)), .45, 0, .33, 1.62, order=lambda i, n: 1 - (1 - (i + .5) / n) ** .76, splay=.80, hang=.05, shade=(.24, .78), dips=.13, inner=.34, wide=.92, span=(.04, .96), limbs=.9)
+    return boughs(m, near, seed, T, H, base, n, lambda t, a: wide * (1 - t) ** .88 * (.80 + .20 * min(1, t * 8)) + .22, lambda t: -.10 + .62 * t, .06, trunk, 'grey', ('fir_a', 'fir_b'), size, lambda t, L: max(2, round(L * 2.2)), .45, 0, .26, 1.78, order=lambda i, n: 1 - (1 - (i + .5) / n) ** .76, splay=.80, hang=.05, shade=(.24, .78), dips=.13, inner=.34, wide=.92, span=(.04, .96), limbs=.9)
 def fir_dead(kind, seed, H, n, trunk):
     """a silver one: bark gone, boughs broken short, the top snapped off"""
     m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); k = 9; ts = np.linspace(0, 1, k); T = np.c_[np.cumsum(r.normal(0, .035, k)), ts * (H + .35) - .35, np.cumsum(r.normal(0, .035, k))]; R = trunk * (1 - .80 * ts) ** .9; R[-1] *= .5; stem(m, near, T, R, 'dead', (8, 4), (0, 3, 6), turns=2, dark=.98, flare=flute(4, .35, 1.)); z = 0
@@ -136,11 +136,11 @@ def casuarina(kind, seed, H, base, wide, limbs, trunk, size, lean=0., combed=0.)
     for i in range(limbs):
         t = base + (.98 - base) * ((i + r.uniform(.2, .8)) / limbs) ** .92; u = (t - base) / (1 - base); a = i * 2.39996 + r.uniform(-.4, .4); o = V(math.cos(a), 0, math.sin(a)); L = wide * (.50 + .62 * math.sin(math.pi * min(1, .22 + .70 * u))) * (1 - .55 * u ** 2) * r.uniform(.65, 1.15) * (1 + combed * o[0]); p = along(T, H * t); rise = r.uniform(.55, 1.05); q = np.array([p, p + (o + UP * rise) * L * .5, p + (o * 1.0 + UP * (rise * .92) + V(combed * .35, 0, 0)) * L]); w = .014 + trunk * .22 * (1 - u)
         if near or i % 3 == 0: limb(m, q if near else q[[0, 2]], np.linspace(w, .012, 3 if near else 2), 3, 'casuarina', .65)
-        k = max(5, round(7.4 * L))
+        k = max(5, round(6.2 * L))
         for j in range(k + 1):
             z += 1; g = np.random.default_rng((seed, z)); s = .18 + .84 * (j + g.random() * .6) / k; c = q[0] + (q[1] - q[0]) * s * 2 if s < .5 else q[1] + (q[2] - q[1]) * (s * 2 - 1); b = g.uniform(0, TAU); plume = j == k or j % 5 == 0; d = nz(o * .55 + V(math.cos(b), 0, math.sin(b)) * .6 + UP * (g.uniform(.1, .7) if plume else g.uniform(-1.9, -.55)) + V(combed * .7, 0, 0)); h = size * g.uniform(.78, 1.2) * (1.08 - .25 * u); keep, flip, ph, tint = g.random(), g.random() < .5, g.random(), g.uniform(.86, 1.12)
-            if not near and keep > .34: continue
-            g2 = 1. if near else 1.45
+            if not near and keep > .27: continue
+            g2 = 1. if near else 1.6
             light = lambda x: np.clip((.46 + .56 * min(1.1, np.hypot(*((x - along(T, x[1])) / wide)[[0, 2]]))) * (.84 + .2 * u) * 1.05 * tint, .16, 1); ball = lambda x: nz(nz((x - cen) / ext) * V(1, .6, 1) * .8 + UP * .45 + o * .2)
             leafy(m, c - d * h * .10, d, np.cross(d, UP) + V(*g.normal(0, .6, 3)), h * g2 * .80, h * g2, ('casuarina_a', 'casuarina_b')[g.integers(2)], ball, light, ph, sag=.42 if plume and near else 0, flip=flip, stiff=.25)
     for j in range(3 if near else 2): a = j * 2.1; leafy(m, T[-1] - UP * size * .5, nz(UP + V(math.cos(a), 0, math.sin(a)) * .3), V(-math.sin(a), 0, math.cos(a)), size * .8, size * 1.05, 'casuarina_a', lambda x: nz(UP + (x - T[-1]) * V(1, 0, 1)), lambda x: 1., .5)
@@ -168,7 +168,7 @@ def mangrove(kind, seed, H, wide, stems, n, size, pods):
     return m
 
 # name: Chinese name, how to make it, is it a tree (all are: the far copy has three upright pictures and a cap).
-# Metres between trees as a wood of its own (`spacing`): pine 5.5, cypress 6.5, hemlock 7.5, fir 4.2, casuarina 4.2, mangrove 2.4, mixed 6
+# Metres between trees as a wood of its own (`spacing`): pine 5.5, cypress 6.5, hemlock 7.5, fir 5, casuarina 5, mangrove 3, mixed 6. The mangrove is a third as high as the others: let its copies change at 12, 34 and 200 m
 KINDS = {
     'taiwan_red_pine_a': ('台灣二葉松（老樹，平頂散冠）', lambda k: pine(k, 7, 19., .50, 4.3, 11, .30, .05, 1.55, 1.30), True),
     'taiwan_red_pine_b': ('台灣二葉松（壯年，斜）', lambda k: pine(k, 29, 14., .34, 3.5, 13, .21, .07, 1.25, 1.18, .12, True), True),
@@ -176,8 +176,8 @@ KINDS = {
     'taiwan_cypress_b': ('檜木（老樹，多頂）', lambda k: cypress(k, 14, 29., .34, 4.2, 62, 1.12, 2.1, True), True),
     'taiwan_hemlock_a': ('鐵杉（老樹，傘頂）', lambda k: hemlock(k, 8, 23., .38, 6.0, 7, 8, .52, 2.3, .95), True),
     'taiwan_hemlock_b': ('鐵杉（壯年）', lambda k: hemlock(k, 21, 19., .24, 4.9, 10, 7, .34, 2.0, .35), True),
-    'taiwan_fir_a': ('冷杉', lambda k: fir(k, 4, 20., .07, 2.7, 118, .27, 1.55), True),
-    'taiwan_fir_b': ('冷杉（瘦、下枝少）', lambda k: fir(k, 17, 16., .20, 2.05, 92, .20, 1.40), True),
+    'taiwan_fir_a': ('冷杉', lambda k: fir(k, 4, 20., .07, 2.7, 100, .27, 1.55), True),
+    'taiwan_fir_b': ('冷杉（瘦、下枝少）', lambda k: fir(k, 17, 16., .20, 2.05, 82, .20, 1.40), True),
     'taiwan_fir_dead': ('冷杉枯立木', lambda k: fir_dead(k, 6, 15., 46, .25), True),
     'casuarina_a': ('木麻黃', lambda k: casuarina(k, 3, 16., .20, 2.7, 36, .24, 1.95), True),
     'casuarina_b': ('木麻黃（海風吹斜）', lambda k: casuarina(k, 12, 12., .22, 2.5, 30, .20, 1.80, .16, .45), True),

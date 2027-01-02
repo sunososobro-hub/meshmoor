@@ -8,7 +8,7 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
 const b = await chromium.launch({ args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => ['error', 'warning'].includes(m.type()) && console.log(m.type(), m.text().slice(0, 300)));
 await p.goto(`http://127.0.0.1:${srv.address().port}/`);
 const IDX = { taiwan_red_pine: ['台灣二葉松', ['a', 'b'], 20], taiwan_cypress: ['檜木', ['a', 'b'], 33], taiwan_hemlock: ['鐵杉', ['a', 'b'], 25], taiwan_fir: ['冷杉', ['a', 'b', 'dead'], 21], casuarina: ['木麻黃', ['a', 'b'], 17], mangrove: ['水筆仔', ['a', 'b'], 4.2] };
-const WOODS = { wood_pine: [{ taiwan_red_pine_a: 1, taiwan_red_pine_b: 1 }, '二葉松林', 5.5], wood_cypress: [{ taiwan_cypress_a: 3, taiwan_cypress_b: 1 }, '檜木林', 6.5], wood_hemlock: [{ taiwan_hemlock_a: 1, taiwan_hemlock_b: 1 }, '鐵杉林', 7.5], wood_fir: [{ taiwan_fir_a: 5, taiwan_fir_b: 4, taiwan_fir_dead: 1 }, '冷杉林', 4.2], wood_casuarina: [{ casuarina_a: 3, casuarina_b: 2 }, '木麻黃防風林', 4.2], wood_mangrove: [{ mangrove_a: 3, mangrove_b: 2 }, '水筆仔紅樹林', 2.4], wood_mixed: [{ taiwan_cypress_a: 3, taiwan_hemlock_a: 2, taiwan_hemlock_b: 2, taiwan_red_pine_a: 2, taiwan_fir_a: 1 }, '混種', 6] };
+const WOODS = { wood_pine: [{ taiwan_red_pine_a: 1, taiwan_red_pine_b: 1 }, '二葉松林', 5.5], wood_cypress: [{ taiwan_cypress_a: 3, taiwan_cypress_b: 1 }, '檜木林', 6.5], wood_hemlock: [{ taiwan_hemlock_a: 1, taiwan_hemlock_b: 1 }, '鐵杉林', 7.5], wood_fir: [{ taiwan_fir_a: 5, taiwan_fir_b: 4, taiwan_fir_dead: 1 }, '冷杉林', 5], wood_casuarina: [{ casuarina_a: 3, casuarina_b: 2 }, '木麻黃防風林', 5], wood_mangrove: [{ mangrove_a: 3, mangrove_b: 2 }, '水筆仔紅樹林', 3, [12, 34, 200]], wood_mixed: [{ taiwan_cypress_a: 3, taiwan_hemlock_a: 2, taiwan_hemlock_b: 2, taiwan_red_pine_a: 2, taiwan_fir_a: 1 }, '混種', 6], wood_cedar: [{ cryptomeria_a: 6, cryptomeria_b: 4 }, '柳杉林（既有，比較用）', 4.5] };
 await p.evaluate(async ({ MAN }) => {
   const THREE = await import('three/webgpu'), TSL = await import('three/tsl'), { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'), SK = await import('three/addons/utils/SkeletonUtils.js'), P = await import('/partmoor/src/world/land/forest.js');
   const L = new GLTFLoader(), R = new THREE.WebGPURenderer({ antialias: true, forceWebGL: true, preserveDrawingBuffer: true }); await R.init(); R.shadowMap.enabled = true; R.toneMapping = THREE.ACESFilmicToneMapping; document.body.append(R.domElement);
@@ -38,8 +38,8 @@ for (const [k, [zh, vs, H]] of Object.entries(IDX)) {
   const r = await p.evaluate(j => sheet(j, 1600, 1520, .86), [[near, 0, 0], [whole, 800, 0], ...lods.map((o, i) => [o, i * 267, 900])]);
   put(k + '.jpg', r);
 }
-for (const [k, [mix, zh, spacing]] of Object.entries(WOODS)) {
-  if (ONLY.length && !ONLY.some(o => k.startsWith(o))) continue; const kinds = Object.keys(mix), low = k === 'wood_mangrove', o = { kinds, mix, spacing, levels: [30, 85, 340], mud: low, span: 90 };
+for (const [k, [mix, zh, spacing, levels = [30, 85, 340]]] of Object.entries(WOODS)) {
+  if (ONLY.length && !ONLY.some(o => k.startsWith(o))) continue; const kinds = Object.keys(mix), low = k === 'wood_mangrove', o = { kinds, mix, spacing, levels, mud: low, span: 90 };
   put(k + '.jpg', await p.evaluate(j => sheet(j, 1600, 700), [[{ ...o, w: 800, h: 700, eye: [0, 1.6, 0], at: [14, low ? 1.4 : 5, 10], fov: 62, people: [[7.5, 4, 3.6]], label: zh + '：林緣，眼睛高' }, 0, 0], [{ ...o, w: 800, h: 700, eye: [0, low ? 14 : 62, 0], at: [60, 0, 60], fov: 50, label: '半空俯看' }, 800, 0]]));
 }
 await b.close(); srv.close();

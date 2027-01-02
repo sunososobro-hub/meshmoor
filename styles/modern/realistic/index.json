@@ -1466,13 +1466,13 @@
      "file": "nature/forest_trees/taiwan_fir_a.glb",
      "mid": "nature/forest_trees/taiwan_fir_a_mid.glb",
      "far": "nature/forest_trees/taiwan_fir_a_far.glb",
-     "tris": 2008,
-     "tris_mid": 588,
+     "tris": 1726,
+     "tris_mid": 450,
      "tris_far": 48,
      "size": [
-      7.65,
+      7.64,
       20.61,
-      7.78
+      7.8
      ],
      "parts": [],
      "tags": [
@@ -1487,13 +1487,13 @@
      "file": "nature/forest_trees/taiwan_fir_b.glb",
      "mid": "nature/forest_trees/taiwan_fir_b_mid.glb",
      "far": "nature/forest_trees/taiwan_fir_b_far.glb",
-     "tris": 1444,
-     "tris_mid": 416,
+     "tris": 1300,
+     "tris_mid": 332,
      "tris_far": 48,
      "size": [
-      6.17,
+      6.18,
       16.55,
-      6.4
+      6.33
      ],
      "parts": [],
      "tags": [
@@ -1529,13 +1529,13 @@
      "file": "nature/forest_trees/casuarina_a.glb",
      "mid": "nature/forest_trees/casuarina_a_mid.glb",
      "far": "nature/forest_trees/casuarina_a_far.glb",
-     "tris": 2102,
-     "tris_mid": 502,
+     "tris": 1880,
+     "tris_mid": 374,
      "tris_far": 48,
      "size": [
-      9.02,
-      16.62,
-      9.17
+      8.14,
+      16.57,
+      9.33
      ],
      "parts": [],
      "tags": [
@@ -1550,13 +1550,13 @@
      "file": "nature/forest_trees/casuarina_b.glb",
      "mid": "nature/forest_trees/casuarina_b_mid.glb",
      "far": "nature/forest_trees/casuarina_b_far.glb",
-     "tris": 1678,
-     "tris_mid": 410,
+     "tris": 1524,
+     "tris_mid": 320,
      "tris_far": 48,
      "size": [
-      8.51,
-      12.52,
-      8.73
+      8.93,
+      12.71,
+      8.56
      ],
      "parts": [],
      "tags": [
