@@ -6,8 +6,9 @@ import argparse, base64, json, os, posixpath, struct, subprocess
 from urllib.parse import unquote
 
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIRS=('base','games','phone','styles')
+DIRS=('base','games','phone','styles','third-party')
 TEXT=('.json','.md','.py','.html','.js','.mjs')
+PAPERS=('LICENSE','NOTICE')               # third-party/: papers, not assets
 FIELDS=('tris','pixels','materials','draws','alpha','bytes')
 ZH=('三角形','貼圖像素','材質數','繪製次數','透明','檔案大小(bytes)')
 
@@ -75,15 +76,17 @@ def disk(root):
 
 def commit(root, ref):
     def read(p):
-        r=subprocess.run(['git','-C',root,'show',f'{ref}:{p}'],capture_output=True)
-        return r.stdout if r.returncode==0 else None
+        # follows links as the disk does: nature/tex is one, and `git show` finds nothing behind it
+        out=subprocess.run(['git','-C',root,'cat-file','--batch','--follow-symlinks'],input=f'{ref}:{p}\n'.encode(),capture_output=True).stdout
+        head,_,data=out.partition(b'\n'); head=head.split()
+        return data[:int(head[2])] if len(head)==3 and head[1]==b'blob' else None
     return read
 
 def assets(root):
     for top in DIRS:
         for dp,_,names in os.walk(os.path.join(root,top)):
             for name in names:
-                if not name.lower().endswith(TEXT): yield os.path.relpath(os.path.join(dp,name),root).replace(os.sep,'/')
+                if name not in PAPERS and not name.lower().endswith(TEXT): yield os.path.relpath(os.path.join(dp,name),root).replace(os.sep,'/')
 
 def save(file, book):
     rows=lambda o: ',\n'.join(f' {json.dumps(k,ensure_ascii=False)}: {json.dumps(o[k],ensure_ascii=False)}' for k in sorted(o))

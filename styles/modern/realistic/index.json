@@ -3,22 +3,26 @@
  "front": "+z",
  "categories": {
   "nature": {
-   "zh": "植物石頭",
+   "zh": "植物石頭與動物",
    "items": {
     "potted_palm": {
      "zh": "大型盆栽",
-     "file": "nature/potted_palm.glb",
+     "file": "nature/pots/potted_palm.glb",
      "tris": 5490,
      "size": [
       1.98,
       1.79,
       1.95
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "plant",
+      "potted"
+     ]
     },
     "planter_tree": {
      "zh": "木箱盆樹",
-     "file": "nature/planter_tree.glb",
+     "file": "nature/pots/planter_tree.glb",
      "tris": 1344,
      "size": [
       1.37,
@@ -26,11 +30,15 @@
       1.07
      ],
      "parts": [],
-     "note": "柚木花箱加修剪過的小樹，高約 2 m"
+     "note": "柚木花箱加修剪過的小樹，高約 2 m",
+     "tags": [
+      "plant",
+      "potted"
+     ]
     },
     "round_planter": {
      "zh": "圓形花台",
-     "file": "nature/round_planter.glb",
+     "file": "nature/pots/round_planter.glb",
      "tris": 1172,
      "size": [
       1.78,
@@ -38,13 +46,17 @@
       1.67
      ],
      "parts": [],
-     "note": "中央大街用，直徑 1.5 m，外圈能坐"
+     "note": "中央大街用，直徑 1.5 m，外圈能坐",
+     "tags": [
+      "plant",
+      "potted"
+     ]
     },
     "slate_boulder": {
      "zh": "板岩大石",
-     "file": "nature/slate_boulder.glb",
-     "mid": "nature/slate_boulder_mid.glb",
-     "far": "nature/slate_boulder_far.glb",
+     "file": "nature/valley/slate_boulder.glb",
+     "mid": "nature/valley/slate_boulder_mid.glb",
+     "far": "nature/valley/slate_boulder_far.glb",
      "tris": 1634,
      "tris_mid": 690,
      "tris_far": 106,
@@ -53,13 +65,19 @@
       0.9,
       1.18
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "slate_slab": {
      "zh": "板岩石板",
-     "file": "nature/slate_slab.glb",
-     "mid": "nature/slate_slab_mid.glb",
-     "far": "nature/slate_slab_far.glb",
+     "file": "nature/valley/slate_slab.glb",
+     "mid": "nature/valley/slate_slab_mid.glb",
+     "far": "nature/valley/slate_slab_far.glb",
      "tris": 1038,
      "tris_mid": 494,
      "tris_far": 68,
@@ -68,13 +86,19 @@
       0.31,
       0.83
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "slate_shard": {
      "zh": "板岩碎石",
-     "file": "nature/slate_shard.glb",
-     "mid": "nature/slate_shard_mid.glb",
-     "far": "nature/slate_shard_far.glb",
+     "file": "nature/valley/slate_shard.glb",
+     "mid": "nature/valley/slate_shard_mid.glb",
+     "far": "nature/valley/slate_shard_far.glb",
      "tris": 386,
      "tris_mid": 196,
      "tris_far": 24,
@@ -83,13 +107,19 @@
       0.13,
       0.34
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "slate_bank": {
      "zh": "石灘",
-     "file": "nature/slate_bank.glb",
-     "mid": "nature/slate_bank_mid.glb",
-     "far": "nature/slate_bank_far.glb",
+     "file": "nature/valley/slate_bank.glb",
+     "mid": "nature/valley/slate_bank_mid.glb",
+     "far": "nature/valley/slate_bank_far.glb",
      "tris": 27998,
      "tris_mid": 9499,
      "tris_far": 2949,
@@ -98,13 +128,19 @@
       0.42,
       4
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "slate_cliff": {
      "zh": "板岩崖壁",
-     "file": "nature/slate_cliff.glb",
-     "mid": "nature/slate_cliff_mid.glb",
-     "far": "nature/slate_cliff_far.glb",
+     "file": "nature/valley/slate_cliff.glb",
+     "mid": "nature/valley/slate_cliff_mid.glb",
+     "far": "nature/valley/slate_cliff_far.glb",
      "tris": 25651,
      "tris_mid": 8909,
      "tris_far": 2568,
@@ -113,13 +149,19 @@
       8.93,
       9.44
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "driftwood": {
      "zh": "漂流木",
-     "file": "nature/driftwood.glb",
-     "mid": "nature/driftwood_mid.glb",
-     "far": "nature/driftwood_far.glb",
+     "file": "nature/valley/driftwood.glb",
+     "mid": "nature/valley/driftwood_mid.glb",
+     "far": "nature/valley/driftwood_far.glb",
      "tris": 2588,
      "tris_mid": 696,
      "tris_far": 176,
@@ -128,13 +170,20 @@
       0.86,
       1.68
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "shore",
+      "plant",
+      "deadwood",
+      "taiwan"
+     ]
     },
     "forest_slope": {
      "zh": "遠看的林坡",
-     "file": "nature/forest_slope.glb",
-     "mid": "nature/forest_slope_mid.glb",
-     "far": "nature/forest_slope_far.glb",
+     "file": "nature/valley/forest_slope.glb",
+     "mid": "nature/valley/forest_slope_mid.glb",
+     "far": "nature/valley/forest_slope_far.glb",
      "tris": 34490,
      "tris_mid": 11770,
      "tris_far": 3741,
@@ -143,13 +192,20 @@
       62.68,
       65.77
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "tree_broadleaf_tall": {
      "zh": "闊葉樹（高）",
-     "file": "nature/tree_broadleaf_tall.glb",
-     "mid": "nature/tree_broadleaf_tall_mid.glb",
-     "far": "nature/tree_broadleaf_tall_far.glb",
+     "file": "nature/forest/tree_broadleaf_tall.glb",
+     "mid": "nature/forest/tree_broadleaf_tall_mid.glb",
+     "far": "nature/forest/tree_broadleaf_tall_far.glb",
      "tris": 4540,
      "tris_mid": 2226,
      "tris_far": 724,
@@ -158,13 +214,19 @@
       9.47,
       5.66
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "plant",
+      "tree"
+     ]
     },
     "tree_broadleaf_wide": {
      "zh": "闊葉樹（矮寬）",
-     "file": "nature/tree_broadleaf_wide.glb",
-     "mid": "nature/tree_broadleaf_wide_mid.glb",
-     "far": "nature/tree_broadleaf_wide_far.glb",
+     "file": "nature/forest/tree_broadleaf_wide.glb",
+     "mid": "nature/forest/tree_broadleaf_wide_mid.glb",
+     "far": "nature/forest/tree_broadleaf_wide_far.glb",
      "tris": 4556,
      "tris_mid": 2242,
      "tris_far": 744,
@@ -173,13 +235,19 @@
       8.46,
       7.93
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "plant",
+      "tree"
+     ]
     },
     "shrub_broadleaf": {
      "zh": "灌木",
-     "file": "nature/shrub_broadleaf.glb",
-     "mid": "nature/shrub_broadleaf_mid.glb",
-     "far": "nature/shrub_broadleaf_far.glb",
+     "file": "nature/forest/shrub_broadleaf.glb",
+     "mid": "nature/forest/shrub_broadleaf_mid.glb",
+     "far": "nature/forest/shrub_broadleaf_far.glb",
      "tris": 1008,
      "tris_mid": 636,
      "tris_far": 188,
@@ -188,13 +256,19 @@
       1.63,
       2.28
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "plant",
+      "shrub"
+     ]
     },
     "silvergrass": {
      "zh": "芒草",
-     "file": "nature/silvergrass.glb",
-     "mid": "nature/silvergrass_mid.glb",
-     "far": "nature/silvergrass_far.glb",
+     "file": "nature/forest/silvergrass.glb",
+     "mid": "nature/forest/silvergrass_mid.glb",
+     "far": "nature/forest/silvergrass_far.glb",
      "tris": 4318,
      "tris_mid": 593,
      "tris_far": 61,
@@ -203,11 +277,19 @@
       2.35,
       2.8
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "valley",
+      "forest",
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "hedge_box": {
      "zh": "樹籬花箱",
-     "file": "nature/hedge_box.glb",
+     "file": "nature/pots/hedge_box.glb",
      "tris": 1964,
      "size": [
       1.63,
@@ -218,7 +300,11 @@
       "leaf_L",
       "leaf_R"
      ],
-     "note": "長 1.5 m、高約 1.8 m，後面躲得下人；左右兩邊的葉子是獨立零件 leaf_L、leaf_R，往兩邊撥"
+     "note": "長 1.5 m、高約 1.8 m，後面躲得下人；左右兩邊的葉子是獨立零件 leaf_L、leaf_R，往兩邊撥",
+     "tags": [
+      "plant",
+      "potted"
+     ]
     },
     "tree_slim_a": {
      "zh": "高瘦闊葉樹（細葉）",
@@ -233,7 +319,13 @@
       15.6,
       7.68
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "tree_slim_b": {
      "zh": "高瘦闊葉樹（斜）",
@@ -248,7 +340,13 @@
       13.89,
       4.96
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "tree_round_a": {
      "zh": "圓冠闊葉樹",
@@ -263,7 +361,13 @@
       12.97,
       8.32
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "tree_round_b": {
      "zh": "圓冠闊葉樹（矮寬）",
@@ -278,7 +382,13 @@
       10.34,
       9.8
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "cryptomeria_a": {
      "zh": "柳杉",
@@ -293,7 +403,13 @@
       20.88,
       6.16
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "cryptomeria_b": {
      "zh": "柳杉（瘦、下枝少）",
@@ -308,7 +424,13 @@
       17.81,
       5.74
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "sapling_a": {
      "zh": "小樹",
@@ -323,7 +445,13 @@
       5.35,
       3.25
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "sapling_b": {
      "zh": "小樹（細葉、歪）",
@@ -338,7 +466,13 @@
       4.67,
       2.42
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "bamboo_clump": {
      "zh": "竹叢",
@@ -353,22 +487,34 @@
       10.85,
       6.69
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "bamboo",
+      "taiwan"
+     ]
     },
     "shrub_wild": {
      "zh": "野生灌木",
      "file": "nature/forest/shrub_wild.glb",
      "mid": "nature/forest/shrub_wild_mid.glb",
      "far": "nature/forest/shrub_wild_far.glb",
-     "tris": 184,
-     "tris_mid": 46,
+     "tris": 272,
+     "tris_mid": 68,
      "tris_far": 6,
      "size": [
       2.73,
       1.46,
       2.79
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "shrub",
+      "taiwan"
+     ]
     },
     "weed_flower": {
      "zh": "野花雜草",
@@ -383,7 +529,14 @@
       0.87,
       1.92
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "roadside",
+      "plant",
+      "herb",
+      "taiwan"
+     ]
     },
     "fern_clump": {
      "zh": "蕨叢",
@@ -398,7 +551,13 @@
       0.43,
       2.06
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "fern",
+      "taiwan"
+     ]
     },
     "giant_taro": {
      "zh": "姑婆芋",
@@ -413,7 +572,13 @@
       1.35,
       2.01
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "herb",
+      "taiwan"
+     ]
     },
     "pot_clay": {
      "zh": "陶盆闊葉",
@@ -426,7 +591,13 @@
       0.79,
       1.02
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "pot_plastic": {
      "zh": "塑膠盆蕨",
@@ -439,7 +610,13 @@
       0.69,
       0.94
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "foam_box": {
      "zh": "保麗龍箱盆栽",
@@ -452,7 +629,13 @@
       0.53,
       0.67
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "bank_grass_a": {
      "zh": "邊坡長草",
@@ -467,7 +650,13 @@
       0.65,
       1.6
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "bank_grass_b": {
      "zh": "貼地長草",
@@ -482,7 +671,13 @@
       0.32,
       1.21
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "bank_grass_c": {
      "zh": "抽穗長草",
@@ -497,7 +692,13 @@
       1.27,
       1.43
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "bank_sweep": {
      "zh": "一片長草（遠看用）",
@@ -512,7 +713,13 @@
       0.88,
       3.04
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
+     ]
     },
     "bank_boulder": {
      "zh": "半埋大石",
@@ -527,7 +734,13 @@
       0.9,
       1.18
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "bank_slab": {
      "zh": "半埋石板",
@@ -542,7 +755,13 @@
       0.31,
       0.83
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "bank_shard": {
      "zh": "碎石",
@@ -557,7 +776,13 @@
       0.13,
       0.34
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "earth_bank": {
      "zh": "裸露土坡",
@@ -572,7 +797,13 @@
       1.12,
       2.03
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "bank_face_a": {
      "zh": "貼坡岩壁",
@@ -587,7 +818,13 @@
       5.57,
       7.99
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
     },
     "bank_face_b": {
      "zh": "貼坡岩壁（鏡像）",
@@ -602,7 +839,774 @@
       5.57,
       7.99
      ],
-     "parts": []
+     "parts": [],
+     "tags": [
+      "roadside",
+      "landform",
+      "slope",
+      "taiwan"
+     ]
+    },
+    "street_tree": {
+     "zh": "行道樹",
+     "file": "nature/forest/street_tree.glb",
+     "mid": "nature/forest/street_tree_mid.glb",
+     "far": "nature/forest/street_tree_far.glb",
+     "tris": 958,
+     "tris_mid": 250,
+     "tris_far": 70,
+     "size": [
+      4.5,
+      6.9,
+      4.48
+     ],
+     "parts": [],
+     "note": "樹幹直，最低的葉子離地 2.55 公尺；材質 Forest，和山林樹共用一張圖",
+     "tags": [
+      "street",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "betel_palm": {
+     "zh": "檳榔樹（寫實）",
+     "file": "nature/farm/betel_palm.glb",
+     "mid": "nature/farm/betel_palm_mid.glb",
+     "far": "nature/farm/betel_palm_far.glb",
+     "tris": 748,
+     "tris_mid": 186,
+     "tris_far": 48,
+     "size": [
+      4.05,
+      9.85,
+      3.98
+     ],
+     "parts": [],
+     "tags": [
+      "farm",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "rice_patch": {
+     "zh": "水稻田塊（寫實）",
+     "file": "nature/farm/rice_patch.glb",
+     "mid": "nature/farm/rice_patch_mid.glb",
+     "far": "nature/farm/rice_patch_far.glb",
+     "tris": 432,
+     "tris_mid": 80,
+     "tris_far": 10,
+     "size": [
+      2.19,
+      0.65,
+      2.28
+     ],
+     "parts": [],
+     "tags": [
+      "farm",
+      "plant",
+      "crop",
+      "taiwan"
+     ]
+    },
+    "acacia": {
+     "zh": "相思樹（寫實）",
+     "file": "nature/farm/acacia.glb",
+     "mid": "nature/farm/acacia_mid.glb",
+     "far": "nature/farm/acacia_far.glb",
+     "tris": 992,
+     "tris_mid": 234,
+     "tris_far": 48,
+     "size": [
+      5.45,
+      7.33,
+      5.13
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "farm",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "banana": {
+     "zh": "香蕉叢（寫實）",
+     "file": "nature/farm/banana.glb",
+     "mid": "nature/farm/banana_mid.glb",
+     "far": "nature/farm/banana_far.glb",
+     "tris": 628,
+     "tris_mid": 160,
+     "tris_far": 48,
+     "size": [
+      3.26,
+      3.24,
+      2.99
+     ],
+     "parts": [],
+     "tags": [
+      "farm",
+      "plant",
+      "crop",
+      "taiwan"
+     ]
+    },
+    "shrub_round": {
+     "zh": "矮樹叢（寫實）",
+     "file": "nature/garden/shrub_round.glb",
+     "mid": "nature/garden/shrub_round_mid.glb",
+     "far": "nature/garden/shrub_round_far.glb",
+     "tris": 624,
+     "tris_mid": 168,
+     "tris_far": 6,
+     "size": [
+      7.63,
+      1.53,
+      5.99
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "shrub"
+     ]
+    },
+    "cherry_tree": {
+     "zh": "櫻花（寫實）",
+     "file": "nature/garden/cherry_tree.glb",
+     "mid": "nature/garden/cherry_tree_mid.glb",
+     "far": "nature/garden/cherry_tree_far.glb",
+     "tris": 978,
+     "tris_mid": 258,
+     "tris_far": 48,
+     "size": [
+      5.5,
+      5.76,
+      5.06
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "pine": {
+     "zh": "松樹（寫實）",
+     "file": "nature/garden/pine.glb",
+     "mid": "nature/garden/pine_mid.glb",
+     "far": "nature/garden/pine_far.glb",
+     "tris": 1004,
+     "tris_mid": 248,
+     "tris_far": 48,
+     "size": [
+      2.68,
+      3.9,
+      3.09
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "court_tree": {
+     "zh": "庭院樹（柏，寫實）",
+     "file": "nature/garden/court_tree.glb",
+     "mid": "nature/garden/court_tree_mid.glb",
+     "far": "nature/garden/court_tree_far.glb",
+     "tris": 890,
+     "tris_mid": 174,
+     "tris_far": 48,
+     "size": [
+      4.08,
+      10.5,
+      3.92
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "tree_round": {
+     "zh": "圓樹（寫實）",
+     "file": "nature/garden/tree_round.glb",
+     "mid": "nature/garden/tree_round_mid.glb",
+     "far": "nature/garden/tree_round_far.glb",
+     "tris": 848,
+     "tris_mid": 196,
+     "tris_far": 48,
+     "size": [
+      3.24,
+      4.22,
+      3.8
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "tree"
+     ]
+    },
+    "shell_ginger": {
+     "zh": "月桃（寫實）",
+     "file": "nature/garden/shell_ginger.glb",
+     "mid": "nature/garden/shell_ginger_mid.glb",
+     "far": "nature/garden/shell_ginger_far.glb",
+     "tris": 308,
+     "tris_mid": 88,
+     "tris_far": 6,
+     "size": [
+      2.19,
+      2.06,
+      2.32
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "forest",
+      "plant",
+      "herb",
+      "taiwan"
+     ]
+    },
+    "hibiscus": {
+     "zh": "朱槿（寫實）",
+     "file": "nature/garden/hibiscus.glb",
+     "mid": "nature/garden/hibiscus_mid.glb",
+     "far": "nature/garden/hibiscus_far.glb",
+     "tris": 444,
+     "tris_mid": 70,
+     "tris_far": 6,
+     "size": [
+      2.09,
+      2.03,
+      2.13
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "plant",
+      "shrub",
+      "taiwan"
+     ]
+    },
+    "green_turtle": {
+     "zh": "綠蠵龜",
+     "file": "nature/sea/green_turtle.glb",
+     "tris": 3060,
+     "size": [
+      1.35,
+      0.39,
+      1.32
+     ],
+     "parts": [],
+     "clips": [
+      "swim",
+      "graze",
+      "breathe"
+     ],
+     "far": "nature/sea/green_turtle_far.glb",
+     "note": "頭朝 +z、背朝 +y，原點在背甲中間（游泳用，不是底部）。一個網格、一個材質、15 根骨頭；不播動作也能直接當靜態網格用",
+     "tags": [
+      "sea",
+      "animal",
+      "turtle",
+      "taiwan"
+     ]
+    },
+    "coral_table": {
+     "zh": "桌形珊瑚",
+     "file": "nature/sea/coral_table.glb",
+     "tris": 3312,
+     "size": [
+      1.24,
+      0.56,
+      1.21
+     ],
+     "parts": [],
+     "far": "nature/sea/coral_table_far.glb",
+     "note": "原點在底部中間，底座往下多 4 公分埋進海底；兩層盤，邊緣有小枝",
+     "tags": [
+      "sea",
+      "animal",
+      "coral",
+      "taiwan"
+     ]
+    },
+    "coral_branch": {
+     "zh": "分枝珊瑚",
+     "file": "nature/sea/coral_branch.glb",
+     "tris": 2546,
+     "size": [
+      0.76,
+      0.45,
+      0.72
+     ],
+     "parts": [],
+     "far": "nature/sea/coral_branch_far.glb",
+     "note": "原點在底部中間，底座往下多 4 公分；鹿角狀，枝尖淺色",
+     "tags": [
+      "sea",
+      "animal",
+      "coral",
+      "taiwan"
+     ]
+    },
+    "coral_brain": {
+     "zh": "腦紋珊瑚",
+     "file": "nature/sea/coral_brain.glb",
+     "tris": 986,
+     "size": [
+      1.04,
+      0.69,
+      0.9
+     ],
+     "parts": [],
+     "far": "nature/sea/coral_brain_far.glb",
+     "note": "團塊形。原點在底部中間，往下多 4 公分",
+     "tags": [
+      "sea",
+      "animal",
+      "coral",
+      "taiwan"
+     ]
+    },
+    "coral_soft": {
+     "zh": "軟珊瑚",
+     "file": "nature/sea/coral_soft.glb",
+     "tris": 1764,
+     "size": [
+      0.85,
+      0.45,
+      0.78
+     ],
+     "parts": [],
+     "far": "nature/sea/coral_soft_far.glb",
+     "note": "皮革狀菇形軟珊瑚，一大兩小。原點在底部，往下多 4 公分",
+     "tags": [
+      "sea",
+      "animal",
+      "coral",
+      "taiwan"
+     ]
+    },
+    "fish_butterfly": {
+     "zh": "漂浮蝴蝶魚",
+     "file": "nature/sea/fish_butterfly.glb",
+     "tris": 420,
+     "size": [
+      0.06,
+      0.13,
+      0.18
+     ],
+     "parts": [],
+     "far": "nature/sea/fish_butterfly_far.glb",
+     "note": "體長 18 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做",
+     "tags": [
+      "sea",
+      "animal",
+      "fish",
+      "taiwan"
+     ]
+    },
+    "fish_sergeant": {
+     "zh": "條紋豆娘魚",
+     "file": "nature/sea/fish_sergeant.glb",
+     "tris": 412,
+     "size": [
+      0.05,
+      0.1,
+      0.16
+     ],
+     "parts": [],
+     "far": "nature/sea/fish_sergeant_far.glb",
+     "note": "雀鯛科，體長 16 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做",
+     "tags": [
+      "sea",
+      "animal",
+      "fish",
+      "taiwan"
+     ]
+    },
+    "fish_parrot": {
+     "zh": "綠鸚哥魚",
+     "file": "nature/sea/fish_parrot.glb",
+     "tris": 404,
+     "size": [
+      0.1,
+      0.15,
+      0.32
+     ],
+     "parts": [],
+     "far": "nature/sea/fish_parrot_far.glb",
+     "note": "體長 32 公分。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做",
+     "tags": [
+      "sea",
+      "animal",
+      "fish",
+      "taiwan"
+     ]
+    },
+    "fish_idol": {
+     "zh": "角蝶魚",
+     "file": "nature/sea/fish_idol.glb",
+     "tris": 458,
+     "size": [
+      0.06,
+      0.21,
+      0.23
+     ],
+     "parts": [],
+     "far": "nature/sea/fish_idol_far.glb",
+     "note": "體長 20 公分，背鰭長絲往後拖。鼻朝 +z、背朝 +y，原點在身體長度中間；沒有骨架，擺尾由 partmoor shoal 做",
+     "tags": [
+      "sea",
+      "animal",
+      "fish",
+      "taiwan"
+     ]
+    },
+    "seagrass": {
+     "zh": "海草（泰來藻）",
+     "file": "nature/sea/seagrass.glb",
+     "tris": 2024,
+     "size": [
+      0.98,
+      0.31,
+      0.93
+     ],
+     "parts": [],
+     "far": "nature/sea/seagrass_far.glb",
+     "note": "一叢寬約 0.9 m、高 0.28。原點在海底中間，根往下 3 公分；葉片是雙面單片，不用去背圖",
+     "tags": [
+      "sea",
+      "plant",
+      "seaweed",
+      "taiwan"
+     ]
+    },
+    "sargassum": {
+     "zh": "馬尾藻",
+     "file": "nature/sea/sargassum.glb",
+     "tris": 1880,
+     "size": [
+      0.41,
+      0.5,
+      0.35
+     ],
+     "parts": [],
+     "far": "nature/sea/sargassum_far.glb",
+     "note": "一叢高 0.47 m，有小氣囊。原點在海底中間，根往下 3 公分；葉片是雙面單片，不用去背圖",
+     "tags": [
+      "sea",
+      "plant",
+      "seaweed",
+      "taiwan"
+     ]
+    },
+    "tree_round_tall": {
+     "zh": "圓樹，修過下枝（寫實）",
+     "file": "nature/garden/tree_round_tall.glb",
+     "mid": "nature/garden/tree_round_tall_mid.glb",
+     "far": "nature/garden/tree_round_tall_far.glb",
+     "tris": 880,
+     "tris_mid": 206,
+     "tris_far": 48,
+     "size": [
+      3.24,
+      5.54,
+      3.8
+     ],
+     "parts": [],
+     "tags": [
+      "garden",
+      "street",
+      "plant",
+      "tree"
+     ]
+    },
+    "taiwan_red_pine_a": {
+     "zh": "台灣二葉松（老樹，平頂散冠）",
+     "file": "nature/forest_trees/taiwan_red_pine_a.glb",
+     "mid": "nature/forest_trees/taiwan_red_pine_a_mid.glb",
+     "far": "nature/forest_trees/taiwan_red_pine_a_far.glb",
+     "tris": 1168,
+     "tris_mid": 282,
+     "tris_far": 48,
+     "size": [
+      10.45,
+      18.95,
+      9.85
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_red_pine_b": {
+     "zh": "台灣二葉松（壯年，斜）",
+     "file": "nature/forest_trees/taiwan_red_pine_b.glb",
+     "mid": "nature/forest_trees/taiwan_red_pine_b_mid.glb",
+     "far": "nature/forest_trees/taiwan_red_pine_b_far.glb",
+     "tris": 1290,
+     "tris_mid": 336,
+     "tris_far": 48,
+     "size": [
+      9.06,
+      14.23,
+      7.86
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_cypress_a": {
+     "zh": "檜木（直幹）",
+     "file": "nature/forest_trees/taiwan_cypress_a.glb",
+     "mid": "nature/forest_trees/taiwan_cypress_a_mid.glb",
+     "far": "nature/forest_trees/taiwan_cypress_a_far.glb",
+     "tris": 2314,
+     "tris_mid": 442,
+     "tris_far": 48,
+     "size": [
+      9.71,
+      31.83,
+      9.22
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_cypress_b": {
+     "zh": "檜木（老樹，多頂）",
+     "file": "nature/forest_trees/taiwan_cypress_b.glb",
+     "mid": "nature/forest_trees/taiwan_cypress_b_mid.glb",
+     "far": "nature/forest_trees/taiwan_cypress_b_far.glb",
+     "tris": 2390,
+     "tris_mid": 458,
+     "tris_far": 48,
+     "size": [
+      12.39,
+      32.06,
+      11.52
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_hemlock_a": {
+     "zh": "鐵杉（老樹，傘頂）",
+     "file": "nature/forest_trees/taiwan_hemlock_a.glb",
+     "mid": "nature/forest_trees/taiwan_hemlock_a_mid.glb",
+     "far": "nature/forest_trees/taiwan_hemlock_a_far.glb",
+     "tris": 1928,
+     "tris_mid": 490,
+     "tris_far": 48,
+     "size": [
+      16.61,
+      23.21,
+      17.09
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_hemlock_b": {
+     "zh": "鐵杉（壯年）",
+     "file": "nature/forest_trees/taiwan_hemlock_b.glb",
+     "mid": "nature/forest_trees/taiwan_hemlock_b_mid.glb",
+     "far": "nature/forest_trees/taiwan_hemlock_b_far.glb",
+     "tris": 1946,
+     "tris_mid": 394,
+     "tris_far": 48,
+     "size": [
+      15.16,
+      19.22,
+      13.84
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_fir_a": {
+     "zh": "冷杉",
+     "file": "nature/forest_trees/taiwan_fir_a.glb",
+     "mid": "nature/forest_trees/taiwan_fir_a_mid.glb",
+     "far": "nature/forest_trees/taiwan_fir_a_far.glb",
+     "tris": 1726,
+     "tris_mid": 450,
+     "tris_far": 48,
+     "size": [
+      7.64,
+      20.61,
+      7.8
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_fir_b": {
+     "zh": "冷杉（瘦、下枝少）",
+     "file": "nature/forest_trees/taiwan_fir_b.glb",
+     "mid": "nature/forest_trees/taiwan_fir_b_mid.glb",
+     "far": "nature/forest_trees/taiwan_fir_b_far.glb",
+     "tris": 1300,
+     "tris_mid": 332,
+     "tris_far": 48,
+     "size": [
+      6.18,
+      16.55,
+      6.33
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "taiwan_fir_dead": {
+     "zh": "冷杉枯立木",
+     "file": "nature/forest_trees/taiwan_fir_dead.glb",
+     "mid": "nature/forest_trees/taiwan_fir_dead_mid.glb",
+     "far": "nature/forest_trees/taiwan_fir_dead_far.glb",
+     "tris": 800,
+     "tris_mid": 186,
+     "tris_far": 48,
+     "size": [
+      4.9,
+      15.0,
+      4.64
+     ],
+     "parts": [],
+     "tags": [
+      "forest",
+      "plant",
+      "deadwood",
+      "taiwan"
+     ]
+    },
+    "casuarina_a": {
+     "zh": "木麻黃",
+     "file": "nature/forest_trees/casuarina_a.glb",
+     "mid": "nature/forest_trees/casuarina_a_mid.glb",
+     "far": "nature/forest_trees/casuarina_a_far.glb",
+     "tris": 1880,
+     "tris_mid": 374,
+     "tris_far": 48,
+     "size": [
+      8.14,
+      16.57,
+      9.33
+     ],
+     "parts": [],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "casuarina_b": {
+     "zh": "木麻黃（海風吹斜）",
+     "file": "nature/forest_trees/casuarina_b.glb",
+     "mid": "nature/forest_trees/casuarina_b_mid.glb",
+     "far": "nature/forest_trees/casuarina_b_far.glb",
+     "tris": 1524,
+     "tris_mid": 320,
+     "tris_far": 48,
+     "size": [
+      8.93,
+      12.71,
+      8.56
+     ],
+     "parts": [],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "mangrove_a": {
+     "zh": "水筆仔",
+     "file": "nature/forest_trees/mangrove_a.glb",
+     "mid": "nature/forest_trees/mangrove_a_mid.glb",
+     "far": "nature/forest_trees/mangrove_a_far.glb",
+     "tris": 820,
+     "tris_mid": 212,
+     "tris_far": 48,
+     "size": [
+      3.71,
+      3.86,
+      3.24
+     ],
+     "parts": [],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
+    },
+    "mangrove_b": {
+     "zh": "水筆仔（矮寬）",
+     "file": "nature/forest_trees/mangrove_b.glb",
+     "mid": "nature/forest_trees/mangrove_b_mid.glb",
+     "far": "nature/forest_trees/mangrove_b_far.glb",
+     "tris": 776,
+     "tris_mid": 208,
+     "tris_far": 48,
+     "size": [
+      3.24,
+      2.78,
+      3.08
+     ],
+     "parts": [],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     }
    }
   },
@@ -727,6 +1731,60 @@
       "leaf_R"
      ],
      "note": "門片是獨立零件 leaf_L、leaf_R"
+    },
+    "platform_gate": {
+     "zh": "月台門一段（半高）",
+     "file": "fittings/platform_gate.glb",
+     "tris": 1056,
+     "size": [
+      4.0,
+      1.33,
+      0.19
+     ],
+     "parts": [
+      "gate_L",
+      "gate_R"
+     ],
+     "note": "左右每 4 m 接一段；gate_L、gate_R 沿 x 移 -0.92、+0.92 是全開",
+     "mid": "fittings/platform_gate_mid.glb",
+     "far": "fittings/platform_gate_far.glb",
+     "tris_mid": 362,
+     "tris_far": 258
+    },
+    "window_octagon": {
+     "zh": "八角窗",
+     "file": "fittings/window_octagon.glb",
+     "tris": 342,
+     "size": [
+      1.2,
+      1.2,
+      0.16
+     ],
+     "parts": [],
+     "note": "牆洞做 1.12 m 八角形，洞中心離零件底 0.60 m；牆厚中心在 z = 0，牆厚 12 cm 剛好",
+     "mid": "fittings/window_octagon_mid.glb",
+     "far": "fittings/window_octagon_far.glb",
+     "tris_mid": 214,
+     "tris_far": 134
+    },
+    "info_board_frame": {
+     "zh": "候車資訊牌外框（空白）",
+     "file": "fittings/info_board_frame.glb",
+     "tris": 440,
+     "size": [
+      1.5,
+      2.15,
+      0.32
+     ],
+     "parts": [
+      "face_front",
+      "face_back"
+     ],
+     "note": "face_front、face_back 是空白牌面 1.19 × 1.24 m，整張 0..1 UV，材質 InfoFace 換圖即可",
+     "mid": "fittings/info_board_frame_mid.glb",
+     "far": "fittings/info_board_frame_far.glb",
+     "tris_mid": 120,
+     "tris_far": 52
     }
    }
   },
@@ -1159,17 +2217,43 @@
     "moto_cockpit": {
      "zh": "機車車頭（第一人稱）",
      "file": "vehicles/moto_cockpit.glb",
-     "tris": 3297,
+     "tris": 37908,
      "size": [
-      0.83,
-      0.63,
-      0.97
+      0.82,
+      0.62,
+      1.03
      ],
      "parts": [
       "body",
+      "tach_bar",
+      "digit_100",
+      "digit_10",
+      "digit_1",
       "handlebar"
      ],
-     "note": "和 scooter.glb 同一套座標；handlebar 節點繞自己的 y 轉就是打龍頭"
+     "note": "和 sportbike 同一台車、同一套座標，把手給 hands_glove_ride 握。handlebar 繞自己的 y 轉就是打龍頭。tach_bar 的 scale.x 0～1 是轉速（從騎士左邊長到右邊，檔案裡是 .11 怠速）；digit_100／10／1 共用一條 11 格的數字圖（0～9、空白），改貼圖 offset.x：要顯示 n，個位填 n/11，十位、百位填 (n-10)/11（檔案裡預設是空白）。材質 mirror 是鏡面、paint 是車色、Needle 和 GaugeLight 要自發光"
+    },
+    "sportbike": {
+     "zh": "大型重機",
+     "file": "vehicles/sportbike.glb",
+     "tris": 60648,
+     "size": [
+      0.82,
+      1.11,
+      2.06
+     ],
+     "mid": "vehicles/sportbike_mid.glb",
+     "tris_mid": 15252,
+     "far": "vehicles/sportbike_far.glb",
+     "tris_far": 4325,
+     "parts": [
+      "body",
+      "handlebar",
+      "wheel_front",
+      "wheel_rear",
+      "brake_light"
+     ],
+     "note": "和 moto_cockpit 同一台車、同一套座標。車殼材質 Paint 可染色；wheel_front 掛在 handlebar 底下，兩輪繞自己的 x 轉。龍頭請繞掛點 steer_axis 的兩點連線轉（前傾 24 度），直接繞 y 轉前輪會偏離地面接點。煞車燈 brake_light 的材質是 LampTail，發亮調它的 emissive。掛點：seat、grip_l/r、peg_l/r、seat_pillion、steer_axis、wheel_front/rear（輪心、接地點）、exhaust、eye"
     }
    }
   },
@@ -1547,6 +2631,22 @@
       "board"
      ],
      "note": "寬 1.3 m、高 2.1 m，後面躲得下人；看板是獨立零件 board，軸心在 -x 側"
+    },
+    "platform_bench": {
+     "zh": "候車長椅",
+     "file": "furniture/leisure/platform_bench.glb",
+     "tris": 1410,
+     "size": [
+      1.8,
+      0.85,
+      0.51
+     ],
+     "parts": [],
+     "note": "木條椅面、三個扶手",
+     "mid": "furniture/leisure/platform_bench_mid.glb",
+     "far": "furniture/leisure/platform_bench_far.glb",
+     "tris_mid": 318,
+     "tris_far": 144
     }
    }
   },
@@ -1867,6 +2967,22 @@
      ],
      "parts": [],
      "note": "高 3.4 m"
+    },
+    "station_beam_red": {
+     "zh": "紅色橫樑一段（空白）",
+     "file": "interiors/structure/station_beam_red.glb",
+     "tris": 272,
+     "size": [
+      4.0,
+      0.45,
+      0.17
+     ],
+     "parts": [],
+     "note": "左右每 4 m 接一段；兩面中間 3.86 × 0.35 m 平面可貼字；改 PaintRed 顏色可換色",
+     "mid": "interiors/structure/station_beam_red_mid.glb",
+     "far": "interiors/structure/station_beam_red_far.glb",
+     "tris_mid": 56,
+     "tris_far": 32
     }
    }
   },
@@ -2140,7 +3256,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_grip": {
      "zh": "第一人稱的手套（握拳）",
@@ -2152,7 +3268,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_trigger": {
      "zh": "第一人稱的手套（扣扳機）",
@@ -2164,7 +3280,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_glove_work_support": {
      "zh": "第一人稱的手套（托槍管）",
@@ -2176,7 +3292,7 @@
       0.55
      ],
      "parts": [],
-     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/cruise/hand_gloves.py"
+     "note": "戴棉紗手套的 hands_human，掌心和指尖沾膠；tools/people/hands/hand_gloves.py"
     },
     "hands_human": {
      "zh": "第一人稱的手（活人，右手）",
@@ -2200,7 +3316,7 @@
       0.47
      ],
      "parts": [],
-     "note": "同 hands_human，只彎手指；握著的東西沿 x 軸穿過 (0, -0.038, -0.088)，拇指在 -x 端；tools/cruise/hand_grips.py"
+     "note": "同 hands_human，只彎手指；握著的東西沿 x 軸穿過 (0, -0.038, -0.088)，拇指在 -x 端；tools/people/hands/hand_grips.py"
     },
     "hands_human_trigger": {
      "zh": "第一人稱的手（食指扣扳機）",
@@ -2260,7 +3376,7 @@
       0
      ],
      "parts": [],
-     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）、ShowArmL、ShowArmR（把那隻前臂舉到胸前給人看，照骨頭名字；L 是人物自己的右手）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/moves/moves.py"
+     "note": "只有動作，兩手空著：Walk、Jog、Run（腳踩地時照實際速度往後，extras.metres 是一圈走幾公尺）、Stand、StandBack（手背後）、StandHips（叉腰）、ShowArmL、ShowArmR（把那隻前臂舉到胸前給人看，照骨頭名字；L 是人物自己的右手）。骨架同 people_clips；倒地、殭屍動作還是用 people_clips。產生器 tools/people/moves.py"
     },
     "driver_man": {
      "zh": "坐著開車的男人",
@@ -2289,7 +3405,7 @@
       "hand_l",
       "hand_r"
      ],
-     "note": "位置、節點、原點和 hands_glove_ride 相同（moto_cockpit 的把手），皮膚用 hands_zombie 的貼圖；tools/cars/ride_zombie.py"
+     "note": "位置、節點、原點和 hands_glove_ride 相同（moto_cockpit 的把手），皮膚用 hands_zombie 的貼圖；tools/vehicles/bikes/ride_zombie.py"
     },
     "hands_glove_ride": {
      "zh": "騎車手套雙手（第一人稱）",
@@ -4372,7 +5488,7 @@
       1.038
      ],
      "parts": [],
-     "note": "方形散熱套筒、喇叭形槍口、折起的兩腳架、左側彈箱和彈鏈（可用方框切出）；槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/mg3.py"
+     "note": "方形散熱套筒、喇叭形槍口、折起的兩腳架、左側彈箱和彈鏈（可用方框切出）；槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/weapons/guns/mg3.py"
     },
     "compact_smg": {
      "zh": "短衝鋒槍",
@@ -4384,7 +5500,7 @@
       0.622
      ],
      "parts": [],
-     "note": "紅點鏡、短護木、垂直握把、抽拉式槍托、直彈匣（可用方框切出）；槍口朝 +z，原點在握把中間，左手握把 z 0.21；通用外型，沒有廠牌字樣；tools/smg.py"
+     "note": "紅點鏡、短護木、垂直握把、抽拉式槍托、直彈匣（可用方框切出）；槍口朝 +z，原點在握把中間，左手握把 z 0.21；通用外型，沒有廠牌字樣；tools/weapons/guns/smg.py"
     },
     "worn_carbine": {
      "zh": "舊卡賓槍",
@@ -4396,7 +5512,7 @@
       0.886
      ],
      "parts": [],
-     "note": "紅點鏡、纏繩膠帶護木、垂直握把、槍托纏布；槍口朝 +z，原點在握把中間，左手握把 z 0.26；通用外型，沒有廠牌字樣；tools/firearms_worn.py"
+     "note": "紅點鏡、纏繩膠帶護木、垂直握把、槍托纏布；槍口朝 +z，原點在握把中間，左手握把 z 0.26；通用外型，沒有廠牌字樣；tools/weapons/guns/firearms_worn.py"
     },
     "worn_pistol": {
      "zh": "舊手槍",
@@ -4420,7 +5536,7 @@
       0.19
      ],
      "parts": [],
-     "note": "槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/firearms.py"
+     "note": "槍口朝 +z，原點在握把中間；通用外型，沒有廠牌字樣；tools/weapons/guns/firearms.py"
     },
     "service_rifle": {
      "zh": "制式步槍",
@@ -4722,6 +5838,425 @@
      ],
      "parts": [],
      "note": "舊輪胎加兩條鐵鍊；背面 z=0 貼在碼頭牆上"
+    },
+    "suspension_tower": {
+     "zh": "吊橋橋塔",
+     "file": "street/suspension_tower.glb",
+     "tris": 996,
+     "size": [
+      6.0,
+      21.12,
+      2.3
+     ],
+     "parts": [],
+     "note": "混凝土門形塔，兩柱中心相距 4 m、鞍座高 20 m，橋沿 z 穿過；遊戲可以拉寬拉高，纜繩放在 sockets 的 cable"
+    },
+    "steel_cable": {
+     "zh": "鋼纜（一段）",
+     "file": "street/steel_cable.glb",
+     "tris": 12,
+     "size": [
+      1.73,
+      1.0,
+      2.0
+     ],
+     "parts": [],
+     "note": "直立、半徑 1、高 1，兩端不封；照粗細和長度拉成主纜、吊索、斜纜（partmoor cables 的 rodMatrix）"
+    },
+    "pedestrian_rail": {
+     "zh": "馬路護欄段 2 公尺",
+     "file": "street/pedestrian_rail.glb",
+     "mid": "street/pedestrian_rail_mid.glb",
+     "far": "street/pedestrian_rail_far.glb",
+     "tris": 362,
+     "tris_mid": 152,
+     "tris_far": 86,
+     "size": [
+      2.08,
+      1.1,
+      0.15
+     ],
+     "parts": [],
+     "note": "原點在段中央，每 2 公尺接一段，只帶左柱（x = -1），最後放端柱；漆面近白，遊戲可染色"
+    },
+    "pedestrian_rail_corner": {
+     "zh": "馬路護欄圓弧轉角",
+     "file": "street/pedestrian_rail_corner.glb",
+     "mid": "street/pedestrian_rail_corner_mid.glb",
+     "far": "street/pedestrian_rail_corner_far.glb",
+     "tris": 400,
+     "tris_mid": 212,
+     "tris_far": 122,
+     "size": [
+      1.1,
+      1.1,
+      1.08
+     ],
+     "parts": [],
+     "note": "半徑 1 公尺，從 +x 轉 90 度到 -z，原點在自己的柱心"
+    },
+    "pedestrian_rail_end": {
+     "zh": "馬路護欄端柱",
+     "file": "street/pedestrian_rail_end.glb",
+     "mid": "street/pedestrian_rail_end_mid.glb",
+     "far": "street/pedestrian_rail_end_far.glb",
+     "tris": 148,
+     "tris_mid": 38,
+     "tris_far": 18,
+     "size": [
+      0.15,
+      1.1,
+      0.15
+     ],
+     "parts": [],
+     "note": "原點在柱心，+x 側封住扶手"
+    }
+   }
+  },
+  "vehicles/rail": {
+   "zh": "軌道車輛",
+   "items": {
+    "metro_head": {
+     "zh": "電車車頭（外觀）",
+     "file": "vehicles/rail/metro_head.glb",
+     "tris": 20433,
+     "size": [
+      3.18,
+      3.98,
+      23.8
+     ],
+     "parts": [
+      "doors_right_r",
+      "doors_right_f",
+      "doors_left_r",
+      "doors_left_f",
+      "bogie_f",
+      "bogie_f_axle_1",
+      "bogie_f_axle_2",
+      "bogie_r",
+      "bogie_r_axle_1",
+      "bogie_r_axle_2"
+     ],
+     "note": "配 metro_head_cabin；原點在軌面、車中央，+z 往前，+x 是左邊；開門照 extras.slide；轉向架 bogie_f、bogie_r 繞自己的中心轉",
+     "mid": "vehicles/rail/metro_head_mid.glb",
+     "tris_mid": 4745,
+     "far": "vehicles/rail/metro_head_far.glb",
+     "tris_far": 1129
+    },
+    "metro_middle": {
+     "zh": "電車中間節（外觀）",
+     "file": "vehicles/rail/metro_middle.glb",
+     "tris": 18080,
+     "size": [
+      3.18,
+      3.98,
+      24.1
+     ],
+     "parts": [
+      "doors_right_r",
+      "doors_right_f",
+      "doors_left_r",
+      "doors_left_f",
+      "bogie_f",
+      "bogie_f_axle_1",
+      "bogie_f_axle_2",
+      "bogie_r",
+      "bogie_r_axle_1",
+      "bogie_r_axle_2"
+     ],
+     "note": "配 metro_middle_cabin；兩節之間空 0.60 m 放 metro_gangway",
+     "mid": "vehicles/rail/metro_middle_mid.glb",
+     "tris_mid": 4152,
+     "far": "vehicles/rail/metro_middle_far.glb",
+     "tris_far": 880
+    },
+    "metro_gangway": {
+     "zh": "電車連通道",
+     "file": "vehicles/rail/metro_gangway.glb",
+     "tris": 1230,
+     "size": [
+      2.04,
+      2.44,
+      0.8
+     ],
+     "parts": [
+      "half_f",
+      "half_r",
+      "sleeve"
+     ],
+     "note": "放在兩節正中間；half_f 跟前車、half_r 跟後車轉",
+     "mid": "vehicles/rail/metro_gangway_mid.glb",
+     "tris_mid": 466,
+     "far": "vehicles/rail/metro_gangway_far.glb",
+     "tris_far": 160
+    },
+    "metro_head_cabin": {
+     "zh": "電車車頭（車內）",
+     "file": "vehicles/rail/metro_head_cabin.glb",
+     "tris": 57666,
+     "size": [
+      3.16,
+      2.59,
+      23.41
+     ],
+     "parts": [],
+     "note": "和 metro_head 同一個原點疊上去；遠景不用載",
+     "mid": "vehicles/rail/metro_head_cabin_mid.glb",
+     "tris_mid": 8154
+    },
+    "metro_middle_cabin": {
+     "zh": "電車中間節（車內）",
+     "file": "vehicles/rail/metro_middle_cabin.glb",
+     "tris": 65792,
+     "size": [
+      3.16,
+      2.26,
+      23.5
+     ],
+     "parts": [],
+     "note": "和 metro_middle 同一個原點疊上去；遠景不用載",
+     "mid": "vehicles/rail/metro_middle_cabin_mid.glb",
+     "tris_mid": 8346
+    }
+   }
+  },
+  "highway": {
+   "zh": "國道設施",
+   "items": {
+    "concrete_barrier": {
+     "zh": "混凝土護欄（紐澤西型）",
+     "file": "highway/concrete_barrier.glb",
+     "tris": 48,
+     "size": [
+      4.0,
+      1.01,
+      0.61
+     ],
+     "parts": [],
+     "note": "沿 x 長 4 m、原點在中間，頭尾直接接；兩面一樣，中央和橋邊共用。底下多 0.15 m 埋進路面。混凝土用 base/textures/railway/viaduct_parapet_1024_*；頂上的反光片只有近景有",
+     "mid": "highway/concrete_barrier_mid.glb",
+     "far": "highway/concrete_barrier_far.glb",
+     "tris_mid": 28,
+     "tris_far": 10
+    },
+    "concrete_barrier_end": {
+     "zh": "混凝土護欄端頭",
+     "file": "highway/concrete_barrier_end.glb",
+     "tris": 48,
+     "size": [
+      3.0,
+      0.96,
+      0.61
+     ],
+     "parts": [],
+     "note": "從 x = 0 接著護欄往 +x 斜下 3 m，另一頭轉 180 度。混凝土用 base/textures/railway/viaduct_parapet_1024_*",
+     "mid": "highway/concrete_barrier_end_mid.glb",
+     "far": "highway/concrete_barrier_end_far.glb",
+     "tris_mid": 34,
+     "tris_far": 14
+    },
+    "steel_guardrail": {
+     "zh": "鋼板護欄",
+     "file": "highway/steel_guardrail.glb",
+     "tris": 186,
+     "size": [
+      4.07,
+      1.26,
+      0.37
+     ],
+     "parts": [],
+     "note": "沿 x 長 4 m、原點在中間，鋼板朝 +z（車道那側），柱子在 x = −2、0（間距 2 m），最後一格接端頭。z = 0 是柱心，柱子多 0.5 m 埋進土裡",
+     "mid": "highway/steel_guardrail_mid.glb",
+     "far": "highway/steel_guardrail_far.glb",
+     "tris_mid": 62,
+     "tris_far": 16
+    },
+    "steel_guardrail_end": {
+     "zh": "鋼板護欄端頭",
+     "file": "highway/steel_guardrail_end.glb",
+     "tris": 402,
+     "size": [
+      0.9,
+      1.26,
+      0.56
+     ],
+     "parts": [],
+     "note": "最後一根柱子在原點，鋼板往 +x 過柱子後捲到背面；起點那頭用鏡射（x 縮放 −1），鋼板才會同樣朝車道",
+     "mid": "highway/steel_guardrail_end_mid.glb",
+     "far": "highway/steel_guardrail_end_far.glb",
+     "tris_mid": 139,
+     "tris_far": 18
+    },
+    "gantry_leg": {
+     "zh": "門架立柱",
+     "file": "highway/gantry_leg.glb",
+     "tris": 266,
+     "size": [
+      1.1,
+      8.7,
+      1.1
+     ],
+     "parts": [],
+     "note": "立在原點，兩根之間沿 x 擺 gantry_bay；轉 180 度也一樣。底座多 0.6 m 埋進土裡",
+     "mid": "highway/gantry_leg_mid.glb",
+     "far": "highway/gantry_leg_far.glb",
+     "tris_mid": 80,
+     "tris_far": 41
+    },
+    "gantry_bay": {
+     "zh": "門架橫梁（一格）",
+     "file": "highway/gantry_bay.glb",
+     "tris": 184,
+     "size": [
+      2.05,
+      1.33,
+      0.83
+     ],
+     "parts": [],
+     "note": "沿 x 長 2 m、原點在地面正中（梁在 6.6～7.8 m 高），頭尾直接接：3 車道約 8 格、4 車道約 10 格，加格數不拉長。sockets 的 sign 是掛牌的位置",
+     "mid": "highway/gantry_bay_mid.glb",
+     "far": "highway/gantry_bay_far.glb",
+     "tris_mid": 120,
+     "tris_far": 36
+    },
+    "sign_cantilever": {
+     "zh": "單邊懸臂門架",
+     "file": "highway/sign_cantilever.glb",
+     "tris": 738,
+     "size": [
+      6.63,
+      8.7,
+      1.2
+     ],
+     "parts": [],
+     "note": "柱子在原點（面對牌子時在右邊），臂往 −x 伸 6 m。sockets 的 sign：大牌、中牌各掛哪裡",
+     "mid": "highway/sign_cantilever_mid.glb",
+     "far": "highway/sign_cantilever_far.glb",
+     "tris_mid": 392,
+     "tris_far": 125
+    },
+    "sign_green_large": {
+     "zh": "綠底指示牌空板（大）",
+     "file": "highway/sign_green_large.glb",
+     "tris": 184,
+     "size": [
+      4.8,
+      3.2,
+      0.12
+     ],
+     "parts": [
+      "face_front"
+     ],
+     "note": "4.8 × 3.2 m，原點在背後支架中心，掛在 sockets 的 sign。face_front 是空白牌面，整張 0..1 UV",
+     "mid": "highway/sign_green_large_mid.glb",
+     "far": "highway/sign_green_large_far.glb",
+     "tris_mid": 80,
+     "tris_far": 20
+    },
+    "sign_green_medium": {
+     "zh": "綠底指示牌空板（中）",
+     "file": "highway/sign_green_medium.glb",
+     "tris": 164,
+     "size": [
+      3.6,
+      2.4,
+      0.12
+     ],
+     "parts": [
+      "face_front"
+     ],
+     "note": "3.6 × 2.4 m，原點在背後支架中心，掛在 sockets 的 sign。face_front 是空白牌面，整張 0..1 UV",
+     "mid": "highway/sign_green_medium_mid.glb",
+     "far": "highway/sign_green_medium_far.glb",
+     "tris_mid": 80,
+     "tris_far": 20
+    },
+    "sign_green_exit": {
+     "zh": "出口小牌空板",
+     "file": "highway/sign_green_exit.glb",
+     "tris": 272,
+     "size": [
+      2.1,
+      3.5,
+      0.19
+     ],
+     "parts": [
+      "face_front"
+     ],
+     "note": "2.1 × 1.4 m，自己有兩根柱子，立在分流的三角區。face_front 是空白牌面，整張 0..1 UV",
+     "mid": "highway/sign_green_exit_mid.glb",
+     "far": "highway/sign_green_exit_far.glb",
+     "tris_mid": 106,
+     "tris_far": 32
+    },
+    "kilometre_plate": {
+     "zh": "里程牌空板",
+     "file": "highway/kilometre_plate.glb",
+     "tris": 178,
+     "size": [
+      0.5,
+      2.4,
+      0.08
+     ],
+     "parts": [
+      "face_front",
+      "face_back"
+     ],
+     "note": "0.5 × 0.7 m，一根柱子，兩面都有：face_front、face_back 各是整張 0..1 UV",
+     "mid": "highway/kilometre_plate_mid.glb",
+     "far": "highway/kilometre_plate_far.glb",
+     "tris_mid": 57,
+     "tris_far": 42
+    },
+    "speed_plate": {
+     "zh": "速限圓牌空板",
+     "file": "highway/speed_plate.glb",
+     "tris": 278,
+     "size": [
+      1.19,
+      3.8,
+      0.17
+     ],
+     "parts": [
+      "face_front"
+     ],
+     "note": "直徑 1.2 m、紅邊白底，中心高 2.7 m。face_front 是紅圈裡的白底，整張 0..1 UV",
+     "mid": "highway/speed_plate_mid.glb",
+     "far": "highway/speed_plate_far.glb",
+     "tris_mid": 157,
+     "tris_far": 56
+    },
+    "highway_lamp": {
+     "zh": "國道高桿路燈（單臂）",
+     "file": "highway/highway_lamp.glb",
+     "tris": 224,
+     "size": [
+      0.4,
+      12.81,
+      2.88
+     ],
+     "parts": [],
+     "note": "桿高 12 m，臂往 +z 伸 2.5 m；sockets 的 head 是光源位置，發光面是材質 Lamp",
+     "mid": "highway/highway_lamp_mid.glb",
+     "far": "highway/highway_lamp_far.glb",
+     "tris_mid": 43,
+     "tris_far": 26
+    },
+    "highway_lamp_double": {
+     "zh": "國道高桿路燈（雙臂）",
+     "file": "highway/highway_lamp_double.glb",
+     "tris": 338,
+     "size": [
+      0.4,
+      12.81,
+      5.36
+     ],
+     "parts": [],
+     "note": "桿高 12 m，兩臂往 ±z 各 2.5 m；sockets 的 head 有兩個光源位置，發光面是材質 Lamp",
+     "mid": "highway/highway_lamp_double_mid.glb",
+     "far": "highway/highway_lamp_double_far.glb",
+     "tris_mid": 73,
+     "tris_far": 46
     }
    }
   }

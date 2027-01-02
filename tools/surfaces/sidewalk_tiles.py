@@ -8,8 +8,11 @@ Mask: R = roughness, G = metalness (0), B = tint amount (0).
 Fixed seed, so a rerun gives the same pictures.
 """
 import os
+import sys
 import numpy as np
 from PIL import Image
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from base import pixels
 
 N = 512          # texture size, px (the projected texture array is 512)
 TILES = 10       # tiles across one repeat: at a ~4 m repeat a tile is ~40 cm
@@ -42,7 +45,8 @@ def normal_from_height(h, k=2.0):
     return v * 127.5 + 127.5
 
 
-def save(a, name, quality):
+def save(a, name, quality, role):
+    pixels.require(a, role, wrap='xy', name=name)       # stops here, before a flat picture or one with a seam is on disk
     os.makedirs(OUT, exist_ok=True)
     Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).save(
         os.path.join(OUT, name), method=6, exact=True, quality=quality)
@@ -76,14 +80,14 @@ grout = np.array([152., 149., 142.]) + ((fine - .5) * 16)[..., None]
 grout -= (dirt * 22)[..., None]
 colour = grout + (tile - grout) * face[..., None]
 colour -= ((1 - face) * 8)[..., None]                  # contact shadow in joint
-save(colour, 'pavement_c.webp', 88)
+save(colour, 'pavement_c.webp', 88, 'baseColor')
 
 # --- normal: bevelled tile faces over recessed grout, plus grain
 height = face * 2.2 + fine * .35 + speck * .12 - dirt * .2
-save(normal_from_height(height, 1.6), 'pavement_n.webp', 92)
+save(normal_from_height(height, 1.6), 'pavement_n.webp', 92, 'normal')
 
 # --- mask: matte tile, rougher grout and dirt
 rough = 196 + (1 - face) * 34 + dirt * 26 + (fine - .5) * 18
 save(np.stack([rough, np.zeros_like(rough), np.zeros_like(rough)], 2),
-     'pavement_mask.webp', 90)
+     'pavement_mask.webp', 90, 'data')
 print(f'{TILES}x{TILES} tiles, mean colour {colour.mean((0, 1)).round(1)}')
