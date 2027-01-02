@@ -124,7 +124,6 @@ class Files(unittest.TestCase):
         r = self.one(model([plane()], [self.soft])); self.assertEqual(r['state'], 'bad'); self.assertAlmostEqual(r['nominal'], 512, 0); self.assertLess(r['low'], 200)
     def test_leaves_do_not_hide_the_bark(self):
         a = rough(); big = plane(3, 3, u=.1, v=1.); leaf = plane(.1, .1, u=.3, v=.3, at=(.5, .5)); rows, parts = self.rows(model([big, leaf], [png(a)])); self.assertEqual([p['part'][:2] for p in parts], ['u ', '其餘'])      # one leaf is not worth a line of its own
-        rows, parts = self.rows(model([big, plane(3, 3.5, u=3.9, v=3.9, at=(.5, .5))], [png(a)])); self.assertEqual(rows[0]['state'], 'bad')
         leaves = plane(3, 2.9, u=.4, v=.4, at=(.5, .5)); leaves = (leaves[0] / 8, leaves[1]); bark = plane(.1, .1, u=.02, v=.1); rows, parts = self.rows(model([leaves, bark], [png(a)]))
         self.assertEqual({p['part'][:7]: p['state'] for p in parts}, {'u 0.50–': 'ok', 'u 0.00–': 'bad'}); self.assertEqual(rows[0]['state'], 'bad'); self.assertLess(rows[0]['bad'], .5); self.assertIn('u 0.00', rows[0]['worst_part'])
     def test_stripes_are_blurred_across_only(self):

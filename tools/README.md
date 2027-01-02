@@ -4,7 +4,7 @@
 
 | 層 | 資料夾 | 放什麼 | 可以依賴 |
 |---|---|---|---|
-| 底層 | `base/` | 什麼模型都用得到的：GLB 打包、網格、低模造型、上色、烘焙、看圖有沒有壞（`pixels`） | 不依賴其他 `tools/` 資料夾 |
+| 底層 | `base/` | 什麼模型都用得到的：GLB 打包、網格、低模造型、上色、烘焙、看圖有沒有壞（`pixels`）、每公尺幾個像素（`density`） | 不依賴其他 `tools/` 資料夾 |
 | 工具包 | `kits/rooms/` `kits/offroad/` `kits/siege/` | 給腳本借用的整套工具（有幾支本身也產模型） | `base/` |
 | 種類 | `people/` | 人物 | `base/`、`kits/`、別的種類 |
 | | `buildings/` | 建築、建築構件 | |
@@ -13,7 +13,7 @@
 | | `vehicles/` | 汽車、貨車、機車、船、乘載用的、殘骸 | |
 | | `props/`、`sounds/` | 道具（含燈）、音效與語音 | |
 
-其他：`surfaces/`、`billboards/` 做貼圖和遠景圖；最外層的 `bake` `check` `budget` `catalog` `lod` `same` `pixel_check` 等和 `optimizer/` `pbr/` `r2/` 是檢查與流程工具，不是模型腳本。
+其他：`surfaces/`、`billboards/` 做貼圖和遠景圖；最外層的 `bake` `check` `budget` `catalog` `lod` `same` `pixel_check` `density_check` 等和 `optimizer/` `pbr/` `r2/` 是檢查與流程工具，不是模型腳本。
 
 還沒搬、在等開著的 PR：`shops/`、`street/build.py`、`nature/trees.py`、`nature/flowerpots.py`。新腳本不要放進這幾處。
 
