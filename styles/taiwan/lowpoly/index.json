@@ -1688,6 +1688,26 @@
       5.54,
       7.15
      ]
+    },
+    "plain_pole": {
+     "zh": "素面電線杆",
+     "file": "street/plain_pole.glb",
+     "tris": 293,
+     "size": [
+      2.3,
+      10.22,
+      0.64
+     ]
+    },
+    "plain_pole_transformer": {
+     "zh": "素面電線杆（有變壓器）",
+     "file": "street/plain_pole_transformer.glb",
+     "tris": 384,
+     "size": [
+      2.3,
+      10.22,
+      0.48
+     ]
     }
    }
   },

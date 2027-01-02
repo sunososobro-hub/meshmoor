@@ -60,12 +60,14 @@ def wire():
 
 if __name__ == '__main__':
     sys.path.append(os.path.join(ROOT, 'tools', 'props', 'street'))
-    import furniture, poles             # second rounds (#307, #309), both import this file
-    PARTS = {'street': ('路邊設施', [(poles.utility_pole, '電線杆'), (poles.transmission_tower, '電塔'), (wire, '電線'), (furniture.hydrant, '消防栓'), (furniture.bus_stop, '公車亭'), (furniture.ad_pillar, '廣告柱'), (furniture.bench_park, '公園長椅'), (poles.stone_stele, '石碑'), (furniture.ring_sculpture, '鋼環雕塑'), (poles.shrub_cluster, '矮樹叢')])}
+    import furniture, plain_poles, poles             # second rounds (#307, #309), both import this file
+    PARTS = {'street': ('路邊設施', [(poles.utility_pole, '電線杆'), (poles.transmission_tower, '電塔'), (wire, '電線'), (furniture.hydrant, '消防栓'), (furniture.bus_stop, '公車亭'), (furniture.ad_pillar, '廣告柱'), (furniture.bench_park, '公園長椅'), (poles.stone_stele, '石碑'), (furniture.ring_sculpture, '鋼環雕塑'), (poles.shrub_cluster, '矮樹叢'), (plain_poles.plain_pole, '素面電線杆'), (plain_poles.plain_pole_transformer, '素面電線杆（有變壓器）')])}
     F = os.path.join(OUT, 'index.json'); raw = open(F, encoding='utf8').read(); ix = json.loads(raw); only = sys.argv[1:]
     for kind, (zh, fs) in PARTS.items():
         items = ix['categories'].setdefault(kind, {'zh': zh, 'items': {}})['items']
         for f, z in fs:
             k = f.__name__
-            if not only or k in only: items[k] = {'zh': z, **f().save(kind, k)}; print(k, items[k]['tris'], items[k]['size'])
+            if only and k not in only: continue
+            items[k] = {'zh': z, **f().save(kind, k)}; print(k, items[k]['tris'], items[k]['size'])
+            if hasattr(f, 'far'): print(k + '_far', f.far().save(kind, k + '_far')['tris'])
     open(F, 'w', encoding='utf8').write(json.dumps(ix, ensure_ascii=False, indent=1 if '\n ' in raw else None) + ('\n' if raw.endswith('\n') else ''))

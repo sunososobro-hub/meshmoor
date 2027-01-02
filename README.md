@@ -22,7 +22,7 @@ flowchart LR
 ![三國・寫實的模型照片](docs/shots/three-kingdoms-realistic.webp)
 
 </details>
-<details><summary><b>台灣・低模</b>　248 個</summary><br>
+<details><summary><b>台灣・低模</b>　250 個</summary><br>
 
 ![台灣・低模的模型照片](docs/shots/taiwan-lowpoly.webp)
 
