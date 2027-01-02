@@ -1,7 +1,7 @@
 """A big sport motorcycle of our own design (no maker copied, no text, no marks), and the same machine as its rider sees it.
   vehicles/sportbike{,_mid,_far}.glb   nodes: body, handlebar > wheel_front, wheel_rear, brake_light
   vehicles/moto_cockpit.glb            nodes: body, handlebar, tach_bar, digit_100, digit_10, digit_1
-  python3 tools/vehicles/bikes/sportbike.py [sportbike] [moto_cockpit]
+  python3 tools/vehicles/bikes/sportbike.py [sportbike] [moto_cockpit]     then python3 tools/sockets.py: it adds `view_driver` to moto_cockpit
 Both stand in one frame: metres, y up, nose to +z, origin on the ground, the rider's left is +x, grips and steering axis where
 moto_fp.py put them (the gloved hands fit both). Wheelbase 1.40, seat .80, rake 24 degrees, trail .10."""
 import math, os, sys, numpy as np
