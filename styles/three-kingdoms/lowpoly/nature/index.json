@@ -1,0 +1,17 @@
+{
+ "units": "metres",
+ "up": "+y",
+ "zh": "植物",
+ "items": {
+  "tree": {
+   "zh": "樹",
+   "file": "tree.glb",
+   "tris": 277,
+   "tags": [
+    "forest",
+    "plant",
+    "tree"
+   ]
+  }
+ }
+}

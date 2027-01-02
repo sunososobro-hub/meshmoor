@@ -1,10 +1,11 @@
-"""Street furniture seen from the air and up close: styles/taiwan/lowpoly/street/ (cranes and wind turbine: machines.py). All shapes are written here, nothing is imported.
-  python3 tools/street/build.py [name ...]        needs numpy; pole, tower, stele and shrubs are in poles.py
+"""Street furniture seen from the air and up close: styles/taiwan/lowpoly/street/ (cranes and wind turbine: ../props/outdoor_machines/machines.py). All shapes are written here, nothing is imported.
+  python3 tools/street/build.py [name ...]        needs numpy; pole, tower, stele and shrubs are in ../props/street/poles.py
 One mesh, one primitive, vertex colours, no texture. Metres, ground at y = 0, front +z.
 Wires hang from fixed points, so do not move them: utility_pole x = +-0.5, +-1 at y 9.01; transmission_tower see SOCKETS; wire is 50 m along x, ends at y 0."""
-import json, math, os, struct, sys
+import json, math, os, sys
 import numpy as np
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); OUT = os.path.join(ROOT, 'styles/taiwan/lowpoly')
+sys.path.append(os.path.join(ROOT, 'tools')); from base import glb
 SOCKETS = [(-8.66, 20.256), (-6.706, 27.766), (7.0, 27.766), (8.948, 20.256), (.142, 20.256)]
 CONCRETE, STEEL, DARK, WHITE = '#b4b1a8', '#9aa3a8', '#3b3f43', '#eceae4'
 YELLOW, BLACK, RED, GREEN, WOOD = '#e6b422', '#26282a', '#c0392b', '#2f7d5b', '#9a6b41'
@@ -48,8 +49,8 @@ class Mesh:
         lo, hi = rows[:, :3].min(0), rows[:, :3].max(0); acc[0].update(min=lo.astype('<f4').tolist(), max=hi.astype('<f4').tolist())
         j = {'asset': {'version': '2.0', 'generator': 'meshmoor tools/street'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}], 'materials': [{'name': 'paint', 'pbrMetallicRoughness': {'metallicFactor': 0, 'roughnessFactor': .85}}],
              'meshes': [{'name': name, 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1, 'COLOR_0': 2}, 'indices': 3, 'material': 0}]}], 'accessors': acc, 'bufferViews': views, 'buffers': [{'byteLength': len(buf)}]}
-        t = json.dumps(j, separators=(',', ':')).encode(); t += b' ' * (-len(t) % 4); d = os.path.join(OUT, kind); os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, name + '.glb'), 'wb').write(struct.pack('<III', 0x46546C67, 2, 28 + len(t) + len(buf)) + struct.pack('<II', len(t), 0x4E4F534A) + t + struct.pack('<II', len(buf), 0x4E4942) + buf)
+        d = os.path.join(OUT, kind); os.makedirs(d, exist_ok=True)
+        glb.save(os.path.join(d, name + '.glb'), j, buf)
         return {'file': f'{kind}/{name}.glb', 'tris': len(ix) // 3, 'size': [round(float(v), 2) for v in hi - lo]}
 
 def wire():
@@ -58,6 +59,7 @@ def wire():
     return m
 
 if __name__ == '__main__':
+    sys.path.append(os.path.join(ROOT, 'tools', 'props', 'street'))
     import furniture, poles             # second rounds (#307, #309), both import this file
     PARTS = {'street': ('路邊設施', [(poles.utility_pole, '電線杆'), (poles.transmission_tower, '電塔'), (wire, '電線'), (furniture.hydrant, '消防栓'), (furniture.bus_stop, '公車亭'), (furniture.ad_pillar, '廣告柱'), (furniture.bench_park, '公園長椅'), (poles.stone_stele, '石碑'), (furniture.ring_sculpture, '鋼環雕塑'), (poles.shrub_cluster, '矮樹叢')])}
     F = os.path.join(OUT, 'index.json'); raw = open(F, encoding='utf8').read(); ix = json.loads(raw); only = sys.argv[1:]

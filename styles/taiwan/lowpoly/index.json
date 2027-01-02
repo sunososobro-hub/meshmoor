@@ -15,7 +15,13 @@
       1.2
      ],
      "mid": "nature/bamboo_mid.glb",
-     "far": "nature/bamboo_far.glb"
+     "far": "nature/bamboo_far.glb",
+     "tags": [
+      "forest",
+      "plant",
+      "bamboo",
+      "taiwan"
+     ]
     },
     "banyan": {
      "zh": "榕樹",
@@ -25,6 +31,12 @@
       10.54,
       14.93,
       10.62
+     ],
+     "tags": [
+      "street",
+      "plant",
+      "tree",
+      "taiwan"
      ]
     },
     "broadleaf": {
@@ -35,6 +47,12 @@
       0.66,
       1.02,
       0.79
+     ],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
      ]
     },
     "cedar": {
@@ -45,6 +63,12 @@
       4.33,
       15.12,
       5.0
+     ],
+     "tags": [
+      "forest",
+      "plant",
+      "tree",
+      "taiwan"
      ]
     },
     "cherry_tree": {
@@ -57,7 +81,13 @@
       5.06
      ],
      "mid": "nature/cherry_tree_mid.glb",
-     "far": "nature/cherry_tree_far.glb"
+     "far": "nature/cherry_tree_far.glb",
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "court_tree": {
      "zh": "庭院樹",
@@ -69,7 +99,13 @@
       3.92
      ],
      "mid": "nature/court_tree_mid.glb",
-     "far": "nature/court_tree_far.glb"
+     "far": "nature/court_tree_far.glb",
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "fern": {
      "zh": "蕨",
@@ -79,6 +115,12 @@
       2.15,
       0.7,
       2.17
+     ],
+     "tags": [
+      "forest",
+      "plant",
+      "fern",
+      "taiwan"
      ]
     },
     "flower_pot_large": {
@@ -91,7 +133,13 @@
       0.71
      ],
      "mid": "nature/flower_pot_large_mid.glb",
-     "far": "nature/flower_pot_large_far.glb"
+     "far": "nature/flower_pot_large_far.glb",
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "flower_pot_shop": {
      "zh": "店面花盆",
@@ -103,7 +151,13 @@
       0.53
      ],
      "mid": "nature/flower_pot_shop_mid.glb",
-     "far": "nature/flower_pot_shop_far.glb"
+     "far": "nature/flower_pot_shop_far.glb",
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "flower_pot_street": {
      "zh": "老街花盆",
@@ -115,7 +169,13 @@
       0.48
      ],
      "mid": "nature/flower_pot_street_mid.glb",
-     "far": "nature/flower_pot_street_far.glb"
+     "far": "nature/flower_pot_street_far.glb",
+     "tags": [
+      "street",
+      "plant",
+      "potted",
+      "taiwan"
+     ]
     },
     "palm": {
      "zh": "椰子樹",
@@ -125,6 +185,12 @@
       6.2,
       8.22,
       6.81
+     ],
+     "tags": [
+      "shore",
+      "plant",
+      "tree",
+      "taiwan"
      ]
     },
     "pine": {
@@ -137,7 +203,13 @@
       3.09
      ],
      "mid": "nature/pine_mid.glb",
-     "far": "nature/pine_far.glb"
+     "far": "nature/pine_far.glb",
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "sea_rock": {
      "zh": "海岸岩石",
@@ -149,7 +221,13 @@
       6.26
      ],
      "mid": "nature/sea_rock_mid.glb",
-     "far": "nature/sea_rock_far.glb"
+     "far": "nature/sea_rock_far.glb",
+     "tags": [
+      "shore",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "tetrapod": {
      "zh": "消波塊",
@@ -159,6 +237,12 @@
       1.42,
       1.4,
       1.42
+     ],
+     "tags": [
+      "shore",
+      "landform",
+      "stone",
+      "taiwan"
      ]
     },
     "tree_round": {
@@ -171,7 +255,13 @@
       3.8
      ],
      "mid": "nature/tree_round_mid.glb",
-     "far": "nature/tree_round_far.glb"
+     "far": "nature/tree_round_far.glb",
+     "tags": [
+      "garden",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "betel_palm": {
      "zh": "檳榔樹",
@@ -183,7 +273,13 @@
       3.98
      ],
      "mid": "nature/betel_palm_mid.glb",
-     "far": "nature/betel_palm_far.glb"
+     "far": "nature/betel_palm_far.glb",
+     "tags": [
+      "farm",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "banana": {
      "zh": "香蕉",
@@ -195,7 +291,13 @@
       2.99
      ],
      "mid": "nature/banana_mid.glb",
-     "far": "nature/banana_far.glb"
+     "far": "nature/banana_far.glb",
+     "tags": [
+      "farm",
+      "plant",
+      "crop",
+      "taiwan"
+     ]
     },
     "giant_taro": {
      "zh": "姑婆芋",
@@ -207,7 +309,13 @@
       2.1
      ],
      "mid": "nature/giant_taro_mid.glb",
-     "far": "nature/giant_taro_far.glb"
+     "far": "nature/giant_taro_far.glb",
+     "tags": [
+      "forest",
+      "plant",
+      "herb",
+      "taiwan"
+     ]
     },
     "rice_patch": {
      "zh": "水稻田塊",
@@ -219,7 +327,13 @@
       2.28
      ],
      "mid": "nature/rice_patch_mid.glb",
-     "far": "nature/rice_patch_far.glb"
+     "far": "nature/rice_patch_far.glb",
+     "tags": [
+      "farm",
+      "plant",
+      "crop",
+      "taiwan"
+     ]
     },
     "acacia": {
      "zh": "相思樹",
@@ -231,7 +345,14 @@
       5.13
      ],
      "mid": "nature/acacia_mid.glb",
-     "far": "nature/acacia_far.glb"
+     "far": "nature/acacia_far.glb",
+     "tags": [
+      "forest",
+      "farm",
+      "plant",
+      "tree",
+      "taiwan"
+     ]
     },
     "river_rocks": {
      "zh": "河床卵石",
@@ -243,7 +364,13 @@
       2.95
      ],
      "mid": "nature/river_rocks_mid.glb",
-     "far": "nature/river_rocks_far.glb"
+     "far": "nature/river_rocks_far.glb",
+     "tags": [
+      "valley",
+      "landform",
+      "stone",
+      "taiwan"
+     ]
     },
     "grass_tuft": {
      "zh": "草叢（一叢，白底，鋪整片用）",
@@ -253,6 +380,12 @@
       0.23,
       0.3,
       0.27
+     ],
+     "tags": [
+      "roadside",
+      "plant",
+      "grass",
+      "taiwan"
      ]
     }
    }
@@ -1024,6 +1157,16 @@
       0.25,
       2.35
      ]
+    },
+    "delivery_box": {
+     "zh": "外送箱（裝在機車後面）",
+     "file": "vehicles/delivery_box.glb",
+     "tris": 144,
+     "size": [
+      0.47,
+      0.51,
+      0.49
+     ]
     }
    }
   },
@@ -1038,6 +1181,12 @@
       1.15,
       1.04,
       3.4
+     ],
+     "tags": [
+      "sea",
+      "animal",
+      "mammal",
+      "taiwan"
      ]
     },
     "hawk": {
@@ -1048,6 +1197,12 @@
       4.2,
       0.26,
       1.65
+     ],
+     "tags": [
+      "sky",
+      "animal",
+      "bird",
+      "taiwan"
      ]
     },
     "tiger_deity": {
@@ -1058,6 +1213,11 @@
       0.48,
       0.66,
       0.74
+     ],
+     "tags": [
+      "animal",
+      "mammal",
+      "taiwan"
      ]
     }
    }
@@ -1079,7 +1239,11 @@
      "zh": "石腳長椅",
      "file": "outdoor/bench_stone.glb",
      "tris": 504,
-     "size": [1.5, 0.89, 0.43],
+     "size": [
+      1.5,
+      0.89,
+      0.43
+     ],
      "mid": "outdoor/bench_stone_mid.glb"
     },
     "folding_chair": {
@@ -1169,13 +1333,21 @@
      "zh": "帳篷",
      "file": "outdoor/tent.glb",
      "tris": 367,
-     "size": [2.46, 1.64, 2.18]
+     "size": [
+      2.46,
+      1.64,
+      2.18
+     ]
     },
     "tent_large": {
      "zh": "大帳篷",
      "file": "outdoor/tent_large.glb",
      "tris": 550,
-     "size": [2.65, 1.7, 2.45]
+     "size": [
+      2.65,
+      1.7,
+      2.45
+     ]
     }
    }
   },
@@ -1430,11 +1602,11 @@
     "shrub_cluster": {
      "zh": "矮樹叢",
      "file": "street/shrub_cluster.glb",
-     "tris": 581,
+     "tris": 870,
      "size": [
       7.63,
       2.09,
-      6.0
+      5.99
      ]
     },
     "store_shell": {
@@ -1460,11 +1632,11 @@
     "street_lamp": {
      "zh": "路燈",
      "file": "street/street_lamp.glb",
-     "tris": 256,
+     "tris": 395,
      "size": [
       0.52,
-      8.64,
-      2.38
+      8.73,
+      2.46
      ]
     },
     "transformer_box": {
@@ -1500,7 +1672,7 @@
     "store_front_plum": {
      "zh": "便利商店（深紫）",
      "file": "street/store_front_plum.glb",
-     "tris": 2389,
+     "tris": 2306,
      "size": [
       8.8,
       5.54,
@@ -2144,6 +2316,73 @@
       2.56,
       0.2
      ]
+    },
+    "balcony": {
+     "zh": "陽台（單獨掛）",
+     "file": "house_parts/walls/balcony.glb",
+     "tris": 738,
+     "size": [
+      3.0,
+      2.52,
+      1.26
+     ],
+     "sockets": {
+      "door_balcony": [
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      "ac": [
+       [
+        -1.35,
+        0.34,
+        0.54,
+        90
+       ]
+      ]
+     },
+     "tint_texture": "base/textures/surface/wall_tile_c.webp"
+    },
+    "window_trim_wide": {
+     "zh": "窗框凸邊（大窗）",
+     "file": "house_parts/windows/window_trim_wide.glb",
+     "tris": 120,
+     "size": [
+      2.62,
+      1.64,
+      0.21
+     ]
+    },
+    "window_trim_half": {
+     "zh": "窗框凸邊（小窗）",
+     "file": "house_parts/windows/window_trim_half.glb",
+     "tris": 96,
+     "size": [
+      1.42,
+      1.62,
+      0.21
+     ]
+    },
+    "drain_pipe": {
+     "zh": "外牆水管（一層樓，可往上接）",
+     "file": "house_parts/utilities/drain_pipe.glb",
+     "tris": 410,
+     "size": [
+      0.59,
+      3.3,
+      0.16
+     ],
+     "sockets": {
+      "up": [
+       [
+        0,
+        3.3,
+        0
+       ]
+      ]
+     }
     }
    }
   },
@@ -2168,6 +2407,26 @@
       1.4,
       2.3,
       0.19
+     ]
+    },
+    "door_sill_stone": {
+     "zh": "大門門檻（石階）",
+     "file": "doors/door_sill_stone.glb",
+     "tris": 30,
+     "size": [
+      1.4,
+      0.05,
+      0.2
+     ]
+    },
+    "door_sill_steel": {
+     "zh": "大門門檻（鐵檻）",
+     "file": "doors/door_sill_steel.glb",
+     "tris": 30,
+     "size": [
+      1.4,
+      0.03,
+      0.2
      ]
     }
    }
@@ -2343,7 +2602,7 @@
     "drink_shop": {
      "zh": "飲料店",
      "file": "shops/drink_shop.glb",
-     "tris": 3317,
+     "tris": 3579,
      "size": [
       7.2,
       6.2,
@@ -2363,7 +2622,7 @@
     "breakfast_shop": {
      "zh": "早餐店",
      "file": "shops/breakfast_shop.glb",
-     "tris": 3571,
+     "tris": 3825,
      "size": [
       7.2,
       6.2,
@@ -2435,7 +2694,7 @@
     "coffee_shop": {
      "zh": "咖啡店",
      "file": "shops/coffee_shop.glb",
-     "tris": 4806,
+     "tris": 5052,
      "size": [
       7.6,
       6.46,
@@ -2465,7 +2724,7 @@
     "hot_pot_eatery": {
      "zh": "小吃火鍋店",
      "file": "shops/hot_pot_eatery.glb",
-     "tris": 5124,
+     "tris": 5362,
      "size": [
       7.26,
       6.2,
@@ -2571,7 +2830,7 @@
     "retail_shop": {
      "zh": "零售門市",
      "file": "shops/retail_shop.glb",
-     "tris": 3328,
+     "tris": 3574,
      "size": [
       7.49,
       6.6,
@@ -2616,6 +2875,116 @@
       18.0,
       9.52,
       14.0
+     ]
+    },
+    "supermarket_low": {
+     "zh": "超市（快賣完）",
+     "file": "shops/supermarket_low.glb",
+     "tris": 5778,
+     "size": [
+      13.4,
+      7.26,
+      9.3
+     ]
+    },
+    "supermarket_empty": {
+     "zh": "超市（架上空的）",
+     "file": "shops/supermarket_empty.glb",
+     "tris": 5166,
+     "size": [
+      13.4,
+      7.26,
+      9.3
+     ]
+    },
+    "convenience_plum": {
+     "zh": "便利商店（深紫，營業中）",
+     "file": "shops/convenience_plum.glb",
+     "tris": 2568,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_plum_low": {
+     "zh": "便利商店（深紫，快賣完）",
+     "file": "shops/convenience_plum_low.glb",
+     "tris": 2088,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_plum_empty": {
+     "zh": "便利商店（深紫，架上空的）",
+     "file": "shops/convenience_plum_empty.glb",
+     "tris": 1800,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_brick": {
+     "zh": "便利商店（磚紅，營業中）",
+     "file": "shops/convenience_brick.glb",
+     "tris": 2471,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_brick_low": {
+     "zh": "便利商店（磚紅，快賣完）",
+     "file": "shops/convenience_brick_low.glb",
+     "tris": 1991,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "convenience_brick_empty": {
+     "zh": "便利商店（磚紅，架上空的）",
+     "file": "shops/convenience_brick_empty.glb",
+     "tris": 1703,
+     "size": [
+      8.8,
+      5.54,
+      7.15
+     ]
+    },
+    "shop_shutter": {
+     "zh": "店面鐵捲門（一片）",
+     "file": "shops/shop_shutter.glb",
+     "tris": 232,
+     "size": [
+      1.3,
+      3.05,
+      0.07
+     ]
+    },
+    "shop_shutter_pried": {
+     "zh": "店面鐵捲門（被撬開，一片）",
+     "file": "shops/shop_shutter_pried.glb",
+     "tris": 720,
+     "size": [
+      1.3,
+      3.0,
+      0.65
+     ]
+    },
+    "shop_notice": {
+     "zh": "今日公休告示",
+     "file": "shops/shop_notice.glb",
+     "tris": 340,
+     "size": [
+      0.68,
+      0.88,
+      0.01
      ]
     }
    }

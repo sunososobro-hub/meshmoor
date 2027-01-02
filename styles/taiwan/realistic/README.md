@@ -29,4 +29,8 @@ Made for the 1895 game Army at the Walls: Bagua Hill (兵臨城下：八卦山�
 
 ## Family altar (`furniture/altar_table.glb`)
 
-長案桌、八仙桌、神明燈、香爐、公媽牌位、牆上掛圖。1.69 × 2.18 × 0.84 m, base at y = 0, front +z; the back of the hanging (z = -0.41) goes on the wall. Uses the textures in `../../modern/realistic/tex/` (the painting is `altar_scroll_c.jpg`, drawn by code). CC0 1.0: `python3 tools/house/furniture.py altar_table`.
+長案桌、八仙桌、神明燈、香爐、公媽牌位、牆上掛圖。1.69 × 2.18 × 0.84 m, base at y = 0, front +z; the back of the hanging (z = -0.41) goes on the wall. Uses the textures in `../../modern/realistic/tex/` (the painting is `altar_scroll_c.jpg`, drawn by code). CC0 1.0: `python3 tools/props/furniture/furniture.py altar_table`.
+
+## footage（手機亂拍的影片）
+
+直拍、低畫質的短影片，給遊戲裡的手機畫面用。看那個資料夾的 README。CC0 1.0，街道資料 © OpenStreetMap contributors。
