@@ -138,7 +138,7 @@ def awning(k, s, u0, u1, z0, z1, out, hem, n, cols, flare=.0):
     if k.far: s.rect(u0 - f, z1 - hem * .75, u1 + f, z1, [(a + b) / 2 * .93 for a, b in zip(*cols)], out)
     k.face((p(u0, z0 - .03, .01), p(u1, z0 - .03, .01), p(u1 + f, z1 - .005, out), p(u0 - f, z1 - .005, out)), shade(cols[1], .58))
     for u, d in ((u0, -f), (u1, f)):
-        T = [p(u, z0, .01), p(u + d, z1, out), p(u, z1, .01)]; T = T if d <= 0 and u == u0 else T[::-1]; k.face(T, shade(cols[0], .85)); k.face(T[::-1], shade(cols[0], .55))
+        T = [p(u, z0, .01), p(u + d, z1, out), p(u, z1, .01)]; T = T[::-1] if u == u0 else T; k.face(T, shade(cols[0], .85)); k.face([q + s.r * (.006 if u == u0 else -.006) for q in T[::-1]], shade(cols[0], .55))
 def box(k, x, y, z, w, d, h, c, top=None, bottom=False): block(k, x - w / 2, y - d / 2, z, x + w / 2, y + d / 2, z + h, c, top, bottom)
 def stool(k, x, y, h, seat, leg):
     if k.far: return block(k, x - .13, y - .13, h - .06, x + .13, y + .13, h, seat) or block(k, x - .07, y - .07, 0, x + .07, y + .07, h - .06, leg)
@@ -148,16 +148,23 @@ def table(k, x, y, r, h, top, leg):
     if k.far: lathe(k, [(r, h - .05), (r, h)], [top], 6, (x, y)); return lathe(k, [(.15, 0), (.03, h)], [leg], 3, (x, y), False)
     lathe(k, [(r * .97, h - .05), (r, h)], [top], 12, (x, y))
     lathe(k, [(.17, 0), (.15, .035), (.035, .07), (.035, h - .05)], [leg] * 3, 6, (x, y), False)
-def pot(k, x, y, s, c, n=8):
-    if not k.far: return plant(k, x, y, s, c, n)
-    lathe(k, [(.11 * s, 0), (.15 * s, .28 * s)], [c], 4, (x, y)); g = hx('4f8f45')
+def pot(k, x, y, s, c, n=8, z=0):
+    """pot plant; near: every leaf also has an underside"""
+    if k.far: lathe(k, [(.11 * s, z), (.15 * s, z + .28 * s)], [c], 4, (x, y))
+    else:
+        tmp = Kit(False, {}); plant(tmp, 0, 0, s, c, n); o = V((x, y, z))
+        for f in tmp.bm.faces:
+            f.normal_update(); P = [v.co + o for v in f.verts]; col = f.loops[0][tmp.col][:3]; k.face(P, col)
+            if f.calc_center_median().z > .30 * s: k.face([p - f.normal * .004 for p in P[::-1]], shade(col, .7))
+        return tmp.bm.free()
+    g = hx('4f8f45')
     for i in range(4): a = i * math.pi / 2 + .5; d, t = V((math.cos(a), math.sin(a), 0)) * s, V((-math.sin(a), math.cos(a), 0)) * .11 * s; b = V((x, y, .28 * s)); m = b + d * .16 + V((0, 0, .32 * s)); k.face((b, m + t, b + d * .34 + V((0, 0, .36 * s)), m - t), shade(g, (1, .8)[i % 2])); k.face((b, m - t, b + d * .34 + V((0, 0, .36 * s)), m + t), shade(g, .6))
 def pendant(k, x, y, z, top, c, r=.13, n=7):
     """lit globe on a rod, hanging from the ceiling"""
     if k.far:
         with k.glow('lamp'): lathe(k, [(.001, z - r), (r, z), (.001, z + r)], [(1, 1, 1)] * 2, 4, (x, y), False)
         return k.tube((x, y, z + r * .8), (x, y, top), .012, .012, c, 3, False)
-    lathe(k, [(.055, top - .03), (.055, top)], [c], 5, (x, y), False); k.tube((x, y, z + r), (x, y, top - .02), .01, .01, c, 3, False); lathe(k, [(r * .55, z + r * .75), (.02, z + r * 1.35)], [c], n, (x, y))
+    lathe(k, [(.001, top - .045), (.055, top - .025), (.055, top)], [c] * 2, 5, (x, y), False); k.tube((x, y, z + r), (x, y, top - .02), .01, .01, c, 3, False); lathe(k, [(r * .55, z + r * .75), (.02, z + r * 1.35)], [c], n, (x, y))
     with k.glow('lamp'): lathe(k, [(.001, z - r), (r * .72, z - r * .7), (r, z), (r * .55, z + r * .8)], [(1, 1, 1)] * 3, n, (x, y), False)
 def cake(k, x, y, z, r, h, c, top, kind=0):
     """big shapes only: 0 round with icing and a berry, 1 loaf, 2 flat tart"""
@@ -183,13 +190,14 @@ def dessert_shell(k):
     crown(k, D_HW, D_YB, 3.82, 4.0, 3.55, .08, .24, MINT, IVORY, shade(CREAM, .92), hx('cfcabb')); belt(k, D_HW, D_YB, 2.87, 3.05, .08, MINT)
     # lining, floor, ceiling
     i = D_T; CREAM_IN = shade(globals()['CREAM_IN'], 1.35); x, y0, y1 = D_HW - i, D_YF + i, D_YB - i
-    flat(k, -x, D_YF, x, y1, .012, IVORY); flat(k, -x, y0, x, y1, D_CEIL, shade(CREAM_IN, .8), False)
+    flat(k, -x, D_YF, x, y1, .012, IVORY); flat(k, -x, D_YF + .05, x, y1, D_CEIL, shade(CREAM_IN, .8), False)
     for s, w, holes in ((behind(R, i), y1, [mirror(D_WIN)]), (behind(L, i), y1, []), (behind(B, i), x, [])): punched(s, rect(-w, 0, w, D_CEIL), holes, CREAM_IN, 0, [('z', 1.3), ('u', 0)])
-    J = behind(F, i); J.rect(1.98, 0, x, D_CEIL, CREAM_IN); J.rect(-x, 0, -1.90, D_CEIL, CREAM_IN)
+    J = behind(F, i); J.rect(1.98, 0, x, D_CEIL, CREAM_IN); J.rect(-x, 0, -1.97, D_CEIL, CREAM_IN)
     # shop front: bay, recessed door, slanted sidelight
     b = bay(k); BAY = (0, 9, 11, 14) if far else globals()['BAY']; d = Bend(k, [(.40, -2.30), (1.36, -2.30)]); e = Bend(k, [(1.36, -2.30), (1.97, D_YF + .03)]); all_ = range(15)
-    for w, I in ((b, BAY), (d, (0, 1)), (e, (0, 1))): w.strip(I, D_HEAD, D_CEIL, shade(CREAM_IN, .9), -.08, True)
-    k.face([V((*p, D_HEAD)) for p in [(1.97, D_YF), (1.97, D_YF + .03), (1.36, -2.30), (.40, -2.30)] + [tuple(q) for q in b.P[14:8:-1]]], shade(CREAM, .78))       # soffit over the step
+    head = Bend(k, [b.P[i] for i in BAY] + [(.40, -2.30), (1.36, -2.30), (1.97, D_YF + .03)]); head.strip(range(len(head.P)), D_HEAD, D_CEIL, shade(CREAM_IN, .9), -.08, True)      # above the glass, inside
+    k.face([V((*p, D_HEAD)) for p in [tuple(q) for q in (b.P[9:] if not far else [b.P[i] for i in BAY[1:]])] + [(.40, -2.30), (1.36, -2.30), (1.97, D_YF + .03), (1.97, D_YF)]], shade(CREAM, .78))       # soffit over the step
+    cheeks(F, rect(-1.98, 0, 1.97, D_CEIL), shade(CREAM, .85), -D_T, 0, (0, 2)); b.ledge(BAY, D_HEAD - .002, -.16, -.02, MINT_D, False) if not far else None
     b.strip(BAY, 0, .12, MINT_D, .03); b.ledge(BAY, .12, 0, .03, MINT)
     if far: b.strip(BAY, .12, .74, [(p + q) / 2 for p, q in zip(TILE_G, TILE_W)])
     else:
@@ -209,18 +217,19 @@ def dessert_shell(k):
         for a, c in ((.45, -2.75), (.77, -2.43), (.77, -3.0 + .01), (1.09, -2.75), (1.41, -3.0 + .01)):                # green tiles on the step
             if c > -2.5: flat(k, a, c, a + .32, -2.30, .018, TILE_G)
             else: flat(k, a, c, a + .32, c + (.32 if c > -2.9 else .24), .018, TILE_G)
+    if not far: e.post(0, 0, D_HEAD, .11, -.11, .02, MINT)
     with k.glass():
         b.strip(BAY, D_SILL, 2.40, (1, 1, 1), -.02); k.face([S.p(*q, -.04) for q in pane], (1, 1, 1)); S.rect(.47, 2.12, 1.29, 2.44, (1, 1, 1), -.02); e.strip((0, 1), D_SILL, 2.42, (1, 1, 1), -.02); k.face([R.p(*q, -.08) for q in D_WIN], (1, 1, 1))
     awning(k, F, -2.16, 2.16, 2.86, 2.50, .92, .24, 17, (MINT, IVORY), .05)
     F.box(-1.72, 3.13, 1.72, 3.74, 0, .06, MINT_D, 'b'); F.box(-1.66, 3.19, 1.66, 3.68, .06, .075, MINT, 'b') if not far else None; label(k, F, rect(-1.60, 3.25, 1.60, 3.62), .082)
     # tiled foot of the walls
     def foot(s, u0, u1):
-        s.rect(u0, .10, u1, .60, TILE_W if not far else [(p + q) / 2 for p, q in zip(TILE_G, TILE_W)], .012); s.box(u0, 0, u1, .10, 0, .035, MINT_D, 'bdlrt' if far else 'bdlr'); s.box(u0, .60, u1, .68, 0, .035, MINT, 'bdlrt' if far else 'bdlr')
+        t0, t1 = u0 + .020, u1 - .020; s.rect(t0, .10, t1, .60, TILE_W if not far else [(p + q) / 2 for p, q in zip(TILE_G, TILE_W)], .012); s.box(u0, 0, u1, .10, 0, .035, MINT_D, 'bdlrt' if far else 'bdlr'); s.box(u0, .60, u1, .68, 0, .035, MINT, 'bdlrt' if far else 'bdlr')
         n, m = round((u1 - u0) / .25), 2
         for a in () if far else range(n):
             for r in range(m):
-                if (a + r) % 2 == 0: s.rect(u0 + (u1 - u0) * a / n, .10 + .25 * r, u0 + (u1 - u0) * (a + 1) / n, .10 + .25 * (r + 1), TILE_G, .017)
-    foot(F, -D_HW - .035, -2.02); foot(F, 2.02, D_HW + .035); foot(R, D_YF - .035, D_YB + .035); foot(L, -D_YB - .035, -D_YF + .035); foot(B, -D_HW - .035, 1.0); foot(B, 1.9, D_HW + .035)
+                if (a + r) % 2 == 0: s.rect(t0 + (t1 - t0) * a / n, .10 + .25 * r, t0 + (t1 - t0) * (a + 1) / n, .10 + .25 * (r + 1), TILE_G, .017)
+    foot(F, -D_HW - .035, -2.0); foot(F, 2.0, D_HW + .035); foot(R, D_YF - .035, D_YB + .035); foot(L, -D_YB - .035, -D_YF + .035); foot(B, -D_HW - .035, 1.0); foot(B, 1.9, D_HW + .035)
     # lanterns
     for u in (-2.24, 2.24): lantern(k, F, u, 1.98)
     # right side: window with shutters, meter box; back: door, pipe
@@ -237,7 +246,7 @@ def dessert_shell(k):
     for u in () if far else (-1.6, -1.0): box(k, u, 1.88, 3.55, .10, .44, .10, IRON)
     sweep(k, [(-1.75, -1.2, 3.54), (-1.75, -1.2, 3.88), (-1.64, -1.2, 4.05), (-1.30, -1.2, 4.10)][::3 if far else 1], .19, DUCT, 4, (0, 1, 0), True)
     H = Side(k, (1.02, 0, 0), (0, -1, 0)); prism(H, [(.1, 3.54), (1.0, 3.54), (.72, 4.18), (.1, 4.18)], -.66, 0, DUCT, shade(DUCT, 1.08)); prism(behind(H, .66), mirror([(.1, 3.54), (1.0, 3.54), (.72, 4.18), (.1, 4.18)]), 0, 0, DUCT, DUCT)
-    if far: k.face([H.p(u, z, o) for u, z, o in ((1.0, 3.54, -.66), (1.0, 3.54, 0), (.72, 4.18, 0), (.72, 4.18, -.66))], DUCT); k.face([H.p(u, 4.18, o) for u, o in ((.72, -.66), (.72, 0), (.1, 0), (.1, -.66))], shade(DUCT, 1.08))
+    if far: k.face([H.p(u, z, o) for u, z, o in ((1.0, 3.54, 0), (1.0, 3.54, -.66), (.72, 4.18, -.66), (.72, 4.18, 0))], DUCT); k.face([H.p(u, 4.18, o) for u, o in ((.72, 0), (.72, -.66), (.1, -.66), (.1, 0))], shade(DUCT, 1.08))
     with k.on('outdoor'):
         table(k, -1.35, -3.72, .36, .72, WOOD, IRON)
         for x in () if far else (-1.92, -.78): stool(k, x, -3.72, .46, WOOD, WOOD_D)
@@ -256,8 +265,8 @@ def dessert_interior(k):
         for c in range(ny):
             if (a + c) % 2: flat(k, x0 + a * tx, -2.22 + c * ty, x0 + (a + 1) * tx, -2.22 + (c + 1) * ty, .026, TILE_G)
     # cakes in the bay window: bench and two shelves that follow the glass
-    b = bay(k); I = (0, 9, 11, 13) if far else BAY; b.ledge(I, .80, -.52, -.10, IVORY); b.strip(I, 0, .80, MINT, -.52, True)
-    for z in (1.20, 1.60): b.bar(I, z, z + .025, -.44, -.12, hx('e9d9b4'), 'bd' if far else '')
+    b = bay(k); I = (0, 9, 11, 13) if far else BAY; b.ledge(I, .80, -.52, -.10, IVORY); b.strip(I, 0, .80, MINT, -.52, True); k.face([b.p(I[-1], z, o) for z, o in ((0, -.10), (0, -.52), (.80, -.52), (.80, -.10))], MINT)
+    for z in (1.20, 1.60): b.bar(I, z, z + .025, -.44, -.12, hx('e9d9b4'), 'bd' if far else ''); k.face([b.p(I[-1], q, o) for q, o in ((z, -.12), (z, -.44), (z + .025, -.44), (z + .025, -.12))], hx('e9d9b4')) if not far else None
     if not far:
         for q in (0, 4, 8, 11): b.post(q, .80, 1.62, .03, -.45, -.41, hx('b98a4c'))
     with k.glow('case'): b.bar((0, 9, 11, 14) if far else BAY, 2.36, 2.40, -.16, -.08, W, 't'); [b.ledge((0, 9), z - .004, -.36, -.30, W, False) for z in (1.20, 1.60) if not far]
@@ -267,14 +276,14 @@ def dessert_interior(k):
         if not far: c, t, kind = sorts[(j * 3 + 1) % 9]; cake(k, .03, -2.52, z, .12, .17, c, t, kind)
     # curved counter with its glass front
     w = Bend(k, [(x0, -1.62), (-1.15, -1.62)] + bend((-1.15, -.87), .75, -90, 0, 3 if far else 6) + [(-.40, .62)]); n = len(w.P); A = range(n)
-    w.strip(A, .02, .10, MINT_D, -.03); w.strip(A, .10, .50, MINT); w.bar(A, .50, .56, -.60, .03, IVORY, 'bd'); w.bar(A, 1.14, 1.18, -.60, -.46, MINT, 'b'); w.strip(A, .0, 1.18, shade(MINT, .8), -.60, True); w.strip(A, .56, 1.14, IVORY, -.58) if not far else None
+    w.strip(A, .02, .10, MINT_D, -.03); w.strip(A, .10, .50, MINT); w.bar(A, .50, .56, -.60, .03, IVORY, 'bd'); w.bar(A, 1.14, 1.18, -.60, -.46, MINT, 'b'); w.strip(A, .0, 1.18, shade(MINT, .8), -.60, True); w.strip(A, .56, 1.15, IVORY, -.58)
     with k.glass(): w.strip(A, .56, 1.15, W, .0, False, -.20); w.ledge(A, 1.15, -.46, -.20, W)
     with k.glow('case'): w.ledge(A, 1.13, -.56, -.48, W, False)
-    e = [w.p(n - 1, z, o) for z, o in ((0, 0), (.56, 0), (1.18, -.20), (1.18, -.60), (0, -.60))]; k.face(e, MINT)
+    e = [w.p(n - 1, z, o) for z, o in ((0, 0), (.56, 0), (1.18, -.20), (1.18, -.60), (0, -.60))]; k.face(e[::-1], MINT); k.face([q - V((0, .02, 0)) for q in (e[2], e[3], e[4] + V((0, 0, .56)), e[1])], IVORY) if not far else None
     for j, (u, v) in enumerate(((-2.1, -1.36), (-1.70, -1.36), (-1.28, -1.36), (-.86, -1.16), (-.70, -.72), (-.70, -.28), (-.70, .16))[::3 if far else 1]): c, t, kind = sorts[(j * 2 + 1) % 9]; cake(k, u, v, .56, .145, .18, c, t, kind)
     # service counter on the right, kitchen behind it
-    box(k, 1.50, .55, .02, 1.70, .52, .90, MINT); box(k, 1.50, .55, .92, 1.78, .60, .05, IVORY); box(k, 1.0, .58, .97, .34, .32, .14, hx('8d9294')); box(k, 1.0, .68, 1.11, .28, .05, .16, IRON)
-    box(k, .95, 2.56, .02, 1.25, .56, .84, hx('cfc8b6')); box(k, .95, 2.56, .86, 1.29, .60, .05, IVORY); box(k, 2.05, 1.62, .02, .58, 1.10, .84, hx('cfc8b6')); box(k, 2.05, 1.62, .86, .60, 1.14, .05, IVORY); box(k, 1.99, 2.52, .02, .66, .62, 1.72, TIN)
+    box(k, 1.50, .55, .02, 1.70, .52, .90, MINT); box(k, 1.47, .55, .92, 1.76, .60, .05, IVORY); box(k, 1.0, .58, .97, .34, .32, .14, hx('8d9294')); box(k, 1.0, .68, 1.11, .28, .05, .16, IRON)
+    box(k, .95, 2.56, .02, 1.25, .56, .84, hx('cfc8b6')); box(k, .95, 2.56, .86, 1.29, .60, .05, IVORY) if not far else None; box(k, 2.05, 1.62, .02, .58, 1.10, .84, hx('cfc8b6')); box(k, 2.05, 1.62, .86, .60, 1.14, .05, IVORY) if not far else None; box(k, 1.99, 2.52, .02, .66, .62, 1.72, TIN)
     K = Side(k, (0, y1, 0), (1, 0, 0)); E = Side(k, (x0, 0, 0), (0, 1, 0))
     for z in (1.50,) if far else (1.50, 1.86): K.box(.35, z, 1.55, z + .04, 0, .26, WOOD)
     box(k, x0 + .21, 1.55, .02, .42, 1.15, 1.85, WOOD, WOOD_D); box(k, x0 + .19, .0, .02, .38, 1.25, 1.0, WOOD)
@@ -291,12 +300,9 @@ def dessert_interior(k):
         for z in (.55, 1.0, 1.45): k.face([E.p(u, v, .425) for u, v in ((1.03, z), (2.07, z), (2.07, z + .36), (1.03, z + .36))], WOOD_D)
         for z in (.10, .55): k.face([E.p(u, v, .385) for u, v in ((-.57, z), (.57, z), (.57, z + .38), (-.57, z + .38))], WOOD_D)
         box(k, -.45, 2.62, .02, .85, .42, .72, WOOD); k.face([K.p(u, v, .445) for u, v in ((-.82, .12), (-.08, .12), (-.08, .62), (-.82, .62))], WOOD_D)
-        c = [(-.45 + .20 * math.cos(a), 2.12 + .20 * math.sin(a)) for a in (i * math.tau / 12 for i in range(12))]; prism(K, c, 0, .04, MINT_D); k.face([K.p(-.45 + (u + .45) * .82, 2.12 + (z - 2.12) * .82, .045) for u, z in c], IVORY)
+        c = [(-.45 + .20 * math.cos(a), 2.12 + .20 * math.sin(a)) for a in (i * math.tau / 10 for i in range(10))]; prism(K, c, 0, .04, MINT_D); k.face([K.p(-.45 + (u + .45) * .82, 2.12 + (z - 2.12) * .82, .045) for u, z in c], IVORY)
         for p, q in (((-.45, 2.12), (-.45, 2.24)), ((-.45, 2.12), (-.37, 2.09))): d = (V(q) - V(p)).normalized() * .01; k.face([K.p(*v, .05) for v in ((p[0] + d.y, p[1] - d.x), (q[0] + d.y, q[1] - d.x), (q[0] - d.y, q[1] + d.x), (p[0] - d.y, p[1] + d.x))], IRON)
-        for x, y, z, s in ((-.70, 2.62, .74, .55), (2.10, .55, .97, .5)):
-            keep = k.bm; k.bm = bmesh.new(); k.col = k.bm.loops.layers.float_color.new('Color'); plant(k, 0, 0, s, POT, 6); bm = k.bm; col = k.col; k.bm = keep; k.col = keep.loops.layers.float_color['Color']
-            for f in bm.faces: k.face([v.co + V((x, y, z)) for v in f.verts], f.loops[0][col][:3])
-            bm.free()
+        pot(k, -.70, 2.62, .55, POT, 4, .74); pot(k, 2.10, .55, .5, POT, 4, .97)
     for x, y in ((-1.35, -.55), (1.05, -.95)) + (() if far else ((.35, 1.55),)): pendant(k, x, y, 2.18, D_CEIL, hx('b98a4c'), .14, 7)
 def dessert_sidewalk(k): slab(k, -2.75, -4.15, 2.95, 3.2, .95)
 
@@ -310,7 +316,7 @@ def icecream_shell(k):
     F, R, B, L = sides(k, I_HW, I_YF, I_YB); far = k.far; w1, W = cloud_window(far), (1, 1, 1); wc = [('z', .84), ('z', 2.93)]
     punched(F, rect(-I_HW, 0, I_HW, 3.84), [I_OPEN], ROSE_L, 0, wc); punched(R, rect(I_YF, 0, I_YB, 3.84), [w1, I_PANE], ROSE_L, 0, wc + [('u', 0)])
     for s, w in ((L, 2.5), (B, 2.25)): punched(s, rect(-w, 0, w, 3.84), [], ROSE_L, 0, wc + [('u', 0)])
-    for s, w in ((F, I_HW), (R, I_YB), (B, I_HW), (L, I_YB)): s.rect(-w, 3.10, w, 3.82, SKY, .012)
+    for s, w in ((F, I_HW), (R, I_YB), (B, I_HW), (L, I_YB)): s.rect(-w - .012, 3.10, w + .012, 3.82, SKY, .012)
     crown(k, I_HW, I_YB, 3.82, 4.0, I_DECK, .08, .24, ROSE, ROSE, shade(ROSE, .9), hx('c3e3ef')); belt(k, I_HW, I_YB, 2.93, 3.12, .08, ROSE)
     # lining
     i = I_T; x, y = I_HW - i, I_YB - i; PINK_IN = shade(ROSE_L, 1.3); flat(k, -x, -y, x, y, .012, ROSE_L); flat(k, -x, -y, x, y, I_CEIL, shade(LILAC, .85), False)
@@ -318,7 +324,7 @@ def icecream_shell(k):
     cheeks(F, I_OPEN, shade(STEEL, .9), -i, 0, (0,)); cheeks(R, w1, GOLD, -i, .05); cheeks(R, I_PANE, STEEL, -i, .03)
     # boarded foot, rails
     def foot(s, u0, u1):
-        s.rect(u0, .16, u1, .76, ROSE, .018); s.box(u0, 0, u1, .16, 0, .05, SKY_D, 'bdlrt' if far else 'bdlr'); s.box(u0, .76, u1, .84, 0, .05, SKY_D, 'bdlrt' if far else 'bdlr')
+        s.rect(u0 + .032, .16, u1 - .032, .76, ROSE, .018); s.box(u0, 0, u1, .16, 0, .05, SKY_D, 'bdlrt' if far else 'bdlr'); s.box(u0, .76, u1, .84, 0, .05, SKY_D, 'bdlrt' if far else 'bdlr')
         for a in () if far else range(1, round((u1 - u0) / .19)): u = u0 + (u1 - u0) * a / round((u1 - u0) / .19); s.rect(u - .008, .16, u + .008, .76, ROSE_D, .023)
     foot(F, -I_HW - .05, I_HW + .05); foot(R, I_YF - .05, I_DOOR[0] - .08); foot(R, I_DOOR[1] + .08, I_YB + .05); foot(L, -I_YB - .05, -I_YF + .05); foot(B, -I_HW - .05, .85); foot(B, 1.85, I_HW + .05)
     F.box(-1.94, .80, 1.94, .90, -i - .02, .30, hx('cfe4ee'), 'b' if far else '')
@@ -414,7 +420,7 @@ def icecream_interior(k):
     for s, u, z, w in ((K, -1.5, 2.33, .8), (K, -.25, 2.36, .55), (E, .5, 2.30, .75), (G, -1.9, 2.30, .6)): prism(s, cloud(u, z, w, None, far), .012, .06, SNOW, hx('b9c6d8'))
     for s, u, z, r in ((K, .42, 2.50, .11), (K, 1.25, 2.46, .09), (K, 1.75, 2.42, .11), (G, -.1, 2.50, .10)): star(k, s, u, z, r, GOLD, .02)
     # freezer behind the serving window
-    a, b, yf, yb = -2.02, .28, -2.26, -1.36; f = Side(k, (0, yf, 0), (1, 0, 0)); box(k, (a + b) / 2, (yf + yb) / 2, .02, b - a, yb - yf, .92, SNOW, hx('dbe7ee')); k.face([V(p) for p in ((b, yb, .94), (a, yb, .94), (a, yb, 1.40), (b, yb, 1.40))], SNOW); k.face([V(p) for p in ((a, yb, .94), (b, yb, .94), (b, yb, 1.40), (a, yb, 1.40))], hx('dbe7ee'))
+    a, b, yf, yb = -2.02, .28, -2.26, -1.36; f = Side(k, (0, yf, 0), (1, 0, 0)); box(k, (a + b) / 2, (yf + yb) / 2, .02, b - a, yb - yf, .92, SNOW, hx('dbe7ee')); k.face([V(p) for p in ((b, yb, .94), (a, yb, .94), (a, yb, 1.40), (b, yb, 1.40))], SNOW); k.face([V(p) for p in ((a, yb - .02, .94), (b, yb - .02, .94), (b, yb - .02, 1.42), (a, yb - .02, 1.42))], hx('dbe7ee'))
     block(k, a, yb - .30, 1.40, b, yb + .02, 1.45, STEEL, None, True)
     arc_ = [(yf + .02, .95), (yf + .08, 1.16), (yf + .24, 1.32), (yb - .30, 1.42)]; arc_ = arc_[::3] if far else arc_
     with k.glass():
@@ -427,7 +433,8 @@ def icecream_interior(k):
     for c in () if far else (.02, 2.28 / 2): box(k, a + c, yf, .95, .03, .03, .04, STEEL)
     # curved till counter
     w = Bend(k, [(b + .02, -2.18), (.52, -2.18)] + bend((.52, -1.56), .62, -90, 0, 3 if far else 6) + [(1.14, .25)]); A = range(len(w.P)); n = len(w.P) - 1
-    w.strip(A, .02, .12, SKY_D, -.03); w.strip(A, .12, .96, ROSE); w.bar(A, .96, 1.02, -.52, .04, SNOW); w.strip(A, .0, .96, shade(ROSE, .8), -.48, True); k.face([w.p(n, z, o) for z, o in ((0, 0), (1.0, 0), (1.0, -.48), (0, -.48))], ROSE)
+    w.strip(A, .02, .12, SKY_D, -.03); w.strip(A, .12, .96, ROSE); w.bar(A, .96, 1.02, -.52, .04, SNOW); w.strip(A, .0, .96, shade(ROSE, .8), -.48, True); k.face([w.p(n, z, o) for z, o in ((0, 0), (0, -.48), (.96, -.48), (.96, 0))], ROSE)
+    k.face([w.p(n, z, o) for z, o in ((.96, .04), (.96, -.52), (1.02, -.52), (1.02, .04))], SNOW); k.face([w.p(0, z, o) for z, o in ((0, -.48), (0, 0), (.96, 0), (.96, .04), (1.02, .04), (1.02, -.48))], shade(ROSE, .8))
     box(k, .62, -1.86, 1.02, .36, .32, .12, STEEL); box(k, .62, -1.76, 1.14, .30, .05, .18, SKY_D); box(k, .88, -.02, 1.02, .30, .24, .16, hx('d9a873'))
     # kitchen along the back wall
     box(k, -1.76, 2.02, .02, .64, .62, 1.78, TIN); box(k, -.45, 2.06, .02, 1.85, .54, .86, hx('c9d4dc')); box(k, -.45, 2.06, .88, 1.89, .58, .05, SNOW); K.box(-1.32, 1.52, -.48, 1.98, 0, .30, hx('cfdae2'), 'b')
