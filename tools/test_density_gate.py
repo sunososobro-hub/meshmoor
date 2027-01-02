@@ -68,7 +68,7 @@ class Gate(unittest.TestCase):
         self.put(A, model(('left', 2, 2), ('right', .5, .5))); self.assertEqual(self.red(), [])
         self.put(A, model(('left', 4, 4), ('right', .5, .5))); self.assertEqual(self.red(), [(A, 'left')])
     def test_soft_picture_is_only_listed(self):
-        self.put(B, model(SHARP, size=512, paint=soft_picture)); self.assertEqual(self.red(), []); c, text = self.code(); self.assertEqual(c, 0); self.assertIn('待看', text)
+        self.put(B, model(('wall', 1, 1), size=512, paint=soft_picture)); self.assertEqual(self.red(), []); c, text = self.code(); self.assertEqual(c, 0); self.assertIn('待看', text)
     def test_listing_never_stops_anything(self):
         self.base = 'f' * 40; self.assertEqual(self.code('--dry-run')[0], 0)
         with self.assertRaises(subprocess.CalledProcessError): self.code()

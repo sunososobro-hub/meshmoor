@@ -13,7 +13,7 @@
 | | `vehicles/` | 汽車、貨車、機車、船、乘載用的、殘骸 | |
 | | `props/`、`sounds/` | 道具（含燈）、音效與語音 | |
 
-其他：`surfaces/`、`billboards/` 做貼圖和遠景圖；最外層的 `bake` `check` `budget` `catalog` `lod` `same` `pixel_check` `density_check` 等和 `optimizer/` `pbr/` `r2/` 是檢查與流程工具，不是模型腳本。
+其他：`surfaces/`、`billboards/` 做貼圖和遠景圖；最外層的 `bake` `check` `budget` `catalog` `lod` `same` `pixel_check` `density_check` `density_gate` 等和 `optimizer/` `pbr/` `r2/` 是檢查與流程工具，不是模型腳本。
 
 還沒搬、在等開著的 PR：`shops/`、`street/build.py`、`nature/trees.py`、`nature/flowerpots.py`。新腳本不要放進這幾處。
 
