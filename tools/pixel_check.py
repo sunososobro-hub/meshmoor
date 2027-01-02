@@ -140,7 +140,7 @@ def tell(rows, pictures, seams, real):
     """the text of a run"""
     n = collections.Counter(r[:2] for r in rows); lines = [f'- 貼圖（內容不同的）：{pictures}', f'- 其中查了接縫的：{seams}']
     use = [max(r / n for n, r in zip(wh, wh[2:])) for _, _, wh in real.values() if None not in wh]
-    lines += [f'- 量得出實際解析度的：{len(use)}（只有四分之一以下 {sum(u <= .255 for u in use)}、一半以下 {sum(u <= .505 for u in use)}）；其他太小、太素或只有一個方向有東西']
+    lines += [f'- 量得出實際解析度的：{len(use)}（只有三分之一以下 {sum(u <= pixels.SOFT for u in use)}、一半以下 {sum(u <= .5 for u in use)}）；其他太小、太素或只有一個方向有東西']
     for k, v, zh in KINDS: lines.append(f'- {zh}：{len({r[2] for r in rows if r[:2] == (k, v)})}')
     for k, v, zh in KINDS:
         if n[k, v]: lines += ['', f'## {zh}'] + [f'- `{w}`{f"（另 {more} 處）" if more else ""}{" " + role if role else ""}：{why}' for a, b, w, more, role, why in rows if (a, b) == (k, v)]

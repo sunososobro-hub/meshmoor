@@ -15,12 +15,14 @@ UP = np.array([127.5, 127.5, 255.]); LEAN = 4  # a normal map that says "flat": 
 ROLES = {'baseColor': (), 'normal': (), 'orm': ('AO', '粗糙', '金屬'), 'roughmetal': (None, '粗糙', '金屬'), 'occlusion': ('AO',), 'data': ()}
 
 BLOCK = 64                          # pixels; sharpness is measured block by block, so that one soft cell of an atlas is not hidden by its neighbours
-KEEP = (22, 16, 11, 8, 6, 4)        # of the 32 waves a block can hold: the sizes a block is shrunk to, in half octaves. 16 = half the size, 8 = a quarter
+KEEP = (22, 16, 11, 8, 6, 4)        # of the 32 waves a block can hold: the sizes a block is shrunk to, in half octaves
+EDGE = 4 / 3                        # enlarging a picture smears the last quarter of its waves: one enlarged 4 times keeps 6 of 32, not 8
 LOST = .02                          # what shrinking may cost, as a share of the picture that is left in the two octaves below. 307 colour maps from here, blurred on purpose: see docs/pbr-gate.md
 SEEN = 9.                           # levels squared: less contrast than this (3 levels rms) is a plain surface, and nothing can be said about it
-SOFT = .25                          # a quarter of the size or less counts as blurred; half the size is only reported, many a good photo is that soft
-NEAR = .35                          # the other direction may be this much when one is at SOFT: a picture enlarged 4 times measures 1/4 or 1/3
-CRISP, SOME = .5, .25               # blocks that use more than half their size; when more than a quarter of them do, the picture is a mixture, not a blurred one
+LEFT = .1                           # of the grain: its strength is measured from one block, give or take this much
+SOFT, NEAR = .34, .47               # share of the size that is used. Enlarged 4 times: .25, and seldom over .33; twice: .46, but many a good photo is that soft, so it is only reported
+CRISP, SOME = .67, .25              # blocks that use more than two thirds; when more than a quarter of them do, the picture is a mixture, not a blurred one
+ONE = 1.9                           # one direction this many times sharper than the other: bark and wood stretched along the grain, but corrugated sheet too
 ENOUGH, SURE = 4, 9                 # blocks with something in them before a picture gets a number, and before it can be called bad (128 pixels square has 4)
 USED = {'normal': (0, 1), 'orm': (0, 1, 2), 'roughmetal': (1, 2), 'occlusion': (0,)}        # channels that are read; every other role: brightness
 
@@ -85,19 +87,19 @@ def waves(g):
 
 def sizes(use, see):
     """sharpness() on one grid of blocks; use: the channels, see: alpha or None"""
-    e = 0
-    for g in use: got, grain = waves(g); e = e + got - np.minimum(got[..., 27:32].mean(-1), 1.5 * grain[..., None])[..., None]
+    e = taken = 0
+    for g in use: got, grain = waves(g); flat = np.minimum(got[..., 27:32].mean(-1), 1.5 * grain[..., None]); e = e + got - flat[..., None]; taken = taken + flat
     size = np.ones(e.shape[:3], np.float32); left = e[..., 8:27].sum(-1); go = np.ones(size.shape, bool)
     for k in KEEP:
-        below = e[..., max(1, k // 4):k + 1].sum(-1); go &= e[..., k + 2:27].sum(-1) < LOST * np.maximum(below, SEEN)
-        size[go] = k / (BLOCK // 2); left[go] = below[go]
+        below = e[..., max(1, k // 4):k + 1].sum(-1); go &= e[..., k + 2:27].sum(-1) < LOST * np.maximum(below, SEEN) + LEFT * taken * (25 - k)
+        size[go] = min(1, EDGE * k / (BLOCK // 2)); left[go] = below[go]
     size[left < SEEN] = np.nan
     if see is not None: h, w = size.shape[:2]; size[(see[:h * BLOCK, :w * BLOCK].reshape(h, BLOCK, w, BLOCK) > 8).mean((1, 3)) < .95] = np.nan
     return size
 
 def sharpness(a, role='baseColor'):
     """How big would this picture have to be to show what it shows? (rows, columns, 2) for blocks of BLOCK pixels: along x and along y, 1 = its own size, .25 = a quarter
-    would do, nan = too plain or hidden. Every block is shrunk and enlarged again (waves above the new size dropped, the rest untouched) as long as that costs next to
+    would do, nan = too plain or hidden; below 1/6 it cannot tell. Every block is shrunk and enlarged again (waves above the new size dropped, the rest untouched) as long as that costs next to
     nothing compared with what is left. Grain is taken off first: it is not detail, however fine. Times pixels per metre along the same axis = real pixels per metre."""
     a = channels(a).astype(np.float32); h, w = (n // BLOCK for n in a.shape[:2]); see = a[..., -1] if a.shape[2] in (2, 4) else None; c = a if see is None else a[..., :-1]
     if not h or not w: return np.full((h, w, 2), np.nan)
@@ -116,10 +118,10 @@ def real(size):
 def blur(size, sure=True):
     """[(BAD or LOOK, why)] from sharpness(). sure=False: a picture that may well be soft (skin, sky, masks, normals), so a person decides"""
     r = real(size); have = [v for v in r if v is not None]; say = '、'.join(f'{n}只用到 {v:.0%}' for n, v in zip(('橫向', '直向'), r) if v is not None)
-    if have and min(have) <= SOFT:
+    if have and (min(have) <= SOFT or min(have) <= NEAR and (max(have) <= NEAR or max(have) >= ONE * min(have)) and len(have) > 1):
         if len(have) < 2 or max(have) > NEAR: return [(LOOK, f'只糊一個方向：{say}')]
         ok = np.isfinite(size); mixed = ((size > CRISP).sum((0, 1)) > SOME * ok.sum((0, 1))).any()
-        return [(BAD if sure and not mixed and ok.sum((0, 1)).min() >= SURE else LOOK, ('大半糊，也有清楚的地方：' if mixed else '糊：') + say)]
+        return [(BAD if sure and not mixed and min(have) <= SOFT and ok.sum((0, 1)).min() >= SURE else LOOK, ('大半糊，也有清楚的地方：' if mixed else '糊：') + say)]
     b = (size <= SOFT).all(2)
     if min(b.shape, default=0) > 1:
         q = b[:-1, :-1] & b[1:, :-1] & b[:-1, 1:] & b[1:, 1:]
