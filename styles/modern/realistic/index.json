@@ -6019,6 +6019,246 @@
      "tris_mid": 8346
     }
    }
+  },
+  "highway": {
+   "zh": "國道設施",
+   "items": {
+    "concrete_barrier": {
+     "zh": "混凝土護欄（紐澤西型）",
+     "file": "highway/concrete_barrier.glb",
+     "tris": 48,
+     "size": [
+      4.0,
+      1.01,
+      0.61
+     ],
+     "parts": [],
+     "note": "沿 x 長 4 m、原點在中間，頭尾直接接；兩面一樣，中央和橋邊共用。底下多 0.15 m 埋進路面。混凝土用 base/textures/railway/viaduct_parapet_1024_*；頂上的反光片只有近景有",
+     "mid": "highway/concrete_barrier_mid.glb",
+     "far": "highway/concrete_barrier_far.glb",
+     "tris_mid": 28,
+     "tris_far": 10
+    },
+    "concrete_barrier_end": {
+     "zh": "混凝土護欄端頭",
+     "file": "highway/concrete_barrier_end.glb",
+     "tris": 48,
+     "size": [
+      3.0,
+      0.96,
+      0.61
+     ],
+     "parts": [],
+     "note": "從 x = 0 接著護欄往 +x 斜下 3 m，另一頭轉 180 度。混凝土用 base/textures/railway/viaduct_parapet_1024_*",
+     "mid": "highway/concrete_barrier_end_mid.glb",
+     "far": "highway/concrete_barrier_end_far.glb",
+     "tris_mid": 34,
+     "tris_far": 14
+    },
+    "steel_guardrail": {
+     "zh": "鋼板護欄",
+     "file": "highway/steel_guardrail.glb",
+     "tris": 186,
+     "size": [
+      4.07,
+      1.26,
+      0.37
+     ],
+     "parts": [],
+     "note": "沿 x 長 4 m、原點在中間，鋼板朝 +z（車道那側），柱子在 x = −2、0（間距 2 m），最後一格接端頭。z = 0 是柱心，柱子多 0.5 m 埋進土裡",
+     "mid": "highway/steel_guardrail_mid.glb",
+     "far": "highway/steel_guardrail_far.glb",
+     "tris_mid": 62,
+     "tris_far": 16
+    },
+    "steel_guardrail_end": {
+     "zh": "鋼板護欄端頭",
+     "file": "highway/steel_guardrail_end.glb",
+     "tris": 402,
+     "size": [
+      0.9,
+      1.26,
+      0.56
+     ],
+     "parts": [],
+     "note": "最後一根柱子在原點，鋼板往 +x 過柱子後捲到背面；起點那頭用鏡射（x 縮放 −1），鋼板才會同樣朝車道",
+     "mid": "highway/steel_guardrail_end_mid.glb",
+     "far": "highway/steel_guardrail_end_far.glb",
+     "tris_mid": 139,
+     "tris_far": 18
+    },
+    "gantry_leg": {
+     "zh": "門架立柱",
+     "file": "highway/gantry_leg.glb",
+     "tris": 266,
+     "size": [
+      1.1,
+      8.7,
+      1.1
+     ],
+     "parts": [],
+     "note": "立在原點，兩根之間沿 x 擺 gantry_bay；轉 180 度也一樣。底座多 0.6 m 埋進土裡",
+     "mid": "highway/gantry_leg_mid.glb",
+     "far": "highway/gantry_leg_far.glb",
+     "tris_mid": 80,
+     "tris_far": 41
+    },
+    "gantry_bay": {
+     "zh": "門架橫梁（一格）",
+     "file": "highway/gantry_bay.glb",
+     "tris": 184,
+     "size": [
+      2.05,
+      1.33,
+      0.83
+     ],
+     "parts": [],
+     "note": "沿 x 長 2 m、原點在地面正中（梁在 6.6～7.8 m 高），頭尾直接接：3 車道約 8 格、4 車道約 10 格，加格數不拉長。sockets 的 sign 是掛牌的位置",
+     "mid": "highway/gantry_bay_mid.glb",
+     "far": "highway/gantry_bay_far.glb",
+     "tris_mid": 120,
+     "tris_far": 36
+    },
+    "sign_cantilever": {
+     "zh": "單邊懸臂門架",
+     "file": "highway/sign_cantilever.glb",
+     "tris": 738,
+     "size": [
+      6.63,
+      8.7,
+      1.2
+     ],
+     "parts": [],
+     "note": "柱子在原點（面對牌子時在右邊），臂往 −x 伸 6 m。sockets 的 sign：大牌、中牌各掛哪裡",
+     "mid": "highway/sign_cantilever_mid.glb",
+     "far": "highway/sign_cantilever_far.glb",
+     "tris_mid": 392,
+     "tris_far": 125
+    },
+    "sign_green_large": {
+     "zh": "綠底指示牌空板（大）",
+     "file": "highway/sign_green_large.glb",
+     "tris": 184,
+     "size": [
+      4.8,
+      3.2,
+      0.12
+     ],
+     "parts": [
+      "face_front"
+     ],
+     "note": "4.8 × 3.2 m，原點在背後支架中心，掛在 sockets 的 sign。face_front 是空白牌面，整張 0..1 UV",
+     "mid": "highway/sign_green_large_mid.glb",
+     "far": "highway/sign_green_large_far.glb",
+     "tris_mid": 80,
+     "tris_far": 20
+    },
+    "sign_green_medium": {
+     "zh": "綠底指示牌空板（中）",
+     "file": "highway/sign_green_medium.glb",
+     "tris": 164,
+     "size": [
+      3.6,
+      2.4,
+      0.12
+     ],
+     "parts": [
+      "face_front"
+     ],
+     "note": "3.6 × 2.4 m，原點在背後支架中心，掛在 sockets 的 sign。face_front 是空白牌面，整張 0..1 UV",
+     "mid": "highway/sign_green_medium_mid.glb",
+     "far": "highway/sign_green_medium_far.glb",
+     "tris_mid": 80,
+     "tris_far": 20
+    },
+    "sign_green_exit": {
+     "zh": "出口小牌空板",
+     "file": "highway/sign_green_exit.glb",
+     "tris": 272,
+     "size": [
+      2.1,
+      3.5,
+      0.19
+     ],
+     "parts": [
+      "face_front"
+     ],
+     "note": "2.1 × 1.4 m，自己有兩根柱子，立在分流的三角區。face_front 是空白牌面，整張 0..1 UV",
+     "mid": "highway/sign_green_exit_mid.glb",
+     "far": "highway/sign_green_exit_far.glb",
+     "tris_mid": 106,
+     "tris_far": 32
+    },
+    "kilometre_plate": {
+     "zh": "里程牌空板",
+     "file": "highway/kilometre_plate.glb",
+     "tris": 178,
+     "size": [
+      0.5,
+      2.4,
+      0.08
+     ],
+     "parts": [
+      "face_front",
+      "face_back"
+     ],
+     "note": "0.5 × 0.7 m，一根柱子，兩面都有：face_front、face_back 各是整張 0..1 UV",
+     "mid": "highway/kilometre_plate_mid.glb",
+     "far": "highway/kilometre_plate_far.glb",
+     "tris_mid": 57,
+     "tris_far": 42
+    },
+    "speed_plate": {
+     "zh": "速限圓牌空板",
+     "file": "highway/speed_plate.glb",
+     "tris": 278,
+     "size": [
+      1.19,
+      3.8,
+      0.17
+     ],
+     "parts": [
+      "face_front"
+     ],
+     "note": "直徑 1.2 m、紅邊白底，中心高 2.7 m。face_front 是紅圈裡的白底，整張 0..1 UV",
+     "mid": "highway/speed_plate_mid.glb",
+     "far": "highway/speed_plate_far.glb",
+     "tris_mid": 157,
+     "tris_far": 56
+    },
+    "highway_lamp": {
+     "zh": "國道高桿路燈（單臂）",
+     "file": "highway/highway_lamp.glb",
+     "tris": 224,
+     "size": [
+      0.4,
+      12.81,
+      2.88
+     ],
+     "parts": [],
+     "note": "桿高 12 m，臂往 +z 伸 2.5 m；sockets 的 head 是光源位置，發光面是材質 Lamp",
+     "mid": "highway/highway_lamp_mid.glb",
+     "far": "highway/highway_lamp_far.glb",
+     "tris_mid": 43,
+     "tris_far": 26
+    },
+    "highway_lamp_double": {
+     "zh": "國道高桿路燈（雙臂）",
+     "file": "highway/highway_lamp_double.glb",
+     "tris": 338,
+     "size": [
+      0.4,
+      12.81,
+      5.36
+     ],
+     "parts": [],
+     "note": "桿高 12 m，兩臂往 ±z 各 2.5 m；sockets 的 head 有兩個光源位置，發光面是材質 Lamp",
+     "mid": "highway/highway_lamp_double_mid.glb",
+     "far": "highway/highway_lamp_double_far.glb",
+     "tris_mid": 73,
+     "tris_far": 46
+    }
+   }
   }
  }
 }
