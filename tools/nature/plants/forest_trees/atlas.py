@@ -67,7 +67,7 @@ def cypress(seed, wide, fingers):
                 t = .08 + .92 * (i + r.uniform(.25, .75)) / m; x, b = at(q, min(.99, t)); sg = 1 if i % 2 else -1; l = (wide * (1.12 - .72 * t), .105 * (1.1 - .6 * t), .034 * (1.1 - .5 * t))[lv] * r.uniform(.78, 1.12); grow(x, b + sg * r.uniform(*((.55, .80), (.6, .9), (.6, .9))[lv]), l, lv + 1, dark)
         if lv < 2: g.stick(q, (.0062, .0030)[lv], (.0022, .0014)[lv], C(106, 88, 58) * dark)
         lace(q if lv else q[len(q) * 2 // 3:], (.0052, .0050, .0046, .0042)[lv], dark)
-    for z in range(2): grow((.5 + r.uniform(-.02, .02) * (z < 1), 0), r.uniform(-.10, .10), .90 + .05 * z, 0, (.56, 1.)[z])
+    for z in range(2): grow((.5 + r.uniform(-.02, .02) * (z < 1), 0), r.uniform(-.06, .06), .76 + .05 * z, 0, (.56, 1.)[z])
     return g.done()
 
 # ---------- hemlock, fir ----------
@@ -119,13 +119,13 @@ def horsetail(seed, tails, spread):
     for z in range(2):
         dark = (.56, 1.)[z]; main, _ = way((.5, 0), r.uniform(-.06, .06), .50, 10, r, .05); g.stick(main, .0062, .002, C(100, 86, 68) * dark)
         for i in range(tails):
-            t = .06 + .93 * (i + r.uniform(.2, .8)) / tails; p, a = at(main, min(.99, t)); sg = 1 if (i + z) % 2 else -1; a1 = a + sg * r.uniform(.45, .85) * spread * (1.1 - .7 * t); L = r.uniform(.44, .60) * (1.05 - .25 * t); q, _ = way(p, a1, L * .55, 7, r, .05, .5); g.stick(q, .0034, .0012, C(100, 88, 68) * dark)
-            for j in range(64):
-                u = r.uniform(0, .98) ** 1.1; x, b = at(q, u); b = b + r.normal(0, .17); l = L * r.uniform(.30, .52); k = r.random(); c = (C(82, 96, 66) if k < .62 else C(106, 118, 82) if k < .94 else C(128, 114, 80)) * dark * r.uniform(.8, 1.18); y, _ = way(x, b, l, 7, r, .045, .6 + r.normal(0, .3)); y = y[[inside(v, .01) for v in y]]
+            t = .06 + .93 * (i + r.uniform(.2, .8)) / tails; p, a = at(main, min(.99, t)); sg = 1 if (i + z) % 2 else -1; a1 = a + sg * r.uniform(.45, .85) * spread * (1.1 - .7 * t); L = r.uniform(.46, .62) * (1.05 - .25 * t); q, _ = way(p, a1, L * .55, 7, r, .05, .5); g.stick(q, .0034, .0012, C(100, 88, 68) * dark)
+            for j in range(25):
+                u = r.uniform(0, .98) ** 1.1; x, b = at(q, u); b = b + r.normal(0, .15); l = L * r.uniform(.42, .78); k = r.random(); c = (C(82, 96, 66) if k < .62 else C(106, 118, 82) if k < .94 else C(128, 114, 80)) * dark * r.uniform(.8, 1.18); y, _ = way(x, b, l, 7, r, .045, .6 + r.normal(0, .3)); y = y[[inside(v, .01) for v in y]]
                 if len(y) < 3: continue
                 n = len(y) - 1
                 for e in range(n):
-                    d = y[e + 1] - y[e]; o = C(d[1], -d[0]) / (np.linalg.norm(d) + 1e-9); w0, w1 = .0022 * (1 - .6 * e / n), .0022 * (1 - .6 * (e + 1) / n); kk = 1.1 if e % 2 else .92; g.poly([y[e] - o * w0, y[e + 1] - o * w1, y[e + 1], y[e]], c * 1.14 * kk, (-o[0], -o[1], 1)); g.poly([y[e] + o * w0, y[e + 1] + o * w1, y[e + 1], y[e]], c * .82 * kk, (o[0], o[1], 1))
+                    d = y[e + 1] - y[e]; o = C(d[1], -d[0]) / (np.linalg.norm(d) + 1e-9); w0, w1 = .0028 * (1 - .6 * e / n), .0028 * (1 - .6 * (e + 1) / n); kk = 1.1 if e % 2 else .92; g.poly([y[e] - o * w0, y[e + 1] - o * w1, y[e + 1], y[e]], c * 1.14 * kk, (-o[0], -o[1], 1)); g.poly([y[e] + o * w0, y[e + 1] + o * w1, y[e + 1], y[e]], c * .82 * kk, (o[0], o[1], 1))
     return g.done()
 
 # ---------- mangrove ----------
@@ -178,7 +178,7 @@ def bark(kind):
         e, v = plates(h, w, 5, 22, 12, .46); crack = np.clip(e / .28, 0, 1) ** .7; f = gr(10, 52, 3, 50); hgt = np.clip(crack * (.34 + .2 * v) + .55 * f + .2 * (fine - .5), 0, 1); col = (t(118, 100, 84) * (1 - .5 * v[..., None]) + t(134, 124, 112) * .5 * v[..., None]) * (.24 + .98 * hgt[..., None])
     gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 5, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 5; gx[:, 0] = gx[:, -1] = 0; n = np.dstack([-gx, gy, np.ones_like(gx)]); return x0 - 4, col, n / np.linalg.norm(n, axis=2, keepdims=True)
 
-def draw(): return {'pine_a': lambda: pine(11, 6), 'pine_b': lambda: pine(14, 7), 'cypress_a': lambda: cypress(21, .46, 11), 'cypress_b': lambda: cypress(22, .38, 9), 'hemlock_a': lambda: flat(31, 'hemlock'), 'hemlock_b': lambda: flat(32, 'hemlock'), 'fir_a': lambda: flat(41, 'fir'), 'fir_b': lambda: flat(42, 'fir'), 'twigs': lambda: twigs(45), 'pod': pod, 'casuarina_a': lambda: horsetail(51, 9, 1.), 'casuarina_b': lambda: horsetail(52, 6, .8), 'mangrove': lambda: kandelia(61)}
+def draw(): return {'pine_a': lambda: pine(11, 6), 'pine_b': lambda: pine(14, 7), 'cypress_a': lambda: cypress(21, .46, 11), 'cypress_b': lambda: cypress(22, .38, 9), 'hemlock_a': lambda: flat(31, 'hemlock'), 'hemlock_b': lambda: flat(32, 'hemlock'), 'fir_a': lambda: flat(41, 'fir'), 'fir_b': lambda: flat(42, 'fir'), 'twigs': lambda: twigs(45), 'pod': pod, 'casuarina_a': lambda: horsetail(51, 6, 1.), 'casuarina_b': lambda: horsetail(52, 5, .8), 'mangrove': lambda: kandelia(61)}
 def one(k): return draw()[k]()
 def main(out):
     from multiprocessing import Pool
