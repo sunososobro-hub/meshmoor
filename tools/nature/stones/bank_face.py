@@ -4,7 +4,7 @@ It is the face of ../valley/slate_cliff (tools/nature/stones/valley_field.py), l
 Whoever draws it adds the slope of the ground again (y += rise * way), as `createForestAround` of partmoor does with `lean`; at LEAN it is the cliff again,
 between 0.9 and 2.2 it still looks like one. -z is uphill. The rim lies under the ground on all sides: overlap the patches.
 The picture is a rock tile that repeats (#585; the old one was one unwrap of the whole face, 24 px/m): fine detail from base/textures/ground/rock_layered, the
-beds and the moss of the old unwrap, which repeat nowhere, in COLOR_0.
+beds and the moss of the old unwrap, which repeat nowhere, in COLOR_0: one stone colour, moss only in places.
 `_b` is the same rock seen in a mirror. Three levels, one picture. NORMAL has 0.8 x the lean taken off along z, because that is what partmoor's shader adds"""
 import ctypes, io, os, struct, sys, json
 import numpy as np, meshoptimizer as mo
@@ -22,8 +22,10 @@ PX, SIZE = 292, 768                        # pixels per metre of rock, and the p
 UP = float(np.hypot(1, 1 / LEAN))          # metres along the laid slope for one metre of height of the cliff
 LOOK = {'': 6, '_mid': 10, '_far': 24}     # how far the old picture is softened before a corner takes its colour from it: about half the way between two corners. Pixels
 LIT, LARGE, CONTRAST = .72, 26, 1.1        # mean of the tile (the corners can only darken it); what is larger than this many pixels is taken out of it, or the repeats show
-GREEN, DEEPEN, STONE = .5, .7, .49          # of the corners: more colour, more light and dark around the grey of the old rock
-MOSS = np.array((.82, .90, .69))             # times the colour of a corner where the old picture was green
+DEEPEN, STONE = .7, .49                     # of the corners: more light and dark around the grey of the old rock
+TONE = np.array((1.07, 1., .80)) * .93      # the colour of the corners (linear): that of the rock wall the game draws beside them
+MOSS = np.array((.84, .93, .70))             # times that where the old picture was greenest, and only there
+GREENEST = (.088, .098)                      # how much more green than blue a pixel of the old picture has for moss to start and to be all there
 DEEP = .14                                  # how much darker or lighter than its surroundings a pixel may be, softly: the few black cracks are what the eye finds again
 linear = lambda c: ((c + .055) / 1.055) ** 2.4
 T = {5126: '<f4', 5123: '<u2', 5125: '<u4', 5121: 'u1', 5122: '<i2', 5120: 'i1'}
@@ -54,8 +56,8 @@ MEAN = linear(T_).mean((0, 1))
 def paint(uv, soft):
     """COLOR_0 of the corners: what the old picture had there, over what the tile has anyway"""
     a = gaussian_filter(OLD, (soft, soft, 0)); h, w = a.shape[:2]; i = (uv[:, 0].clip(0, 1) * (w - 1)).round().astype(int); k = (uv[:, 1].clip(0, 1) * (h - 1)).round().astype(int)
-    moss = step(a[k, i, 1] - a[k, i, 2], .024, .052)[:, None]; c = linear(a[k, i]); c = c + GREEN * (c - c.mean(1, keepdims=True))         # the moss a little greener: its beds and patches are all that tells one place from another now
-    return (c / MEAN * (c.mean(1, keepdims=True) / linear(STONE)) ** DEEPEN * (1 + (MOSS - 1) * moss)).clip(0, 1)
+    moss = step(a[k, i, 1] - a[k, i, 2], *GREENEST)[:, None]; light = linear(a[k, i]).mean(1, keepdims=True)      # only its light and dark: its own yellow and olive do not go with the wall
+    return (light * TONE * (1 + (MOSS - 1) * moss) / MEAN * (light / linear(STONE)) ** DEEPEN).clip(0, 1)
 
 x, y, z = P.T; r = z - ZERO; r = r - 4.2 * (1 - step(y, -.62, 1.5)) - 2.5 * step(np.abs(x), 5.2, 6.8) - 1.5 * step(y, 6.6, 8.2)      # every rim goes down into the ground
 r = np.where(r < -.6, -.6 - 1.4 * np.tanh((-.6 - r) / 1.4), r); I = I[(r[I] > -.95).any(1)]      # and what lies deeper is left out
