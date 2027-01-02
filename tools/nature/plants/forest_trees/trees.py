@@ -24,13 +24,14 @@ def _named(p, j, b):                                   # the maker writes the na
     return _save(p, j, b[:o] + I.tobytes() + b[o + I.nbytes:])
 F.save_glb = _named
 
-def limb(m, P, R, sides, bark, dark=.8, turns=1, flare=None, v0=0.):
-    """a tube with bark. The strip goes there and back `turns` times round it, so there is no seam and a thick trunk is not smeared. flare(y, angle) widens it"""
-    x0, x1 = (q / S for q in STRIP[bark]); P = np.asarray(P, float); n = len(P); R = np.broadcast_to(R, n); f = None; L = v0; X, N, U, D, I = [], [], [], [], []
+def limb(m, P, R, sides, bark, dark=.8, flare=None, v0=0.):
+    """a tube with bark, as sharp on a thick trunk as on a thin one (F.skin). flare(y, angle) widens it"""
+    P = np.asarray(P, float); n = len(P); R = np.broadcast_to(R, n); f = None; L = 0.; X, N, U, D, I = [], [], [], [], []; col, long, side = F.skin(P, R, *(q / S for q in STRIP[bark]), sides, v0, flare=flare); q = len(col)
     for i in range(n):
         d = nz(P[min(i + 1, n - 1)] - P[max(i - 1, 0)]); f = nz(np.cross(d, V(.3, .1, 1))) if f is None else nz(f - d * (f @ d)); s = np.cross(d, f); L += np.linalg.norm(P[i] - P[i - 1]) if i else 0
-        for k in range(sides + 1): a = TAU * (k % sides) / sides; q = f * math.cos(a) + s * math.sin(a); z = k / sides * turns % 1; X.append(P[i] + q * R[i] * (flare(P[i][1], a) if flare else 1)); N.append(q); U.append((x0 + (x1 - x0) * (1 - abs(1 - 2 * z)), L / 6.4)); D.append(dark if np.isscalar(dark) else dark[i])
-    q = sides + 1; I = [t for i in range(n - 1) for k in range(sides) for a in [i * q + k] for t in ((a, a + 1, a + q), (a + 1, a + q + 1, a + q))]
+        for k, u, v in col: a = TAU * (k % sides) / sides; o = f * math.cos(a) + s * math.sin(a); X.append(P[i] + o * R[i] * (flare(P[i][1], a) if flare else 1)); N.append(o); U.append((u, v + L / long)); D.append(dark if np.isscalar(dark) else dark[i])
+    for i in range(n - 1):
+        for a, b in side: a += i * q; b += i * q; I += [(a, b, a + q), (b, b + q, a + q)]
     m.add(X, N, U, [(0, 0)] * len(X), np.array(D), I)
 def along(T, y): return V(np.interp(y, T[:, 1], T[:, 0]), y, np.interp(y, T[:, 1], T[:, 2]))
 def leafy(m, p, d, side, w, h, cell, ball, light, phase, sag=0., fold=0., flip=False, span=(0, 1), stiff=.35):
@@ -63,14 +64,14 @@ def boughs(m, near, seed, T, H, base, n, reach, slope, curve, trunk, bark, cells
 def stem(m, near, T, R, bark, sides=(8, 4), pick=(0, 3, 6, 9), **k):
     i = list(range(len(T))) if near else [x for x in pick if x < len(T)]
     if i[-1] != len(T) - 1: i.append(len(T) - 1)
-    turns = k.pop('turns', 1); limb(m, T[i], R[i], sides[0] if near else sides[1], bark, turns=turns if near else max(1, sides[1] // 2), **k)   # every strip needs two sides, there and back
+    limb(m, T[i], R[i], sides[0] if near else sides[1], bark, **k)
 
 # ---------- pine ----------
 def pine(kind, seed, H, bare, wide, limbs, trunk, bend, pads, size, lean=.05, young=False):
     """level limbs in loose storeys; every limb forks into a flat hand of twigs with brushes of needles standing on it, so the crown is made of floating pads with sky under them"""
     m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); a0 = r.uniform(0, TAU); n = 11; T = [V(0, -.35, 0)]; d = nz(V(math.cos(a0) * lean, 1, math.sin(a0) * lean))
     for i in range(n - 1): d = nz(d + V(r.normal(0, bend), 0, r.normal(0, bend)) + UP * .10); T.append(T[-1] + d * (H * .93 + .35) / (n - 1))
-    T = np.array(T); R = trunk * (1 - .82 * np.linspace(0, 1, n) ** 1.1); R[0] *= 1.35; stem(m, near, T, R, 'pine', turns=2, dark=.9); top = T[-1]; B = []
+    T = np.array(T); R = trunk * (1 - .82 * np.linspace(0, 1, n) ** 1.1); R[0] *= 1.35; stem(m, near, T, R, 'pine', dark=.9); top = T[-1]; B = []
     for i in range(limbs):
         t = bare + (.97 - bare) * ((i + r.uniform(.2, .8)) / limbs) ** .9; u = (t - bare) / (1 - bare); a = a0 + i * 2.39996 + r.uniform(-.4, .4); L = wide * ((1 - u) ** .55 * .9 + .18 if young else (.62 + .46 * math.sin(math.pi * min(1, u * .9 + .12))) * (1 - .45 * u ** 3)) * r.uniform(.72, 1.12); y = t * T[-1][1]; p = along(T, y); o = V(math.cos(a), 0, math.sin(a)); w = trunk * (.36 - .18 * u); q = [p]; e = nz(o + UP * ((.10 if not young else .28) + .35 * u))
         for k in range(4): e = nz(e + V(*r.normal(0, .17, 3)) * V(1, .7, 1) + UP * (-.10 if k == 0 else .10)); q.append(q[-1] + e * L / 4)
@@ -96,7 +97,7 @@ def pine(kind, seed, H, bare, wide, limbs, trunk, bend, pads, size, lean=.05, yo
 def flute(n, amount, high, ph=0.): return lambda y, a: 1 + amount * max(0, 1 - max(0, y) / high) ** 2.2 * (.55 + .75 * max(0, math.cos(n * a + ph)) + .5 * max(0, math.cos(2 * a + ph * 1.7)))
 def cypress(kind, seed, H, base, wide, n, trunk, size, old=False):
     m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); ys = np.array([-.4, .25, 1.0, 2.2, 4.6, 8., 12., 17., 22.]) ; ys = np.r_[ys[ys < H * .8], H * .9, H]; T = np.c_[np.cumsum(r.normal(0, .05, len(ys))) * (ys > 1), ys, np.cumsum(r.normal(0, .05, len(ys))) * (ys > 1)]; R = trunk * np.clip(1 - ys / H, 0, 1) ** .78 + .03; fl = flute(3, .85 if old else .55, 3.4 if old else 2.4, .6)
-    stem(m, near, T, R, 'cypress', (12, 6), (0, 2, 4, 7), turns=3, dark=.92, flare=fl); prof = lambda t: (.42 + .58 * min(1, t * 3.2 + .2)) * (1 - t) ** .62
+    stem(m, near, T, R, 'cypress', (12, 6), (0, 2, 4, 7), dark=.92, flare=fl); prof = lambda t: (.42 + .58 * min(1, t * 3.2 + .2)) * (1 - t) ** .62
     if not old: return boughs(m, near, seed, T, H, base, n, lambda t, a: wide * prof(t) * (1 + .16 * math.sin(a * 2 + t * 9)) + .25, lambda t: .18 + .5 * t, -.34, trunk, 'cypress', ('cypress_a', 'cypress_b'), size, lambda t, L: max(2, round(L * 1.9)), .62, .30, .31, 1.60, hang=.55, splay=.80, shade=(.30, .72), dips=.3, wide=.90)
     tops = [(.52, 2.1, .30, .55), (.60, 4.4, .24, .48)]              # an old one: its leader broke long ago, side stems took over, one of them dead at the tip
     boughs(m, near, seed, T, H, base, n, lambda t, a: wide * prof(t) * (1 + .30 * math.sin(a * 3 + t * 14)) + .2, lambda t: .10 + .5 * t, -.30, trunk * .8, 'cypress', ('cypress_a', 'cypress_b'), size, lambda t, L: max(2, round(L * 1.7)), .62, .30, .31, 1.60, hang=.55, splay=.80, dips=.4, wide=.90, skip=lambda t, a: math.sin(a * 2 + t * 21) > .80)
@@ -109,18 +110,18 @@ def cypress(kind, seed, H, base, wide, n, trunk, size, old=False):
 # ---------- hemlock ----------
 def hemlock(kind, seed, H, base, wide, floors, per, trunk, size, flat):
     """floors: each a whorl of long level boughs in one plane, a clear gap to the next. flat = 1: the top is as wide as the middle, an umbrella; 0: still a cone"""
-    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); n = 10; ts = np.linspace(0, 1, n); T = np.c_[np.cumsum(r.normal(0, .10, n)) * (ts > .1), ts * (H * .97 + .4) - .4, np.cumsum(r.normal(0, .10, n)) * (ts > .1)]; R = trunk * (1 - .86 * ts ** 1.15); stem(m, near, T, R, 'grey', (12, 6), turns=3, dark=.9, flare=flute(4, .45, 1.6)); C0 = [(i + .2) / floors for i in range(floors)]; off = r.uniform(-.25, .25, floors) / floors; total = floors * per
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); n = 10; ts = np.linspace(0, 1, n); T = np.c_[np.cumsum(r.normal(0, .10, n)) * (ts > .1), ts * (H * .97 + .4) - .4, np.cumsum(r.normal(0, .10, n)) * (ts > .1)]; R = trunk * (1 - .86 * ts ** 1.15); stem(m, near, T, R, 'grey', (12, 6), dark=.9, flare=flute(4, .45, 1.6)); C0 = [(i + .2) / floors for i in range(floors)]; off = r.uniform(-.25, .25, floors) / floors; total = floors * per
     def at_floor(i, k): f = i // per; return C0[f] + off[f]
     def reach(t, a): return wide * ((1 - flat) * (1 - t) ** .75 + flat * (.52 + .50 * math.sin(math.pi * min(1, .18 + .62 * t))) * (1 - .35 * t ** 6)) * (1 + .24 * math.sin(a * 1.0 + t * 17)) + .3
     return boughs(m, near, seed, T, H, base, total, reach, lambda t: .12 + .42 * t ** 2 * (.6 if flat > .5 else 1), -.16, trunk, 'grey', ('hemlock_a', 'hemlock_b'), size, lambda t, L: max(2, round(L * 1.55)), .30, 0, .34, 1.55, order=at_floor, splay=.95, hang=.05, shade=(.38, .66), dips=.34, inner=.30, wide=1.0, stick=7, limbs=1.25, span=(.02, .98), top=True)
 
 # ---------- fir ----------
 def fir(kind, seed, H, base, wide, n, trunk, size):
-    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); k = 9; ts = np.linspace(0, 1, k); T = np.c_[np.cumsum(r.normal(0, .018, k)), ts * (H + .35) - .35, np.cumsum(r.normal(0, .018, k))]; stem(m, near, T, trunk * (1 - .95 * ts) ** .9 + .012, 'grey', (8, 4), (0, 3, 6), turns=2, dark=.85, flare=flute(4, .3, .9))
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); k = 9; ts = np.linspace(0, 1, k); T = np.c_[np.cumsum(r.normal(0, .018, k)), ts * (H + .35) - .35, np.cumsum(r.normal(0, .018, k))]; stem(m, near, T, trunk * (1 - .95 * ts) ** .9 + .012, 'grey', (8, 4), (0, 3, 6), dark=.85, flare=flute(4, .3, .9))
     return boughs(m, near, seed, T, H, base, n, lambda t, a: wide * (1 - t) ** .88 * (.80 + .20 * min(1, t * 8)) + .22, lambda t: -.10 + .62 * t, .06, trunk, 'grey', ('fir_a', 'fir_b'), size, lambda t, L: max(2, round(L * 2.2)), .45, 0, .26, 1.78, order=lambda i, n: 1 - (1 - (i + .5) / n) ** .76, splay=.80, hang=.05, shade=(.24, .78), dips=.13, inner=.34, wide=.92, span=(.04, .96), limbs=.9)
 def fir_dead(kind, seed, H, n, trunk):
     """a silver one: bark gone, boughs broken short, the top snapped off"""
-    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); k = 9; ts = np.linspace(0, 1, k); T = np.c_[np.cumsum(r.normal(0, .035, k)), ts * (H + .35) - .35, np.cumsum(r.normal(0, .035, k))]; R = trunk * (1 - .80 * ts) ** .9; R[-1] *= .5; stem(m, near, T, R, 'dead', (8, 4), (0, 3, 6), turns=2, dark=.98, flare=flute(4, .35, 1.)); z = 0
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); k = 9; ts = np.linspace(0, 1, k); T = np.c_[np.cumsum(r.normal(0, .035, k)), ts * (H + .35) - .35, np.cumsum(r.normal(0, .035, k))]; R = trunk * (1 - .80 * ts) ** .9; R[-1] *= .5; stem(m, near, T, R, 'dead', (8, 4), (0, 3, 6), dark=.98, flare=flute(4, .35, 1.)); z = 0
     for i in range(n):
         t = .14 + .82 * (i + r.uniform(.1, .9)) / n; a = i * 2.39996 + r.uniform(-.5, .5); o = V(math.cos(a), 0, math.sin(a)); L = (1.9 * (1 - t) ** .7 + .35) * r.uniform(.35, 1.1); p = along(T, H * t); s = r.uniform(-.28, .06) + .3 * t; q = [p, p + (o + UP * s) * L * .55 + V(*r.normal(0, .05, 3)), p + (o + UP * (s - .05)) * L]; w = .020 + trunk * .13 * (1 - t); tw = r.random() < .62
         if near: limb(m, q, [w, w * .7, .008], 3, 'dead', .9)
@@ -132,7 +133,7 @@ def fir_dead(kind, seed, H, n, trunk):
 # ---------- casuarina ----------
 def casuarina(kind, seed, H, base, wide, limbs, trunk, size, lean=0., combed=0.):
     """rising limbs, and from all of them horsetails that hang; the crown is narrow, ragged and lets light through. combed = pushed over by the wind from the sea (+x)"""
-    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); n = 11; ts = np.linspace(0, 1, n); T = np.c_[lean * H * ts ** 1.6 + np.cumsum(r.normal(0, .06, n)) * (ts > .1), ts * (H * .96 + .35) - .35, np.cumsum(r.normal(0, .06, n)) * (ts > .1)]; stem(m, near, T, trunk * (1 - .90 * ts) ** .95 + .01, 'casuarina', turns=2, dark=.9, flare=flute(4, .35, .9)); cen = along(T, H * (base + 1) / 2); ext = V(wide, H * (1 - base) / 2, wide); z = 0
+    m, near = Mesh(), kind == ''; r = np.random.default_rng(seed); n = 11; ts = np.linspace(0, 1, n); T = np.c_[lean * H * ts ** 1.6 + np.cumsum(r.normal(0, .06, n)) * (ts > .1), ts * (H * .96 + .35) - .35, np.cumsum(r.normal(0, .06, n)) * (ts > .1)]; stem(m, near, T, trunk * (1 - .90 * ts) ** .95 + .01, 'casuarina', dark=.9, flare=flute(4, .35, .9)); cen = along(T, H * (base + 1) / 2); ext = V(wide, H * (1 - base) / 2, wide); z = 0
     for i in range(limbs):
         t = base + (.98 - base) * ((i + r.uniform(.2, .8)) / limbs) ** .92; u = (t - base) / (1 - base); a = i * 2.39996 + r.uniform(-.4, .4); o = V(math.cos(a), 0, math.sin(a)); L = wide * (.50 + .62 * math.sin(math.pi * min(1, .22 + .70 * u))) * (1 - .55 * u ** 2) * r.uniform(.65, 1.15) * (1 + combed * o[0]); p = along(T, H * t); rise = r.uniform(.55, 1.05); q = np.array([p, p + (o + UP * rise) * L * .5, p + (o * 1.0 + UP * (rise * .92) + V(combed * .35, 0, 0)) * L]); w = .014 + trunk * .22 * (1 - u)
         if near or i % 3 == 0: limb(m, q if near else q[[0, 2]], np.linspace(w, .012, 3 if near else 2), 3, 'casuarina', .65)

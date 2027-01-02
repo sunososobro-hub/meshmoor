@@ -3,6 +3,8 @@ Writes tex/forest_c.webp (colour, clear where there is no leaf) and tex/forest_n
 One picture means one material, so a game can draw every tree, fern and shrub of a kind in one go. `CELL` and `BARK` say where things are."""
 import math, os, sys
 import cv2, numpy as np
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+from base import wrap
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, '../../../../styles/modern/realistic/nature/forest')
 S, C, K = 2048, 512, 3                                # picture, cell, how much larger a cell is drawn before it is made smaller
@@ -145,15 +147,24 @@ def weed():
 def wave(h, w, f, seed, lo, hi=1e9):
     """noise that repeats at all four edges; f = stretch along the trunk"""
     r = np.random.default_rng(seed); z = np.fft.fft2(r.normal(size=(h, w))); y, x = np.meshgrid(np.fft.fftfreq(h) * h * f, np.fft.fftfreq(w) * w, indexing='ij'); k = np.hypot(x, y); z *= np.where((k >= lo) & (k <= hi), 1 / np.maximum(k, 1) ** 1.25, 0); v = np.real(np.fft.ifft2(z)); return np.clip(v / v.std() * .28 + .5, 0, 1)
+TONE = {'broad': (106.0, 102.3, 87.5), 'cedar': (96.3, 76.7, 60.6)}   # mean colour of a strip: what the far pictures were taken of, so a new drawing keeps it
+def relief(hgt, k): gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * k, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * k; n = np.dstack([-gx, gy, np.ones_like(gx)]); return n / np.linalg.norm(n, axis=2, keepdims=True)
+def toned(col, tone): return col * (np.array(tone) / col.mean((0, 1)))
+def strip(x0, col, hgt, tone, k):
+    """(left edge, colour, normals) of a strip that joins up with itself half a picture further up (base/wrap.py), 4 pixels over on both sides"""
+    return x0 - 4, wrap.cut(toned(col, tone)), wrap.cut(relief(hgt, k))
 def bark(kind):
-    x0, x1 = BARK[kind]; w = x1 - x0 + 8; h = S
-    if kind == 'broad':
-        a, b, c = wave(h, w, .30, 1, 2, 40), wave(h, w, 1.2, 2, 6), wave(h, w, .18, 3, 1, 9); hgt = .55 * a + .45 * b; col = np.array([112, 104, 92.]) * (.55 + .75 * hgt[..., None]); l = np.clip((c - .60) * 5, 0, 1)[..., None]; col = col * (1 - l * .55) + np.array([150, 156, 142]) * l * .55 * (.7 + .5 * hgt[..., None]); m = np.clip((wave(h, w, .12, 4, 1, 6) - .66) * 6, 0, 1)[..., None]; col = col * (1 - m * .5) + np.array([84, 98, 52]) * m * .5; hgt = hgt * .8
-    elif kind == 'cedar':
-        a, b = wave(h, w, 1.1, 5, 2, 60), wave(h, w, .5, 6, 5); hgt = np.clip(.75 * a + .35 * b - .05, 0, 1) ** 1.2; col = np.array([116, 90, 70.]) * (.38 + .95 * hgt[..., None]); l = np.clip((wave(h, w, .1, 7, 1, 6) - .62) * 5, 0, 1)[..., None]; col = col * (1 - .4 * l) + np.array([128, 122, 106]) * .4 * l
-    else:
-        y = (np.arange(h) / h * 8) % 1; ring = np.exp(-((y - .5) / .012) ** 2) - .8 * np.exp(-((y - .47) / .016) ** 2); a, b = wave(h, w, 1.2, 8, 1, 30), wave(h, w, .3, 9, 1, 8); hgt = .5 + .15 * (a - .5) + .5 * ring[:, None]; col = np.array([100, 114, 66.]) * (.82 + .30 * a[..., None]) * (1 + .30 * ring[:, None, None]); l = np.clip((b - .55) * 3, 0, 1)[..., None]; col = col * (1 - .35 * l) + np.array([140, 138, 84]) * .35 * l; dust = np.exp(-((y - .44) / .05) ** 2)[:, None, None]; col = col * (1 - .3 * dust) + np.array([176, 184, 160]) * .3 * dust
-    gx, gy = (np.roll(hgt, -1, 1) - np.roll(hgt, 1, 1)) * 6, (np.roll(hgt, -1, 0) - np.roll(hgt, 1, 0)) * 6; n = np.dstack([-gx, gy, np.ones_like(gx)]); return x0 - 4, col, n / np.linalg.norm(n, axis=2, keepdims=True)
+    x0, x1 = BARK[kind]; w = x1 - x0; h = S; C3 = lambda *a: np.array(a, float); on = lambda a, lo, k: np.clip((a - lo) * k, 0, 1)[..., None]; N = lambda *a, **k: wrap.noise(h, w, *a, **k)
+    if kind == 'broad':                               # grey, in flat scales; short cracks up the trunk, shorter ones across, lichen and moss
+        big, body, fine = N(1, 1, 6), N(2, 3, 50, 2.5, 1.0), N(3, 24, 1e9, 1.3, .6); up, over = np.abs(N(4, 5, 60, 7., .9) - .5), np.abs(N(5, 7, 70, .22, .9) - .5); e, v = wrap.cells(h, w, 7, 34, 6); gap = np.clip(e / .16, 0, 1) ** .6
+        crack = np.clip(up / .035, 0, 1) ** .7 * (.55 + .45 * np.clip(over / .03, 0, 1)); hgt = np.clip((.30 + .70 * crack) * (.62 + .38 * gap) * (.46 + .34 * body + .22 * v) + .34 * (fine - .5) + .10, 0, 1); col = C3(112, 104, 92) * (.34 + 1.15 * hgt[..., None]) * (.84 + .32 * big[..., None])
+        l = on(N(7, 2, 14, 1.2, 1.) + .18 * (fine - .5), .62, 9); col = col * (1 - l * .55) + C3(158, 163, 148) * l * .55 * (.45 + .9 * hgt[..., None]); m = on(N(8, 2, 12, 1.6, 1.) + .22 * (fine - .5), .66, 8); col = col * (1 - m * .5) + C3(84, 98, 52) * m * .5 * (.4 + 1.1 * hgt[..., None]); return strip(x0, col, hgt, TONE[kind], 6)
+    if kind == 'cedar':                               # red-brown, peeling in long strips with frayed ends; cracks across where a strip has torn
+        sway = N(11, 1, 4, 3.) - .5; long, hair, fine, big = N(12, 4, 60, 11., .9), N(13, 14, 1e9, 9., .6), N(14, 24, 1e9, 1.2, .6), N(15, 1, 5, 3.); torn = np.abs(N(16, 5, 60, .16, .9) - .5); furrow = np.clip(np.abs(long - .5 + .12 * sway) / .075, 0, 1) ** .7
+        hgt = np.clip((.22 + .78 * furrow) * (.72 + .28 * np.clip(torn / .025, 0, 1)) * (.52 + .36 * big) + .42 * (hair - .5) + .26 * (fine - .5) + .08, 0, 1); col = (C3(122, 88, 66) * (1 - .5 * big[..., None]) + C3(120, 100, 82) * .5 * big[..., None]) * (.22 + 1.2 * hgt[..., None])
+        l = on(N(17, 2, 12, 2.4, 1.) + .2 * (fine - .5), .68, 8); col = col * (1 - .35 * l) + C3(128, 122, 106) * .35 * l * (.4 + 1.1 * hgt[..., None]); return strip(x0, col, hgt, TONE[kind], 6)
+    w += 8; y = (np.arange(h) / h * 8) % 1; ring = np.exp(-((y - .5) / .012) ** 2) - .8 * np.exp(-((y - .47) / .016) ** 2); a, b = wave(h, w, 1.2, 8, 1, 30), wave(h, w, .3, 9, 1, 8); hgt = .5 + .15 * (a - .5) + .5 * ring[:, None]; col = np.array([100, 114, 66.]) * (.82 + .30 * a[..., None]) * (1 + .30 * ring[:, None, None]); l = np.clip((b - .55) * 3, 0, 1)[..., None]; col = col * (1 - .35 * l) + np.array([140, 138, 84]) * .35 * l; dust = np.exp(-((y - .44) / .05) ** 2)[:, None, None]; col = col * (1 - .3 * dust) + np.array([176, 184, 160]) * .3 * dust
+    return x0 - 4, col, relief(hgt, 6)
 
 def main(out):
     c = np.zeros((S, S, 3), np.float32); c[:] = (72, 88, 48); a = np.zeros((S, S), np.float32); n = np.zeros((S, S, 3), np.float32); n[..., 2] = 1
