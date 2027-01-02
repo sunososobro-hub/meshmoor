@@ -798,6 +798,30 @@
    },
    "source": "tools/surfaces/concrete_aged.py; sand from ambientCG Concrete049",
    "license": "CC0 1.0"
+  },
+  {
+   "surface_id": "concrete_formed_01",
+   "class": "concrete",
+   "version": 1,
+   "tintable": true,
+   "modes": [
+    "textured_pbr"
+   ],
+   "requires": {
+    "normal": true
+   },
+   "suggested_size": 512,
+   "use": "cast concrete walls (viaducts, piers, columns, tunnels), neutral grey with board marks, faint joints and tie holes, one tile = 2 x 2 m (1.5 to 2.7 m works), V up = up on the wall; _mask: R = roughness, G and B = 0",
+   "textures": {
+    "base/textures/surface/concrete_formed_c.webp": "baseColor",
+    "base/textures/surface/concrete_formed_n.webp": "normal",
+    "base/textures/surface/concrete_formed_mask.webp": "roughness",
+    "base/textures/surface/concrete_formed_1024_c.webp": "baseColor",
+    "base/textures/surface/concrete_formed_1024_n.webp": "normal",
+    "base/textures/surface/concrete_formed_1024_mask.webp": "roughness"
+   },
+   "source": "tools/surfaces/concrete_formed.py; sand from ambientCG Concrete049",
+   "license": "CC0 1.0"
   }
  ]
 }
