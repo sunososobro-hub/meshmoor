@@ -2,6 +2,7 @@
   python3 tools/third_party.py            red if a source lacks its LICENSE, SOURCE.md or credit, has a licence we do not take, or is mixed into the CC0 part
 Also used by tools/catalog.py (licence and credit of the shelf), tools/phone.py (papers that go with small copies) and tools/r2/upload.py."""
 import json, os, posixpath, re, struct, sys
+from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -16,7 +17,7 @@ BSD = 'redistribution and use in source and binary forms', 'this software is pro
 TEXTS = {'MIT': MIT, 'Apache-2.0': ('apache license version 2.0', 'grant of patent license', 'end of terms and conditions'), 'BSD-2-Clause': BSD, 'BSD-3-Clause': (*BSD, 'neither the name'),
          'CC BY 4.0': ('attribution 4.0 international', 'section 1 -- definitions', 'section 8 -- interpretation')}
 NAMED = ('MIT', 'BSD-2-Clause', 'BSD-3-Clause')  # the copyright line is part of these texts
-REFUSED = re.compile(r'gnu (lesser |affero |library )?general public license|attribution-?(noncommercial|sharealike|noderivatives|noderivs)|creative commons attribution-', re.I)
+REFUSED = re.compile(r'gnu (lesser |affero |library )?general public license|attribution[- ]*(noncommercial|sharealike|noderivatives|noderivs)|creative commons attribution-', re.I)
 PAPER = re.compile(r'(licen[sc]e|copying)([-._](?!.*\.(glb|gltf|png|jpe?g|webp|ktx2|wav|mp3|ogg)$).*)?', re.I)      # license_plate.glb is not one
 
 def flat(text):
@@ -33,7 +34,7 @@ def fields(text):
 def read(root, path):
     """text of a real file (the R2 upload skips links), or None"""
     p = os.path.join(root, path)
-    return open(p, encoding='utf8', errors='replace').read() if os.path.isfile(p) and not os.path.islink(p) else None
+    return Path(p).read_text(encoding='utf8', errors='replace') if os.path.isfile(p) and not os.path.islink(p) else None
 
 def source_of(path):
     """'third-party/<source>' of a file or folder in the zone or of its small copy for phones, else None"""
@@ -84,7 +85,7 @@ def points_at(path, root):
 
 def mixed(root):
     """third-party files that also stand in the CC0 part: a link, a model that uses one, the same file twice, an old CC0 name"""
-    bad = []; size = lambda p: os.path.getsize(os.path.join(root, p)); raw = lambda p: open(os.path.join(root, p), 'rb').read(); known = {}
+    bad = []; size = lambda p: os.path.getsize(os.path.join(root, p)); raw = lambda p: Path(root, p).read_bytes(); known = {}
     here = [p for p in walk(root, [ZONE, PHONE + ZONE]) if source_of(p) and not os.path.islink(os.path.join(root, p))]
     for p in here:
         if os.path.basename(p) not in PAPERS and size(p): known.setdefault(size(p), []).append(p)
@@ -98,13 +99,13 @@ def mixed(root):
         bad += [f'{p}: 和 {t} 是同一個檔，只能放 {ZONE}' for t in known.get(size(p), []) if raw(t) == raw(p)]
         if p.lower().endswith(('.glb', '.gltf')): bad += [f'{p}: CC0 區的模型用到 {u}，整件要算 {ZONE}' for u in points_at(p, root) if u.startswith((ZONE, PHONE + ZONE))]
     moved = os.path.join(root, 'tools/r2/moved.json')
-    for new, old in json.load(open(moved, encoding='utf8')) if os.path.exists(moved) else []:
+    for new, old in json.loads(Path(moved).read_text(encoding='utf8')) if os.path.exists(moved) else []:
         if new.startswith(ZONE) and source_of(new) != source_of(old): bad.append(f'tools/r2/moved.json: {new} 不能再用別區的舊名字 {old}')
     return bad
 
 def small(root):
     """small copies for phones carry the papers too"""
-    made = os.path.join(root, 'phone/made.json'); made = json.load(open(made, encoding='utf8')) if os.path.exists(made) else {}; bad = []
+    made = os.path.join(root, 'phone/made.json'); made = json.loads(Path(made).read_text(encoding='utf8')) if os.path.exists(made) else {}; bad = []
     for d in sorted({source_of(p) for p in [*walk(root, [PHONE + ZONE]), *made] if source_of(p)}):
         for p in PAPERS:
             want = paper(root, f'{d}/{p}')
@@ -139,7 +140,7 @@ def check(root=ROOT):
     d = os.path.join(root, ZONE); bad = [f'{ZONE}{n}: 放進來源的資料夾' for n in sorted(os.listdir(d)) if not os.path.isdir(os.path.join(d, n)) and n != 'README.md'] if os.path.isdir(d) else []
     bad += [f'{ZONE}{n}: 來源資料夾不能是捷徑' for n in (sorted(os.listdir(d)) if os.path.isdir(d) else []) if os.path.islink(os.path.join(d, n)) and os.path.isdir(os.path.join(d, n))]
     for s in sources(root): bad += one(root, s)
-    return bad + mixed(root) + small(root) + inventory(root, json.load(open(os.path.join(root, 'catalog.json'), encoding='utf8')))
+    return bad + mixed(root) + small(root) + inventory(root, json.loads(Path(root, 'catalog.json').read_text(encoding='utf8')))
 
 if __name__ == '__main__':
     wrong = check(); print('\n'.join(wrong) + '\n\n規則見 third-party/README.md' if wrong else f'third-party ok: {len(sources(ROOT))} sources')

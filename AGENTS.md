@@ -16,6 +16,8 @@
 - 素材：3D 幾何、Blender 烘焙、GLB、PBR 貼圖、材質、低模／LOD／billboard 素材、模型減重、視覺 A/B 驗收。
 - 工程：素材庫腳本、格式／索引工具、CI／架構、載入與工程問題。若某張同時有素材製作和工程整合，拆成兩張各自負責。
 - 先讀 `CLAUDE.md`、`docs/refine.md`、`docs/budget.md`。認領前先列出候選、檢查等級和工作邊界，再以 `python3 tools/claim.py <單號>` 認領；不要不看單就盲跑自動認領。
+- **授權分兩區**：除了 `third-party/` 以外都是 CC0。MIT、Apache-2.0、BSD、CC BY 4.0 的素材只能放 `third-party/<來源名>/`，要帶 `LICENSE` 和 `SOURCE.md`；那裡的東西不能拿去做 CC0 區的素材，混了就整件算 `third-party/`。CC BY-SA、GPL 類、NC、ND、付費、遊戲拆出來的、來源查不到的都不收。規則看 [`third-party/README.md`](third-party/README.md)，CI 用 `tools/third_party.py` 檢查。
+  (*Everything outside `third-party/` is CC0. Assets that need credit go only in `third-party/<source>/`, with their `LICENSE` and `SOURCE.md`, and are never used to make CC0 assets.*)
 - 不改其他遊戲的程式或版本檔；交件遵守原有素材、CC0、比較圖與大小關卡規矩。
 
 ## 四庫職責（強制）
@@ -45,7 +47,7 @@
 - 這條不是重寫的理由：搬動現有程式要有單，照既有的搬遷順序做。
 
 ## 跨庫美術分工（強制）
-- **Meshmoor＝素材工廠**：可重用的 GLB／幾何、模型材質、PBR 貼圖／atlas、烘焙、LOD／billboard、音效及跟素材走的尺寸、原點、掛點等資料；遵守 CC0 與公開再散布授權。不得放遊戲專用參數、執行期畫法、玩法或遊戲版本設定。
+- **Meshmoor＝素材工廠**：可重用的 GLB／幾何、模型材質、PBR 貼圖／atlas、烘焙、LOD／billboard、音效及跟素材走的尺寸、原點、掛點等資料；遵守 CC0 與公開再散布授權（要標名字的只放 `third-party/`）。不得放遊戲專用參數、執行期畫法、玩法或遊戲版本設定。
 - **Partmoor＝畫法工廠**：可重用的材質／shader、地表混合、光影、霧、陰影、水、反射、後製與通用渲染 API；以遊戲傳入的參數運作，保留現有 API／預設與 WebGPU、WebGL2 相容性。模型、貼圖和素材交 Meshmoor；不得硬編單一遊戲的風格數值、地圖或玩法規則。
 - **Tin＝遊戲組裝及驗收端**：只保留遊戲專用素材選擇、ID 路由、風格 preset／美術參數、接線、遊戲玩法用的地圖語意（地圖解析與材質分類歸 Mapmoor，搬遷單完成前程式仍留在 Tin）、場景配置、玩法及介面。可開美術需求父單、提供 A/B 及實機驗收，但不得在 Tin 重做可共享的素材或通用畫法。先查素材清單與 Partmoor `PARTS.md`；欠缺的到正確工廠開單，再回 Tin 接入。保留既有線上載入優先、同版已驗證的本地 fallback、Preview 自動更新及正式版鎖定策略；不得擅改發布／版本規則。
 - **派工先拆再接**：混合單照素材製作、視覺調校與 A/B 規格、通用 shader 工程／跨引擎相容、Tin 執行期接線／效能，拆成可獨立驗收的子單，查既有 issue、PR、認領與依賴，優先復用並交叉連結，不重開、不搶單。各庫現有派工及認領規則仍優先；完成工廠交付不等於 Tin 驗收完成。
