@@ -1,5 +1,5 @@
-"""The pixel check (#516). Every test that lets a good picture through has a twin that must be caught."""
-import contextlib, io, json, os, subprocess, sys, tempfile, unittest
+"""The pixel check (#516, #584). Every test that lets a good picture through has a twin that must be caught."""
+import contextlib, csv, io, json, os, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from base import glb
 try: import numpy as np
@@ -67,6 +67,60 @@ class Seam(unittest.TestCase):
         for bad, kw in ((one(5, 5, 5), {}), (a[:, :77], {'wrap': 'x'})):
             with self.assertRaisesRegex(ValueError, 'pavement'): pixels.require(bad, name='pavement', **kw)
 
+def rough(n=512, seed=2, fall=1.):
+    """a picture with something at every size, like a photo of stone: the finer, the fainter"""
+    f = np.hypot(np.fft.fftfreq(n)[:, None], np.fft.fftfreq(n)); f[0, 0] = 1; a = np.fft.ifft2(np.fft.fft2(np.random.default_rng(seed).normal(size=(n, n))) / f ** fall).real
+    return rgb(np.clip((a / a.std() + 3) / 6, 0, 1), 0, 255)
+def enlarged(a, x=1, y=1):
+    """shrunk to 1/x wide and 1/y high, then back to its old size"""
+    for k, ax in ((y, 0), (x, 1)):
+        if k > 1:
+            n = a.shape[ax]; b = np.moveaxis(a, ax, 0); b = b.reshape(n // k, k, -1).mean(1); at = (np.arange(n) + .5) / k - .5; i = np.floor(at).astype(int); t = (at - i)[:, None]; g = lambda d: b[np.clip(i + d, 0, n // k - 1)]
+            b = g(0) * (1 - t) + g(1) * t; a = np.moveaxis(b.reshape(n, *np.moveaxis(a, ax, 0).shape[1:]), 0, ax)
+    return a
+def grain(a, s): return np.clip(a + np.random.default_rng(7).normal(0, s, a.shape[:2])[..., None], 0, 255)
+def soft(a, role='baseColor', **kw): return [v for v, _ in pixels.blur(pixels.sharpness(a, role), **kw)]
+
+@unittest.skipIf(np is None, 'needs numpy')
+class Blur(unittest.TestCase):
+    def test_a_sharp_picture_passes_and_the_same_one_enlarged_is_caught(self):
+        for fall in (.6, 1., 1.3):
+            a = rough(fall=fall); self.assertEqual(soft(a), [], fall); self.assertEqual(soft(enlarged(a, 4, 4)), ['bad'], fall); self.assertEqual(soft(enlarged(a, 8, 8)), ['bad'], fall)
+    def test_how_big_it_really_is(self):
+        a = rough()
+        for k, lo, hi in ((1, .9, 1), (2, .4, .7), (4, .2, .34)):
+            for v in pixels.real(pixels.sharpness(enlarged(a, k, k))): self.assertTrue(lo <= v <= hi, (k, v))
+    def test_one_direction(self):
+        for x, y, zh in ((4, 1, '橫向'), (1, 4, '直向')):
+            z = pixels.sharpness(enlarged(rough(), x, y)); got = pixels.blur(z); self.assertEqual([v for v, _ in got], ['look']); self.assertIn('只糊一個方向', got[0][1])
+            r = pixels.real(z); self.assertLessEqual(r[x == 1], .34, zh); self.assertGreater(r[x != 1], .6, zh)
+    def test_grain_is_not_detail(self):
+        for s, want in ((2, 'bad'), (4, 'bad'), (8, 'look')): self.assertEqual(soft(grain(enlarged(rough(), 4, 4), s)), [want], s); self.assertEqual(soft(grain(rough(), s)), [], s)
+    def test_speckles_are_detail(self):
+        a = rgb(noise(1, 12, 512), 80, 180); self.assertEqual(soft(a), ['bad']); i = np.random.default_rng(1).integers(0, 512, (2, 2500)); a[i[0], i[1]] = 235; self.assertEqual(soft(a), [])
+    def test_plain_surfaces_are_left_alone(self):
+        n = 512; slope = np.linspace(60, 200, n)[None, :, None] * np.ones((n, 1, 3))
+        for name, a in (('one colour', np.full((n, n, 3), 90.)), ('a slope', slope), ('faint clouds', rgb(noise(3, 30, n), 100, 108)), ('grain on one colour', grain(np.full((n, n, 3), 90.), 5))):
+            self.assertEqual(soft(a), [], name); self.assertEqual(pixels.real(pixels.sharpness(a)), [None, None], name)
+    def test_smooth_tiles_with_crisp_joints_pass_wherever_the_joints_are(self):
+        for off in (0, 17, 32, 63):
+            a = rgb(noise(3, 30, 512), 140, 190); i = (np.arange(512) + off) % 128 < 3; a[i] = a[:, i] = 60; self.assertEqual(soft(a), [], off)
+    def test_one_soft_cell_of_an_atlas(self):
+        a = np.zeros((1024, 1024, 3)); b = rough()
+        for y in (0, 512):
+            for x in (0, 512): a[y:y + 512, x:x + 512] = b
+        self.assertEqual(soft(a), []); a[512:, 512:] = enlarged(b, 4, 4); (v, why), = pixels.blur(pixels.sharpness(a)); self.assertEqual(v, 'look'); self.assertIn('局部糊', why)
+        x, y = eval(why[why.index('('):]); self.assertTrue(512 <= x <= 576 and 512 <= y <= 576, why); self.assertGreater(pixels.real(pixels.sharpness(a)[:8])[0], .9)
+    def test_when_a_person_decides(self):
+        a = enlarged(rough(), 4, 4); self.assertEqual(soft(a, sure=False), ['look']); self.assertEqual(soft(a[:128, :128]), ['look']); self.assertEqual(soft(a[:60, :60]), []); self.assertEqual(soft(a[:64]), ['look'])
+        b = a.copy(); b[:, :150] = rough()[:, :150]; (v, why), = pixels.blur(pixels.sharpness(b)); self.assertEqual(v, 'look'); self.assertIn('也有清楚的地方', why)
+    def test_only_what_is_used_counts(self):
+        a = enlarged(rough(), 4, 4); b = a.copy(); b[..., 0] = rough()[..., 0]; self.assertEqual(soft(b, 'orm'), []); self.assertEqual(soft(b, 'roughmetal'), ['bad'])       # red is not read there
+        c = np.concatenate([rough(), np.full((512, 512, 1), 255.)], 2); c[:, :256, 3] = 0; c[:, 256:, :3] = a[:, 256:]; self.assertEqual(soft(c), ['bad']); c[..., 3] = 0; self.assertEqual(soft(c), [])
+    def test_shrinking_by_hand_says_the_same(self):
+        """the waves against plain shrinking and enlarging: what really holds a quarter loses next to nothing, and next to nothing is what blur() goes by"""
+        lost = lambda a: float(np.sqrt(((a - enlarged(a, 4, 4)) ** 2).mean()) / a.std()); a = rough(); self.assertGreater(lost(a), 2 * lost(enlarged(a, 4, 4)))
+
 def model(images, slots, uri=None):
     """a glb with these pictures; slots: {material key: image number}"""
     blob = b''; V = []; I = []
@@ -119,6 +173,19 @@ class Files(unittest.TestCase):
         self.assertEqual(self.run_it('--changed', '--base', 'HEAD')[0], 0); self.put('styles/a.glb', model([old, old], {'baseColorTexture': 0, 'emissiveTexture': 1}))
         self.assertNotIn('90,80,70', self.run_it('--changed', '--base', 'HEAD')[1].split('## 全平／')[0]); self.put('styles/a.glb', model([old, new], {'baseColorTexture': 0, 'normalTexture': 1}))
         code, text = self.run_it('--changed', '--base', 'HEAD'); self.assertEqual(code, 1); self.assertIn('#1', text); self.assertNotIn('#0', text)
+    def test_blur_in_the_report(self):
+        npy = self.plain(); a = rough(); bad = npy(enlarged(a, 4, 4)); self.put('styles/good_c.png', npy(a)); p = self.put('styles/x/soft_c.png', bad)
+        code, text = self.run_it(p); self.assertEqual(code, 1); self.assertIn('- 糊：1', text); self.assertIn('只用到 33%', text)
+        for q in ('base/textures/skin/a_c.png', 'base/textures/sky/a_c.png', 'styles/x/characters/a_c.png', 'styles/x/a_mask.png', 'styles/x/a_n.png'):
+            code, text = self.run_it(self.put(q, bad)); self.assertEqual(code, 0, q); self.assertIn('- 糊，待看：1', text, q); os.remove(os.path.join(self.root, q))
+        out = os.path.join(self.root, 'out'); self.assertEqual(self.run_it('--report', out)[0], 1)
+        with open(os.path.join(out, 'images.csv'), encoding='utf-8') as f: T = {r['picture']: r for r in csv.DictReader(f)}
+        g, s = T['styles/good_c.png'], T['styles/x/soft_c.png']; self.assertEqual((g['kind'], g['width']), ('ok', '512')); self.assertGreater(int(g['real_width']), 450); self.assertEqual((s['kind'], s['verdict'], s['real_width'], s['real_height']), ('blur', 'bad', '171', '171'))
+        self.put('styles/x/characters/b_c.png', bad); self.assertEqual(self.run_it('--report', out)[0], 1)                       # the same picture on something that should be sharp
+    def test_the_soft_list_names_something(self):
+        with open(os.path.join(pixel_check.ROOT, 'tools/pbr/soft.json'), encoding='utf-8') as f: soft = json.load(f)
+        have = list(pixel_check.budget.assets(pixel_check.ROOT))
+        for k, why in soft.items(): self.assertTrue(why); self.assertTrue(any(pixel_check.fnmatch.fnmatchcase(p, k) for p in have), f'{k} names nothing')
     @unittest.skipIf(Image is None, 'needs pillow')
     def test_every_format_in_use(self):
         for kind, k in (('PNG', {}), ('JPEG', {}), ('WEBP', {}), ('WEBP', {'lossless': True})):
