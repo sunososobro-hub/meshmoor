@@ -2983,6 +2983,18 @@
      "far": "interiors/structure/station_beam_red_far.glb",
      "tris_mid": 56,
      "tris_far": 32
+    },
+    "light_room": {
+     "zh": "預烤光照示範房間",
+     "file": "interiors/structure/light_room.glb",
+     "tris": 4868,
+     "size": [
+      5.02,
+      2.7,
+      4.0
+     ],
+     "parts": [],
+     "note": "附沙發、茶几、書架、兩盞燈的小房間。光已烤好，日、夜各一張：light_room_day.webp、light_room_night.webp，第二組 UV；用 partmoor 的 bakedlight 套。說明 docs/light-bake.md"
     }
    }
   },

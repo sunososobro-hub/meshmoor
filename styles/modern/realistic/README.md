@@ -209,6 +209,7 @@ CC0 1.0, original work, all made by code.
 |---|---|---|
 | `fittings/platform_gate` | 4.00 × 1.34 × 0.19 | 每 4 m 放一段，左右直接相接，兩段的半根柱子合成一根。滑門 `gate_L` 沿 x 移 -0.92、`gate_R` 移 +0.92 是全開，門洞淨寬 1.84。底座深 0.18，離月台邊留 7 cm 以上 |
 | `interiors/structure/station_beam_red` | 4.00 × 0.45 × 0.17 | 每 4 m 一段。兩面中間各有 3.86 × 0.35 m 的平面可以貼字。換色改材質 `PaintRed` 的顏色 |
+| `interiors/structure/light_room` | 5.02 × 2.70 × 4.00 | 預烤光照的示範房間，附沙發、茶几、書架、兩盞燈；旁邊兩張 `light_room_day.webp`、`light_room_night.webp` 是烤好的光。怎麼烤看 `docs/light-bake.md`，由 `tools/buildings/rooms/light_room.py` 產生 |
 | `fittings/window_octagon` | 1.20 × 1.20 × 0.16 | 牆上開對邊 1.12 m 的八角洞（平的一邊朝下），洞中心在零件底往上 0.60 m；牆厚中心放 z = 0，牆厚 12 cm 剛好夾住 |
 | `furniture/leisure/platform_bench` | 1.80 × 0.85 × 0.51 | 椅背在 -z，離牆 30 cm 以上 |
 | `fittings/info_board_frame` | 1.48 × 2.15 × 0.32 | `face_front`、`face_back` 是空白牌面，1.19 × 1.24 m，UV 是整張 0..1，換材質 `InfoFace` 的貼圖就能放內容 |
