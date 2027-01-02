@@ -3,6 +3,7 @@ Writes tex/forest_c.webp (colour, clear where there is no leaf) and tex/forest_n
 One picture means one material, so a game can draw every tree, fern and shrub of a kind in one go. `CELL` and `BARK` say where things are."""
 import math, os, sys
 import cv2, numpy as np
+from PIL import Image
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 from base import wrap
 
@@ -156,16 +157,19 @@ def strip(x0, col, hgt, tone, k):
 def bark(kind):
     x0, x1 = BARK[kind]; w = x1 - x0; h = S; C3 = lambda *a: np.array(a, float); on = lambda a, lo, k: np.clip((a - lo) * k, 0, 1)[..., None]; N = lambda *a, **k: wrap.noise(h, w, *a, **k)
     if kind == 'broad':                               # grey, in flat scales; short cracks up the trunk, shorter ones across, lichen and moss
-        big, body, fine = N(1, 1, 6), N(2, 3, 50, 2.5, 1.0), N(3, 24, 1e9, 1.3, .6); up, over = np.abs(N(4, 5, 60, 7., .9) - .5), np.abs(N(5, 7, 70, .22, .9) - .5); e, v = wrap.cells(h, w, 7, 34, 6); gap = np.clip(e / .16, 0, 1) ** .6
-        crack = np.clip(up / .035, 0, 1) ** .7 * (.55 + .45 * np.clip(over / .03, 0, 1)); hgt = np.clip((.30 + .70 * crack) * (.62 + .38 * gap) * (.46 + .34 * body + .22 * v) + .34 * (fine - .5) + .10, 0, 1); col = C3(112, 104, 92) * (.34 + 1.15 * hgt[..., None]) * (.84 + .32 * big[..., None])
-        l = on(N(7, 2, 14, 1.2, 1.) + .18 * (fine - .5), .62, 9); col = col * (1 - l * .55) + C3(158, 163, 148) * l * .55 * (.45 + .9 * hgt[..., None]); m = on(N(8, 2, 12, 1.6, 1.) + .22 * (fine - .5), .66, 8); col = col * (1 - m * .5) + C3(84, 98, 52) * m * .5 * (.4 + 1.1 * hgt[..., None]); return strip(x0, col, hgt, TONE[kind], 6)
+        big, body, fine = N(1, 1, 6), N(2, 3, 36, 2.5, 1.15), N(3, 16, 70, 1.3, .6); up, over = np.abs(N(4, 4, 30, 7., .9) - .5), np.abs(N(5, 6, 50, .22, 1.) - .5); e, v = wrap.cells(h, w, 7, 34, 6); gap = np.clip(e / .16, 0, 1) ** .6
+        crack = np.clip(up / .055, 0, 1) ** .7 * (.55 + .45 * np.clip(over / .03, 0, 1)); hgt = np.clip((.30 + .70 * crack) * (.62 + .38 * gap) * (.46 + .34 * body + .22 * v) + .05 * (fine - .5) + .10, 0, 1); col = C3(112, 104, 92) * (.34 + 1.15 * hgt[..., None]) * (.84 + .32 * big[..., None])
+        l = on(N(7, 2, 14, 1.2, 1.) + .10 * (fine - .5), .62, 9); col = col * (1 - l * .55) + C3(158, 163, 148) * l * .55 * (.45 + .9 * hgt[..., None]); m = on(N(8, 2, 12, 1.6, 1.) + .10 * (fine - .5), .72, 8); col = col * (1 - m * .5) + C3(84, 98, 52) * m * .5 * (.4 + 1.1 * hgt[..., None]); return strip(x0, col, hgt, TONE[kind], 6)
     if kind == 'cedar':                               # red-brown, peeling in long strips with frayed ends; cracks across where a strip has torn
-        sway = N(11, 1, 4, 3.) - .5; long, hair, fine, big = N(12, 4, 60, 11., .9), N(13, 14, 1e9, 9., .6), N(14, 24, 1e9, 1.2, .6), N(15, 1, 5, 3.); torn = np.abs(N(16, 5, 60, .16, .9) - .5); furrow = np.clip(np.abs(long - .5 + .12 * sway) / .075, 0, 1) ** .7
-        hgt = np.clip((.22 + .78 * furrow) * (.72 + .28 * np.clip(torn / .025, 0, 1)) * (.52 + .36 * big) + .42 * (hair - .5) + .26 * (fine - .5) + .08, 0, 1); col = (C3(122, 88, 66) * (1 - .5 * big[..., None]) + C3(120, 100, 82) * .5 * big[..., None]) * (.22 + 1.2 * hgt[..., None])
-        l = on(N(17, 2, 12, 2.4, 1.) + .2 * (fine - .5), .68, 8); col = col * (1 - .35 * l) + C3(128, 122, 106) * .35 * l * (.4 + 1.1 * hgt[..., None]); return strip(x0, col, hgt, TONE[kind], 6)
+        sway = N(11, 1, 4, 3.) - .5; thread, fine, big = N(13, 11, 56, 9., .8), N(14, 16, 60, 1.2, .6), N(15, 1, 5, 3.); deep = np.clip(np.abs(N(12, 2, 9, 10., .7) - .5 + .10 * sway + .16 * (thread - .5)) / .14, 0, 1) ** .7; f = np.clip(np.abs(N(18, 9, 34, 12., .8) - .5 + .12 * (thread - .5)) / .10, 0, 1) ** .7; torn = np.abs(N(16, 4, 40, .18, 1.) - .5)
+        hgt = np.clip((.10 + .90 * deep) * (.60 + .40 * f) * (.76 + .24 * np.clip(torn / .02, 0, 1)) * (.62 + .34 * big) + .30 * (thread - .5) + .10 * (fine - .5) + .06, 0, 1); col = (C3(128, 88, 64) * (1 - .5 * big[..., None]) + C3(122, 100, 82) * .5 * big[..., None]) * (.18 + 1.2 * hgt[..., None])
+        l = on(N(17, 2, 12, 2.4, 1.) + .2 * (thread - .5), .70, 8); col = col * (1 - .35 * l) + C3(128, 122, 106) * .35 * l * (.4 + 1.1 * hgt[..., None]); return strip(x0, col, hgt, TONE[kind], 6)
     w += 8; y = (np.arange(h) / h * 8) % 1; ring = np.exp(-((y - .5) / .012) ** 2) - .8 * np.exp(-((y - .47) / .016) ** 2); a, b = wave(h, w, 1.2, 8, 1, 30), wave(h, w, .3, 9, 1, 8); hgt = .5 + .15 * (a - .5) + .5 * ring[:, None]; col = np.array([100, 114, 66.]) * (.82 + .30 * a[..., None]) * (1 + .30 * ring[:, None, None]); l = np.clip((b - .55) * 3, 0, 1)[..., None]; col = col * (1 - .35 * l) + np.array([140, 138, 84]) * .35 * l; dust = np.exp(-((y - .44) / .05) ** 2)[:, None, None]; col = col * (1 - .3 * dust) + np.array([176, 184, 160]) * .3 * dust
     return x0 - 4, col, relief(hgt, 6)
 
+def write(name, c, a, n):
+    """the two pictures of a set; method 6 = the same quality in fewer bytes"""
+    for end, x, q in (('c', np.dstack([c, a * 255]), 88), ('n', (n * .5 + .5) * 255, 86)): Image.fromarray(x.clip(0, 255).astype(np.uint8)).save(f'{name}_{end}.webp', quality=q, method=6)
 def main(out):
     c = np.zeros((S, S, 3), np.float32); c[:] = (72, 88, 48); a = np.zeros((S, S), np.float32); n = np.zeros((S, S, 3), np.float32); n[..., 2] = 1
     for k in BARK: x, col, nor = bark(k); c[:, x:x + col.shape[1]] = col; n[:, x:x + col.shape[1]] = nor
@@ -174,5 +178,5 @@ def main(out):
     P = {'broad_a': spray(11, G, .064, .0165, 9, 1.0, .50, .034, .8, .1), 'broad_b': spray(12, (76, 95, 44), .056, .0165, 10, 1.15, .50, .031, .75, .2), 'narrow_a': spray(13, (82, 100, 50), .105, .0080, 8, .8, .46, .034, .85, .7, 3, .16), 'narrow_b': spray(14, (78, 96, 52), .098, .0076, 9, .95, .48, .034, .85, .9, 3, .10), 'small': spray(15, (66, 88, 42), .042, .0128, 11, 1.05, .50, .023, .8, .1), 'shrub': spray(16, (88, 108, 52), .092, .026, 7, .9, .46, .052, .72, 0, 3, .20), 'bamboo': spray(17, (98, 116, 58), .125, .0095, 7, .95, .46, .048, .55, 1.0, 3, .18, .004), 'cedar_a': cedar(21, .2), 'cedar_b': cedar(22, .6), 'weed': weed(), 'fern': fern(), 'taro': taro()}
     for k, (col, al, nor) in P.items(): x, y = CELL[k][0] * C, CELL[k][1] * C; al[:2] = al[-2:] = 0; al[:, :2] = al[:, -2:] = 0; c[y:y + C, x:x + C], a[y:y + C, x:x + C], n[y:y + C, x:x + C] = col, al, nor; print(k, 'covers', round(float(al.mean()), 2))
     n /= np.maximum(np.linalg.norm(n, axis=2, keepdims=True), 1e-6); os.makedirs(out + '/tex', exist_ok=True)
-    cv2.imwrite(out + '/tex/forest_c.webp', np.dstack([c[..., ::-1], a * 255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 88]); cv2.imwrite(out + '/tex/forest_n.webp', ((n * .5 + .5) * 255)[..., ::-1].clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 86])
+    write(out + '/tex/forest', c, a, n)
 if __name__ == '__main__': main(sys.argv[1] if len(sys.argv) > 1 else OUT)
