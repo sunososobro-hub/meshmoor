@@ -231,8 +231,8 @@ def texels(W, H, L):
     return at, U, twice
 
 @njit(cache=True, parallel=True)
-def smooth(E, at, rows, P, N, wide, reach):
-    """evens out the grain of too few rays: a texel and those around it, as far as they lie on the same flat piece"""
+def smooth(E, at, rows, P, N, wide, reach, much):
+    """evens out the grain of too few rays: a texel and those around it, as far as they lie on the same flat piece. much: texels, how far it reaches by half"""
     H, L = at.shape; out = np.empty_like(E)
     for i in prange(len(E)):
         y, x = rows[i]; sum_ = 0.; a = b = c = 0.
@@ -244,7 +244,7 @@ def smooth(E, at, rows, P, N, wide, reach):
                 if n < .9: continue
                 dx = P[j, 0] - P[i, 0]; dy = P[j, 1] - P[i, 1]; dz = P[j, 2] - P[i, 2]; out_ = dx * N[i, 0] + dy * N[i, 1] + dz * N[i, 2]; d = dx * dx + dy * dy + dz * dz
                 if d > (3 * wide[i] * reach) ** 2: continue        # beside it in the picture, elsewhere in the scene
-                w = math.exp(-d / (2 * (wide[i] * reach * .5) ** 2) - (out_ / (wide[i] * .5)) ** 2); sum_ += w; a += w * E[j, 0]; b += w * E[j, 1]; c += w * E[j, 2]
+                w = math.exp(-d / (2 * (wide[i] * much) ** 2) - (out_ / (wide[i] * .5)) ** 2); sum_ += w; a += w * E[j, 0]; b += w * E[j, 1]; c += w * E[j, 2]
         out[i, 0] = a / sum_; out[i, 1] = b / sum_; out[i, 2] = c / sum_
     return out
 
@@ -261,12 +261,13 @@ def spread(A, known):
         new = ~known & (n > 0); A[new] = s[new] / n[new][:, None]; known |= new
     return A
 
-def light(P, corner_normals, W, size, albedo, emits, both, clear, sets, samples=256, sky_samples=1024, soft=32, bounces=6, off=1e-3, buried=.5, even=2, say=lambda *a: None):
+def light(P, corner_normals, W, size, albedo, emits, both, clear, sets, samples=256, sky_samples=1024, soft=32, bounces=6, off=1e-3, buried=.5, even=2, edge=.8, say=lambda *a: None):
     """The light on every texel: ({name: (rows, columns, 3)}, report).
       P, corner_normals   (triangles, 3, 3), metres, in the world
       W                   (triangles, 3, 2) where their corners lie in the picture, in texels; below 0 = stops light but has no place there
       albedo, emits       (triangles, 3) colour it throws back; {set: (triangles, 3)} brightness of its own
       both, clear         (triangles,) seen from both sides; lets light through
+      even, edge          texels: how far skylight and thrown light are evened out; how far the edge of a shadow is, so that it shows no steps
       sets                {name: (sky (9,), lamps (n, 19))}, see skylight() and lamps()"""
     H, L = size; names = list(sets); N, _ = facing(P); solid = np.flatnonzero(~clear)
     if not len(solid): raise ValueError('nothing in the scene stops light')
@@ -287,8 +288,8 @@ def light(P, corner_normals, W, size, albedo, emits, both, clear, sets, samples=
         first[inside] = 0; back = np.zeros_like(first)
         for _ in range(bounces): back = passed_on(hits, gives * fill(first + back) + own); back[inside] = 0
         calm = fill(straight[q] + back)
-        if even: calm = smooth(calm, at, rows, X, S, wide, even)
-        out[name] = spread(_grid(fill(sharp) + calm, at), at >= 0)
+        if even: calm = smooth(calm, at, rows, X, S, wide, even, even * .5)
+        out[name] = spread(_grid((smooth(fill(sharp), at, rows, X, S, wide, 1, edge) if edge else fill(sharp)) + calm, at), at >= 0)
     return out, tell
 
 def _grid(e, at):

@@ -9,7 +9,7 @@ import numpy as np
 from base import glb, lightmap as lm
 
 KIND = {5120: 'i1', 5121: 'u1', 5122: 'i2', 5123: 'u2', 5125: 'u4', 5126: 'f4'}; WIDE = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4, 'MAT4': 16}
-DEFAULT = {'size': 512, 'gap': 2, 'angle': 45, 'samples': 256, 'sky_samples': 1024, 'soft': 64, 'bounces': 6, 'offset': .001, 'buried': .5, 'even': 2, 'top': 0, 'quality': 90, 'skip': [], 'clear': [], 'share': {}}
+DEFAULT = {'size': 512, 'gap': 1, 'angle': 45, 'samples': 256, 'sky_samples': 1024, 'soft': 64, 'bounces': 6, 'offset': .001, 'buried': .5, 'even': 2, 'edge': .8, 'quality': 98, 'skip': [], 'clear': [], 'share': {}}
 DRAFT = {'samples': 48, 'sky_samples': 96, 'soft': 8, 'bounces': 3}
 
 def read(j, b, i):
@@ -129,20 +129,20 @@ def bake(job, folder, say=print, draft=False):
             P.append(w); N.append(n); W.append(u * L); alb.append(a); glow.append(g); both.append(np.array([M[q].get('doubleSided', False) for q in part])); clear.append(np.array([M[q].get('alphaMode') == 'BLEND' or named(M[q].get('name'), o['clear']) for q in part])); mat += [M[q].get('name', '') for q in part]
     P, N, W, alb, glow, both, clear = (np.concatenate(x) for x in (P, N, W, alb, glow, both, clear)); mat = np.array(mat); sets, emits = {}, {}
     for name, s in o['sets'].items():
-        bad = set(s) - {'sky', 'lights', 'glow', 'tint'}
+        bad = set(s) - {'sky', 'lights', 'glow', 'top'}
         if bad: raise SystemExit(f'{name}: not a setting: {", ".join(sorted(bad))}')
         sky = s.get('sky', {}); sets[name] = np.concatenate([np.array(sky.get(k, (0, 0, 0)), float) for k in ('top', 'horizon', 'below')]), np.array([sun_or_lamp(l, name) for l in s.get('lights', [])]).reshape(-1, 19)
         e = glow.copy()
         for k, c in s.get('glow', {}).items(): e[[named(x, [k]) for x in mat]] = c
         emits[name] = e
-    E, tell = lm.light(P, N, W, (L, L), alb, emits, both, clear, sets, o['samples'], o['sky_samples'], o['soft'], o['bounces'], o['offset'], o['buried'], o['even'], say)
+    E, tell = lm.light(P, N, W, (L, L), alb, emits, both, clear, sets, o['samples'], o['sky_samples'], o['soft'], o['bounces'], o['offset'], o['buried'], o['even'], o['edge'], say)
     if tell['twice']: say(f"warning: {tell['twice']} texels show two places at once (a surface that folds over itself): a smaller \"angle\"")
     from PIL import Image
     stem = os.path.splitext(out)[0]; about = {'size': L, 'perMetre': round(lo, 2), 'sets': {}}; grain = np.random.default_rng(1).random((L, L, 1))
     for name, e in E.items():
-        top = o['top'] or max(1e-4, float(np.percentile(e.max(-1)[e.max(-1) > 0], 99.95)) if e.any() else 1e-4); f = f'{stem}_{name}.webp'
-        px = np.clip(np.floor(srgb(np.clip(e / top, 0, 1)) * 255 + grain), 0, 255).astype(np.uint8); Image.fromarray(px).save(f, lossless=o['quality'] >= 100, quality=min(100, o['quality']), method=6)
-        about['sets'][name] = {'file': os.path.basename(f), 'scale': round(top, 5)}; say(f'{os.path.basename(f)}: {os.path.getsize(f):,} bytes, brightest {top:.3g}, mean {e.mean():.3g}')
+        top = o['sets'][name].get('top') or max(1e-4, float(np.percentile(e.max(-1)[e.max(-1) > 0], 99.95)) if e.any() else 1e-4); f = f'{stem}_{name}.webp'
+        px = np.clip(np.floor(srgb(e / np.maximum(top, e.max(-1, keepdims=True))) * 255 + grain), 0, 255).astype(np.uint8); Image.fromarray(px).save(f, lossless=o['quality'] >= 100, quality=min(100, o['quality']), method=6)
+        about['sets'][name] = {'file': os.path.basename(f), 'scale': round(top, 5)}; over = float((e.max(-1) > top).mean()); say(f'{os.path.basename(f)}: {os.path.getsize(f):,} bytes, holds up to {top:.3g} (brightest {e.max():.3g}, {over:.1%} cut off), mean {e.mean():.3g}')
     write(j, b, out, users, shape, pieces, uv, rect, about); say(f'{os.path.basename(out)}: {os.path.getsize(out):,} bytes ({os.path.getsize(src):,} before)'); return tell, E
 
 def write(j, b, out, users, shape, pieces, uv, rect, about):

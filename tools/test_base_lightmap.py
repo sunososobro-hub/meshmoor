@@ -19,7 +19,7 @@ class Light(unittest.TestCase):
         """every square gets px x px texels, side by side"""
         n = len(P) // 2; W = np.full((len(P), 3, 2), -1.)
         for q in range(n if shown is None else shown): x = q * (px + 2) + 1.5; W[2 * q] = [[x, 1.5], [x + px - 1, 1.5], [x + px - 1, px + .5]]; W[2 * q + 1] = [[x, 1.5], [x + px - 1, px + .5], [x, px + .5]]
-        N = np.repeat(lm.facing(P)[0][:, None], 3, 1); z = np.zeros(len(P), bool); o = {'samples': 64, 'sky_samples': 64, 'soft': 16, 'even': 0, **o}
+        N = np.repeat(lm.facing(P)[0][:, None], 3, 1); z = np.zeros(len(P), bool); o = {'samples': 64, 'sky_samples': 64, 'soft': 16, 'even': 0, 'edge': 0, **o}
         return lm.light(P, N, W, (px + 2, n * (px + 2)), np.full((len(P), 3), albedo), emits or {}, z, z, sets, **o)
     floor = staticmethod(lambda: square((0, 0, 0), (0, 0, 1), (1, 0, 0)))
     def test_a_sun_gives_its_strength_times_the_cosine(self):
@@ -40,7 +40,7 @@ class Light(unittest.TestCase):
         P = np.concatenate([self.floor(), square((0, .1, 0), (20, 0, 0), (0, 0, 20))]); E, _ = self.bake(P, {'d': (np.ones(9), lamp(lm.SUN, color=(3, 3, 3)))}, shown=1); self.assertLess(E['d'][2, 2].max(), .02)
     def test_a_lamp_with_a_size_has_a_soft_edge(self):
         half = square((-10, 1, 0), (10, 0, 0), (0, 0, 10)); P = np.concatenate([self.floor(), half]); got = [self.bake(P, {'d': (NO_SKY, lamp(lm.SUN, r=r))}, shown=1, px=9)[0]['d'][1:10, 5, 0] for r in (0, .4)]
-        self.assertTrue(set(np.round(got[0], 6)) == {0, 1}, got[0]); self.assertGreater(((got[1] > .05) & (got[1] < .95)).sum(), 3)
+        self.assertTrue(set(np.round(got[0], 6)) == {0, 1}, got[0]); self.assertEqual(((got[1] > .05) & (got[1] < .95)).sum(), 3)     # .8 m wide, a texel is .25 m
     def test_what_is_buried_takes_its_neighbours(self):
         P = np.concatenate([self.floor(), cube(.4) + [.9, 0, 0]]); E, tell = self.bake(P, {'d': (np.ones(9), NO_LAMP)}, shown=1, px=9); self.assertGreater(tell['buried'], 3); self.assertGreater(E['d'][1:10, 1:10].min(), .2)
     def test_the_same_twice(self):
