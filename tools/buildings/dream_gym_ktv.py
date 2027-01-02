@@ -70,19 +70,22 @@ def puff(cu, cz, s, far):
     return [(cu + s * u, cz + s * z) for u, z in out + [tuple(cuts[-1])]]
 def grow(P, d):
     c = V((sum(p[0] for p in P) / len(P), sum(p[1] for p in P) / len(P))); return [tuple(c + (V(p) - c) * (1 + d / max(.05, (V(p) - c).length))) for p in P]
-def glazing(k, s, h, cols, rail, c, d=.10, t=.03, cheeks=True, extra=()):
+def glazing(k, s, h, cols, rail, c, d=.10, t=.03):
     """frame set back in a wall hole, panes on the node `glass`. cols: list of u, rail: z of the cross bar or None"""
     u0, z0, u1, z1 = h; o0, o1 = -d - .03, -d + .03; U = [u0, *cols, u1]
-    if not k.far or cheeks == 'all':
-        for i, u in enumerate(U): a = u if i == 0 else u - 2 * t if i == len(U) - 1 else u - t; s.box(a, z0, a + 2 * t, z1, o0, o1, c, 'btd' if k.far else 'td')
-        for z in [z0, z1 - 2 * t] + ([rail] if rail else []): s.box(u0, z, u1, z + 2 * t, o0 + .004, o1 + .004, c, 'lrb' if k.far else 'lr')
+    for i, u in enumerate(U): a = u if i == 0 else u - 2 * t if i == len(U) - 1 else u - t; s.box(a, z0, a + 2 * t, z1, o0, o1, c, 'btdlr' if k.far else 'td')
+    for z in [z0, z1 - 2 * t] + ([rail] if rail else []): s.box(u0, z, u1, z + 2 * t, o0 + .004, o1 + .004, c, 'btdlr' if k.far else 'lr')
     with k.on('glass', 'glass'):
         if not k.far:
             for a, b in zip(U, U[1:]): s.sheet(a, z0, b, z1, -d)
 def shine(k, s, u, z, w, h, o):
     """slanted streak of reflected sky on a pane"""
     with k.on('glass', 'glass'): k.sheet([s.p(u, z, o), s.p(u + w, z, o), s.p(u + w + h * .35, z + h, o), s.p(u + h * .35, z + h, o)])
-def reveal(k, s, h, c, d=.18, sill=True): s.reveal(h, c, d, sill)
+def reveal(k, s, h, c, d=.18, sill=True):
+    """the four cheeks of a hole, d deep, facing into the hole (Side.reveal is drawn the other way round and needs a two-sided material)"""
+    u0, z0, u1, z1 = h; p = s.p; k.face((p(u0, z0, -d), p(u0, z1, -d), p(u0, z1), p(u0, z0))[::-1], c); k.face((p(u1, z0), p(u1, z1), p(u1, z1, -d), p(u1, z0, -d))[::-1], c)
+    k.face((p(u0, z1, -d), p(u1, z1, -d), p(u1, z1), p(u0, z1)), shade(c, .7))
+    if sill: k.face((p(u0, z0), p(u1, z0), p(u1, z0, -d), p(u0, z0, -d)), shade(c, 1.1))
 def inner(x0, y0, x1, y1):
     """the four walls of a room seen from inside: front, right, back, left. u is -x, -y, x, y"""
     return Side(None, (0, y0, 0), (-1, 0, 0)), Side(None, (x1, 0, 0), (0, -1, 0)), Side(None, (0, y1, 0), (1, 0, 0)), Side(None, (x0, 0, 0), (0, 1, 0))
@@ -101,14 +104,18 @@ def signboard(k, name, s, u0, z0, u1, z1, o0, o1, c, fr=.06):
     s.box(u0, z0, u1, z1, o0, o1, c, '' if o0 > .05 or o0 < 0 else 'b'); k.split(name, (0, 0, 0), lambda: s.sheet(u0 + fr, z0 + fr, u1 - fr, z1 - fr, o1 + .006), 'sign_face')
 def agave(k, x, y, s=1, pot=hx('c98a6c'), z=0, n=9):
     """pot with pointed leaves, drawn from both sides"""
-    lathe(k, [(.13 * s, z), (.18 * s, z + .30 * s), (.18 * s, z + .34 * s)], [pot, shade(pot, 1.15)], 5 if k.far else 7, (x, y)); b = V((x, y, z + .32 * s)); n = 5 if k.far else n
+    if k.far:
+        block(k, x - .15 * s, y - .15 * s, z, x + .15 * s, y + .15 * s, z + .33 * s, pot)
+        for a in (.4,): d = V((math.cos(a), math.sin(a), 0)) * .3 * s; b = V((x, y, z + .3 * s)); P = (b, b + d + V((0, 0, .6 * s)), b + V((0, 0, .85 * s)), b - d + V((0, 0, .6 * s))); k.face(P, hx('82bd98')); k.face(P[::-1], hx('82bd98'))
+        return
+    lathe(k, [(.13 * s, z), (.18 * s, z + .30 * s), (.18 * s, z + .34 * s)], [pot, shade(pot, 1.15)], 7, (x, y)); b = V((x, y, z + .32 * s))
     for i in range(n):
-        a = i * 2.4; d = V((math.cos(a), math.sin(a), 0)); t = V((-d.y, d.x, 0)) * .05 * s; r, h = (.16 + .16 * (i % 3) / 2) * s, (.78 - .26 * (i % 3) / 2 + .05 * (i % 2)) * s; c = shade(hx('6fa98c'), 1 - .14 * (i % 3))
+        a = i * 2.4; d = V((math.cos(a), math.sin(a), 0)); t = V((-d.y, d.x, 0)) * .05 * s; r, h = (.16 + .16 * (i % 3) / 2) * s, (.78 - .26 * (i % 3) / 2 + .05 * (i % 2)) * s; c = shade(hx('82bd98'), 1 - .14 * (i % 3))
         m, e = b + d * r * .55 + V((0, 0, h * .55)), b + d * r * 1.25 + V((0, 0, h))
         for P in ((b - t * .5, b + t * .5, m + t, m - t), (m - t, m + t, e)): k.face(P, c); k.face(P[::-1], shade(c, .8))
 
 # ---- gym: 6.0 x 7.0, one storey
-MINT, MINT_D, MAUVE, MAUVE_D, GREY, GREY_D, INK = hx('a3cfc8'), hx('8dbdb6'), hx('c9aec6'), hx('a78fab'), hx('a9afbb'), hx('848b99'), hx('4a4a5a')
+MINT, MINT_D, MAUVE, MAUVE_D, GREY, GREY_D, INK = hx('b9dfd9'), hx('a3cdc6'), hx('d6bfd2'), hx('ae98b4'), hx('b6bcc8'), hx('8f96a5'), hx('4f4f60')
 G_HW, G_YF, G_YB, G_FLOOR, G_CEIL = 2.92, -3.42, 3.42, .06, 3.0
 G_WIN, G_DOOR, G_WIN2, G_SIDE = (-2.5, .40, .5, 2.85), (.5, .05, 1.5, 2.85), (1.5, .40, 2.5, 2.85), (-3.05, .40, -1.5, 2.85)
 def gym_shell(k):
@@ -120,24 +127,23 @@ def gym_shell(k):
     for a, b, sk in ((-3.0, .5, 'bd'), (1.5, 3.0, 'bd')): F.box(a, 0, b, P, 0, .08, MAUVE, sk, shade(MAUVE, 1.1))
     for s, a, b in ((R, G_YF, 1.10), (R, 2.10, G_YB), (L, -G_YB, -G_YF), (B, -3.0, 3.0)): s.box(a, 0, b, P, 0, .08, MAUVE, 'bd', shade(MAUVE, 1.1))
     if not k.far:                                                # heavier blocks at the corners
-        for a in (-3.02, 2.48): F.box(a, 0, a + .54, .44, 0, .10, shade(MAUVE, .95), 'bd', shade(MAUVE, 1.08))
-        R.box(G_YF - .10, 0, G_YF + .36, .44, .0, .10, shade(MAUVE, .95), 'bdl', shade(MAUVE, 1.08))
+        for a, sk in ((-3.02, 'bdl'), (2.48, 'bdr')): F.box(a, 0, a + .54, .44, 0, .10, shade(MAUVE, .95), sk, shade(MAUVE, 1.08))
+        R.box(G_YF - .10, 0, G_YF + .36, .44, .0, .10, shade(MAUVE, .95), 'bdl', shade(MAUVE, 1.08)); L.box(-G_YF - .36, 0, -G_YF + .10, .44, .0, .10, shade(MAUVE, .95), 'bdr', shade(MAUVE, 1.08))
     ring_beam(k, -3.0, -3.5, 3.0, 3.5, 2.87, 3.07, .09, MAUVE, shade(MAUVE, 1.1)); ring_beam(k, -3.0, -3.5, 3.0, 3.5, 3.78, 4.0, .30, MAUVE, shade(MAUVE, 1.1))
     # cheeks of the long opening, then the window frames
     q = F.p; d = -.18; w = MINT_D
-    for u, z, sg in ((-2.5, .40, 1), (2.5, .40, -1)): X = (q(u, z, 0), q(u, 2.85, 0), q(u, 2.85, d), q(u, z, d)); k.face(X[::sg], w)
-    k.face((q(-2.5, 2.85, 0), q(2.5, 2.85, 0), q(2.5, 2.85, d), q(-2.5, 2.85, d)), shade(w, .7))
-    for a, b in ((-2.5, .5), (1.5, 2.5)): k.face((q(a, .40, d), q(b, .40, d), q(b, .40, 0), q(a, .40, 0)), shade(MAUVE, 1.1))
-    for u, sg in ((.5, 1), (1.5, -1)): X = (q(u, .05, .0), q(u, .40, .0), q(u, .40, d), q(u, .05, d)); k.face(X[::sg], MAUVE)
-    k.face((q(.5, .05, d), q(1.5, .05, d), q(1.5, .05, .08), q(.5, .05, .08)), shade(MAUVE, .9)); k.face((q(.5, 0, .08), q(1.5, 0, .08), q(1.5, .05, .08), q(.5, .05, .08)), shade(MAUVE, .8))
+    for u, z, sg in ((-2.5, .40, 1), (2.5, .40, -1)): X = (q(u, z, d), q(u, z, 0), q(u, 2.85, 0), q(u, 2.85, d)); k.face(X[::-sg], w)
+    k.face((q(-2.5, 2.85, d), q(2.5, 2.85, d), q(2.5, 2.85, 0), q(-2.5, 2.85, 0)), shade(w, .7))
+    for a, b in ((-2.5, .5), (1.5, 2.5)): k.face((q(a, .40, 0), q(b, .40, 0), q(b, .40, d), q(a, .40, d)), shade(MAUVE, 1.1))
+    for u, sg in ((.5, 1), (1.5, -1)): X = (q(u, .05, d), q(u, .05, 0), q(u, .40, 0), q(u, .40, d)); k.face(X[::-sg], MAUVE)
+    k.face((q(.5, .05, .08), q(1.5, .05, .08), q(1.5, .05, d), q(.5, .05, d)), shade(MAUVE, .9)); k.face((q(.5, 0, .08), q(1.5, 0, .08), q(1.5, .05, .08), q(.5, .05, .08)), shade(MAUVE, .8))
     reveal(k, R, G_SIDE, w)
-    glazing(k, F, G_WIN, (-1.5, -.5), 2.22, f, cheeks='all'); glazing(k, F, G_WIN2, (), 2.22, f, cheeks='all'); glazing(k, R, G_SIDE, (-2.3,), 2.22, f, cheeks='all')
-    F.box(.5, 2.22, 1.5, 2.28, -.13, -.066, f, 'blr'); F.box(.5, 2.79, 1.5, 2.85, -.13, -.066, f, 'blr')
+    glazing(k, F, G_WIN, (-1.5, -.5), 2.22, f); glazing(k, F, G_WIN2, (), 2.22, f); glazing(k, R, G_SIDE, (-2.3,), 2.22, f)
+    [F.box(.5, a, 1.5, a + .06, -.13, -.066, f, 'btdlr' if k.far else 'lr') for a in (2.22, 2.79)]
     if not k.far:                                                # door leaf
         for a, b in ((.53, .62), (1.38, 1.47)): F.box(a, .06, b, 2.20, -.135, -.075, shade(f, .88), 'td')
         for a, b in ((.06, .26), (2.11, 2.20)): F.box(.62, a, 1.38, b, -.135, -.078, shade(f, .88), 'lrd')
         with k.on('glass', 'glass'): F.sheet(.62, .26, 1.38, 2.11, -.105); F.sheet(.56, 2.28, 1.5, 2.79, -.10)
-        for a, o in ((.68, -.075), (.68, -.02)): pass
         sweep(k, [F.p(.70, .95, -.10), F.p(.70, .95, -.03), F.p(.70, 1.45, -.03), F.p(.70, 1.45, -.10)], .016, GREY, 4, (1, 0, 0))
         for u, z, a, h in ((-2.25, .65, .16, 1.3), (-1.98, .65, .06, 1.3), (-.18, 1.0, .12, 1.0), (1.72, .8, .12, 1.2)): shine(k, F, u, z, a, h, -.094)
         shine(k, R, -2.15, .8, .12, 1.2, -.094)
@@ -150,15 +156,15 @@ def gym_shell(k):
         R.rect(1.26, 1.15, 1.94, 1.95, shade(hx('9d97ab'), .9), .042); R.box(1.90, 1.0, 1.95, 1.12, .036, .09, GREY_D); R.box(u - .09, z + .10, u + .09, z + .15, 0, .21, GREY_D, 'b'); R.box(u - .05, z - .10, u + .05, z + .10, 0, .07, GREY_D, 'bf')
         pipe(k, R, [(-1.22, 3.78, .13), (-1.22, .46, .13), (-1.22, .46, .02)], .03, GREY); R.box(-1.28, 2.0, -1.16, 2.06, 0, .15, GREY_D); R.box(-1.28, .9, -1.16, .96, 0, .15, GREY_D)
         pipe(k, R, [(.55, 3.45, .0), (.55, 3.45, .07), (2.55, 3.45, .07), (2.55, 2.5, .13), (2.55, .9, .13)], .028, GREY); R.box(2.38, .62, 2.72, 1.05, 0, .14, GREY); R.box(-.25, 1.25, .05, 1.65, 0, .10, GREY)
-        pipe(k, R, [(-.1, 1.65, .05), (-.1, 2.86, .05)], .018, GREY); pipe(k, L, [(2.9, 3.78, .13), (2.9, .05, .13)], .035, GREY); pipe(k, B, [(-2.3, 3.78, .13), (-2.3, .05, .13)], .035, GREY)
+        pipe(k, R, [(-.1, 1.65, .05), (-.1, 2.86, .05)], .018, GREY); pipe(k, L, [(1.6, 3.78, .045), (1.6, .05, .045)], .035, GREY); pipe(k, B, [(-2.3, 3.78, .13), (-2.3, .05, .13)], .035, GREY)
         aircon(k, B, .8, 2.0, .85, .62); aircon(k, B, -.5, 2.0, .85, .62)
         B.box(1.9, 2.1, 2.5, 2.5, 0, .05, GREY); [B.rect(1.94, 2.14 + i * .09, 2.46, 2.18 + i * .09, GREY_D, .056) for i in range(4)]
     # roof: bent duct, air handler, vents
     z = 3.80
     if k.far: block(k, -1.5, -1.5, z, -.4, -1.0, 4.28, GREY); block(k, .95, .2, z, 1.85, .9, 4.32, GREY); block(k, 1.9, 2.1, z, 2.1, 2.3, 4.45, GREY_D); return
-    X, h = [(-1.62, z), (-1.18, z), (-1.18, 4.06), (-.72, 4.06), (-.72, z), (-.28, z), (-.28, 4.22), (-.42, 4.36), (-1.48, 4.36), (-1.62, 4.22)], .46
+    X, h = [(-1.70, z), (-1.30, z), (-1.30, 4.13), (-1.24, 4.19), (-.70, 4.19), (-.64, 4.13), (-.64, z), (-.24, z), (-.24, 4.36), (-.42, 4.54), (-1.52, 4.54), (-1.70, 4.36)], .44
     D = Side(k, (0, -1.5, 0), (1, 0, 0)); prism(k, D, X, -h, 0, GREY, True, shade(GREY, 1.06))
-    for u in (-1.62, -.72): D.box(u - .03, 3.96, u + .47, 4.02, -h - .03, .03, GREY_D, 'd')
+    for u in (-1.70, -.64): D.box(u - .03, 3.98, u + .43, 4.04, -h - .03, .03, GREY_D, 'd')
     block(k, .95, .2, z, 1.85, .9, 4.30, GREY, shade(GREY, 1.1)); A = Side(k, (0, .2, 0), (1, 0, 0)); [A.rect(1.02, 3.90 + i * .09, 1.78, 3.94 + i * .09, GREY_D, .006) for i in range(4)]; lathe(k, [(.24, 4.30), (.24, 4.34)], [GREY_D], 10, (1.4, .55))
     for x, y, h in ((2.02, 2.1, .72), (2.28, 2.25, .55)): lathe(k, [(.06, z), (.06, z + h), (.10, z + h), (.10, z + h + .06)], [GREY, GREY_D, GREY_D], 6, (x, y))
     sweep(k, [(1.85, .55, 3.90), (2.35, .55, 3.90), (2.35, 1.7, 3.90), (2.35, 1.7, z)], .035, GREY, 4, (0, 0, 1)); sweep(k, [(-.28, -1.27, 3.9), (1.2, -1.27, 3.9), (1.2, .2, 3.9)], .03, GREY, 4, (0, 0, 1))
@@ -193,12 +199,12 @@ def batten(k, s, u, z, l, upright, mat):
     if not k.far: s.box(h[0] - .02, h[1] - .02, h[2] + .02, h[3] + .02, 0, .03, hx('d8cfdc'))
     with k.lamp(mat): s.box(*h, .03, .085, W1, 'b' if not k.far else 'btdlr')
 def mirror(k, s, u0, z0, u1, z1, n=3):
-    s.box(u0, z0, u1, z1, 0, .035, MAUVE_D); s.rect(u0 + .05, z0 + .05, u1 - .05, z1 - .05, hx('b9d6de'), .041)
+    s.box(u0, z0, u1, z1, 0, .035, MAUVE_D); s.rect(u0 + .05, z0 + .05, u1 - .05, z1 - .05, hx('cde4ea'), .041)
     if not k.far:
-        for i in range(n): a = u0 + (u1 - u0) * (i + .3) / n; h = (z1 - z0) * .6; zz = z0 + (z1 - z0) * .2; w = .10 + .08 * (i % 2); k.face([s.p(x, y, .047) for x, y in ((a, zz), (a + w, zz), (a + w + h * .4, zz + h), (a + h * .4, zz + h))], hx('d6e9ec'))
+        for i in range(n): a = u0 + (u1 - u0) * (i + .3) / n; h = (z1 - z0) * .6; zz = z0 + (z1 - z0) * .2; w = .10 + .08 * (i % 2); k.face([s.p(x, y, .047) for x, y in ((a, zz), (a + w, zz), (a + w + h * .4, zz + h), (a + h * .4, zz + h))], hx('e6f3f5'))
 def gym_interior(k):
-    x0, x1, y0, y1 = -2.74, 2.74, G_YF + .18, 3.26; c = hx('bfe0d8')
-    F, R, B, L = lining(k, x0, y0, x1, y1, G_FLOOR, G_CEIL, c, hx('dfe6e6'), ((-2.5, .40, .5, 2.85), (.5, G_FLOOR, 1.5, 2.85), (1.5, .40, 2.5, 2.85)), (G_SIDE,))
+    x0, x1, y0, y1 = -2.74, 2.74, G_YF + .18, 3.26; c = hx('d6e8de')
+    F, R, B, L = lining(k, x0, y0, x1, y1, G_FLOOR, G_CEIL, c, hx('eceeea'), ((-2.5, .40, .5, 2.85), (.5, G_FLOOR, 1.5, 2.85), (1.5, .40, 2.5, 2.85)), (G_SIDE,))
     tiles = [hx('e9b9bd'), hx('f0e4d8'), hx('bcd9d0')]; checker(k, x0, y0, x1, y1, G_FLOOR, .5, (lambda i, j: tiles[(i + j) % 2] if (i * 3 + j * 5) % 7 or (i + j) % 2 else tiles[2]) if not k.far else lambda i, j: shade(tiles[(i + j) % 2], .97))
     if not k.far:
         for s, a, b in ((B, x0, x1), (L, y0, y1), (R, -y1, -y0), (F, -.5, 2.74)): s.box(a, G_FLOOR, b, G_FLOOR + .12, 0, .02, MAUVE, 'bdlr')
@@ -215,7 +221,7 @@ def gym_interior(k):
             for i in range(4): u = a + .24 + i * .34; col = tone[(i + r) % 4]; q = lambda o: V((x0 + o, u, z + .075)); k.tube(q(o - .11), q(o - .01), .078, .078, col, 6); k.tube(q(o - .32), q(o - .22), .078, .078, col, 6, False); k.tube(q(o - .22), q(o - .11), .018, .018, GREY, 3, False)
     # water cooler, mats, soft box, ball
     block(k, -2.50, 2.66, G_FLOOR, -2.14, 3.02, 1.06, hx('dfe3ea')); lathe(k, [(.07, 1.06), (.15, 1.14), (.15, 1.44), (.10, 1.50)], [hx('8fc4de')] * 3, 5 if k.far else 8, (-2.32, 2.84))
-    if not k.far: W = Side(k, (0, 2.66, 0), (1, 0, 0)); W.rect(-2.44, .68, -2.20, .94, INK, .004); W.box(-2.39, .80, -2.36, .86, 0, .04, hx('7fb0c0')); W.box(-2.28, .80, -2.25, .86, 0, .04, hx('c98aa8')); lathe(k, [(.10, G_FLOOR), (.13, .40)], [MAUVE], 7, (-1.92, 2.95), False); k.face([V((-1.92 + .12 * math.cos(i * math.tau / 7), 2.95 + .12 * math.sin(i * math.tau / 7), .36)) for i in range(7)], INK)
+    if not k.far: W = Side(k, (0, 2.66, 0), (1, 0, 0)); W.rect(-2.44, .68, -2.20, .94, INK, .004); W.box(-2.39, .80, -2.36, .86, 0, .04, hx('7fb0c0')); W.box(-2.28, .80, -2.25, .86, 0, .04, hx('c98aa8')); lathe(k, [(.10, G_FLOOR), (.13, .40)], [MAUVE], 7, (-1.92, 2.95), False); k.face([V((-1.92 + .12 * math.cos(i * math.tau / 7), 2.95 + .12 * math.sin(i * math.tau / 7), .398)) for i in range(7)], INK)
     for y, c in ((-.55, hx('d99bbd')), (.25, hx('8fc4cf'))): block(k, 1.05, y - .29, G_FLOOR, 2.55, y + .29, G_FLOOR + .025, c, shade(c, 1.1))
     block(k, 2.12, -2.25, G_FLOOR, 2.62, -1.75, .52, hx('c98ab0'), hx('dba3c4'))
     lathe(k, [(.12, G_FLOOR), (.27, G_FLOOR + .13), (.31, G_FLOOR + .31), (.22, G_FLOOR + .53), (0, G_FLOOR + .62)], [shade(hx('a9a0dc'), x) for x in (.8, .95, 1.05, 1.15)], 5 if k.far else 9, (2.30, 1.15))
@@ -228,14 +234,15 @@ def gym_interior(k):
     for s, u, z, up in ((B, -.85, 2.62, False), (B, 1.10, 2.62, False), (L, -1.45, 1.75, True), (L, 1.65, 1.75, True), (R, -1.6, 1.75, True), (R, 1.05 + .15, 1.55, True)): batten(k, s, u, z, 1.15, up, 'glow_tube')
 
 # ---- karaoke bar: 6.0 x 8.0, ground floor 3.5, first floor 4.0
-PURP, PURP_D, BAND, FRM, ROOM, ROOM_D = hx('a695d2'), hx('8f7fbd'), hx('b9a0dc'), hx('5f5480'), hx('8f86c0'), hx('7168a4')
+PURP, PURP_D, BAND, FRM, ROOM = hx('b7a6e0'), hx('9c8bca'), hx('c8afe8'), hx('675c8a'), hx('a198d0')
 K_HW, K_YF, K_YB, K_F1, K_F2 = 2.92, -3.92, 3.92, .30, 3.85
 K_DOOR, K_WIN, K_SIDE = (-1.9, .30, 1.9, 3.0), (-1.62, 4.40, 1.62, 6.30), (-2.80, 4.40, -.20, 6.30)
 def cloud(k, s, u, z, size, c, ink):
-    P = puff(u, z, size, k.far); k.face([s.p(*p, .15) for p in P], c)
+    P = puff(u, z, size, k.far)
     if k.far:
-        with k.neon(ink): ribbon(k, s, P, .07, .05, .17, W1, True, True)
-        return
+        with k.neon(ink): k.face([s.p(*p, .12) for p in P], W1)
+        k.face([s.p(u + (a - u) * .82, z + (b - z) * .80, .14) for a, b in P], c); return
+    k.face([s.p(*p, .15) for p in P], c)
     for a, b in zip(P, P[1:] + P[:1]): k.face((s.p(*a, .0), s.p(*b, .0), s.p(*b, .15), s.p(*a, .15)), shade(c, .8))
     inn = [(u + (a - u) * .55 - .06 * size, z + (b - z) * .5 + .05 * size) for a, b in P]; k.face([s.p(*p, .158) for p in inn], shade(c, 1.12))
     with k.neon(ink): ribbon(k, s, P, .05, .10, .18, W1, True)
@@ -246,11 +253,11 @@ def spark(k, s, u, z, r):
 def ktv_shell(k):
     F, R, B, L = sides(k, K_HW, K_YF, K_YB); T, M = 7.14, 3.5; low = shade(PURP, .94); paint = lambda z: PURP if z >= M else low
     F.wall(-K_HW, 0, K_HW, T, [K_DOOR, K_WIN], paint, 0, (M,)); R.wall(K_YF, 0, K_YB, T, [K_SIDE], paint, 0, (M,))
-    for s, a in ((B, K_HW), (L, K_YB)): s.wall(-a, 0, a, T, [], paint, 0, (M,))
+    for s, a in ((B, K_HW), (L, K_YB)): s.wall(-a, 0, a, T, [], paint, 0, () if k.far else (M,))
     flat(k, -K_HW + .1, K_YF + .1, K_HW - .1, K_YB - .1, 7.12, hx('a79fca'))
     ring_beam(k, -3.0, -4.0, 3.0, 4.0, 3.45, 3.85, .09, BAND, shade(BAND, 1.1)); ring_beam(k, -3.0, -4.0, 3.0, 4.0, 7.08, 7.5, .30, BAND, shade(BAND, 1.1))
     for s, a in ((F, K_HW), (R, K_YB), (L, K_YB), (B, K_HW)):   # dark foot, broken by the door
-        for u0, u1 in ((-a - .05, -2.0), (2.0, a + .05)) if s is F else ((-a, a),): s.box(u0, 0, u1, .28, 0, .05, PURP_D, 'bd')
+        for u0, u1 in ((-a - .05, -2.0), (2.0, a + .05)) if s is F else ((-a, a),): s.box(u0, 0, u1, .28, 0, .05, PURP_D, 'bdlr' if k.far else 'bd')
     with k.neon(PINK):                                           # lines round the two bands
         for s, a in ((F, 3.0), (R, 4.0), (L, 4.0)):
             for z in (3.65, 7.29): s.box(-a - .03, z - .035, a + .03, z + .035, .08, .11, W1, 'b' if not k.far else 'btdlr')
@@ -258,8 +265,8 @@ def ktv_shell(k):
     for h in (K_DOOR, K_WIN): reveal(k, F, h, shade(PURP, .85), .2, h is K_WIN)
     reveal(k, R, K_SIDE, shade(PURP, .85), .2)
     block(k, -1.95, K_YF - .34, 0, 1.95, K_YF + .2, .30, hx('b9b0cf'), hx('cdc5dd')); block(k, -2.15, K_YF - .68, 0, 2.15, K_YF - .34, .15, hx('aaa0c4'), hx('cdc5dd'))
-    f = FRM; glazing(k, F, (-1.9, .30, -.95, 3.0), (), 2.42, f, .14, cheeks='all'); glazing(k, F, (.95, .30, 1.9, 3.0), (), 2.42, f, .14, cheeks='all')
-    for z in (2.42, 2.94): F.box(-.95, z, .95, z + .06, -.17, -.106, f, 'blr')
+    f = FRM; glazing(k, F, (-1.9, .30, -.95, 3.0), (), 2.42, f, .14); glazing(k, F, (.95, .30, 1.9, 3.0), (), 2.42, f, .14)
+    for z in (2.42, 2.94): F.box(-.95, z, .95, z + .06, -.17, -.106, f, 'btdlr' if k.far else 'lr')
     for s in (-1, 1):
         if k.far: F.box(min(s * .03, 0), .30, max(s * .03, 0), 2.42, -.17, -.11, f, 'btd'); continue
         a, b = sorted((s * .005, s * .93)); g = shade(f, 1.12)
@@ -271,7 +278,7 @@ def ktv_shell(k):
         with k.on('glass', 'glass'): F.sheet(-.95, 2.48, .95, 2.94, -.14)
         for u, z, a, h in ((-.72, .9, .13, 1.1), (-.50, .9, .05, 1.1), (1.15, .8, .13, 1.2)): shine(k, F, u, z, a, h, -.128)
     # windows upstairs
-    glazing(k, F, K_WIN, (-.81, 0, .81), None, f, .12, cheeks='all'); glazing(k, R, K_SIDE, (-1.93, -1.07), None, f, .12, cheeks='all')
+    glazing(k, F, K_WIN, (-.81, 0, .81), None, f, .12); glazing(k, R, K_SIDE, (-1.93, -1.07), None, f, .12)
     if not k.far:
         for u, a, h in ((-.60, .14, 1.0), (.95, .14, 1.0)): shine(k, F, u, 4.75, a, h, -.108)
         shine(k, R, -1.78, 4.75, .14, 1.0, -.108)
@@ -285,36 +292,38 @@ def ktv_shell(k):
         for u in (-2.76, 2.76): F.box(u - .03, .34, u + .03, 3.36, 0, .07, W1, 'b' if not k.far else 'btdlr')
         R.box(-3.77, .34, -3.71, 3.36, 0, .07, W1, 'b' if not k.far else 'btdlr')
     # clouds and stars
-    cloud(k, F, -2.20, 6.52, .84, hx('a9d3f2'), CYAN); cloud(k, F, 1.98, 4.28, .84, hx('dcb6ec'), LILAC)
-    if not k.far: cloud(k, F, -1.32, 6.90, .36, hx('e9a9dc'), PINK)
+    cloud(k, F, -2.20, 6.52, .84, hx('cfe3fa'), CYAN); cloud(k, F, 1.98, 4.28, .84, hx('e6c9f4'), LILAC)
+    if not k.far: cloud(k, F, -1.32, 6.90, .36, hx('f4bfe6'), PINK)
     for u, z, r in ((2.12, 6.72, .17), (2.46, 6.34, .26), (-2.46, 4.72, .30), (-1.98, 4.36, .15)): spark(k, F, u, z, r)
     with k.neon(PINK):
-        P = star(2.48, 4.98, .25, .115, 5); ribbon(k, F, P, .045, 0, .08, W1, True, k.far)
+        P = star(2.48, 4.98, .25, .115, 5); k.face([F.p(*p, .08) for p in P], W1) if k.far else ribbon(k, F, P, .045, 0, .08, W1, True)
     # wall lamps by the door
     for u in (-2.42, 2.42):
         with k.lamp(): F.box(u - .065, 1.84, u + .065, 2.22, .05, .15, W1, 'b' if not k.far else 'btdlr')
         if not k.far: F.box(u - .085, 2.22, u + .085, 2.27, 0, .17, f); F.box(u - .085, 1.79, u + .085, 1.84, 0, .17, f); F.box(u - .05, 1.84, u + .05, 2.22, 0, .05, f, 'bftd')
     for x, s in ((-2.42, 1.15), (2.42, 1.1)): agave(k, x, K_YF - .42, s)
     # roof board on two legs
-    S = Side(k, (0, -3.62, 0), (1, 0, 0)); z0, z1 = 7.78, 9.15; P = loop(-2.18, z0, 2.18, z1, .12); prism(k, S, P, -.26, 0, hx('8a78b4'), True)
+    S = Side(k, (0, -3.62, 0), (1, 0, 0)); z0, z1 = 7.78, 9.15; P = loop(-2.18, z0, 2.18, z1, 0 if k.far else .12); prism(k, S, P, -.26, 0, hx('8a78b4'), True)
     k.split('sign_roof', (0, 0, 0), lambda: S.sheet(-1.95, z0 + .21, 1.95, z1 - .21, .012), 'sign_face')
     with k.neon(PINK): ribbon(k, S, loop(-2.04, z0 + .13, 2.04, z1 - .13, 0 if k.far else .09), .07, 0, .035, W1, True, k.far)
     for x in (-1.7, 1.7):
         block(k, x - .06, -3.80, 7.12, x + .06, -3.68, z0, FRM)
         if not k.far: sweep(k, [V((x, -3.34, 8.75)), V((x, -2.35, 7.12))], .035, FRM, 4, (1, 0, 0)); block(k, x - .11, -2.46, 7.12, x + .11, -2.24, 7.17, FRM)
     # right side: machines, boxes, pipes
-    w = hx('dcdbe8'); aircon(k, R, 1.35, 5.45, .95, .72, .34, w); aircon(k, R, -2.35, 1.75, .95, .72, .34, w)
-    if k.far: block(k, 1.1, 1.9, 7.12, 2.2, 2.6, 7.95, w); R.box(-.05, 1.25, .45, 1.95, 0, .18, GREY); R.box(1.0, 1.2, 1.5, 2.1, 0, .18, GREY); return
+    w = hx('dcdbe8')
+    for u, z in ((1.35, 5.45), (-2.35, 1.75)): R.box(u, z, u + .95, z + .72, .06, .40, w, 'bd') if k.far else aircon(k, R, u, z, .95, .72, .34, w)
+    if k.far: block(k, 1.1, 1.9, 7.12, 2.2, 2.6, 7.95, w); R.box(-.05, 1.25, .45, 1.95, 0, .18, GREY, 'bd'); return
     R.box(-.05, 1.25, .45, 1.95, 0, .18, GREY); R.box(.07, 1.55, .21, 1.72, .18, .19, hx('e8d79a')); R.box(1.0, 1.2, 1.45, 2.1, 0, .16, GREY); R.rect(1.06, 1.26, 1.39, 2.04, shade(GREY, .9), .166); R.box(-3.35, .30, -2.95, 1.05, 0, .16, GREY_D)
     pipe(k, R, [(1.85, 5.42, .06), (1.85, 4.15, .06), (2.35, 4.15, .06), (2.35, 3.9, .13), (2.35, 3.3, .13), (2.35, .3, .06)], .035, GREY); pipe(k, R, [(.2, 1.95, .06), (.2, 2.7, .06), (1.2, 2.7, .06), (1.2, 2.1, .06)], .025, GREY)
     pipe(k, R, [(.1, 1.25, .06), (.1, .05, .06)], .025, GREY); pipe(k, R, [(1.22, 1.2, .06), (1.22, .05, .06)], .025, GREY); pipe(k, R, [(-1.88, 1.72, .06), (-1.88, 1.2, .06), (-.05, 1.45, .06)], .025, GREY); pipe(k, R, [(3.55, 7.1, .13), (3.55, .05, .13)], .045, PURP_D)
-    pipe(k, L, [(3.3, 7.1, .13), (3.3, .05, .13)], .045, PURP_D); pipe(k, B, [(2.5, 7.1, .13), (2.5, .05, .13)], .045, PURP_D); B.box(-1.9, 0, -.9, 2.1, 0, .03, FRM, 'bd'); B.box(-1.83, .04, -.97, 2.03, .03, .036, hx('857aa8')); B.box(-1.05, .95, -1.0, 1.1, .036, .09, w); aircon(k, B, .6, 4.9, .95, .72, .34, w)
+    pipe(k, L, [(1.8, 7.1, .045), (1.8, .05, .045)], .045, PURP_D); pipe(k, B, [(2.5, 7.1, .13), (2.5, .05, .13)], .045, PURP_D); B.box(-1.9, 0, -.9, 2.1, 0, .03, FRM, 'bd'); B.box(-1.83, .04, -.97, 2.03, .03, .036, hx('857aa8')); B.box(-1.05, .95, -1.0, 1.1, .036, .09, w); aircon(k, B, .6, 4.9, .95, .72, .34, w)
     block(k, 1.1, 1.9, 7.16, 2.25, 2.6, 7.95, w, shade(w, 1.05)); A = Side(k, (0, 1.9, 0), (1, 0, 0)); disc(k, A, 1.52, 7.55, .28, .006, INK, 10); disc(k, A, 1.52, 7.55, .08, .012, w, 6); [A.rect(1.90, 7.30 + i * .11, 2.15, 7.35 + i * .11, shade(w, .6), .006) for i in range(5)]
     sweep(k, [(2.25, 2.3, 7.35), (2.6, 2.3, 7.35), (2.6, 3.3, 7.35), (2.6, 3.3, 7.12)], .04, GREY, 4, (0, 0, 1))
 
 def curtain(k, s, u0, u1, z0, z1, o, c, tie):
     """pleated cloth gathered towards the edge; drawn from both sides"""
-    n = 3 if k.far else 7; zm = z0 + (z1 - z0) * .42; edge = u0 if tie < 0 else u1; row = lambda z, f: [(edge + (u0 + (u1 - u0) * i / n - edge) * f, z, o + (.035 if i % 2 else -.035)) for i in range(n + 1)]
+    if k.far: k.face([s.p(u0, z0, o), s.p(u1, z0, o), s.p(u1, z1, o), s.p(u0, z1, o)][::-1], c); return
+    n = 7; zm = z0 + (z1 - z0) * .42; edge = u0 if tie < 0 else u1; row = lambda z, f: [(edge + (u0 + (u1 - u0) * i / n - edge) * f, z, o + (.035 if i % 2 else -.035)) for i in range(n + 1)]
     R = [row(z0, .80), row(zm, .55), row(z1, 1.0)]
     for A, B in zip(R, R[1:]):
         for i in range(n): P = [s.p(*q) for q in (A[i], A[i + 1], B[i + 1], B[i])]; x = shade(c, 1.08 if i % 2 else .88); k.face(P, x); k.face(P[::-1], x)
@@ -334,30 +343,28 @@ def ball(k, c, r, n, m):
         for i in range(n): Q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)]; k.face(Q[:1] + Q[2:] if j == 0 else Q[:3] if j == m - 1 else Q, random.choice(tint))
 def ktv_interior(k):
     # downstairs: lobby
-    x0, x1, y0, y1, z0, z1 = -2.74, 2.74, K_YF + .2, .70, K_F1 + .005, 3.32; c = hx('d9b7cf')
-    F, R, B, L = lining(k, x0, y0, x1, y1, z0, z1, c, hx('e6d6e4'), ((-1.9, z0, 1.9, 3.0),)); mid = [hx('e6cfe0'), hx('cfc4e4')]; checker(k, x0, y0, x1, y1, z0, .62, lambda i, j: mid[(i + j) % 2])
+    x0, x1, y0, y1, z0, z1 = -2.74, 2.74, K_YF + .2, .70, K_F1 + .005, 3.32; c = hx('ecccdc')
+    F, R, B, L = lining(k, x0, y0, x1, y1, z0, z1, c, hx('f2e6ee'), ((-1.9, z0, 1.9, 3.0),)); mid = [hx('e6cfe0'), hx('cfc4e4')]; checker(k, x0, y0, x1, y1, z0, .62, lambda i, j: mid[(i + j) % 2])
     D = Side(k, (0, -1.15, 0), (1, 0, 0)); w = hx('a8849a')     # reception desk
     block(k, -2.05, -1.15, z0, -.15, -.55, 1.30, hx('b98ab4'), None); block(k, -2.12, -1.24, 1.30, -.08, -.48, 1.37, hx('efe2ee'), None, True)
     with k.neon(PINK): D.box(-2.0, .48, -.2, .53, 0, .02, W1, 'b' if not k.far else 'btdlr')
-    lamp_at = []
     U = Side(k, (0, 0, z1), (1, 0, 0))
     def ceiling(x, y, r, z):
         n = 5 if k.far else 9
-        if not k.far: lathe(k, [(r + .03, z - .05), (r + .03, z)], [hx('cbbbd8')], n, (x, y), False)
-        with k.lamp(): k.face([V((x + r * math.cos(i * math.tau / n), y - r * math.sin(i * math.tau / n), z - .055)) for i in range(n)], W1); k.far or lathe(k, [(r, z - .055), (r, z - .03)], [W1], n, (x, y), False)
+        if not k.far: lathe(k, [(r + .03, z - .05), (r + .03, z)], [hx('cbbbd8')], n, (x, y), False); k.face([V((x + (r + .03) * math.cos((i + .5) * math.tau / n), y - (r + .03) * math.sin((i + .5) * math.tau / n), z - .05)) for i in range(n)], hx('cbbbd8'))
+        with k.lamp(): k.face([V((x + r * math.cos(i * math.tau / n), y - r * math.sin(i * math.tau / n), z - .055)) for i in range(n)], W1)
     ceiling(0, -1.9, .30, z1)
     if not k.far:
         for i in range(3): D.box(-1.95 + i * .6, .64, -1.45 + i * .6, 1.16, 0, .02, hx('c99fc4'))
         block(k, -1.55, -1.0, 1.37, -1.15, -.94, 1.66, INK, None, True); block(k, -1.42, -1.02, 1.37, -1.28, -.90, 1.39, INK); block(k, -.62, -1.05, 1.37, -.38, -.85, 1.42, hx('f4efe2'))
         B.box(-2.0, 1.65, -.3, 1.70, 0, .24, w, ''); [B.box(u, 1.70, u + .09, 1.70 + h, .06, .16, hx(c)) for u, h, c in ((-1.85, .28, '7fb0c0'), (-1.68, .22, 'c98aa8'), (-1.5, .30, 'd9b45f'), (-1.15, .24, '8fc49a'), (-.95, .28, 'c98aa8'), (-.7, .2, '7fb0c0'))]
         B.box(.55, z0, 1.45, 2.45, 0, .04, w, 'bd'); B.rect(.63, z0 + .04, 1.37, 2.37, hx('8d76a0'), .046); B.box(1.24, 1.25, 1.29, 1.45, .046, .10, hx('efe2ee'))
-        for u in (-2.6, 1.75): pass
         with k.neon(GOLD): ribbon(k, B, star(2.10, 2.35, .30, .14, 5), .04, 0, .05, W1, True)
         for s, a, b in ((L, y0, y1), (R, -y1, -y0)): s.box(a, z0, b, z0 + .12, 0, .02, shade(c, .8), 'bdlr')
     sofa(k, R, .55, 2.25, 2, z0, hx('cf83b4')); agave(k, 2.30, .25, 1.0, hx('b9a0dc'), z0, 7); agave(k, -2.38, -2.9, .95, hx('b9a0dc'), z0, 7)
     # upstairs: one karaoke room
     x0, y1, z0, z1 = -1.75, 1.28, K_F2, 6.95; zn = z0 + 1.10
-    F, R, B, L = lining(k, x0, y0, x1, y1, z0, z1, lambda z: ROOM if z >= zn else hx('a77fb8'), hx('6a6199'), (K_WIN,), (K_SIDE,), (zn,))
+    F, R, B, L = lining(k, x0, y0, x1, y1, z0, z1, lambda z: ROOM if z >= zn else hx('b98cc6'), hx('8078b0'), (K_WIN,), (K_SIDE,), (zn,))
     T = [hx(c) for c in ('e7c3dc', 'bfd3ee', 'efe2c6', 'cdbfe8')]; checker(k, x0, y0, x1, y1, z0, .56, lambda i, j: T[(i + 2 * j) % 4])
     with k.neon(PINK):
         for s, a, b in ((B, x0, x1), (L, y0, y1)): s.box(a, zn - .03, b, zn + .03, 0, .035, W1, 'blr' if not k.far else 'btdlr')
@@ -370,7 +377,7 @@ def ktv_interior(k):
     for x in (-.02, 1.16):
         for y in (-1.68, -1.08): block(k, x, y, z0, x + .06, y + .06, z0 + .40, hx('a8849a'))
     c = (.35, -1.35, 6.02); ball(k, c, .27, 7 if k.far else 12, 4 if k.far else 7)
-    block(k, c[0] - .012, c[1] - .012, c[2] + .26, c[0] + .012, c[1] + .012, z1, INK); k.far or lathe(k, [(.09, z1 - .04), (.09, z1)], [INK], 6, c[:2], False)
+    block(k, c[0] - .012, c[1] - .012, c[2] + .26, c[0] + .012, c[1] + .012, z1, INK); k.far or block(k, c[0] - .07, c[1] - .07, z1 - .04, c[0] + .07, c[1] + .07, z1, INK, None, True)
     U = lambda s, u0, u1, o: s.box(u0, z1 - .10, u1, z1 - .06, o - .02, o + .02, INK, ''); U(B, -1.3, 1.9, .75); U(L, -2.3, .1, .75)          # lamp rails
     for i, (s, u, ink) in enumerate(((B, -.9, CYAN), (B, .6, PINK), (B, 1.7, GOLD), (L, -1.9, LILAC), (L, -.5, CYAN))):
         a = s.p(u, z1 - .14, .75); d = V((.35 - a.x, -1.35 - a.y, -1.6)).normalized() * .5 + V((0, 0, -.75)); d.normalize(); b = a + d * .24
@@ -409,9 +416,9 @@ def kelvin(t):
     t /= 100; g = 99.4708 * math.log(t) - 161.1196; b = 0 if t <= 19 else 138.5177 * math.log(t - 10) - 305.0448; return '#%02X%02X%02X' % (255, round(max(0, min(255, g))), round(max(0, min(255, b))))
 def point(n, at, k, cd, r, color=None): return dict(name=f'light_{n}', at=at, type='point', kelvin=k, color=color or kelvin(k), intensity=cd, range=r)
 LIGHTS = {'gym_shell': [point(1, [3.05, 2.165, .72], 2700, 3, 5)],
-          'gym_interior': [point(1, [0, 2.88, 1.5], 3500, 9, 8), point(2, [0, 2.88, -1.2], 3500, 9, 8)],
-          'ktv_shell': [point(1, [0, 3.18, 4.5], 6500, 7, 7, '#FF77D2'), point(2, [0, 8.46, 4.6], 6500, 6, 5, '#FFB3E6')],
-          'ktv_interior': [point(1, [0, 3.22, 1.9], 2700, 8, 7), point(2, [.35, 6.02, 1.35], 2700, 7, 7, '#FFB59A')]}
+          'gym_interior': [point(1, [0, 2.65, 1.5], 3500, 8, 8), point(2, [0, 2.65, -1.2], 3500, 8, 8)],
+          'ktv_shell': [point(1, [0, 2.6, 5.1], 6500, 7, 7, '#FF77D2'), point(2, [0, 8.46, 5.3], 6500, 9, 6, '#FFB3E6')],
+          'ktv_interior': [point(1, [0, 3.0, 1.9], 2700, 7, 7), point(2, [.35, 6.02, 1.35], 2700, 7, 7, '#FFB59A')]}
 
 def png(w, h, px):
     raw = b''.join(b'\0' + bytes(v for x in range(w) for v in px(x, y)) for y in range(h)); part = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
