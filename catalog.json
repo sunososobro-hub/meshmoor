@@ -50,7 +50,7 @@
    "name_zh": "台灣寫實",
    "look": "textured stone and bronze, temple",
    "path": "styles/taiwan/realistic",
-   "ref": "d8800271d5e8aadcfc69c5a80cd338a29d99b6cb",
+   "ref": "7630d185d2e11d79896ec628c4f26af8a8b61842",
    "license": "CC0 1.0",
    "credit": "",
    "list": "index.json",
@@ -72,15 +72,15 @@
    "name_zh": "現代寫實",
    "look": "realistic, present day",
    "path": "styles/modern/realistic",
-   "ref": "d12506952e12369b8d39b9f41ec8d04c42dc861b",
+   "ref": "522c1cec42607fcae570d35f885de4a074d55374",
    "license": "CC0 1.0",
    "credit": "",
    "list": "README.md",
    "needs": [
     "base"
    ],
-   "size_mb": 236.1,
-   "models": 702
+   "size_mb": 240.0,
+   "models": 741
   }
  },
  "tags": {
@@ -116,6 +116,19 @@
   "styles/modern/realistic/nature/forest/tree_slim_a.glb": ["forest", "plant", "tree", "taiwan"],
   "styles/modern/realistic/nature/forest/tree_slim_b.glb": ["forest", "plant", "tree", "taiwan"],
   "styles/modern/realistic/nature/forest/weed_flower.glb": ["forest", "roadside", "plant", "herb", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/casuarina_a.glb": ["shore", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/casuarina_b.glb": ["shore", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/mangrove_a.glb": ["shore", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/mangrove_b.glb": ["shore", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_cypress_a.glb": ["forest", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_cypress_b.glb": ["forest", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_fir_a.glb": ["forest", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_fir_b.glb": ["forest", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_fir_dead.glb": ["forest", "plant", "deadwood", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_hemlock_a.glb": ["forest", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_hemlock_b.glb": ["forest", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_red_pine_a.glb": ["forest", "plant", "tree", "taiwan"],
+  "styles/modern/realistic/nature/forest_trees/taiwan_red_pine_b.glb": ["forest", "plant", "tree", "taiwan"],
   "styles/modern/realistic/nature/garden/cherry_tree.glb": ["garden", "plant", "tree", "taiwan"],
   "styles/modern/realistic/nature/garden/court_tree.glb": ["garden", "plant", "tree", "taiwan"],
   "styles/modern/realistic/nature/garden/hibiscus.glb": ["garden", "plant", "shrub", "taiwan"],
