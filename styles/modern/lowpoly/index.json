@@ -946,6 +946,217 @@
      ],
      "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
      "far": "shops/shop_burger_sidewalk_far.glb"
+    },
+    "shop_gym_shell": {
+     "zh": "健身房外殼",
+     "file": "shops/shop_gym_shell.glb",
+     "tris": 1004,
+     "size": [
+      6.15,
+      4.58,
+      7.32
+     ],
+     "parts": [
+      "glass",
+      "glow_lamp",
+      "shop_gym_shell",
+      "sign_front",
+      "light_1"
+     ],
+     "note": "疊 shop_gym_interior，同一個擺放點；glass 是唯一透明件；sign_front 空白招牌，UV 0 到 1；關燈把 glow_lamp 的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        3.05,
+        2.165,
+        0.72
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 3,
+       "range": 5
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_gym_shell_far.glb"
+    },
+    "shop_gym_interior": {
+     "zh": "健身房室內",
+     "file": "shops/shop_gym_interior.glb",
+     "tris": 2204,
+     "size": [
+      5.48,
+      2.94,
+      6.5
+     ],
+     "parts": [
+      "glow_screen",
+      "glow_tube",
+      "shop_gym_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_gym_shell 裡；跑步機、臥推椅、啞鈴架；關燈把 glow_tube、glow_screen 的 emissive 設 0；光源點放在燈管下方 0.25 公尺，免得天花板過曝",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.65,
+        1.5
+       ],
+       "type": "point",
+       "kelvin": 3500,
+       "color": "#FFC18D",
+       "intensity": 8,
+       "range": 8
+      },
+      {
+       "node": "light_2",
+       "position": [
+        0,
+        2.65,
+        -1.2
+       ],
+       "type": "point",
+       "kelvin": 3500,
+       "color": "#FFC18D",
+       "intensity": 8,
+       "range": 8
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_gym_interior_far.glb"
+    },
+    "shop_gym_sidewalk": {
+     "zh": "健身房人行道",
+     "file": "shops/shop_gym_sidewalk.glb",
+     "tris": 106,
+     "size": [
+      6.8,
+      0.12,
+      8.9
+     ],
+     "parts": [
+      "shop_gym_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_gym_sidewalk_far.glb"
+    },
+    "shop_ktv_shell": {
+     "zh": "KTV 外殼",
+     "file": "shops/shop_ktv_shell.glb",
+     "tris": 2370,
+     "size": [
+      6.36,
+      9.15,
+      9.13
+     ],
+     "parts": [
+      "glass",
+      "glow_lamp",
+      "glow_neon",
+      "shop_ktv_shell",
+      "sign_roof",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊 shop_ktv_interior，同一個擺放點；本體高 7.5 公尺，屋頂招牌 sign_roof 空白、UV 0 到 1；霓虹是 glow_neon，壁燈是 glow_lamp；霓虹沒有真正的色溫，以 color 為準",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        2.6,
+        5.1
+       ],
+       "type": "point",
+       "kelvin": 6500,
+       "color": "#FF77D2",
+       "intensity": 7,
+       "range": 7
+      },
+      {
+       "node": "light_2",
+       "position": [
+        0,
+        8.46,
+        5.3
+       ],
+       "type": "point",
+       "kelvin": 6500,
+       "color": "#FFB3E6",
+       "intensity": 9,
+       "range": 6
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_ktv_shell_far.glb"
+    },
+    "shop_ktv_interior": {
+     "zh": "KTV 室內",
+     "file": "shops/shop_ktv_interior.glb",
+     "tris": 2191,
+     "size": [
+      5.48,
+      6.64,
+      5.0
+     ],
+     "parts": [
+      "glow_neon",
+      "glow_screen",
+      "shop_ktv_interior",
+      "light_1",
+      "light_2"
+     ],
+     "note": "疊在 shop_ktv_shell 裡；一樓大廳、二樓一間包廂；螢幕材質 glow_screen，UV 0 到 1 可換畫面；關燈把 glow_ 材質的 emissive 設 0",
+     "lights": [
+      {
+       "node": "light_1",
+       "position": [
+        0,
+        3.0,
+        1.9
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFA757",
+       "intensity": 7,
+       "range": 7
+      },
+      {
+       "node": "light_2",
+       "position": [
+        0.35,
+        6.02,
+        1.35
+       ],
+       "type": "point",
+       "kelvin": 2700,
+       "color": "#FFB59A",
+       "intensity": 10,
+       "range": 7
+      }
+     ],
+     "lights_note": "intensity 單位 cd，照 three.js 物理光、曝光 1 調的建議值，沒進遊戲實測",
+     "far": "shops/shop_ktv_interior_far.glb"
+    },
+    "shop_ktv_sidewalk": {
+     "zh": "KTV 人行道",
+     "file": "shops/shop_ktv_sidewalk.glb",
+     "tris": 118,
+     "size": [
+      7.0,
+      0.12,
+      10.0
+     ],
+     "parts": [
+      "shop_ktv_sidewalk"
+     ],
+     "note": "可不用；上緣是店的地面，用在平地時店和人行道一起抬高 0.12 公尺",
+     "far": "shops/shop_ktv_sidewalk_far.glb"
     }
    }
   },
